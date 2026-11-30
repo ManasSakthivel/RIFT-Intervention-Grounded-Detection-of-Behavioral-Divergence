@@ -1,0 +1,7 @@
+- 2026-11-30T11:50:11+05:30 **SMOKE RUN START** commit=e03c89f88f scope=all cases=5 methods=V3-OBS,V3-OBS-STRICT,V3-OBS-TOP15,B0-EARLIEST,ALWAYS-ABSTAIN,BARO,CIRCA,E-DIAGNOSIS jobs=5
+- 2026-11-30T11:50:25+05:30 ERROR case=ss_payment_loss_2 method=CIRCA: RuntimeError: RCAEval internal failure fallback: circa failed (ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.
+- 2026-11-30T11:50:25+05:30 ERROR case=ss_user_delay_3 method=CIRCA: RuntimeError: RCAEval internal failure fallback: circa failed (ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.
+- 2026-11-30T11:53:03+05:30 ERROR case=tt_ts-travel-service_cpu_1 method=CIRCA: RuntimeError: RCAEval internal failure fallback: circa failed (ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.
+- 2026-11-30T11:56:09+05:30 ERROR case=tt_ts-train-service_disk_1 method=CIRCA: RuntimeError: RCAEval internal failure fallback: circa failed (ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.
+- 2026-11-30T11:56:10+05:30 ERROR case=tt_ts-auth-service_delay_1 method=CIRCA: RuntimeError: RCAEval internal failure fallback: circa failed (ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.
+- 2026-11-30T11:56:10+05:30 **SMOKE RUN END** elapsed=359s cases=5 logged_errors=5

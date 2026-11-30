@@ -33,8 +33,12 @@ _spec = importlib.util.spec_from_file_location("sprint451_utility_sensitivity",
 S451 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(S451)
 
-METHODS = ["V3-OBS", "V3-OBS-STRICT", "ALWAYS-ABSTAIN", "B0-EARLIEST", "BARO", "CIRCA", "E-DIAGNOSIS"]
+METHODS = ["V3-OBS", "V3-OBS-STRICT", "V3-OBS-TOP15", "ALWAYS-ABSTAIN", "B0-EARLIEST", "BARO", "CIRCA", "E-DIAGNOSIS"]
 HEADLINE_METHOD = "V3-OBS"
+V3_ARMS = ["V3-OBS", "V3-OBS-STRICT", "V3-OBS-TOP15"]
+TOP15_METHOD = "V3-OBS-TOP15"
+SECONDARY_LABEL = "SECONDARY / SENSITIVITY"      # Amendment 1: shown wherever V3-OBS-TOP15 appears
+METHOD_LABELS = {"V3-OBS": "V3-OBS (PRIMARY)", TOP15_METHOD: f"{TOP15_METHOD} ({SECONDARY_LABEL})"}
 ABSTAIN_METHOD = "ALWAYS-ABSTAIN"
 LAMBDAS = list(S451.LAMBDAS)
 KAPPAS = list(S451.KAPPAS)
@@ -196,7 +200,9 @@ def score(records, smoke_ids, scope="all", expected_cases=None, allow_missing=Fa
                               "error": None, "missing": True}
                 continue
             row = {"answered": r["answered"], "correct": r["correct"], "unsafe": r["unsafe"], "n_do": r["n_do"],
-                   "runtime_s": r["runtime_s"], "error": r["error"], "missing": False}
+                   "runtime_s": r["runtime_s"], "error": r["error"], "missing": False,
+                   "abstain_reason": r.get("abstain_reason"), "n_services": r.get("n_services"),
+                   "n_services_passed": r.get("n_services_passed"), "true_root_in_passed": r.get("true_root_in_passed")}
             if r["n_do"] != 0:
                 n_do_nonzero[m] += 1
             if r["error"] is not None and r["answered"]:
@@ -281,6 +287,41 @@ def verdict_from_ci(lo, hi):
     return VERDICT_INCONCLUSIVE
 
 
+# ------------------------------------------------------------------------------------------------------------- V3 diagnostics
+def _v3_diagnostics(scored):
+    """Amendment 1.3: abstention counts by reason for the V3 arms; TOP15: ground truth outside the 15 services passed."""
+    cases = scored["cases"]
+    out = {}
+    for m in V3_ARMS:
+        if m not in scored["methods_run"]:
+            continue
+        rows = scored["rows"][m]
+        by_sys = {}
+        for sysname in [None] + sorted({c["system"] for c in cases}):
+            sel = [rows[c["case_id"]] for c in cases if sysname is None or c["system"] == sysname]
+            reasons = Counter(("ANSWERED" if r["answered"] else (r.get("abstain_reason") or ("ERROR" if r["error"] else "UNKNOWN")))
+                              for r in sel)
+            by_sys["all" if sysname is None else sysname] = {
+                "n": len(sel), "n_answered": sum(r["answered"] for r in sel), "n_abstained": sum(not r["answered"] for r in sel),
+                "by_reason": dict(sorted(reasons.items()))}
+        out[m] = by_sys
+    if TOP15_METHOD in scored["methods_run"]:
+        rows = scored["rows"][TOP15_METHOD]
+        gt = {}
+        for sysname in [None] + sorted({c["system"] for c in cases}):
+            sel = [rows[c["case_id"]] for c in cases if sysname is None or c["system"] == sysname]
+            known = [r for r in sel if r.get("true_root_in_passed") is not None]
+            outside = sum(1 for r in known if r["true_root_in_passed"] is False)
+            over = sum(1 for r in known if (r.get("n_services") or 0) > 15)
+            gt["all" if sysname is None else sysname] = {
+                "n": len(sel), "n_with_flag": len(known), "n_cases_over_15_services": over,
+                "n_true_root_outside_top15": outside,
+                "rate_outside_top15_all": (outside / len(known)) if known else None,
+                "rate_outside_top15_among_over_15": (outside / over) if over else None}
+        out["top15_true_root_outside"] = gt
+    return out
+
+
 # ------------------------------------------------------------------------------------------------------------- analysis
 def analyze(scored, B=B, seed=SEED):
     """Return (summary, grid) dicts (JSON-serialisable, deterministic)."""
@@ -358,6 +399,8 @@ def analyze(scored, B=B, seed=SEED):
         "n_records_with_n_do_nonzero": meta["n_records_with_n_do_nonzero"],
         "n_error_records_with_answered_true": meta["n_error_records_with_answered_true"],
         "allow_missing": meta["allow_missing"], "warnings": meta["warnings"],
+        "v3_diagnostics": _v3_diagnostics(scored),
+        "method_labels": {m: METHOD_LABELS.get(m, m) for m in runs},
         "v3_obs_label": ("V3-OBS is a pre-specified derived readout of V3's observational stage, NOT V3's published "
                          "attribution (plan §2)."),
     }
@@ -396,27 +439,42 @@ def render_markdown(s):
           f"mean U @ (2, 0.05) [95% CI] | AC@1 [95% CI] |", "|---|---|---|---|---|---|---|---|---|"]
     for m in runs:
         o = s["per_method"][m]["overall"]
-        L.append(f"| {m} | {_f(o['coverage'])} | {_f(o['precision_on_answered'])} | {_f(o['ac1_all'])} | "
+        L.append(f"| {METHOD_LABELS.get(m, m)} | {_f(o['coverage'])} | {_f(o['precision_on_answered'])} | {_f(o['ac1_all'])} | "
                  f"{_f(o['unsafe_rate'])} | {_f(o['unsafe_per_answered'])} | {o['n_errors']} | "
                  f"{_ci(s['per_method'][m]['mean_U_headline'])} | {_ci(s['per_method'][m]['ac1_all_ci'])} |")
     L += ["", f"## Paired dU = U(V3-OBS) - U(method) at (lambda=2, kappa=0.05), 95% pct CI", "",
           "| comparator | dU [95% CI] | sign |", "|---|---|---|"]
     for m, c in s["paired_delta_U_headline"].items():
         lo, hi = c[CI_FIELD]
-        L.append(f"| {m} | {_ci(c)} | {'+' if lo > 0 else '-' if hi < 0 else '0'} |")
+        L.append(f"| {METHOD_LABELS.get(m, m)} | {_ci(c)} | {'+' if lo > 0 else '-' if hi < 0 else '0'} |")
     for title, field in (("system", "by_system"), ("fault type", "by_fault_type")):
         L += ["", f"## Per {title} (point estimates; U at (2, 0.05))", "",
               f"| {title} | method | N | coverage | precision | AC@1 | unsafe rate | U |", "|---|---|---|---|---|---|---|---|"]
         for g in sorted({k for m in runs for k in s["per_method"][m][field]}):
             for m in runs:
                 x = s["per_method"][m][field][g]
-                L.append(f"| {g} | {m} | {x['n']} | {_f(x['coverage'])} | {_f(x['precision_on_answered'])} | "
+                L.append(f"| {g} | {METHOD_LABELS.get(m, m)} | {x['n']} | {_f(x['coverage'])} | {_f(x['precision_on_answered'])} | "
                          f"{_f(x['ac1_all'])} | {_f(x['unsafe_rate'])} | {_f(x['mean_U_point_lam2_kap0.05'])} |")
     L += ["", "## Error counts (records with non-null `error`, scored as abstention) and data-quality counts", "",
           "| method | errors | missing records | n_do != 0 records |", "|---|---|---|---|"]
     for m in runs:
-        L.append(f"| {m} | {s['error_counts'][m]} | {s['n_missing_records'].get(m, 0)} | "
+        L.append(f"| {METHOD_LABELS.get(m, m)} | {s['error_counts'][m]} | {s['n_missing_records'].get(m, 0)} | "
                  f"{s['n_records_with_n_do_nonzero'].get(m, 0)} |")
+    d = s.get("v3_diagnostics", {})
+    if any(m in d for m in V3_ARMS):
+        L += ["", "## V3 arms: answered / abstained, abstention counts by reason", "",
+              "| arm | system | N | answered | abstained | by reason |", "|---|---|---|---|---|---|"]
+        for m in V3_ARMS:
+            for g, x in d.get(m, {}).items():
+                L.append(f"| {METHOD_LABELS.get(m, m)} | {g} | {x['n']} | {x['n_answered']} | {x['n_abstained']} | "
+                         f"{'; '.join(f'{k}: {v}' for k, v in x['by_reason'].items())} |")
+    if "top15_true_root_outside" in d:
+        L += ["", f"## {TOP15_METHOD} ({SECONDARY_LABEL}): how often the true root is NOT among the 15 services passed to V3", "",
+              "| system | N | cases with >15 services | true root outside top 15 | rate (all cases) | rate (among >15-service cases) |",
+              "|---|---|---|---|---|---|"]
+        for g, x in d["top15_true_root_outside"].items():
+            L.append(f"| {g} | {x['n']} | {x['n_cases_over_15_services']} | {x['n_true_root_outside_top15']} | "
+                     f"{_f(x['rate_outside_top15_all'])} | {_f(x['rate_outside_top15_among_over_15'])} |")
     if s["warnings"]:
         L += ["", "## Warnings", ""] + [f"- {w}" for w in s["warnings"]]
     L += ["", "Full lambda x kappa grid (mean U and paired dU with CIs): `grid.json`.", ""]

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-contacts-service",
+ "runtime_s": 0.02,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -70,7 +70,7 @@ def test_perfect_never_correct_abstain_utilities(tmp_path):
     # grid: lambda=0.5 -> wrong = -0.5 ; kappa has no effect when n_do = 0
     assert g["mean_U"]["B0-EARLIEST"]["lambda=0.5|kappa=0.1"]["mean"] == pytest.approx(-0.5)
     assert g["mean_U"]["V3-OBS"]["lambda=5|kappa=0"]["mean"] == pytest.approx(1.0)
-    assert s["methods_not_run"] == ["V3-OBS-STRICT", "BARO", "CIRCA", "E-DIAGNOSIS"]
+    assert s["methods_not_run"] == ["V3-OBS-STRICT", "V3-OBS-TOP15", "BARO", "CIRCA", "E-DIAGNOSIS"]
     assert s["break_even_precision_headline"] == pytest.approx(2 / 3)
     assert g["break_even_precision"]["1"] == pytest.approx(0.5)
     assert s["N"] == 20 and s["n_clusters"] == 10 and s["B"] == 4000 and s["seed"] == 7 and s["ci_field"] == "pct95"
@@ -288,3 +288,28 @@ def test_cli_main_and_failure_exit_code(tmp_path, capsys):
     (root / "V3-OBS" / f"{cid('ob', 'cpu', 0)}.json").unlink()
     assert A.main(["--per-case-dir", str(root), "--smoke-ids", str(sm), "--out-dir", str(out)]) == 2
     assert "no record" in capsys.readouterr().err
+
+
+# ---------------------------------------------------------------------------------- Amendment 1: V3 arm diagnostics
+def test_top15_diagnostics_and_labels(tmp_path):
+    root, sm = build(tmp_path, {"V3-OBS": ALWAYS("A"), "ALWAYS-ABSTAIN": ALWAYS("A")})
+    for i, c in enumerate(case_list()):
+        base = rec("V3-OBS-TOP15", *c, "C" if i % 2 == 0 else "A")
+        base.update({"abstain_reason": None if i % 2 == 0 else "NOT_IDENTIFIABLE", "n_services": 40,
+                     "n_services_passed": 15, "true_root_in_passed": i % 4 != 3})
+        write(root, base)
+        v3 = rec("V3-OBS", *c, "A")
+        v3.update({"abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError", "n_services": 40,
+                   "n_services_passed": 40, "true_root_in_passed": True})
+        write(root, v3)
+    s, _ = run(tmp_path, root, sm)
+    d = s["v3_diagnostics"]
+    assert d["V3-OBS"]["all"]["by_reason"] == {"GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError": 20}
+    assert d["V3-OBS-TOP15"]["all"]["n_answered"] == 10
+    assert d["V3-OBS-TOP15"]["all"]["by_reason"] == {"ANSWERED": 10, "NOT_IDENTIFIABLE": 10}
+    out = d["top15_true_root_outside"]["all"]
+    assert out["n_true_root_outside_top15"] == 5 and out["n_cases_over_15_services"] == 20
+    assert out["rate_outside_top15_all"] == pytest.approx(0.25)
+    md = (tmp_path / "out" / "summary.md").read_text()
+    assert "V3-OBS-TOP15 (SECONDARY / SENSITIVITY)" in md and "V3-OBS (PRIMARY)" in md
+    assert s["headline"]["verdict"] != "NOT EVALUABLE (V3-OBS NOT RUN)"
