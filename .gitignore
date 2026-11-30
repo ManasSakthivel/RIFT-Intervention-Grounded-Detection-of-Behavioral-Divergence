@@ -130,3 +130,6 @@ env.txt
 *.ppk
 id_rsa*
 id_ed25519*
+
+# ── External evaluation (RCAEval RE1): dataset files are NEVER committed (R6) ──
+data/external/
