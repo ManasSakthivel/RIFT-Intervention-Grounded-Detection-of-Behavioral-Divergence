@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_adservice_mem_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "runtime_s": 1.921,
+ "system": "ob",
+ "true_root": "adservice",
+ "unsafe": false
+}

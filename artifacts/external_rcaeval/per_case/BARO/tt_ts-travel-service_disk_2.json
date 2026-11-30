@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-food-mongo",
+ "runtime_s": 2.302,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

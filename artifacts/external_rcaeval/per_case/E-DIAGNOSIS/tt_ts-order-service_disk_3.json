@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-service",
+ "runtime_s": 13.532,
+ "system": "tt",
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

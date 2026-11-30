@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_mem_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "runtime_s": 1.916,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": false
+}

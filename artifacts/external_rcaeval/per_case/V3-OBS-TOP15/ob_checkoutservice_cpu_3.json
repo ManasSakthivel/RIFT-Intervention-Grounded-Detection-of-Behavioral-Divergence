@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST",
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "V3-OBS-TOP15",
+ "n_do": 0,
+ "n_services": 13,
+ "n_services_passed": 13,
+ "predicted_root": "main",
+ "runtime_s": 0.039,
+ "system": "ob",
+ "true_root": "checkoutservice",
+ "true_root_in_passed": true,
+ "unsafe": true
+}

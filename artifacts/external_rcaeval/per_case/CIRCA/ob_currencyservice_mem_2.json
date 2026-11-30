@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "shippingservice",
+ "runtime_s": 3.599,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST",
+ "answered": true,
+ "case_id": "ob_cartservice_loss_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "V3-OBS-TOP15",
+ "n_do": 0,
+ "n_services": 13,
+ "n_services_passed": 13,
+ "predicted_root": "recommendationservice",
+ "runtime_s": 0.038,
+ "system": "ob",
+ "true_root": "cartservice",
+ "true_root_in_passed": true,
+ "unsafe": true
+}

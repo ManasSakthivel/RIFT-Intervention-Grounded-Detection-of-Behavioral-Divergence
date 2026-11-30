@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_cartservice_delay_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "runtime_s": 2.296,
+ "system": "ob",
+ "true_root": "cartservice",
+ "unsafe": true
+}

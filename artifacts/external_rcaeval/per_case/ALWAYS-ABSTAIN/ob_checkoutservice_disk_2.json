@@ -1,0 +1,14 @@
+{
+ "answered": false,
+ "case_id": "ob_checkoutservice_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "ALWAYS-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "runtime_s": 0.0,
+ "system": "ob",
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

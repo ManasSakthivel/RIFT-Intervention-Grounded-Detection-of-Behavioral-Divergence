@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_payment_loss_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-61-95-9100",
+ "runtime_s": 0.004,
+ "system": "ss",
+ "true_root": "payment",
+ "unsafe": true
+}

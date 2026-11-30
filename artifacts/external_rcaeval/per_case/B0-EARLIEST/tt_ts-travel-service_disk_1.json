@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "10-192-15-222-9100",
+ "runtime_s": 0.014,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

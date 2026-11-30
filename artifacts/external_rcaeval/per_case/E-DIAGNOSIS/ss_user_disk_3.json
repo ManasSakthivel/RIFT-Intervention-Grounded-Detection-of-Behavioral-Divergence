@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_user_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "carts-db",
+ "runtime_s": 4.53,
+ "system": "ss",
+ "true_root": "user",
+ "unsafe": true
+}

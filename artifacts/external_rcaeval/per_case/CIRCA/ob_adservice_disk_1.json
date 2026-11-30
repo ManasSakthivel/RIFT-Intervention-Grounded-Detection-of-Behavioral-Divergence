@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_adservice_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "runtime_s": 2.573,
+ "system": "ob",
+ "true_root": "adservice",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "runtime_s": 2.363,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

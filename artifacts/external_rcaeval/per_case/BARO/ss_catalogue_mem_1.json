@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_catalogue_mem_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "runtime_s": 1.754,
+ "system": "ss",
+ "true_root": "catalogue",
+ "unsafe": true
+}

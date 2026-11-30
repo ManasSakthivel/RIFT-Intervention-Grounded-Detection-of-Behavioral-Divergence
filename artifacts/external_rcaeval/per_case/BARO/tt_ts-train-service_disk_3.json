@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-train-service_disk_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "runtime_s": 2.58,
+ "system": "tt",
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

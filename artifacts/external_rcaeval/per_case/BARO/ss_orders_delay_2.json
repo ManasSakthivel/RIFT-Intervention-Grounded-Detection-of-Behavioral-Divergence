@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_orders_delay_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "runtime_s": 1.849,
+ "system": "ss",
+ "true_root": "orders",
+ "unsafe": false
+}

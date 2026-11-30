@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-route-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "10-192-15-224-9100",
+ "runtime_s": 0.023,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

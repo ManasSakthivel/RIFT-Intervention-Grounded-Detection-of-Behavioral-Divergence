@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST_REFUSED",
+ "answered": false,
+ "case_id": "ob_currencyservice_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "V3-OBS-STRICT",
+ "n_do": 0,
+ "n_services": 13,
+ "n_services_passed": 13,
+ "predicted_root": null,
+ "runtime_s": 0.045,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

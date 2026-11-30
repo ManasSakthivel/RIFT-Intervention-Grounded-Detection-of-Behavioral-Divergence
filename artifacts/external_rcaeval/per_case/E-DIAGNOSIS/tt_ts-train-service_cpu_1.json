@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-mongo",
+ "runtime_s": 12.064,
+ "system": "tt",
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

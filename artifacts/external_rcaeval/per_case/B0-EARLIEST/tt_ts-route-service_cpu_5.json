@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-route-service_cpu_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-auth-mongo",
+ "runtime_s": 0.019,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

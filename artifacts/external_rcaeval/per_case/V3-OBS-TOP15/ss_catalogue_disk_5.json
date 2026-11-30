@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST",
+ "answered": true,
+ "case_id": "ss_catalogue_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "V3-OBS-TOP15",
+ "n_do": 0,
+ "n_services": 21,
+ "n_services_passed": 15,
+ "predicted_root": "10-192-15-195-9100",
+ "runtime_s": 5.862,
+ "system": "ss",
+ "true_root": "catalogue",
+ "true_root_in_passed": true,
+ "unsafe": true
+}

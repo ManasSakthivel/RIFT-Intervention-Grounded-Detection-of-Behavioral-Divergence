@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_productcatalogservice_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "runtime_s": 2.829,
+ "system": "ob",
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

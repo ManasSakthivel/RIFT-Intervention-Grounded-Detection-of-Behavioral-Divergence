@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_cartservice_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "main",
+ "runtime_s": 3.672,
+ "system": "ob",
+ "true_root": "cartservice",
+ "unsafe": true
+}

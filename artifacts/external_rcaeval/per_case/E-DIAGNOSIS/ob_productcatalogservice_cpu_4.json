@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_productcatalogservice_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "runtime_s": 2.3,
+ "system": "ob",
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

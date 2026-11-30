@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-ticketinfo-service",
+ "runtime_s": 11.922,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

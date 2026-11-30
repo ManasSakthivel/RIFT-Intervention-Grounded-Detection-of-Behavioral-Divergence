@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_loss_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-mongo",
+ "runtime_s": 9.673,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

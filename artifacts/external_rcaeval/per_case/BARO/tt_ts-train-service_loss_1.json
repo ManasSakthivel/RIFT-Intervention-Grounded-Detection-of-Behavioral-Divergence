@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "runtime_s": 2.51,
+ "system": "tt",
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

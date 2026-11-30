@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_loss_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "runtime_s": 2.82,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

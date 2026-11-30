@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_carts_cpu_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "queue-master",
+ "runtime_s": 1.876,
+ "system": "ss",
+ "true_root": "carts",
+ "unsafe": true
+}

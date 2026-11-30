@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_payment_cpu_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "runtime_s": 0.004,
+ "system": "ss",
+ "true_root": "payment",
+ "unsafe": false
+}

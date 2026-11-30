@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-service",
+ "runtime_s": 13.313,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

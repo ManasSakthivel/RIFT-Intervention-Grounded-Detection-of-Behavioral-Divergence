@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "n_services": 70,
+ "n_services_passed": 70,
+ "predicted_root": null,
+ "runtime_s": 0.015,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

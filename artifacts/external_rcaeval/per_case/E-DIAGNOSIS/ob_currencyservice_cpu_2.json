@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "shippingservice",
+ "runtime_s": 2.381,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

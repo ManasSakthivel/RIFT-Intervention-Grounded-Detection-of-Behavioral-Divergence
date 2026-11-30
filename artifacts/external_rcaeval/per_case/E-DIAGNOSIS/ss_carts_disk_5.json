@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_carts_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "orders-db",
+ "runtime_s": 4.543,
+ "system": "ss",
+ "true_root": "carts",
+ "unsafe": true
+}

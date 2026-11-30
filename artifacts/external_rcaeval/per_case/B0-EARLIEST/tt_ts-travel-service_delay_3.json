@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "runtime_s": 0.027,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

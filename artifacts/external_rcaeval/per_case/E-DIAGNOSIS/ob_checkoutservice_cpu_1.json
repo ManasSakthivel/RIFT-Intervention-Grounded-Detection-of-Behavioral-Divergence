@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "runtime_s": 2.353,
+ "system": "ob",
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_adservice_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "redis",
+ "runtime_s": 2.334,
+ "system": "ob",
+ "true_root": "adservice",
+ "unsafe": true
+}

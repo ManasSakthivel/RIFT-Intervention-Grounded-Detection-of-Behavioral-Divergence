@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-admin-travel-service",
+ "runtime_s": 0.017,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}
