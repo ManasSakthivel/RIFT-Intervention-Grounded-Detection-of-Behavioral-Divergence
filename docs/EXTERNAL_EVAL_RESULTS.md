@@ -110,7 +110,9 @@ Hence the TOP15 service pre-selection rarely removes the true root; its much wor
 ## 8. Runtime
 
 One-shot run: **6357 s (1 h 46 min)**, 2026-11-30 12:04:47 → 13:50:44 IST, 8 parallel workers, 370 cases × 8 methods = 2960 records, 0 missing, 245 logged errors (all CIRCA). Almost all of the time is RCAEval CIRCA on Train Ticket (4–14 min per case).
-Full log: [`artifacts/external_rcaeval/run_log.md`](../artifacts/external_rcaeval/run_log.md). Independent verification: see [`EXTERNAL_EVAL_VERIFIER_REPORT.md`](EXTERNAL_EVAL_VERIFIER_REPORT.md).
+Full log: [`artifacts/external_rcaeval/run_log.md`](../artifacts/external_rcaeval/run_log.md). Independent verification: see [`EXTERNAL_EVAL_VERIFIER_REPORT.md`](EXTERNAL_EVAL_VERIFIER_REPORT.md) — **6/6 checks PASS** (plan-before-data ordering, V3 hashes unchanged, smoke excluded, all numbers recomputed independently, no dataset files committed, no history rewrite). Caveats the verifier noted: a fresh clone has no reflog, so absence of a force-push is inferred from linear ancestry; commit dates are author-supplied.
+
+Full test suite after the run: 1113 passed, 1 failed (`test_sprint442_reproducibility.py::test_sealed_and_historical_materials_are_not_tracked_in_git`, pre-existing since Phase 0, unrelated).
 
 ## 9. Reproduce
 
