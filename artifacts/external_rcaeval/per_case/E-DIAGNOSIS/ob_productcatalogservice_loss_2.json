@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_productcatalogservice_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "paymentservice",
+ "runtime_s": 2.414,
+ "system": "ob",
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

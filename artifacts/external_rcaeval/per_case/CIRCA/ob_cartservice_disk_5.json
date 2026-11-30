@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_cartservice_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "runtime_s": 2.681,
+ "system": "ob",
+ "true_root": "cartservice",
+ "unsafe": true
+}

@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "V3-OBS-STRICT",
+ "n_do": 0,
+ "n_services": 72,
+ "n_services_passed": 72,
+ "predicted_root": null,
+ "runtime_s": 0.012,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

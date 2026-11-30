@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_catalogue_cpu_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-56-14-9100",
+ "runtime_s": 0.004,
+ "system": "ss",
+ "true_root": "catalogue",
+ "unsafe": true
+}

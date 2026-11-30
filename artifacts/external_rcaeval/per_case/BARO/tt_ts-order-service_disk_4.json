@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-order-service",
+ "runtime_s": 2.593,
+ "system": "tt",
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

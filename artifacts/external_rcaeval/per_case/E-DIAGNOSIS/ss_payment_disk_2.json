@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_payment_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "carts-db",
+ "runtime_s": 4.579,
+ "system": "ss",
+ "true_root": "payment",
+ "unsafe": true
+}

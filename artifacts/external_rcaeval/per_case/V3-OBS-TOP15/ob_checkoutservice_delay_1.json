@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST",
+ "answered": true,
+ "case_id": "ob_checkoutservice_delay_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "V3-OBS-TOP15",
+ "n_do": 0,
+ "n_services": 13,
+ "n_services_passed": 13,
+ "predicted_root": "checkoutservice",
+ "runtime_s": 0.026,
+ "system": "ob",
+ "true_root": "checkoutservice",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

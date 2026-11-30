@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-order-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-contacts-mongo",
+ "runtime_s": 2.404,
+ "system": "tt",
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

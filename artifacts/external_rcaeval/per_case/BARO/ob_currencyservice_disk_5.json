@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "paymentservice",
+ "runtime_s": 1.929,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

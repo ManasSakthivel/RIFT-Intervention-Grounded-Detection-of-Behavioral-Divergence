@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_cartservice_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "runtime_s": 3.832,
+ "system": "ob",
+ "true_root": "cartservice",
+ "unsafe": true
+}

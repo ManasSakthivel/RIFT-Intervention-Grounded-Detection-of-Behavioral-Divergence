@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_user_loss_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "runtime_s": 1.894,
+ "system": "ss",
+ "true_root": "user",
+ "unsafe": true
+}

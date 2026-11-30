@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_adservice_cpu_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "paymentservice",
+ "runtime_s": 3.553,
+ "system": "ob",
+ "true_root": "adservice",
+ "unsafe": true
+}

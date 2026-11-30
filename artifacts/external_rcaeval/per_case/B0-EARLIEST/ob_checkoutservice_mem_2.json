@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_checkoutservice_mem_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "runtime_s": 0.002,
+ "system": "ob",
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

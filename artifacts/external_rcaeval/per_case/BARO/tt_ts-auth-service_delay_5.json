@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "192-168-93-129-9100",
+ "runtime_s": 2.299,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

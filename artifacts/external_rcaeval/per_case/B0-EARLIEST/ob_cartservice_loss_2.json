@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_cartservice_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "runtime_s": 0.002,
+ "system": "ob",
+ "true_root": "cartservice",
+ "unsafe": true
+}

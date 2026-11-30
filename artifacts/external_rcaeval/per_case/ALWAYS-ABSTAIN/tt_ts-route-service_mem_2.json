@@ -1,0 +1,14 @@
+{
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "ALWAYS-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "runtime_s": 0.0,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

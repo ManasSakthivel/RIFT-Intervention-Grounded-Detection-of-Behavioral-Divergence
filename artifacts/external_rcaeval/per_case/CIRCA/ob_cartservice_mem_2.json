@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_cartservice_mem_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "runtime_s": 3.467,
+ "system": "ob",
+ "true_root": "cartservice",
+ "unsafe": false
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-route-service_delay_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-service",
+ "runtime_s": 3.081,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

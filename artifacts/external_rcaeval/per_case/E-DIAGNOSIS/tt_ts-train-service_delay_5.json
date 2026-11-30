@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "runtime_s": 10.855,
+ "system": "tt",
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

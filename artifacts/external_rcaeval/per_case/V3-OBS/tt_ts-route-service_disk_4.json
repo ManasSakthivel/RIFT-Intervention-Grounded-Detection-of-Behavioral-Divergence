@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "answered": false,
+ "case_id": "tt_ts-route-service_disk_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "n_services": 72,
+ "n_services_passed": 72,
+ "predicted_root": null,
+ "runtime_s": 0.017,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-preserve-service",
+ "runtime_s": 11.47,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_checkoutservice_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "main",
+ "runtime_s": 2.338,
+ "system": "ob",
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_user_delay_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "runtime_s": 1.713,
+ "system": "ss",
+ "true_root": "user",
+ "unsafe": true
+}

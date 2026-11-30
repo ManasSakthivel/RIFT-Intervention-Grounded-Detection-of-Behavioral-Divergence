@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_productcatalogservice_delay_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "runtime_s": 3.388,
+ "system": "ob",
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

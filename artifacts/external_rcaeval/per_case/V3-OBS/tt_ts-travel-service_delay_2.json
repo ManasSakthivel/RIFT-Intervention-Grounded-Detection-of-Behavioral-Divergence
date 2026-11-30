@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "n_services": 70,
+ "n_services_passed": 70,
+ "predicted_root": null,
+ "runtime_s": 0.023,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_carts_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "orders-db",
+ "runtime_s": 4.703,
+ "system": "ss",
+ "true_root": "carts",
+ "unsafe": true
+}

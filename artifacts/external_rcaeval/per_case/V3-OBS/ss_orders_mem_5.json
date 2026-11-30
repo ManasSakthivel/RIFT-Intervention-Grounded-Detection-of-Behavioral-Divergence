@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "answered": false,
+ "case_id": "ss_orders_mem_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "n_services": 23,
+ "n_services_passed": 23,
+ "predicted_root": null,
+ "runtime_s": 0.004,
+ "system": "ss",
+ "true_root": "orders",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

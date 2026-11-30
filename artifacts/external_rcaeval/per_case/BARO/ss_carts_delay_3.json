@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_carts_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "session-db",
+ "runtime_s": 1.917,
+ "system": "ss",
+ "true_root": "carts",
+ "unsafe": true
+}

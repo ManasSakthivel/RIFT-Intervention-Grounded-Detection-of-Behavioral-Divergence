@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST_REFUSED",
+ "answered": false,
+ "case_id": "ob_adservice_cpu_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "V3-OBS-STRICT",
+ "n_do": 0,
+ "n_services": 13,
+ "n_services_passed": 13,
+ "predicted_root": null,
+ "runtime_s": 0.028,
+ "system": "ob",
+ "true_root": "adservice",
+ "true_root_in_passed": true,
+ "unsafe": false
+}

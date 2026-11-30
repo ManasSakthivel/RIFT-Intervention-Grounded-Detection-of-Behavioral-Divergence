@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-travel-service_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "runtime_s": 8.911,
+ "system": "tt",
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_user_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "user-db",
+ "runtime_s": 4.714,
+ "system": "ss",
+ "true_root": "user",
+ "unsafe": true
+}

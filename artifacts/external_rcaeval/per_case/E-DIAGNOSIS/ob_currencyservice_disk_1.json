@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "paymentservice",
+ "runtime_s": 2.356,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

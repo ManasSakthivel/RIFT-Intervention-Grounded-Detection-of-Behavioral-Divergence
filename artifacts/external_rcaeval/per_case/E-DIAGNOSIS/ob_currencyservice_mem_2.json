@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_currencyservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "main",
+ "runtime_s": 2.343,
+ "system": "ob",
+ "true_root": "currencyservice",
+ "unsafe": true
+}

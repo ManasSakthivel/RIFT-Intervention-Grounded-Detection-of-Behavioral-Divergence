@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_payment_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "runtime_s": 1.866,
+ "system": "ss",
+ "true_root": "payment",
+ "unsafe": true
+}

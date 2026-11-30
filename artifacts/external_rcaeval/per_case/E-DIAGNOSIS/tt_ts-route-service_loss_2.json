@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-security-service",
+ "runtime_s": 12.343,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

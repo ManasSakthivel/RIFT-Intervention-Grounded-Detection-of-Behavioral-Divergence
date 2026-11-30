@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "runtime_s": 2.222,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

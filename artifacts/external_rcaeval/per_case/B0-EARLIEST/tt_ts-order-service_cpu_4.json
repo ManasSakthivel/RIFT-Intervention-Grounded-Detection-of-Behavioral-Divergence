@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-45-158-9100",
+ "runtime_s": 0.014,
+ "system": "tt",
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ob_productcatalogservice_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "runtime_s": 2.812,
+ "system": "ob",
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

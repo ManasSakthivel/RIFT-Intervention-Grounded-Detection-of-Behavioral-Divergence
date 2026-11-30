@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST",
+ "answered": true,
+ "case_id": "ss_catalogue_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "V3-OBS-TOP15",
+ "n_do": 0,
+ "n_services": 23,
+ "n_services_passed": 15,
+ "predicted_root": "queue-master",
+ "runtime_s": 0.041,
+ "system": "ss",
+ "true_root": "catalogue",
+ "true_root_in_passed": true,
+ "unsafe": true
+}

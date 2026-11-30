@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_payment_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "192-168-33-0-9100",
+ "runtime_s": 1.924,
+ "system": "ss",
+ "true_root": "payment",
+ "unsafe": true
+}

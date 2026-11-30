@@ -1,0 +1,18 @@
+{
+ "abstain_reason": "REACHED_INTERVENTION_REQUEST",
+ "answered": true,
+ "case_id": "tt_ts-order-service_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "V3-OBS-TOP15",
+ "n_do": 0,
+ "n_services": 70,
+ "n_services_passed": 15,
+ "predicted_root": "192-168-29-237-9100",
+ "runtime_s": 0.06,
+ "system": "tt",
+ "true_root": "ts-order-service",
+ "true_root_in_passed": true,
+ "unsafe": true
+}

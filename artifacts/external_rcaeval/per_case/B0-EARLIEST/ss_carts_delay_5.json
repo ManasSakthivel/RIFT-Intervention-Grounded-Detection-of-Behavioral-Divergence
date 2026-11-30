@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_carts_delay_5",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "runtime_s": 0.004,
+ "system": "ss",
+ "true_root": "carts",
+ "unsafe": false
+}

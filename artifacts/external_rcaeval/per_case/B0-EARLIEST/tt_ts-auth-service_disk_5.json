@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "10-192-15-225-9100",
+ "runtime_s": 0.014,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

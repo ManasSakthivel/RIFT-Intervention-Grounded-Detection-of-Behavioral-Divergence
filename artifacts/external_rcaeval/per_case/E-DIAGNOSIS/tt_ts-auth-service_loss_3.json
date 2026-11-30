@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "runtime_s": 11.257,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "tt_ts-order-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "E-DIAGNOSIS",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "runtime_s": 24.629,
+ "system": "tt",
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

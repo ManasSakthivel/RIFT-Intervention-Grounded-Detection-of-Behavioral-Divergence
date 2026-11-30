@@ -1,0 +1,14 @@
+{
+ "answered": true,
+ "case_id": "ss_catalogue_disk_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "BARO",
+ "n_do": 0,
+ "predicted_root": "10-192-15-195-9100",
+ "runtime_s": 1.872,
+ "system": "ss",
+ "true_root": "catalogue",
+ "unsafe": true
+}

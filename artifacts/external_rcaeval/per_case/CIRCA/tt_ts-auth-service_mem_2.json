@@ -1,0 +1,14 @@
+{
+ "answered": false,
+ "case_id": "tt_ts-auth-service_mem_2",
+ "correct": false,
+ "error": "RuntimeError: RCAEval internal failure fallback: circa failed (ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.); returning the unranked column order",
+ "fault_type": "mem",
+ "method": "CIRCA",
+ "n_do": 0,
+ "predicted_root": null,
+ "runtime_s": 371.609,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}
