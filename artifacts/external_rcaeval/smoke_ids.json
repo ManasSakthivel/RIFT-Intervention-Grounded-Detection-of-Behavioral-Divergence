@@ -1,0 +1,19 @@
+{
+  "seed": 7,
+  "rule": "ids normalised lower-case {system}_{service}_{fault}_{rep}, sorted ascending (byte order); ids[numpy.random.default_rng(7).choice(375,size=5,replace=False)] in draw order (plan section 9)",
+  "n_total": 375,
+  "ids": [
+    "ss_user_delay_3",
+    "tt_ts-auth-service_delay_1",
+    "tt_ts-travel-service_cpu_1",
+    "ss_payment_loss_2",
+    "tt_ts-train-service_disk_1"
+  ],
+  "raw_paths": {
+    "ss_user_delay_3": "data/RE1/RE1-SS/user_delay/3",
+    "tt_ts-auth-service_delay_1": "data/RE1/RE1-TT/ts-auth-service_delay/1",
+    "tt_ts-travel-service_cpu_1": "data/RE1/RE1-TT/ts-travel-service_cpu/1",
+    "ss_payment_loss_2": "data/RE1/RE1-SS/payment_loss/2",
+    "tt_ts-train-service_disk_1": "data/RE1/RE1-TT/ts-train-service_disk/1"
+  }
+}
