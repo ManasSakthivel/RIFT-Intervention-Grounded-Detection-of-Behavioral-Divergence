@@ -1,0 +1,115 @@
+{
+  "after": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "before": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "during": {
+    "filter": [
+      {
+        "chain": 0,
+        "kind": "u32",
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      },
+      {
+        "chain": 0,
+        "kind": "u32",
+        "options": {
+          "fh": "800:",
+          "ht_divisor": 1
+        },
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      },
+      {
+        "chain": 0,
+        "kind": "u32",
+        "options": {
+          "bkt": "0",
+          "fh": "800::800",
+          "flowid": "1:1",
+          "key_ht": "800",
+          "match": {
+            "mask": "ffffffff",
+            "off": 16,
+            "offmask": "",
+            "value": "ac80002"
+          },
+          "not_in_hw": true,
+          "order": 2048
+        },
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      }
+    ],
+    "qdisc": [
+      {
+        "handle": "1:",
+        "kind": "prio",
+        "options": {
+          "bands": 3,
+          "multiqueue": false,
+          "priomap": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "refcnt": 3,
+        "root": true
+      },
+      {
+        "handle": "10:",
+        "kind": "netem",
+        "options": {
+          "delay": {
+            "correlation": 0,
+            "delay": 0.1,
+            "jitter": 0.005
+          },
+          "ecn": false,
+          "gap": 0,
+          "limit": 1000,
+          "seed": 14401564271852541080
+        },
+        "parent": "1:1"
+      }
+    ]
+  }
+}

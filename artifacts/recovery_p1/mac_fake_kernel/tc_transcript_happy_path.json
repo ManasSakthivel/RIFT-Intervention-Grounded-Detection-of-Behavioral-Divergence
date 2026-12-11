@@ -1,0 +1,813 @@
+{
+  "backend_transcript": [
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/var/run/netns/rift-eval-unit"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026532109\n",
+      "t": 1797002326.961681
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/1/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797002326.9616902
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/self/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797002326.9616928
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"ifname\": \"eth0\", \"addr_info\": [{\"family\": \"inet\", \"local\": \"10.200.0.1\", \"prefixlen\": 16}]}]",
+      "t": 1797002326.961697
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\": \"noqueue\", \"handle\": \"0:\", \"root\": true, \"refcnt\": 2, \"options\": {}}]",
+      "t": 1797002326.961735
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]",
+      "t": 1797002326.961747
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.2 (10.200.0.2) 56(84) bytes of data.\n64 bytes from 10.200.0.2: icmp_seq=1 ttl=64 time=0.982 ms\n64 bytes from 10.200.0.2: icmp_seq=2 ttl=64 time=0.965 ms\n64 bytes from 10.200.0.2: icmp_seq=3 ttl=64 time=1.015 ms\n64 bytes from 10.200.0.2: icmp_seq=4 ttl=64 time=0.957 ms\n64 bytes from 10.200.0.2: icmp_seq=5 ttl=64 time=1.004 ms\n64 bytes from 10.200.0.2: icmp_seq=6 ttl=64 time=0.987 ms\n64 bytes from 10.200.0.2: icmp_seq=7 ttl=64 time=0.956 ms\n64 bytes from 10.200.0.2: icmp_seq=8 ttl=64 time=1.001 ms\n64 bytes from 10.200.0.2: icmp_seq=9 ttl=64 time=0.954 ms\n64 bytes from 10.200.0.2: icmp_seq=10 ttl=64 time=0.993 ms\n64 bytes from 10.200.0.2: icmp_seq=11 ttl=64 time=0.957 ms\n64 bytes from 10.200.0.2: icmp_seq=12 ttl=64 time=0.959 ms\n64 bytes from 10.200.0.2: icmp_seq=13 ttl=64 time=0.992 ms\n64 bytes from 10.200.0.2: icmp_seq=14 ttl=64 time=1.033 ms\n64 bytes from 10.200.0.2: icmp_seq=15 ttl=64 time=0.962 ms\n64 bytes from 10.200.0.2: icmp_seq=16 ttl=64 time=0.972 ms\n64 bytes from 10.200.0.2: icmp_seq=17 ttl=64 time=1.013 ms\n64 bytes from 10.200.0.2: icmp_seq=18 ttl=64 time=1.045 ms\n64 bytes from 10.200.0.2: icmp_seq=19 ttl=64 time=1.008 ms\n64 bytes from 10.200.0.2: icmp_seq=20 ttl=64 time=0.990 ms\n--- 10.200.0.2 ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss\n",
+      "t": 1797002326.961767
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.3 (10.200.0.3) 56(84) bytes of data.\n64 bytes from 10.200.0.3: icmp_seq=1 ttl=64 time=1.048 ms\n64 bytes from 10.200.0.3: icmp_seq=2 ttl=64 time=0.955 ms\n64 bytes from 10.200.0.3: icmp_seq=3 ttl=64 time=1.036 ms\n64 bytes from 10.200.0.3: icmp_seq=4 ttl=64 time=0.979 ms\n64 bytes from 10.200.0.3: icmp_seq=5 ttl=64 time=0.964 ms\n64 bytes from 10.200.0.3: icmp_seq=6 ttl=64 time=0.962 ms\n64 bytes from 10.200.0.3: icmp_seq=7 ttl=64 time=0.981 ms\n64 bytes from 10.200.0.3: icmp_seq=8 ttl=64 time=1.032 ms\n64 bytes from 10.200.0.3: icmp_seq=9 ttl=64 time=0.968 ms\n64 bytes from 10.200.0.3: icmp_seq=10 ttl=64 time=1.008 ms\n64 bytes from 10.200.0.3: icmp_seq=11 ttl=64 time=1.014 ms\n64 bytes from 10.200.0.3: icmp_seq=12 ttl=64 time=0.987 ms\n64 bytes from 10.200.0.3: icmp_seq=13 ttl=64 time=1.005 ms\n64 bytes from 10.200.0.3: icmp_seq=14 ttl=64 time=0.956 ms\n64 bytes from 10.200.0.3: icmp_seq=15 ttl=64 time=0.956 ms\n64 bytes from 10.200.0.3: icmp_seq=16 ttl=64 time=0.971 ms\n64 bytes from 10.200.0.3: icmp_seq=17 ttl=64 time=1.018 ms\n64 bytes from 10.200.0.3: icmp_seq=18 ttl=64 time=0.993 ms\n64 bytes from 10.200.0.3: icmp_seq=19 ttl=64 time=0.981 ms\n64 bytes from 10.200.0.3: icmp_seq=20 ttl=64 time=1.009 ms\n--- 10.200.0.3 ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss\n",
+      "t": 1797002326.961792
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:",
+        "prio",
+        "bands",
+        "3",
+        "priomap",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797002326.961815
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:",
+        "netem",
+        "delay",
+        "100.0ms",
+        "10.0ms",
+        "distribution",
+        "normal",
+        "loss",
+        "0.00%"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797002326.961826
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "filter",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1",
+        "u32",
+        "match",
+        "ip",
+        "dst",
+        "10.200.0.2/32",
+        "flowid",
+        "1:1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797002326.961835
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\": \"prio\", \"handle\": \"1:\", \"root\": true, \"refcnt\": 2, \"options\": {\"bands\": 3, \"priomap\": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], \"multiqueue\": false}}, {\"kind\": \"pfifo_fast\", \"handle\": \"0:\", \"parent\": \"1:2\", \"options\": {\"bands\": 3}}, {\"kind\": \"pfifo_fast\", \"handle\": \"0:\", \"parent\": \"1:3\", \"options\": {\"bands\": 3}}, {\"kind\": \"netem\", \"handle\": \"10:\", \"parent\": \"1:1\", \"refcnt\": 2, \"options\": {\"limit\": 1000, \"delay\": {\"delay\": 0.1, \"jitter\": 0.01, \"correlation\": 0}, \"loss-random\": {\"loss\": 0.0, \"correlation\": 0}}}]",
+      "t": 1797002326.9618418
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"protocol\": \"ip\", \"pref\": 1, \"kind\": \"u32\", \"chain\": 0}, {\"protocol\": \"ip\", \"pref\": 1, \"kind\": \"u32\", \"chain\": 0, \"options\": {\"fh\": \"800:800\", \"order\": 2048, \"key_ht\": \"800\", \"bkt\": \"0\", \"flowid\": \"1:1\", \"match\": {\"dst\": \"10.200.0.2\", \"mask\": \"ffffffff\"}}}]",
+      "t": 1797002326.9618602
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.2 (10.200.0.2) 56(84) bytes of data.\n64 bytes from 10.200.0.2: icmp_seq=1 ttl=64 time=100.995 ms\n64 bytes from 10.200.0.2: icmp_seq=2 ttl=64 time=100.980 ms\n64 bytes from 10.200.0.2: icmp_seq=3 ttl=64 time=101.029 ms\n64 bytes from 10.200.0.2: icmp_seq=4 ttl=64 time=101.020 ms\n64 bytes from 10.200.0.2: icmp_seq=5 ttl=64 time=100.974 ms\n64 bytes from 10.200.0.2: icmp_seq=6 ttl=64 time=101.007 ms\n64 bytes from 10.200.0.2: icmp_seq=7 ttl=64 time=101.003 ms\n64 bytes from 10.200.0.2: icmp_seq=8 ttl=64 time=101.038 ms\n64 bytes from 10.200.0.2: icmp_seq=9 ttl=64 time=101.023 ms\n64 bytes from 10.200.0.2: icmp_seq=10 ttl=64 time=100.979 ms\n64 bytes from 10.200.0.2: icmp_seq=11 ttl=64 time=101.048 ms\n64 bytes from 10.200.0.2: icmp_seq=12 ttl=64 time=100.962 ms\n64 bytes from 10.200.0.2: icmp_seq=13 ttl=64 time=100.992 ms\n64 bytes from 10.200.0.2: icmp_seq=14 ttl=64 time=101.026 ms\n64 bytes from 10.200.0.2: icmp_seq=15 ttl=64 time=100.965 ms\n64 bytes from 10.200.0.2: icmp_seq=16 ttl=64 time=100.999 ms\n64 bytes from 10.200.0.2: icmp_seq=17 ttl=64 time=100.954 ms\n64 bytes from 10.200.0.2: icmp_seq=18 ttl=64 time=101.017 ms\n64 bytes from 10.200.0.2: icmp_seq=19 ttl=64 time=101.026 ms\n64 bytes from 10.200.0.2: icmp_seq=20 ttl=64 time=101.007 ms\n--- 10.200.0.2 ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss\n",
+      "t": 1797002326.9619021
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.3 (10.200.0.3) 56(84) bytes of data.\n64 bytes from 10.200.0.3: icmp_seq=1 ttl=64 time=1.038 ms\n64 bytes from 10.200.0.3: icmp_seq=2 ttl=64 time=0.981 ms\n64 bytes from 10.200.0.3: icmp_seq=3 ttl=64 time=1.020 ms\n64 bytes from 10.200.0.3: icmp_seq=4 ttl=64 time=1.009 ms\n64 bytes from 10.200.0.3: icmp_seq=5 ttl=64 time=1.008 ms\n64 bytes from 10.200.0.3: icmp_seq=6 ttl=64 time=0.996 ms\n64 bytes from 10.200.0.3: icmp_seq=7 ttl=64 time=1.034 ms\n64 bytes from 10.200.0.3: icmp_seq=8 ttl=64 time=1.044 ms\n64 bytes from 10.200.0.3: icmp_seq=9 ttl=64 time=0.997 ms\n64 bytes from 10.200.0.3: icmp_seq=10 ttl=64 time=1.016 ms\n64 bytes from 10.200.0.3: icmp_seq=11 ttl=64 time=0.956 ms\n64 bytes from 10.200.0.3: icmp_seq=12 ttl=64 time=1.020 ms\n64 bytes from 10.200.0.3: icmp_seq=13 ttl=64 time=1.015 ms\n64 bytes from 10.200.0.3: icmp_seq=14 ttl=64 time=1.049 ms\n64 bytes from 10.200.0.3: icmp_seq=15 ttl=64 time=1.032 ms\n64 bytes from 10.200.0.3: icmp_seq=16 ttl=64 time=0.978 ms\n64 bytes from 10.200.0.3: icmp_seq=17 ttl=64 time=0.989 ms\n64 bytes from 10.200.0.3: icmp_seq=18 ttl=64 time=1.017 ms\n64 bytes from 10.200.0.3: icmp_seq=19 ttl=64 time=0.952 ms\n64 bytes from 10.200.0.3: icmp_seq=20 ttl=64 time=0.996 ms\n--- 10.200.0.3 ping statistics ---\n20 packets transmitted, 20 received, 0% packet loss\n",
+      "t": 1797002326.9619231
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\": \"prio\", \"handle\": \"1:\", \"root\": true, \"refcnt\": 2, \"options\": {\"bands\": 3, \"priomap\": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2], \"multiqueue\": false}}, {\"kind\": \"pfifo_fast\", \"handle\": \"0:\", \"parent\": \"1:2\", \"options\": {\"bands\": 3}}, {\"kind\": \"pfifo_fast\", \"handle\": \"0:\", \"parent\": \"1:3\", \"options\": {\"bands\": 3}}, {\"kind\": \"netem\", \"handle\": \"10:\", \"parent\": \"1:1\", \"refcnt\": 2, \"options\": {\"limit\": 1000, \"delay\": {\"delay\": 0.1, \"jitter\": 0.01, \"correlation\": 0}, \"loss-random\": {\"loss\": 0.0, \"correlation\": 0}}}]",
+      "t": 1797002326.9620008
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"protocol\": \"ip\", \"pref\": 1, \"kind\": \"u32\", \"chain\": 0}, {\"protocol\": \"ip\", \"pref\": 1, \"kind\": \"u32\", \"chain\": 0, \"options\": {\"fh\": \"800:800\", \"order\": 2048, \"key_ht\": \"800\", \"bkt\": \"0\", \"flowid\": \"1:1\", \"match\": {\"dst\": \"10.200.0.2\", \"mask\": \"ffffffff\"}}}]",
+      "t": 1797002326.962046
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "filter",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797002326.962097
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797002326.962104
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797002326.9621089
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\": \"noqueue\", \"handle\": \"0:\", \"root\": true, \"refcnt\": 2, \"options\": {}}]",
+      "t": 1797002326.9621189
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-unit",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]",
+      "t": 1797002326.9621272
+    }
+  ],
+  "executor_commands_incl_reads": [
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/var/run/netns/rift-eval-unit"
+      ],
+      "label": "stat",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/1/ns/net"
+      ],
+      "label": "stat",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/self/ns/net"
+      ],
+      "label": "stat",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "ip",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:qdisc",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:filter",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "label": "ping",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "label": "ping",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:",
+        "prio",
+        "bands",
+        "3",
+        "priomap",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "label": "add:root_prio",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:",
+        "netem",
+        "delay",
+        "100.0ms",
+        "10.0ms",
+        "distribution",
+        "normal",
+        "loss",
+        "0.00%"
+      ],
+      "label": "add:netem",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "filter",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1",
+        "u32",
+        "match",
+        "ip",
+        "dst",
+        "10.200.0.2/32",
+        "flowid",
+        "1:1"
+      ],
+      "label": "add:u32_filter",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:qdisc",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:filter",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "label": "ping",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "ping",
+        "-n",
+        "-c",
+        "20",
+        "-i",
+        "0.2",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "label": "ping",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:qdisc",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:filter",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "filter",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1"
+      ],
+      "label": "del:u32_filter",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:"
+      ],
+      "label": "del:netem",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:"
+      ],
+      "label": "del:root_prio",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:qdisc",
+      "rc": 0,
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "label": "show:filter",
+      "rc": 0,
+      "stderr": ""
+    }
+  ],
+  "generated_utc": "2026-12-11T15:18:46Z",
+  "os": "Darwin 25.6.0 arm64",
+  "provenance": "FAKE_KERNEL (tests/support/fake_tc.py) - NOT kernel evidence",
+  "python": "3.9.6",
+  "reason": "",
+  "status": "COMPLETED",
+  "uname": "Darwin 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:26 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6041 arm64"
+}

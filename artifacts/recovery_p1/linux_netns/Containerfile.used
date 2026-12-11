@@ -1,0 +1,5 @@
+FROM docker.io/library/fedora:latest
+RUN dnf -y install iproute iputils python3 python3-pip make sudo && dnf clean all
+RUN pip3 install pytest numpy pandas networkx scipy pyyaml requests
+RUN dnf -y install iproute-tc && dnf clean all
+RUN pip3 install pydantic

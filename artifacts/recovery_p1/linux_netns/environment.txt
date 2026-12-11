@@ -1,0 +1,7 @@
+# Linux real-kernel run (podman machine VM, privileged container)
+Linux 8843d86eed69 7.0.11-200.fc44.aarch64 #1 SMP PREEMPT_DYNAMIC Mon Jun  1 22:52:33 UTC 2026 aarch64 GNU/Linux
+Python 3.15.2
+tc utility, iproute2-7.0.0, libbpf 1.7.0
+ip utility, iproute2-7.0.0, libbpf 1.7.0
+uid=0(root) gid=0(root) groups=0(root)
+make rc=0

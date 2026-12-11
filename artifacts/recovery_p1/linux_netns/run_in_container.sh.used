@@ -1,0 +1,9 @@
+set -u
+mkdir -p /work && cp -r /src/. /work/ && cd /work
+rm -rf artifacts/recovery_p1/linux_netns && mkdir -p artifacts/recovery_p1/linux_netns
+{ echo "# Linux real-kernel run (podman machine VM, privileged container)"; uname -a; python3 --version; tc -V; ip -V; id; } > artifacts/recovery_p1/linux_netns/environment.txt
+make test-linux-netns
+rc=$?
+echo "make rc=$rc" >> artifacts/recovery_p1/linux_netns/environment.txt
+cp -r artifacts/recovery_p1/linux_netns/. /out/
+exit $rc

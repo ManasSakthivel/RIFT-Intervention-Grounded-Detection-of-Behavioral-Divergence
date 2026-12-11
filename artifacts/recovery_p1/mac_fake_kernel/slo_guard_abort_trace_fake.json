@@ -1,0 +1,42 @@
+{
+  "generated_utc": "2026-12-11T15:18:46Z",
+  "os": "Darwin 25.6.0 arm64",
+  "provenance": "FAKE_KERNEL (tests/support/fake_tc.py) - NOT kernel evidence",
+  "python": "3.9.6",
+  "reason": "SLO_BREACH: SLO breach: p99_latency_s=9.0 > 1.0",
+  "rollback_verified": true,
+  "slo_trace": [
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=0.0s.",
+      "t_elapsed_s": 0.0
+    },
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=1.0s.",
+      "t_elapsed_s": 1.0
+    },
+    {
+      "checks_failed": [
+        "slo_guard"
+      ],
+      "decision": "SAFE_ABORT",
+      "hard_stop": "SLO_BREACH",
+      "notes": "SLO breach: p99_latency_s=9.0 > 1.0",
+      "t_elapsed_s": 2.0
+    },
+    {
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Rollback verified successfully after 1 attempt(s).",
+      "phase": "post_rollback"
+    }
+  ],
+  "state_equal_after": true,
+  "status": "ABORTED_SLO",
+  "uname": "Darwin 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:26 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6041 arm64"
+}

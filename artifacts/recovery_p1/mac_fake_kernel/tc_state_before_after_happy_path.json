@@ -1,0 +1,33 @@
+{
+  "after": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "before": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "equal": true,
+  "generated_utc": "2026-12-11T15:18:46Z",
+  "os": "Darwin 25.6.0 arm64",
+  "provenance": "FAKE_KERNEL (tests/support/fake_tc.py) - NOT kernel evidence",
+  "python": "3.9.6",
+  "rollback_verified": true,
+  "uname": "Darwin 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:26 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6041 arm64"
+}
