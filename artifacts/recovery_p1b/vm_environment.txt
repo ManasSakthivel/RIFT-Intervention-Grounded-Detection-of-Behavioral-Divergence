@@ -1,0 +1,42 @@
+# Linux VM environment (2026-12-11T15:33:16Z)
+s390x
+5.14.0-687.56.1.el9_8.s390x
+NAME="Red Hat Enterprise Linux"
+VERSION="9.9 (Plow)"
+ID="rhel"
+ID_LIKE="fedora"
+VERSION_ID="9.9"
+PLATFORM_ID="platform:el9"
+PRETTY_NAME="Red Hat Enterprise Linux 9.9 (Plow)"
+ANSI_COLOR="0;31"
+LOGO="fedora-logo-icon"
+CPE_NAME="cpe:/o:redhat:enterprise_linux:9::baseos"
+HOME_URL="https://www.redhat.com/"
+DOCUMENTATION_URL="https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9"
+BUG_REPORT_URL="https://issues.redhat.com/"
+REDHAT_BUGZILLA_PRODUCT="Red Hat Enterprise Linux 9"
+REDHAT_BUGZILLA_PRODUCT_VERSION=9.9
+REDHAT_SUPPORT_PRODUCT="Red Hat Enterprise Linux"
+REDHAT_SUPPORT_PRODUCT_VERSION="9.9"
+uid=0(root) gid=0(root) groups=0(root)
+/usr/bin/which: no python3.11 in (/root/.local/bin:/root/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin)
+/usr/sbin/tc
+/usr/sbin/ip
+/usr/sbin/ping
+/usr/bin/python3
+/usr/bin/python3.9
+/usr/bin/podman
+/usr/bin/docker
+Python 3.9.25
+--netns
+--qdisc
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc fq_codel 0: dev enc1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+qdisc fq_codel 0: dev enc4 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+--links
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enc1             UP             00:00:0a:0b:21:4f <BROADCAST,UP,LOWER_UP> 
+enc4             UP             00:00:09:1e:b7:d6 <BROADCAST,UP,LOWER_UP> 
+1
+               total        used        free      shared  buff/cache   available
+Mem:            1731         595         442          31         769        1135

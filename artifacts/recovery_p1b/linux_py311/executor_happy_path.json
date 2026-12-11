@@ -1,0 +1,592 @@
+{
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "slo_trace": [
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=0.0s.",
+      "t_elapsed_s": 0.0
+    },
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=1.0s.",
+      "t_elapsed_s": 1.0
+    },
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=2.0s.",
+      "t_elapsed_s": 2.001
+    },
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=3.0s.",
+      "t_elapsed_s": 3.001
+    },
+    {
+      "checks_failed": [],
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Mid-intervention check passed at elapsed=4.0s.",
+      "t_elapsed_s": 4.0
+    },
+    {
+      "decision": "APPROVED_AUTONOMOUS",
+      "hard_stop": null,
+      "notes": "Rollback verified successfully after 1 attempt(s).",
+      "phase": "post_rollback"
+    }
+  ],
+  "summary": {
+    "candidate_service": "svc-tgt",
+    "control_ip": "10.200.0.3",
+    "destination_ip": "10.200.0.2",
+    "dry_run": false,
+    "elapsed_s": 6.775539813970681,
+    "incident_id": "inc-live",
+    "network_status": "ROLLED_BACK",
+    "reason": "",
+    "record_id": "0c5e61a0-2021-4a50-a684-9c3a77516a7f",
+    "rollback_verified": true,
+    "status": "COMPLETED",
+    "usable_for_attribution": true,
+    "verification_measured": true
+  },
+  "transcript": [
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/var/run/netns/rift-eval-src"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026532006\n",
+      "t": 1797005814.053622
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/1/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797005814.056104
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/self/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797005814.0581856
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"ifindex\":2,\"link_index\":3,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.200.0.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "t": 1797005814.0603347
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"noqueue\",\"handle\":\"0:\",\"root\":true,\"refcnt\":2,\"options\":{}}]\n",
+      "t": 1797005814.0670097
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]\n",
+      "t": 1797005814.0719497
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ping",
+        "-n",
+        "-c",
+        "5",
+        "-i",
+        "0.05",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.2 (10.200.0.2) 56(84) bytes of data.\n64 bytes from 10.200.0.2: icmp_seq=1 ttl=64 time=0.070 ms\n64 bytes from 10.200.0.2: icmp_seq=2 ttl=64 time=0.122 ms\n64 bytes from 10.200.0.2: icmp_seq=3 ttl=64 time=0.054 ms\n64 bytes from 10.200.0.2: icmp_seq=4 ttl=64 time=0.094 ms\n64 bytes from 10.200.0.2: icmp_seq=5 ttl=64 time=0.033 ms\n\n--- 10.200.0.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 232ms\nrtt min/avg/max/mdev = 0.033/0.074/0.122/0.030 ms\n",
+      "t": 1797005814.0766668
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ping",
+        "-n",
+        "-c",
+        "5",
+        "-i",
+        "0.05",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.3 (10.200.0.3) 56(84) bytes of data.\n64 bytes from 10.200.0.3: icmp_seq=1 ttl=64 time=0.023 ms\n64 bytes from 10.200.0.3: icmp_seq=2 ttl=64 time=0.066 ms\n64 bytes from 10.200.0.3: icmp_seq=3 ttl=64 time=0.061 ms\n64 bytes from 10.200.0.3: icmp_seq=4 ttl=64 time=0.134 ms\n64 bytes from 10.200.0.3: icmp_seq=5 ttl=64 time=0.085 ms\n\n--- 10.200.0.3 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 225ms\nrtt min/avg/max/mdev = 0.023/0.073/0.134/0.036 ms\n",
+      "t": 1797005814.3126976
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "python3",
+        "-c",
+        "import socket,sys,time\nh,p,n,t,i=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])\nfor k in range(n):\n    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\n    s.settimeout(t)\n    t0=time.perf_counter()\n    try:\n        s.connect((h,p))\n        print('%.3f'%((time.perf_counter()-t0)*1000.0))\n    except Exception as e:\n        print('ERR '+type(e).__name__)\n    finally:\n        s.close()\n    sys.stdout.flush()\n    time.sleep(i)\n",
+        "10.200.0.2",
+        "18080",
+        "5",
+        "2.0",
+        "0.05"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1.207\n1.017\n0.919\n1.073\n0.185\n",
+      "t": 1797005814.5428412
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "python3",
+        "-c",
+        "import socket,sys,time\nh,p,n,t,i=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])\nfor k in range(n):\n    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\n    s.settimeout(t)\n    t0=time.perf_counter()\n    try:\n        s.connect((h,p))\n        print('%.3f'%((time.perf_counter()-t0)*1000.0))\n    except Exception as e:\n        print('ERR '+type(e).__name__)\n    finally:\n        s.close()\n    sys.stdout.flush()\n    time.sleep(i)\n",
+        "10.200.0.3",
+        "18080",
+        "5",
+        "2.0",
+        "0.05"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1.201\n0.956\n1.084\n1.044\n0.166\n",
+      "t": 1797005814.8283994
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:",
+        "prio",
+        "bands",
+        "3",
+        "priomap",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005815.1643367
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:",
+        "netem",
+        "delay",
+        "100.0ms",
+        "10.0ms",
+        "distribution",
+        "normal",
+        "loss",
+        "0.00%"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005815.1730764
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "filter",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1",
+        "u32",
+        "match",
+        "ip",
+        "dst",
+        "10.200.0.2/32",
+        "flowid",
+        "1:1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005815.1804974
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"prio\",\"handle\":\"1:\",\"root\":true,\"refcnt\":2,\"options\":{\"bands\":3,\"priomap\":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],\"multiqueue\":false}},{\"kind\":\"netem\",\"handle\":\"10:\",\"parent\":\"1:1\",\"options\":{\"limit\":1000,\"delay\":{\"delay\":0.1,\"jitter\":0.01,\"correlation\":0},\"seed\":7776273595310555890,\"ecn\":false,\"gap\":0}}]\n",
+      "t": 1797005815.1879165
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"parent\":\"1:\",\"protocol\":\"ip\",\"pref\":1,\"kind\":\"u32\",\"chain\":0},{\"parent\":\"1:\",\"protocol\":\"ip\",\"pref\":1,\"kind\":\"u32\",\"chain\":0,\"options\":{\"fh\":\"800:\",\"ht_divisor\":1}},{\"parent\":\"1:\",\"protocol\":\"ip\",\"pref\":1,\"kind\":\"u32\",\"chain\":0,\"options\":{\"fh\":\"800::800\",\"order\":2048,\"key_ht\":\"800\",\"bkt\":\"0\",\"flowid\":\"1:1\",\"not_in_hw\":true,\"match\":{\"value\":\"ac80002\",\"mask\":\"ffffffff\",\"offmask\":\"\",\"off\":16}}}]\n",
+      "t": 1797005815.1946678
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ping",
+        "-n",
+        "-c",
+        "5",
+        "-i",
+        "0.05",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.2 (10.200.0.2) 56(84) bytes of data.\n64 bytes from 10.200.0.2: icmp_seq=1 ttl=64 time=108 ms\n64 bytes from 10.200.0.2: icmp_seq=2 ttl=64 time=90.4 ms\n64 bytes from 10.200.0.2: icmp_seq=3 ttl=64 time=90.9 ms\n64 bytes from 10.200.0.2: icmp_seq=4 ttl=64 time=107 ms\n64 bytes from 10.200.0.2: icmp_seq=5 ttl=64 time=104 ms\n\n--- 10.200.0.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 210ms\nrtt min/avg/max/mdev = 90.379/100.112/108.164/7.838 ms, pipe 2\n",
+      "t": 1797005815.1999714
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ping",
+        "-n",
+        "-c",
+        "5",
+        "-i",
+        "0.05",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.3 (10.200.0.3) 56(84) bytes of data.\n64 bytes from 10.200.0.3: icmp_seq=1 ttl=64 time=0.033 ms\n64 bytes from 10.200.0.3: icmp_seq=2 ttl=64 time=0.029 ms\n64 bytes from 10.200.0.3: icmp_seq=3 ttl=64 time=0.041 ms\n64 bytes from 10.200.0.3: icmp_seq=4 ttl=64 time=0.029 ms\n64 bytes from 10.200.0.3: icmp_seq=5 ttl=64 time=0.029 ms\n\n--- 10.200.0.3 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 237ms\nrtt min/avg/max/mdev = 0.029/0.032/0.041/0.004 ms\n",
+      "t": 1797005815.518975
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "python3",
+        "-c",
+        "import socket,sys,time\nh,p,n,t,i=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])\nfor k in range(n):\n    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\n    s.settimeout(t)\n    t0=time.perf_counter()\n    try:\n        s.connect((h,p))\n        print('%.3f'%((time.perf_counter()-t0)*1000.0))\n    except Exception as e:\n        print('ERR '+type(e).__name__)\n    finally:\n        s.close()\n    sys.stdout.flush()\n    time.sleep(i)\n",
+        "10.200.0.2",
+        "18080",
+        "5",
+        "2.0",
+        "0.05"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "93.555\n95.398\n99.811\n101.271\n105.656\n",
+      "t": 1797005815.7626617
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "python3",
+        "-c",
+        "import socket,sys,time\nh,p,n,t,i=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])\nfor k in range(n):\n    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\n    s.settimeout(t)\n    t0=time.perf_counter()\n    try:\n        s.connect((h,p))\n        print('%.3f'%((time.perf_counter()-t0)*1000.0))\n    except Exception as e:\n        print('ERR '+type(e).__name__)\n    finally:\n        s.close()\n    sys.stdout.flush()\n    time.sleep(i)\n",
+        "10.200.0.3",
+        "18080",
+        "5",
+        "2.0",
+        "0.05"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1.258\n1.024\n1.270\n0.425\n0.125\n",
+      "t": 1797005816.5393887
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"prio\",\"handle\":\"1:\",\"root\":true,\"refcnt\":2,\"options\":{\"bands\":3,\"priomap\":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],\"multiqueue\":false}},{\"kind\":\"netem\",\"handle\":\"10:\",\"parent\":\"1:1\",\"options\":{\"limit\":1000,\"delay\":{\"delay\":0.1,\"jitter\":0.01,\"correlation\":0},\"seed\":7776273595310555890,\"ecn\":false,\"gap\":0}}]\n",
+      "t": 1797005820.8246152
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"parent\":\"1:\",\"protocol\":\"ip\",\"pref\":1,\"kind\":\"u32\",\"chain\":0},{\"parent\":\"1:\",\"protocol\":\"ip\",\"pref\":1,\"kind\":\"u32\",\"chain\":0,\"options\":{\"fh\":\"800:\",\"ht_divisor\":1}},{\"parent\":\"1:\",\"protocol\":\"ip\",\"pref\":1,\"kind\":\"u32\",\"chain\":0,\"options\":{\"fh\":\"800::800\",\"order\":2048,\"key_ht\":\"800\",\"bkt\":\"0\",\"flowid\":\"1:1\",\"not_in_hw\":true,\"match\":{\"value\":\"ac80002\",\"mask\":\"ffffffff\",\"offmask\":\"\",\"off\":16}}}]\n",
+      "t": 1797005820.8324335
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "filter",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005820.8378825
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005820.84224
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005820.8479893
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"noqueue\",\"handle\":\"0:\",\"root\":true,\"refcnt\":2,\"options\":{}}]\n",
+      "t": 1797005820.8525922
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]\n",
+      "t": 1797005820.857722
+    }
+  ]
+}

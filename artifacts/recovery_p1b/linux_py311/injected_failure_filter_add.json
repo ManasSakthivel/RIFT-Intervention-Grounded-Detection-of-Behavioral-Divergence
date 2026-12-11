@@ -1,0 +1,445 @@
+{
+  "after": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "before": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "injected": [
+    [
+      "ip",
+      "netns",
+      "exec",
+      "rift-eval-src",
+      "tc",
+      "filter",
+      "add",
+      "dev",
+      "eth0",
+      "parent",
+      "1:",
+      "protocol",
+      "ip",
+      "prio",
+      "1",
+      "u32",
+      "match",
+      "ip",
+      "dst",
+      "10.200.0.2/32",
+      "flowid",
+      "1:1"
+    ]
+  ],
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "notes": "tc step 'u32_filter' failed rc=2: tc filter add dev eth0 parent 1: protocol ip prio 1 u32 match ip dst 10.200.0.2/32 flowid 1:1\nstderr: RTNETLINK answers: Operation not permitted (INJECTED)",
+  "status": "FAILED",
+  "transcript": [
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/var/run/netns/rift-eval-src"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026532006\n",
+      "t": 1797005802.7478943
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/1/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797005802.750772
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/self/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797005802.7534773
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"ifindex\":2,\"link_index\":3,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"noqueue\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.200.0.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "t": 1797005802.7558503
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"noqueue\",\"handle\":\"0:\",\"root\":true,\"refcnt\":2,\"options\":{}}]\n",
+      "t": 1797005802.761973
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]\n",
+      "t": 1797005802.7668364
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ping",
+        "-n",
+        "-c",
+        "5",
+        "-i",
+        "0.05",
+        "-W",
+        "2",
+        "10.200.0.2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.2 (10.200.0.2) 56(84) bytes of data.\n64 bytes from 10.200.0.2: icmp_seq=1 ttl=64 time=0.071 ms\n64 bytes from 10.200.0.2: icmp_seq=2 ttl=64 time=0.067 ms\n64 bytes from 10.200.0.2: icmp_seq=3 ttl=64 time=0.027 ms\n64 bytes from 10.200.0.2: icmp_seq=4 ttl=64 time=0.021 ms\n64 bytes from 10.200.0.2: icmp_seq=5 ttl=64 time=0.047 ms\n\n--- 10.200.0.2 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 237ms\nrtt min/avg/max/mdev = 0.021/0.046/0.071/0.020 ms\n",
+      "t": 1797005802.7717593
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ping",
+        "-n",
+        "-c",
+        "5",
+        "-i",
+        "0.05",
+        "-W",
+        "2",
+        "10.200.0.3"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "PING 10.200.0.3 (10.200.0.3) 56(84) bytes of data.\n64 bytes from 10.200.0.3: icmp_seq=1 ttl=64 time=0.025 ms\n64 bytes from 10.200.0.3: icmp_seq=2 ttl=64 time=0.082 ms\n64 bytes from 10.200.0.3: icmp_seq=3 ttl=64 time=0.050 ms\n64 bytes from 10.200.0.3: icmp_seq=4 ttl=64 time=0.023 ms\n64 bytes from 10.200.0.3: icmp_seq=5 ttl=64 time=0.083 ms\n\n--- 10.200.0.3 ping statistics ---\n5 packets transmitted, 5 received, 0% packet loss, time 225ms\nrtt min/avg/max/mdev = 0.023/0.052/0.083/0.026 ms\n",
+      "t": 1797005803.0126672
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "python3",
+        "-c",
+        "import socket,sys,time\nh,p,n,t,i=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])\nfor k in range(n):\n    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\n    s.settimeout(t)\n    t0=time.perf_counter()\n    try:\n        s.connect((h,p))\n        print('%.3f'%((time.perf_counter()-t0)*1000.0))\n    except Exception as e:\n        print('ERR '+type(e).__name__)\n    finally:\n        s.close()\n    sys.stdout.flush()\n    time.sleep(i)\n",
+        "10.200.0.2",
+        "18080",
+        "5",
+        "2.0",
+        "0.05"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1.221\n0.789\n0.854\n0.116\n0.157\n",
+      "t": 1797005803.2428148
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "python3",
+        "-c",
+        "import socket,sys,time\nh,p,n,t,i=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),float(sys.argv[4]),float(sys.argv[5])\nfor k in range(n):\n    s=socket.socket(socket.AF_INET,socket.SOCK_STREAM)\n    s.settimeout(t)\n    t0=time.perf_counter()\n    try:\n        s.connect((h,p))\n        print('%.3f'%((time.perf_counter()-t0)*1000.0))\n    except Exception as e:\n        print('ERR '+type(e).__name__)\n    finally:\n        s.close()\n    sys.stdout.flush()\n    time.sleep(i)\n",
+        "10.200.0.3",
+        "18080",
+        "5",
+        "2.0",
+        "0.05"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "1.240\n0.752\n0.803\n0.157\n0.132\n",
+      "t": 1797005803.5275342
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:",
+        "prio",
+        "bands",
+        "3",
+        "priomap",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005803.861511
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:",
+        "netem",
+        "delay",
+        "100.0ms",
+        "5.0ms",
+        "distribution",
+        "normal",
+        "loss",
+        "0.00%"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005803.8703685
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "filter",
+        "add",
+        "dev",
+        "eth0",
+        "parent",
+        "1:",
+        "protocol",
+        "ip",
+        "prio",
+        "1",
+        "u32",
+        "match",
+        "ip",
+        "dst",
+        "10.200.0.2/32",
+        "flowid",
+        "1:1"
+      ],
+      "returncode": 2,
+      "stderr": "RTNETLINK answers: Operation not permitted (INJECTED)",
+      "stdout": "",
+      "t": 1797005803.8778343
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"prio\",\"handle\":\"1:\",\"root\":true,\"refcnt\":2,\"options\":{\"bands\":3,\"priomap\":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],\"multiqueue\":false}},{\"kind\":\"netem\",\"handle\":\"10:\",\"parent\":\"1:1\",\"options\":{\"limit\":1000,\"delay\":{\"delay\":0.1,\"jitter\":0.005,\"correlation\":0},\"seed\":5593373359622128570,\"ecn\":false,\"gap\":0}}]\n",
+      "t": 1797005803.877861
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]\n",
+      "t": 1797005803.8847616
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "parent",
+        "1:1",
+        "handle",
+        "10:"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005803.8915017
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "qdisc",
+        "del",
+        "dev",
+        "eth0",
+        "root",
+        "handle",
+        "1:"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "",
+      "t": 1797005803.8978078
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"noqueue\",\"handle\":\"0:\",\"root\":true,\"refcnt\":2,\"options\":{}}]\n",
+      "t": 1797005803.9025059
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]\n",
+      "t": 1797005803.9082735
+    }
+  ]
+}

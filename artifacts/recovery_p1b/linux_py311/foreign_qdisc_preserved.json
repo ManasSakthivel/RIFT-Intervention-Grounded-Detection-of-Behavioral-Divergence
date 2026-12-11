@@ -1,0 +1,134 @@
+{
+  "after": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "5:",
+        "kind": "tbf",
+        "options": {
+          "burst": 131072,
+          "lat": 50000,
+          "rate": 125000000
+        },
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "before": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "5:",
+        "kind": "tbf",
+        "options": {
+          "burst": 131072,
+          "lat": 50000,
+          "rate": 125000000
+        },
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "foreign_kind": "tbf",
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "notes": "REFUSED: pre-flight: non-default root qdisc present (kind='tbf', handle='5:'); refusing to touch a qdisc this executor did not create",
+  "status": "FAILED",
+  "transcript": [
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/var/run/netns/rift-eval-src"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026532006\n",
+      "t": 1797005813.9836094
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/1/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797005813.9857213
+    },
+    {
+      "argv": [
+        "stat",
+        "-L",
+        "-c",
+        "%i",
+        "/proc/self/ns/net"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "4026531840\n",
+      "t": 1797005813.9882462
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "ip",
+        "-j",
+        "-4",
+        "addr",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"ifindex\":2,\"link_index\":3,\"ifname\":\"eth0\",\"flags\":[\"BROADCAST\",\"MULTICAST\",\"UP\",\"LOWER_UP\"],\"mtu\":1500,\"qdisc\":\"tbf\",\"operstate\":\"UP\",\"group\":\"default\",\"txqlen\":1000,\"link_netnsid\":0,\"addr_info\":[{\"family\":\"inet\",\"local\":\"10.200.0.1\",\"prefixlen\":24,\"scope\":\"global\",\"label\":\"eth0\",\"valid_life_time\":4294967295,\"preferred_life_time\":4294967295}]}]\n",
+      "t": 1797005813.9903982
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "qdisc",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[{\"kind\":\"tbf\",\"handle\":\"5:\",\"root\":true,\"refcnt\":2,\"options\":{\"rate\":125000000,\"burst\":131072,\"lat\":50000}}]\n",
+      "t": 1797005813.9967244
+    },
+    {
+      "argv": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src",
+        "tc",
+        "-j",
+        "filter",
+        "show",
+        "dev",
+        "eth0"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": "[]\n",
+      "t": 1797005814.0018227
+    }
+  ]
+}

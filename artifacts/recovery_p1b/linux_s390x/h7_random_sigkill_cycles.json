@@ -1,0 +1,510 @@
+{
+  "all_equal_after": true,
+  "all_raw_json_equal_after": true,
+  "cycles": 50,
+  "cycles_with_orphan_rule_at_kill": 31,
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "results": [
+    {
+      "cycle": 0,
+      "elapsed_s": 2.07,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 1.45,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 1,
+      "elapsed_s": 1.5,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.875,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 2,
+      "elapsed_s": 1.84,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.234,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 3,
+      "elapsed_s": 1.26,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.637,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 4,
+      "elapsed_s": 1.23,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.618,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 5,
+      "elapsed_s": 2.83,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.21,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 6,
+      "elapsed_s": 3.44,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.82,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 7,
+      "elapsed_s": 1.02,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.429,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 8,
+      "elapsed_s": 3.2,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.58,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 9,
+      "elapsed_s": 1.38,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.792,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 10,
+      "elapsed_s": 3.05,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.426,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 11,
+      "elapsed_s": 1.38,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.781,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 12,
+      "elapsed_s": 2.8,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 2.186,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 13,
+      "elapsed_s": 1.02,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.425,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 14,
+      "elapsed_s": 1.09,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.486,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 15,
+      "elapsed_s": 2.03,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.424,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 16,
+      "elapsed_s": 1.92,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.311,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 17,
+      "elapsed_s": 1.24,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.631,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 18,
+      "elapsed_s": 2.51,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.895,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 19,
+      "elapsed_s": 3.02,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 2.411,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 20,
+      "elapsed_s": 1.32,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.714,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 21,
+      "elapsed_s": 2.07,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.445,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 22,
+      "elapsed_s": 0.88,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.277,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 23,
+      "elapsed_s": 0.61,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.024,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 24,
+      "elapsed_s": 2.45,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.854,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 25,
+      "elapsed_s": 1.8,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 1.189,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 26,
+      "elapsed_s": 1.83,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.227,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 27,
+      "elapsed_s": 1.97,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.357,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 28,
+      "elapsed_s": 1.92,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.277,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 29,
+      "elapsed_s": 2.48,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.852,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 30,
+      "elapsed_s": 2.78,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.16,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 31,
+      "elapsed_s": 1.51,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.896,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 32,
+      "elapsed_s": 2.77,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 2.138,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 33,
+      "elapsed_s": 3.42,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.795,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 34,
+      "elapsed_s": 1.33,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.732,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 35,
+      "elapsed_s": 2.61,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 2.001,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 36,
+      "elapsed_s": 0.77,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.18,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 37,
+      "elapsed_s": 2.17,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.56,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 38,
+      "elapsed_s": 2.94,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 2.337,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 39,
+      "elapsed_s": 1.84,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 1.229,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 40,
+      "elapsed_s": 2.29,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 1.667,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 41,
+      "elapsed_s": 1.61,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.978,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 42,
+      "elapsed_s": 2.2,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.577,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 43,
+      "elapsed_s": 3.35,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.734,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 44,
+      "elapsed_s": 1.96,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 1.313,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 45,
+      "elapsed_s": 2.85,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.232,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 46,
+      "elapsed_s": 2.71,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 2.105,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 47,
+      "elapsed_s": 2.69,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 2.061,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    },
+    {
+      "cycle": 48,
+      "elapsed_s": 0.69,
+      "equal_after": true,
+      "helper_sigkilled": false,
+      "kill_after_s": 0.103,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": false
+    },
+    {
+      "cycle": 49,
+      "elapsed_s": 2.35,
+      "equal_after": true,
+      "helper_sigkilled": true,
+      "kill_after_s": 1.729,
+      "raw_json_equal_after": true,
+      "reap_rc": 0,
+      "state_dirty_at_kill": true
+    }
+  ],
+  "seed": 20261211
+}

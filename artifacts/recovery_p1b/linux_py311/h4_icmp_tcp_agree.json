@@ -1,0 +1,93 @@
+{
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "measurement": {
+    "added_target_ms": 106.935,
+    "control_max_delta_ms": 5.0,
+    "delta_control_ms": -0.006999999999999999,
+    "dual": {
+      "agreement_tolerance": 0.2,
+      "icmp_added_ms": 106.935,
+      "passed": true,
+      "reasons": [],
+      "requested_ms": 100.0,
+      "tcp_added_ms": 101.327
+    },
+    "passed": true,
+    "precision": 0.93065,
+    "reasons": [],
+    "requested_ms": 100.0,
+    "samples": {
+      "control_post": [
+        0.028,
+        0.033,
+        0.033,
+        0.06,
+        0.06
+      ],
+      "control_pre": [
+        0.02,
+        0.04,
+        0.087,
+        0.043,
+        0.031
+      ],
+      "target_post": [
+        105.0,
+        107.0,
+        113.0,
+        99.2,
+        108.0
+      ],
+      "target_pre": [
+        0.063,
+        0.07,
+        0.101,
+        0.034,
+        0.065
+      ]
+    },
+    "tcp": {
+      "added_target_ms": 101.327,
+      "control_max_delta_ms": 5.0,
+      "delta_control_ms": -0.07999999999999996,
+      "passed": true,
+      "precision": 0.98673,
+      "reasons": [],
+      "requested_ms": 100.0,
+      "samples": {
+        "control_post": [
+          1.097,
+          0.752,
+          0.744,
+          0.322,
+          0.143
+        ],
+        "control_pre": [
+          1.332,
+          0.824,
+          0.854,
+          0.455,
+          0.18
+        ],
+        "target_post": [
+          103.239,
+          97.78,
+          98.18,
+          104.689,
+          102.134
+        ],
+        "target_pre": [
+          1.314,
+          0.828,
+          0.807,
+          0.534,
+          0.139
+        ]
+      },
+      "tolerance": 0.2
+    },
+    "tolerance": 0.2
+  },
+  "notes": "",
+  "status": "VERIFIED"
+}

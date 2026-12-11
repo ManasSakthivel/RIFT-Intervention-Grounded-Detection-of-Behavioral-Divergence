@@ -1,0 +1,61 @@
+{
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "measurement": {
+    "dual": {
+      "agreement_tolerance": 0.2,
+      "icmp": null,
+      "icmp_added_ms": null,
+      "passed": false,
+      "reasons": [
+        "ICMP measurement unavailable: only 0/5 ICMP replies from 10.200.0.2 (rc=1, stderr='') (fail closed)"
+      ],
+      "requested_ms": 100.0,
+      "tcp": {
+        "added_target_ms": 97.646,
+        "control_max_delta_ms": 5.0,
+        "delta_control_ms": -0.2929999999999999,
+        "passed": true,
+        "precision": 0.97646,
+        "reasons": [],
+        "requested_ms": 100.0,
+        "samples": {
+          "control_post": [
+            1.2,
+            0.75,
+            0.831,
+            0.391,
+            0.117
+          ],
+          "control_pre": [
+            1.516,
+            1.043,
+            1.192,
+            0.403,
+            0.122
+          ],
+          "target_post": [
+            111.737,
+            96.627,
+            95.789,
+            103.419,
+            98.481
+          ],
+          "target_pre": [
+            1.216,
+            0.912,
+            0.835,
+            0.835,
+            0.094
+          ]
+        },
+        "tolerance": 0.2
+      },
+      "tcp_added_ms": 97.646
+    },
+    "errors": {
+      "icmp": "only 0/5 ICMP replies from 10.200.0.2 (rc=1, stderr='')"
+    }
+  },
+  "notes": " | verification impossible (treated as failure): ICMP measurement unavailable: only 0/5 ICMP replies from 10.200.0.2 (rc=1, stderr='') (fail closed)",
+  "status": "CONFOUNDED"
+}

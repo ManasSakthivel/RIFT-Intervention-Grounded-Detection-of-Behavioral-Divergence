@@ -1,0 +1,178 @@
+[
+ {
+  "service": "frontend",
+  "supervisor_hook": false,
+  "blast_radius": 0.9091,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "soft safety checks failed: ['blast_radius']"
+ },
+ {
+  "service": "cart",
+  "supervisor_hook": false,
+  "blast_radius": 0.0909,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "checkout",
+  "supervisor_hook": false,
+  "blast_radius": 0.5455,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "soft safety checks failed: ['blast_radius']"
+ },
+ {
+  "service": "payment",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "product_catalog",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "recommendation",
+  "supervisor_hook": false,
+  "blast_radius": 0.0909,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "shipping",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "email",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "currency",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "ad",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "redis_cart",
+  "supervisor_hook": false,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "SUPERVISED probe without supervisor approval"
+ },
+ {
+  "service": "frontend",
+  "supervisor_hook": true,
+  "blast_radius": 0.9091,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "soft safety checks failed: ['blast_radius']"
+ },
+ {
+  "service": "cart",
+  "supervisor_hook": true,
+  "blast_radius": 0.0909,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "checkout",
+  "supervisor_hook": true,
+  "blast_radius": 0.5455,
+  "sla_impact": 0.01,
+  "executor_status": "DENIED",
+  "reason": "soft safety checks failed: ['blast_radius']"
+ },
+ {
+  "service": "payment",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "product_catalog",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "recommendation",
+  "supervisor_hook": true,
+  "blast_radius": 0.0909,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "shipping",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "email",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "currency",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "ad",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ },
+ {
+  "service": "redis_cart",
+  "supervisor_hook": true,
+  "blast_radius": 0.0,
+  "sla_impact": 0.01,
+  "executor_status": "OBSERVATION_FAILED",
+  "reason": "no observations collected: DRY_RUN: verification NOT MEASURED.; observe() collection failed: <lambda>() got an unexpected keyword argument 'services'"
+ }
+]

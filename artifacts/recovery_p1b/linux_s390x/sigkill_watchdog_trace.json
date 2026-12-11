@@ -1,0 +1,167 @@
+{
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "margin_s": 2.0,
+  "restored_after_deadline_s": 0.19769024848937988,
+  "restored_epoch": 1797006315.3901286,
+  "state_after": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "state_before": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "state_during": {
+    "filter": [
+      {
+        "chain": 0,
+        "kind": "u32",
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      },
+      {
+        "chain": 0,
+        "kind": "u32",
+        "options": {
+          "fh": "800:",
+          "ht_divisor": 1
+        },
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      },
+      {
+        "chain": 0,
+        "kind": "u32",
+        "options": {
+          "bkt": "0",
+          "fh": "800::800",
+          "flowid": "1:1",
+          "key_ht": "800",
+          "match": {
+            "mask": "ffffffff",
+            "off": 16,
+            "offmask": "",
+            "value": "ac80002"
+          },
+          "not_in_hw": true,
+          "order": 2048
+        },
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      }
+    ],
+    "qdisc": [
+      {
+        "handle": "1:",
+        "kind": "prio",
+        "options": {
+          "bands": 3,
+          "multiqueue": false,
+          "priomap": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "refcnt": 2,
+        "root": true
+      },
+      {
+        "handle": "10:",
+        "kind": "netem",
+        "options": {
+          "delay": {
+            "correlation": 0,
+            "delay": 0.1,
+            "jitter": 0.005
+          },
+          "ecn": false,
+          "gap": 0,
+          "limit": 1000,
+          "seed": 3884426578176674459
+        },
+        "parent": "1:1"
+      }
+    ]
+  },
+  "t_kill_epoch": 1797006310.3113523,
+  "ttl_s": 3.0,
+  "watchdog_deadline_epoch": 1797006315.1924384,
+  "watchdog_log": [
+    {
+      "deadline_epoch": 1797006315.1924384,
+      "dev": "eth0",
+      "event": "ARMED",
+      "pid": 267932,
+      "t": 1797006310.2374697,
+      "wrap": [
+        "ip",
+        "netns",
+        "exec",
+        "rift-eval-src"
+      ]
+    },
+    {
+      "event": "EXPIRED",
+      "late_s": 0.058654069900512695,
+      "t": 1797006315.2511773
+    },
+    {
+      "attempt": 1,
+      "event": "del_root",
+      "rc": 0,
+      "stderr": "",
+      "t": 1797006315.274412
+    },
+    {
+      "attempt": 2,
+      "event": "no_rift_root",
+      "roots": [
+        {
+          "handle": "0:",
+          "kind": "noqueue",
+          "options": {},
+          "refcnt": 2,
+          "root": true
+        }
+      ],
+      "t": 1797006315.2820642
+    },
+    {
+      "event": "CLEANED",
+      "t": 1797006315.282127
+    }
+  ]
+}

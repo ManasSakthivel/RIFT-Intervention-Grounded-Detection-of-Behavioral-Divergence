@@ -1,0 +1,646 @@
+{
+  "foreign_tbf_after_reap": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "5:",
+        "kind": "tbf",
+        "options": {
+          "burst": 131072,
+          "lat": 50000,
+          "rate": 125000000
+        },
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "foreign_tbf_before_reap": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "5:",
+        "kind": "tbf",
+        "options": {
+          "burst": 131072,
+          "lat": 50000,
+          "rate": 125000000
+        },
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "preflight_after": {
+    "clean": true,
+    "dirty_devices": [],
+    "errors": [],
+    "findings": [
+      {
+        "device": "br0",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "p-src",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "p-tgt",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "p-ctl",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "eth0",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-ctl",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "eth0",
+        "error": null,
+        "foreign": [
+          {
+            "handle": "5:",
+            "kind": "tbf",
+            "options": {
+              "burst": 131072,
+              "lat": 50000,
+              "rate": 125000000
+            },
+            "refcnt": 2,
+            "root": true
+          }
+        ],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-tgt",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "eth0",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-src",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      }
+    ],
+    "foreign_devices_informational": [
+      "rift-eval-tgt/eth0"
+    ],
+    "ignored_namespaces": []
+  },
+  "preflight_dirty": {
+    "clean": false,
+    "dirty_devices": [
+      "rift-eval-src/eth0"
+    ],
+    "errors": [],
+    "findings": [
+      {
+        "device": "br0",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "p-src",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "p-tgt",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "p-ctl",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-br",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "eth0",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-ctl",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "eth0",
+        "error": null,
+        "foreign": [
+          {
+            "handle": "5:",
+            "kind": "tbf",
+            "options": {
+              "burst": 131072,
+              "lat": 50000,
+              "rate": 125000000
+            },
+            "refcnt": 2,
+            "root": true
+          }
+        ],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-tgt",
+        "rift_filters": [],
+        "rift_netem": [],
+        "rift_root": false
+      },
+      {
+        "device": "eth0",
+        "error": null,
+        "foreign": [],
+        "foreign_under_rift_root": [],
+        "namespace": "rift-eval-src",
+        "rift_filters": [
+          {
+            "chain": 0,
+            "kind": "u32",
+            "options": {
+              "bkt": "0",
+              "fh": "800::800",
+              "flowid": "1:1",
+              "key_ht": "800",
+              "match": {
+                "mask": "ffffffff",
+                "off": 16,
+                "offmask": "",
+                "value": "ac80002"
+              },
+              "not_in_hw": true,
+              "order": 2048
+            },
+            "parent": "1:",
+            "pref": 1,
+            "protocol": "ip"
+          },
+          {
+            "chain": 0,
+            "kind": "u32",
+            "options": {
+              "fh": "800:",
+              "ht_divisor": 1
+            },
+            "parent": "1:",
+            "pref": 1,
+            "protocol": "ip"
+          },
+          {
+            "chain": 0,
+            "kind": "u32",
+            "parent": "1:",
+            "pref": 1,
+            "protocol": "ip"
+          }
+        ],
+        "rift_netem": [
+          {
+            "handle": "10:",
+            "kind": "netem",
+            "options": {
+              "delay": {
+                "correlation": 0,
+                "delay": 0.1,
+                "jitter": 0.005
+              },
+              "ecn": false,
+              "gap": 0,
+              "limit": 1000,
+              "seed": 6313886747631332690
+            },
+            "parent": "1:1"
+          }
+        ],
+        "rift_root": true
+      }
+    ],
+    "foreign_devices_informational": [
+      "rift-eval-tgt/eth0"
+    ],
+    "ignored_namespaces": []
+  },
+  "reap": {
+    "after": {
+      "clean": true,
+      "dirty_devices": [],
+      "errors": [],
+      "findings": [
+        {
+          "device": "br0",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "p-src",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "p-tgt",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "p-ctl",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "eth0",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-ctl",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "eth0",
+          "error": null,
+          "foreign": [
+            {
+              "handle": "5:",
+              "kind": "tbf",
+              "options": {
+                "burst": 131072,
+                "lat": 50000,
+                "rate": 125000000
+              },
+              "refcnt": 2,
+              "root": true
+            }
+          ],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-tgt",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "eth0",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-src",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        }
+      ],
+      "foreign_devices_informational": [
+        "rift-eval-tgt/eth0"
+      ],
+      "ignored_namespaces": []
+    },
+    "before": {
+      "clean": false,
+      "dirty_devices": [
+        "rift-eval-src/eth0"
+      ],
+      "errors": [],
+      "findings": [
+        {
+          "device": "br0",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "p-src",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "p-tgt",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "p-ctl",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-br",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "eth0",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-ctl",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "eth0",
+          "error": null,
+          "foreign": [
+            {
+              "handle": "5:",
+              "kind": "tbf",
+              "options": {
+                "burst": 131072,
+                "lat": 50000,
+                "rate": 125000000
+              },
+              "refcnt": 2,
+              "root": true
+            }
+          ],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-tgt",
+          "rift_filters": [],
+          "rift_netem": [],
+          "rift_root": false
+        },
+        {
+          "device": "eth0",
+          "error": null,
+          "foreign": [],
+          "foreign_under_rift_root": [],
+          "namespace": "rift-eval-src",
+          "rift_filters": [
+            {
+              "chain": 0,
+              "kind": "u32",
+              "options": {
+                "bkt": "0",
+                "fh": "800::800",
+                "flowid": "1:1",
+                "key_ht": "800",
+                "match": {
+                  "mask": "ffffffff",
+                  "off": 16,
+                  "offmask": "",
+                  "value": "ac80002"
+                },
+                "not_in_hw": true,
+                "order": 2048
+              },
+              "parent": "1:",
+              "pref": 1,
+              "protocol": "ip"
+            },
+            {
+              "chain": 0,
+              "kind": "u32",
+              "options": {
+                "fh": "800:",
+                "ht_divisor": 1
+              },
+              "parent": "1:",
+              "pref": 1,
+              "protocol": "ip"
+            },
+            {
+              "chain": 0,
+              "kind": "u32",
+              "parent": "1:",
+              "pref": 1,
+              "protocol": "ip"
+            }
+          ],
+          "rift_netem": [
+            {
+              "handle": "10:",
+              "kind": "netem",
+              "options": {
+                "delay": {
+                  "correlation": 0,
+                  "delay": 0.1,
+                  "jitter": 0.005
+                },
+                "ecn": false,
+                "gap": 0,
+                "limit": 1000,
+                "seed": 6313886747631332690
+              },
+              "parent": "1:1"
+            }
+          ],
+          "rift_root": true
+        }
+      ],
+      "foreign_devices_informational": [
+        "rift-eval-tgt/eth0"
+      ],
+      "ignored_namespaces": []
+    },
+    "errors": [],
+    "ok": true,
+    "reaped": [
+      "rift-eval-src/eth0"
+    ],
+    "refused": {}
+  },
+  "state_after_reap": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "state_before": {
+    "filter": [],
+    "qdisc": [
+      {
+        "handle": "0:",
+        "kind": "noqueue",
+        "options": {},
+        "refcnt": 2,
+        "root": true
+      }
+    ]
+  },
+  "state_orphan": {
+    "filter": [
+      {
+        "chain": 0,
+        "kind": "u32",
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      },
+      {
+        "chain": 0,
+        "kind": "u32",
+        "options": {
+          "fh": "800:",
+          "ht_divisor": 1
+        },
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      },
+      {
+        "chain": 0,
+        "kind": "u32",
+        "options": {
+          "bkt": "0",
+          "fh": "800::800",
+          "flowid": "1:1",
+          "key_ht": "800",
+          "match": {
+            "mask": "ffffffff",
+            "off": 16,
+            "offmask": "",
+            "value": "ac80002"
+          },
+          "not_in_hw": true,
+          "order": 2048
+        },
+        "parent": "1:",
+        "pref": 1,
+        "protocol": "ip"
+      }
+    ],
+    "qdisc": [
+      {
+        "handle": "1:",
+        "kind": "prio",
+        "options": {
+          "bands": 3,
+          "multiqueue": false,
+          "priomap": [
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "refcnt": 2,
+        "root": true
+      },
+      {
+        "handle": "10:",
+        "kind": "netem",
+        "options": {
+          "delay": {
+            "correlation": 0,
+            "delay": 0.1,
+            "jitter": 0.005
+          },
+          "ecn": false,
+          "gap": 0,
+          "limit": 1000,
+          "seed": 6313886747631332690
+        },
+        "parent": "1:1"
+      }
+    ]
+  }
+}

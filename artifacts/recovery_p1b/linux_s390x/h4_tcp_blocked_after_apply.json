@@ -1,0 +1,61 @@
+{
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "measurement": {
+    "dual": {
+      "agreement_tolerance": 0.2,
+      "icmp": {
+        "added_target_ms": 103.971,
+        "control_max_delta_ms": 5.0,
+        "delta_control_ms": -0.005999999999999998,
+        "passed": true,
+        "precision": 0.96029,
+        "reasons": [],
+        "requested_ms": 100.0,
+        "samples": {
+          "control_post": [
+            0.032,
+            0.035,
+            0.067,
+            0.03,
+            0.063
+          ],
+          "control_pre": [
+            0.022,
+            0.05,
+            0.032,
+            0.064,
+            0.041
+          ],
+          "target_post": [
+            97.2,
+            99.6,
+            110.0,
+            104.0,
+            104.0
+          ],
+          "target_pre": [
+            0.063,
+            0.024,
+            0.018,
+            0.029,
+            0.072
+          ]
+        },
+        "tolerance": 0.2
+      },
+      "icmp_added_ms": 103.971,
+      "passed": false,
+      "reasons": [
+        "TCP measurement unavailable: only 0/5 TCP connects to 10.200.0.2:18081 succeeded (rc=0, stderr='') (fail closed)"
+      ],
+      "requested_ms": 100.0,
+      "tcp": null,
+      "tcp_added_ms": null
+    },
+    "errors": {
+      "tcp": "only 0/5 TCP connects to 10.200.0.2:18081 succeeded (rc=0, stderr='')"
+    }
+  },
+  "notes": " | verification impossible (treated as failure): TCP measurement unavailable: only 0/5 TCP connects to 10.200.0.2:18081 succeeded (rc=0, stderr='') (fail closed)",
+  "status": "CONFOUNDED"
+}

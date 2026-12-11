@@ -1,0 +1,36 @@
+# macOS full-suite run (P1b)
+Darwin <host> 25.6.0 Darwin Kernel Version 25.6.0: Fri Jul 31 19:17:26 PDT 2026; root:xnu-12377.161.14~5/RELEASE_ARM64_T6041 arm64
+Python 3.9.6
+cmd: PYTHONPATH=. /usr/bin/python3 -m pytest tests -q -p no:cacheprovider -W ignore -rsxX
+2026-12-11T16:12:15Z
+........................................................................ [  4%]
+...........................................ssssssssssssssssssss......... [  9%]
+........................................................................ [ 14%]
+........................................................................ [ 19%]
+........................................................................ [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 59%]
+........................................................................ [ 64%]
+........................................................................ [ 69%]
+.......................................................................s [ 74%]
+ssssssssss..............................ssss............................ [ 79%]
+........................................................................ [ 84%]
+........................................................................ [ 89%]
+................................................................x....... [ 94%]
+........................................................................ [ 99%]
+..                                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [8] tests/integration/test_linux_netns.py: linux_netns: not Linux (platform=darwin)
+SKIPPED [2] tests/integration/test_linux_netns.py:271: linux_netns: not Linux (platform=darwin)
+SKIPPED [10] tests/integration/test_linux_netns_p1b.py: linux_netns: not Linux (platform=darwin)
+SKIPPED [1] tests/unit/test_rcaeval_adapter.py:194: data/external/rcaeval absent
+SKIPPED [5] tests/unit/test_rcaeval_adapter.py:203: data/external/rcaeval absent
+SKIPPED [5] tests/unit/test_rcaeval_adapter.py:226: data/external/rcaeval absent
+SKIPPED [4] tests/unit/test_rcaeval_baselines.py:223: RCAEval env python not found: /Users/manassakthivel/Desktop/RIFT-FINAL/rift-eval/rcaeval-env/bin/python
+XFAIL tests/unit/test_sprint442_reproducibility.py::test_sealed_and_historical_materials_are_not_tracked_in_git - KNOWN STALE POLICY CHECK (failing on main since 2026-11-09): the sealed held-out candidate/status, the Stage 4 historical artifact, heldout_opened.json and the held_out results were committed in c23d76f, and ~14 other tests (test_sprint424_*, test_sprint430_*) require those files. Untracking them breaks those tests; history cannot be rewritten. Decision on the sealed-material policy is left to the repo owner; this marker keeps CI honest (reported as XFAIL, not hidden) without altering any sealed file or V3 code.
+1406 passed, 35 skipped, 1 xfailed in 70.81s (0:01:10)

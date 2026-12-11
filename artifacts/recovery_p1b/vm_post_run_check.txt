@@ -1,0 +1,18 @@
+# VM state AFTER all P1b runs (2026-12-11T16:29:44Z)
+--netns
+--rift procs
+271777 bash
+--qdisc
+qdisc noqueue 0: dev lo root refcnt 2 
+qdisc fq_codel 0: dev enc1 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+qdisc fq_codel 0: dev enc4 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64 
+--links
+lo               UNKNOWN        00:00:00:00:00:00 <LOOPBACK,UP,LOWER_UP> 
+enc1             UP             00:00:0a:0b:21:4f <BROADCAST,UP,LOWER_UP> 
+enc4             UP             00:00:09:1e:b7:d6 <BROADCAST,UP,LOWER_UP> 
+--python
+Python 3.11.13
+Python 3.9.25
+tc utility, iproute2-6.17.0, libbpf 1.5.0
+s390x
+5.14.0-687.56.1.el9_8.s390x

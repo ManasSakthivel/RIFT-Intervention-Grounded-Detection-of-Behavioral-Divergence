@@ -1,0 +1,22 @@
+Stream D - s390x real-kernel environment (no credentials recorded)
+host: zUnderstandtest1s390X1 (Fyre VM), 1 CPU, 1.7GB RAM
+os: Red Hat Enterprise Linux release 9.9 (Plow)
+kernel: 5.14.0-687.56.1.el9_8.s390x   arch: s390x (big-endian)
+iproute2/tc: tc utility, iproute2-6.17.0, libbpf 1.5.0 ; ping: iputils 20210202
+modules loaded via modprobe (nothing else changed on host): sch_prio sch_netem cls_u32 veth bridge
+packages installed (dnf, AppStream, no subscription issue): python3-numpy 1.23.5, python3.11 3.11.13, python3.11-numpy 1.23.5, python3.11-pip
+
+py3.9 venv  /root/rift-venv39  (--system-site-packages): Python 3.9.25, numpy 1.23.5 (RPM), pytest 8.4.2, pydantic 2.13.5 (+core 2.46.5 binary wheel), networkx 3.2.1, PyYAML (5.4.1 system rpm shadows), pip wheels via --only-binary
+py3.11 venv /root/rift-venv311 (--system-site-packages): Python 3.11.13, numpy 1.23.5 (RPM), pytest 9.2.0, pydantic 2.14.4 (core 2.50.5 wheel), networkx, PyYAML 6.0 (rpm)
+NOTE: PyPI has NO s390x numpy wheels (pip: "no matching distribution" with --only-binary); numpy comes from RHEL RPMs. pandas/scipy NOT installed - not needed by linux_netns suite.
+repo copy: /root/rift-p1b (tar over ssh, excl .git datasets artifacts docs)
+
+tc probe (throwaway ns rift-eval-probe, deleted): 2026-12-11 ~15:2x-15:3xZ, raw output tc_probe_raw.txt, script tc_probe.sh
+  tc JSON on 5.14/iproute2-6.17: prio options bands=3 priomap=[2]*16; netem delay in SECONDS (0.01), no 'distribution' key emitted;
+  u32 filter match "value":"ac90002" (leading zero stripped, 0xac90002 = 10.201.0.2), "mask":"ffffffff","off":16, flowid "1:1"; first two filter entries have no match (hash-table headers).
+  Endianness: u32 match value is in network-order numeric form, i.e. identical to x86 (no s390x-specific problem seen); rtt target/control separation confirmed.
+
+Test run py3.9 : 2026-12-11T15:36:31Z -> 15:39:54Z  10 passed in 202.49s (pytest.log)
+Test run py3.11: 2026-12-11T15:40:11Z -> 15:43:03Z  10 passed in 172.01s (../linux_py311/pytest.log)
+Post-run: `ip netns list` empty; only lo/enc1/enc4 links remain.
+Re-run: artifacts/recovery_p1b/run_linux_netns_vm.sh [py311|py39]

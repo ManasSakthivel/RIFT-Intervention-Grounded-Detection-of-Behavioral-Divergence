@@ -1,0 +1,19 @@
+{
+  "driver_returncode": 3,
+  "kernel": "5.14.0-687.56.1.el9_8.s390x",
+  "result": {
+    "backend_latched": "state after rollback differs from snapshot",
+    "error": "rollback for record d6ba3d9b-2623-4f4e-ba35-212b493b9d07 could not be verified: state after rollback differs from snapshot",
+    "exit_code": 3,
+    "kill_switch_active": null,
+    "kill_switch_file_exists": true,
+    "notes": " | rollback attempt 1: cannot read state: tc qdisc show failed rc=1: Cannot find device \"eth0\" | rollback attempt 2: cannot read state: tc qdisc show failed rc=1: Cannot find device \"eth0\" | ROLLBACK_FAILED: state after rollback differs from snapshot",
+    "record_status": "ROLLBACK_FAILED",
+    "rollback_verified": false,
+    "status": "ROLLBACK_FAILED",
+    "watchdog_pids": [
+      268619
+    ]
+  },
+  "stderr_tail": "/root/rift-venv39/lib64/python3.9/site-packages/networkx/utils/backends.py:135: RuntimeWarning: networkx backend defined more than once: nx-loopback\n  backends.update(_get_backends(\"networkx.backends\"))\n"
+}

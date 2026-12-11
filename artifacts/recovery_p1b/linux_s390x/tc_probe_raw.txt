@@ -1,0 +1,20 @@
+rc=0 prio
+rc=0 netem
+rc=0 filter
+== tc -j qdisc show
+[{"kind":"prio","handle":"1:","root":true,"refcnt":2,"options":{"bands":3,"priomap":[2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2],"multiqueue":false}},{"kind":"netem","handle":"10:","parent":"1:1","options":{"limit":1000,"delay":{"delay":0.01,"jitter":0.001,"correlation":0},"seed":5044524707529867044,"ecn":false,"gap":0}}]
+
+== tc -j filter show
+[{"parent":"1:","protocol":"ip","pref":1,"kind":"u32","chain":0},{"parent":"1:","protocol":"ip","pref":1,"kind":"u32","chain":0,"options":{"fh":"800:","ht_divisor":1}},{"parent":"1:","protocol":"ip","pref":1,"kind":"u32","chain":0,"options":{"fh":"800::800","order":2048,"key_ht":"800","bkt":"0","flowid":"1:1","not_in_hw":true,"match":{"value":"ac90002","mask":"ffffffff","offmask":"","off":16}}}]
+
+== tc -s filter show (raw u32 key)
+filter parent 1: protocol ip pref 1 u32 chain 0 
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800: ht divisor 1 
+filter parent 1: protocol ip pref 1 u32 chain 0 fh 800::800 order 2048 key ht 800 bkt 0 flowid 1:1 not_in_hw 
+  match 0ac90002/ffffffff at 16
+== teardown
+rc=0
+rc=0
+rc=0
+[{"kind":"noqueue","handle":"0:","root":true,"refcnt":2,"options":{}}]
+ns-deleted
