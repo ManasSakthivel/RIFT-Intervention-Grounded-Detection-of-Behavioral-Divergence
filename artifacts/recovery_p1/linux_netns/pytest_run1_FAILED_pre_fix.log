@@ -1,0 +1,74 @@
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/sbin/python3
+rootdir: /work
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/integration/test_linux_netns.py::test_target_vs_control_delay_within_tolerance PASSED [ 10%]
+tests/integration/test_linux_netns.py::test_apply_rollback_200_cycles_state_equality PASSED [ 20%]
+tests/integration/test_linux_netns.py::test_injected_mid_sequence_failure_is_undone[needles0] PASSED [ 30%]
+tests/integration/test_linux_netns.py::test_injected_mid_sequence_failure_is_undone[needles1] PASSED [ 40%]
+tests/integration/test_linux_netns.py::test_sigkill_controller_watchdog_restores_within_ttl FAILED [ 50%]
+tests/integration/test_linux_netns.py::test_pre_existing_foreign_qdisc_is_preserved PASSED [ 60%]
+tests/integration/test_linux_netns.py::test_probe_executor_real_kernel_completes_and_restores PASSED [ 70%]
+tests/integration/test_linux_netns.py::test_probe_executor_real_kernel_slo_breach_aborts_and_restores PASSED [ 80%]
+tests/integration/test_linux_netns.py::test_probe_executor_real_kernel_kill_switch_file_aborts PASSED [ 90%]
+tests/integration/test_linux_netns.py::test_real_rollback_failure_is_detected_by_state_comparison PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_sigkill_controller_watchdog_restores_within_ttl _____________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_sigkill_controller_watchd0')
+
+    def test_sigkill_controller_watchdog_restores_within_ttl(tmp_path):
+        before = tc_state()
+        ttl, margin = 3.0, 2.0
+        env = dict(os.environ)
+        env["PYTHONPATH"] = os.path.abspath(os.path.join(HERE, "..", ".."))
+        proc = subprocess.Popen(
+            [sys.executable, os.path.join(SUPPORT, "linux_controller.py"), SRC, IP["tgt"], IP["ctl"],
+             str(ttl), str(margin), str(tmp_path)],
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, env=env,
+        )
+        wd_pid: Optional[int] = None
+        try:
+            line = proc.stdout.readline()
+            assert line.startswith("APPLIED"), (line, proc.stderr.read() if proc.poll() is not None else "")
+            _, status, pid, log_path = line.split()
+            wd_pid = int(pid)
+            assert status == "APPLIED"
+            during = tc_state()
+            assert not same_state(before, during)
+            t_kill = time.time()
+            proc.send_signal(signal.SIGKILL)
+            proc.wait(timeout=5)
+            os.kill(wd_pid, 0)                                   # helper survived its parent's SIGKILL
+            assert not same_state(before, tc_state())             # rule still there: nothing restored yet
+            deadline = t_kill + ttl + margin + 10
+            restored_at: Optional[float] = None
+            while time.time() < deadline:
+                if same_state(before, tc_state()):
+                    restored_at = time.time()
+                    break
+                time.sleep(0.1)
+            time.sleep(0.5)                                      # let the helper write its final log line
+            events = [json.loads(l) for l in open(log_path) if l.strip()]
+            armed = next(e for e in events if e["event"] == "ARMED")
+            art("sigkill_watchdog_trace.json", {
+                "kernel": os.uname().release, "ttl_s": ttl, "margin_s": margin,
+                "watchdog_deadline_epoch": armed["deadline_epoch"], "t_kill_epoch": t_kill,
+                "restored_epoch": restored_at,
+                "restored_after_deadline_s": None if restored_at is None else restored_at - armed["deadline_epoch"],
+                "state_before": before, "state_during": during, "state_after": tc_state(),
+                "watchdog_log": events,
+            })
+            assert restored_at is not None, "watchdog did not restore the device state"
+            assert restored_at - armed["deadline_epoch"] <= 5.0
+            assert same_state(before, tc_state())
+>           assert any(e["event"] == "CLEANED" for e in events)
+E           assert False
+E            +  where False = any(<generator object test_sigkill_controller_watchdog_restores_within_ttl.<locals>.<genexpr> at 0xffff985a7140>)
+
+tests/integration/test_linux_netns.py:317: AssertionError
+=================== 1 failed, 9 passed in 155.07s (0:02:35) ====================
+make: *** [Makefile:91: test-linux-netns] Error 1

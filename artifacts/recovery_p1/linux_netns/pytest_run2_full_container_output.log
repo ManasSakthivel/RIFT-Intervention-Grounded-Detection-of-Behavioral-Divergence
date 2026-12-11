@@ -1,0 +1,18 @@
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/sbin/python3
+rootdir: /work
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/integration/test_linux_netns.py::test_target_vs_control_delay_within_tolerance PASSED [ 10%]
+tests/integration/test_linux_netns.py::test_apply_rollback_200_cycles_state_equality PASSED [ 20%]
+tests/integration/test_linux_netns.py::test_injected_mid_sequence_failure_is_undone[needles0] PASSED [ 30%]
+tests/integration/test_linux_netns.py::test_injected_mid_sequence_failure_is_undone[needles1] PASSED [ 40%]
+tests/integration/test_linux_netns.py::test_sigkill_controller_watchdog_restores_within_ttl PASSED [ 50%]
+tests/integration/test_linux_netns.py::test_pre_existing_foreign_qdisc_is_preserved PASSED [ 60%]
+tests/integration/test_linux_netns.py::test_probe_executor_real_kernel_completes_and_restores PASSED [ 70%]
+tests/integration/test_linux_netns.py::test_probe_executor_real_kernel_slo_breach_aborts_and_restores PASSED [ 80%]
+tests/integration/test_linux_netns.py::test_probe_executor_real_kernel_kill_switch_file_aborts PASSED [ 90%]
+tests/integration/test_linux_netns.py::test_real_rollback_failure_is_detected_by_state_comparison PASSED [100%]
+
+======================== 10 passed in 157.72s (0:02:37) ========================
