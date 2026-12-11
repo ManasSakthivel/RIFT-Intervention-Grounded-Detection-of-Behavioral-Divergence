@@ -91,7 +91,7 @@ test-linux-netns:
 	@mkdir -p artifacts/recovery_p1/linux_netns
 	@SUDO=""; if [ "$$(id -u)" != "0" ]; then SUDO="sudo -E"; fi; \
 	$$SUDO env RIFT_RUN_LINUX_NETNS=1 RIFT_ARTIFACT_DIR=artifacts/recovery_p1/linux_netns \
-	  PYTHONPATH=. python3 -m pytest tests/integration/test_linux_netns.py -v -rs -p no:cacheprovider \
+	  PYTHONPATH=. python3 -m pytest tests/integration/test_linux_netns.py tests/integration/test_linux_netns_p1b.py -v -rs -p no:cacheprovider \
 	  2>&1 | tee artifacts/recovery_p1/linux_netns/pytest_linux_netns.log; \
 	exit $${PIPESTATUS[0]}
 
