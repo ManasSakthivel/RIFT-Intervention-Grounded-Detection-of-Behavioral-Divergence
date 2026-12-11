@@ -6,7 +6,7 @@
         test-baselines test-evaluation test-leakage test-intervention \
         reproduce-phase3 reproduce-phase3-5 reproduce-all \
         experiment lint clean _check-python _check-pip \
-        pre-linux-check pre-linux-status security-audit
+        pre-linux-check pre-linux-status security-audit test-linux-netns
 
 # ---------------------------------------------------------------------------
 # Paths / settings
@@ -81,6 +81,19 @@ test-integration: _check-python
 	@echo "==> Running integration tests (skips Linux-only)"
 	$(PYTEST) tests/integration/ -v \
 	  2>&1 | tee artifacts/logs/test_integration.log
+
+test-linux-netns: SHELL := /bin/bash
+test-linux-netns:
+	@# Real-kernel tests of the live probe path. Linux + root + iproute2 + ping required.
+	@# Uses ONLY namespaces named rift-eval-*; never touches the host/default netns.
+	@if [ "$$(uname -s)" != "Linux" ]; then \
+	  echo "test-linux-netns: refusing to run on $$(uname -s) (Linux only). Tests stay SKIPPED."; exit 2; fi
+	@mkdir -p artifacts/recovery_p1/linux_netns
+	@SUDO=""; if [ "$$(id -u)" != "0" ]; then SUDO="sudo -E"; fi; \
+	$$SUDO env RIFT_RUN_LINUX_NETNS=1 RIFT_ARTIFACT_DIR=artifacts/recovery_p1/linux_netns \
+	  PYTHONPATH=. python3 -m pytest tests/integration/test_linux_netns.py -v -rs -p no:cacheprovider \
+	  2>&1 | tee artifacts/recovery_p1/linux_netns/pytest_linux_netns.log; \
+	exit $${PIPESTATUS[0]}
 
 test-intervention: _check-python
 	@echo "==> Running intervention tests (tests/integration/intervention/)"

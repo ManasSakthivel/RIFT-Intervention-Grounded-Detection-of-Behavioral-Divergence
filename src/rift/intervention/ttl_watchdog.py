@@ -109,6 +109,8 @@ def cleanup(spec: Dict[str, Any], run: Runner, log_path: str, sleep: Callable[[f
                 return True
             rc, out, err = run(wrap + [tc, "qdisc", "del", "dev", dev, "root", "handle", ROOT_HANDLE])
             _log(log_path, "del_root", attempt=attempt, rc=rc, stderr=err)
+            if rc == 0:
+                continue          # re-read immediately to confirm the root is gone
         if attempt < int(spec.get("retries", 3)):
             sleep(1.0)
     state = show()
