@@ -214,15 +214,22 @@ def _runner(post_shift=400.0, post_window_s=300.0, observe_window_s=600.0, null_
     g = nx.DiGraph()
     g.add_edge("A", "B")
     g.add_node("C")
+    # P1: the dry-run SafetyController now really gates every probe.  With default
+    # thresholds the root service "A" (blast radius >= 0.30) is DENIED, so this fixture
+    # states its thresholds explicitly (see tests/unit/test_e2e_probe_gating.py for the
+    # default-threshold behaviour).
     return RIFTEndToEndRunner(_Telemetry(post_shift, null_post=null_post), ["A", "B", "C"], g, dry_run=True,
-                              post_window_s=post_window_s, observe_window_s=observe_window_s)
+                              post_window_s=post_window_s, observe_window_s=observe_window_s,
+                              safety_kwargs={"max_blast_radius": 1.0, "max_sla_impact": 1.0})
 
 
 class TestEndToEndIntegration:
     def test_valid_evidence_reaches_r4_and_definitive_without_manual_intervention(self):
         rec = _runner().run()
         cid_stage = next(s for s in rec.pipeline_stages if s.stage == "CID")
-        assert cid_stage.output_summary["n_pairs"] == 6  # each do(X) x every other outcome (3 services)
+        # P1: do(C) is now excluded by the real clean_window check (B is not a descendant of C
+        # but is shifted post-probe), so only do(A) and do(B) feed CID: 2 probes x 2 outcomes.
+        assert cid_stage.output_summary["n_pairs"] == 4
         assert set(cid_stage.output_summary["grades"]) >= {"A→B", "B→A"}  # (intervened, outcome)
         assert not any(".downstream" in k for k in cid_stage.output_summary["grades"])
         a = next(e for e in rec.ebd_results if e["service_id"] == "A")

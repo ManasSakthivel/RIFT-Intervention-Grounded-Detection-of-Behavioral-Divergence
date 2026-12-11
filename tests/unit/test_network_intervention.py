@@ -148,7 +148,8 @@ class TestLatencyInjectionCommandStructure:
         assert netem_cmd[parent_idx + 1] == "1:2"
 
     def test_apply_uses_correct_band_as_handle(self):
-        """netem handle must be <band>:, not 10: or similar."""
+        """P1 (qdisc redesign): netem handle is the unique non-root handle <band>0:
+        (it used to be <band>:, which collided with the root handle 1: for band 1)."""
         engine = NetworkInterventionEngine(dry_run=True)
         rec = _make_record(tc_handle="2:", latency_ms=100.0)
 
@@ -158,12 +159,14 @@ class TestLatencyInjectionCommandStructure:
         cmds = _extract_cmds(mock_run)
         netem_cmd = cmds[1]
         handle_idx = netem_cmd.index("handle")
-        assert netem_cmd[handle_idx + 1] == "2:"
+        assert netem_cmd[handle_idx + 1] == "20:"
+        assert netem_cmd[handle_idx + 1] != "1:"  # never the root handle
 
     def test_apply_filter_uses_correct_flowid(self):
-        """u32 filter flowid must be 1:<band>."""
+        """u32 filter flowid must be 1:<band>. (P1: band 3 is now the plain default
+        band and is rejected for netem, so this uses band 2.)"""
         engine = NetworkInterventionEngine(dry_run=True)
-        rec = _make_record(tc_handle="3:", latency_ms=50.0)
+        rec = _make_record(tc_handle="2:", latency_ms=50.0)
 
         with patch.object(engine, "_run_cmd", wraps=engine._run_cmd) as mock_run:
             engine.apply(rec)
@@ -171,7 +174,14 @@ class TestLatencyInjectionCommandStructure:
         cmds = _extract_cmds(mock_run)
         filter_cmd = cmds[2]  # third command: tc filter add
         flowid_idx = filter_cmd.index("flowid")
-        assert filter_cmd[flowid_idx + 1] == "1:3"
+        assert filter_cmd[flowid_idx + 1] == "1:2"
+
+    def test_band_3_is_plain_default_band_and_rejected_for_netem(self):
+        """P1: class 1:3 receives all unclassified traffic and must never carry netem."""
+        engine = NetworkInterventionEngine(dry_run=True)
+        rec = _make_record(tc_handle="3:", latency_ms=50.0)
+        with pytest.raises(ValueError, match="default plain band"):
+            engine.apply(rec)
 
     def test_apply_sets_correct_latency_in_netem(self):
         engine = NetworkInterventionEngine(dry_run=True)
@@ -193,9 +203,10 @@ class TestLatencyInjectionCommandStructure:
         assert result.status == NetworkInterventionStatus.APPLIED
 
     def test_all_three_valid_bands_generate_structurally_valid_commands(self):
-        """All bands 1, 2, 3 must produce commands that reference valid prio targets."""
+        """P1: bands 1 and 2 produce commands that reference valid prio targets
+        (band 3 is the plain default band, see the test above)."""
         engine = NetworkInterventionEngine(dry_run=True)
-        for band in (1, 2, 3):
+        for band in (1, 2):
             rec = _make_record(tc_handle=f"{band}:", latency_ms=100.0)
             with patch.object(engine, "_run_cmd", wraps=engine._run_cmd) as mock_run:
                 engine.apply(rec)
@@ -260,7 +271,9 @@ class TestDestinationIsolation:
 # ---------------------------------------------------------------------------
 
 class TestRollbackCommandStructure:
-    def test_rollback_generates_two_commands(self):
+    def test_rollback_generates_three_commands(self):
+        """P1: rollback = filter del, netem del, root del (the root prio is now deleted too,
+        because the root prio qdisc created by apply is part of what must be undone)."""
         engine = NetworkInterventionEngine(dry_run=True)
         rec = _make_record(tc_handle="1:")
         rec.status = NetworkInterventionStatus.APPLIED
@@ -268,9 +281,11 @@ class TestRollbackCommandStructure:
         with patch.object(engine, "_run_cmd", wraps=engine._run_cmd) as mock_run:
             engine.rollback(rec)
 
-        assert mock_run.call_count == 2
+        assert mock_run.call_count == 3
 
     def test_rollback_filter_uses_correct_flowid(self):
+        """P1: ``tc filter del`` identifies the filter by parent/protocol/prio; it takes no
+        flowid.  The test now checks the identifying selectors instead."""
         engine = NetworkInterventionEngine(dry_run=True)
         rec = _make_record(tc_handle="2:")
         rec.status = NetworkInterventionStatus.APPLIED
@@ -280,12 +295,14 @@ class TestRollbackCommandStructure:
 
         cmds = _extract_cmds(mock_run)
         filter_del = cmds[0]
-        flowid_idx = filter_del.index("flowid")
-        assert filter_del[flowid_idx + 1] == "1:2"
+        assert filter_del[:3] == ["tc", "filter", "del"]
+        assert filter_del[filter_del.index("parent") + 1] == "1:"
+        assert filter_del[filter_del.index("prio") + 1] == "1"
 
     def test_rollback_qdisc_uses_correct_parent(self):
+        """P1: band 3 is not a netem band; the netem-band qdisc delete uses band 2 here."""
         engine = NetworkInterventionEngine(dry_run=True)
-        rec = _make_record(tc_handle="3:")
+        rec = _make_record(tc_handle="2:")
         rec.status = NetworkInterventionStatus.APPLIED
 
         with patch.object(engine, "_run_cmd", wraps=engine._run_cmd) as mock_run:
@@ -294,7 +311,9 @@ class TestRollbackCommandStructure:
         cmds = _extract_cmds(mock_run)
         qdisc_del = cmds[1]
         parent_idx = qdisc_del.index("parent")
-        assert qdisc_del[parent_idx + 1] == "1:3"
+        assert qdisc_del[parent_idx + 1] == "1:2"
+        assert qdisc_del[qdisc_del.index("handle") + 1] == "20:"
+        assert cmds[2][-2:] == ["handle", "1:"] and "root" in cmds[2]
 
     def test_rollback_sets_status_rolled_back(self):
         engine = NetworkInterventionEngine(dry_run=True)
@@ -330,13 +349,13 @@ class TestRepeatedIntervention:
 
     def test_rollback_all_removes_all_records(self):
         engine = NetworkInterventionEngine(dry_run=True)
-        for band in (1, 2, 3):
+        for band in (1, 2):  # P1: band 3 is the plain default band (no netem)
             rec = _make_record(tc_handle=f"{band}:")
             engine.apply(rec)
 
-        assert len(engine._active_records) == 3
+        assert len(engine._active_records) == 2
         rolled = engine.rollback_all()
-        assert len(rolled) == 3
+        assert len(rolled) == 2
         assert len(engine._active_records) == 0
 
 

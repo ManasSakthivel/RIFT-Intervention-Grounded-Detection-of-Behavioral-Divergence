@@ -574,11 +574,10 @@ class FaultInjector:
                 )
 
         elif "DEPENDENCY_FAILURE" in record.notes:
-            # Re-enable packets by removing the tc drop rule
-            if not self.dry_run:
-                success = self._run_rollback_cmd(
-                    ["tc", "qdisc", "del", "dev", "eth0", "root"]
-                )
+            # P1: the tc drop rule is never installed outside dry-run (see
+            # _inject_dependency_failure), so there is nothing to remove.  The former
+            # blind `tc qdisc del dev eth0 root` (host namespace, foreign qdiscs) is gone.
+            record.notes += " [rollback: dry-run dependency fault; no tc state was created]"
 
         record.rollback_at = time.time()
         record.status = FaultInjectionStatus.ROLLED_BACK
@@ -670,26 +669,22 @@ class FaultInjector:
         Uses tc to install a netem rule that drops 100% of packets to the
         dependency's IP, simulating a hard failure of that dependency.
         """
-        dest_ip = scenario.target_ip or "0.0.0.0"
-        iface = scenario.interface or "eth0"
-        # Drop 100% of packets to the target dependency
-        cmd_root = ["tc", "qdisc", "add", "dev", iface, "root", "handle", "1:", "prio",
-                    "priomap", "0", "0", "0", "0", "0", "0", "0", "0",
-                    "0", "0", "0", "0", "0", "0", "0", "0"]
-        cmd_netem = ["tc", "qdisc", "add", "dev", iface, "parent", "1:10",
-                     "handle", "10:", "netem", "loss", "100%"]
-        cmd_filter = ["tc", "filter", "add", "dev", iface, "parent", "1:",
-                      "protocol", "ip", "u32",
-                      "match", "ip", "dst", f"{dest_ip}/32",
-                      "flowid", "1:10"]
+        if not self.dry_run:
+            # Recovery P1: tc faults are only executable through ProbeExecutor.  The previous
+            # live implementation used the defective qdisc design (priomap 0*16, nonexistent
+            # parent 1:10), a "0.0.0.0" fallback destination, no namespace wrapper and no
+            # snapshot/verified rollback.
+            raise LivePathDisabledError(
+                "FaultInjector cannot apply tc DEPENDENCY_FAILURE faults; use ProbeExecutor "
+                "with LinuxTcNetemBackend."
+            )
         record.notes = (
-            f"DEPENDENCY_FAILURE injected via tc 100% packet drop to {dest_ip}"
+            "DEPENDENCY_FAILURE DRY_RUN (no tc executed): would drop 100% of packets "
+            f"to {scenario.target_ip or '<unresolved>'}"
         )
         record.expected_delta = 1.0   # health endpoint should return 0 (False)
-        for cmd in (cmd_root, cmd_netem, cmd_filter):
-            record = self._run_injection_cmd(cmd, record)
-            if record.status == FaultInjectionStatus.ABORTED:
-                return record
+        record.injected_at = time.time()
+        record.status = FaultInjectionStatus.DRY_RUN
         return record
 
     def _inject_queueing(
@@ -731,18 +726,11 @@ class FaultInjector:
         if self.dry_run:
             record.notes += " [verify: dry_run — measurement skipped; NOT confirmed]"
             return False
-        measured = _measure_latency_ms("127.0.0.1")
-        record.measured_delta = measured
-        if measured is None:
-            record.notes += " [verify: ping unavailable]"
-            return False
-        threshold = (record.expected_delta or 0.0) * 0.5
-        passed = measured >= threshold
-        if not passed:
-            record.notes += (
-                f" [verify: measured {measured:.1f}ms < threshold {threshold:.1f}ms]"
-            )
-        return passed
+        # P1: the former live check pinged 127.0.0.1 (loopback is never delayed by a
+        # per-destination rule).  tc faults are not injectable here (LivePathDisabledError);
+        # measured verification lives in ProbeExecutor/LinuxTcNetemBackend.verify.
+        record.notes += " [verify: no valid live measurement in FaultInjector; NOT confirmed]"
+        return False
 
     def _verify_packet_loss(self, record: FaultInjectionRecord) -> bool:
         """Verify PACKET_LOSS by reading tc drop counter delta.
@@ -753,15 +741,9 @@ class FaultInjector:
         if self.dry_run:
             record.notes += " [verify: dry_run — measurement skipped; NOT confirmed]"
             return False
-        drops = _measure_drop_counter("eth0", "0.0.0.0")
-        record.measured_delta = float(drops) if drops is not None else None
-        if drops is None:
-            record.notes += " [verify: tc -s unavailable]"
-            return False
-        passed = drops > 0
-        if not passed:
-            record.notes += " [verify: drop counter did not increase]"
-        return passed
+        # P1: the former live check read the drop counter for destination "0.0.0.0".
+        record.notes += " [verify: no valid live measurement in FaultInjector; NOT confirmed]"
+        return False
 
     def _verify_service_degradation(self, record: FaultInjectionRecord) -> bool:
         """Verify SERVICE_DEGRADATION by measuring CPU% change via kubectl top.
