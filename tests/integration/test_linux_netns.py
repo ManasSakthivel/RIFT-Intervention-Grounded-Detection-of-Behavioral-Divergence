@@ -31,7 +31,9 @@ from src.rift.intervention import tc_plan
 from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend
 from src.rift.intervention.budget import ProbeBudget
 from src.rift.intervention.command_runner import CommandResult, SubprocessRunner
-from src.rift.intervention.delay_measurement import PingRttMeasurer, parse_ping_rtts_ms
+from src.rift.intervention.delay_measurement import (
+    PingRttMeasurer, TcpConnectRttMeasurer, parse_ping_rtts_ms,
+)
 from src.rift.intervention.destination import StaticMapResolver
 from src.rift.intervention.errors import RollbackFailedError
 from src.rift.intervention.network_intervention import NetworkInterventionStatus as S
@@ -46,6 +48,7 @@ pytestmark = pytest.mark.linux_netns
 SRC, TGT, CTL, BR = "rift-eval-src", "rift-eval-tgt", "rift-eval-ctl", "rift-eval-br"
 IP = {"src": "10.200.0.1", "tgt": "10.200.0.2", "ctl": "10.200.0.3"}
 SUBNET = "10.200.0.0/24"
+TCP_PORT = 18080                      # TCP listener started in the target and control namespaces
 HERE = os.path.dirname(os.path.abspath(__file__))
 SUPPORT = os.path.join(HERE, "..", "support")
 
@@ -92,11 +95,30 @@ def fast_measurer(r, w):
     return PingRttMeasurer(r, w, count=5, interval_s=0.05)
 
 
+def fast_tcp_measurer(r, w, port):
+    return TcpConnectRttMeasurer(r, w, port=port, count=5, interval_s=0.05)
+
+
+_LISTENER = (
+    "import socket,sys\n"
+    "s=socket.socket();s.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)\n"
+    "s.bind(('0.0.0.0',int(sys.argv[1])));s.listen(64)\n"
+    "while True:\n"
+    "    c,_=s.accept();c.close()\n"
+)
+
+
+def start_listener(ns: str, port: int = TCP_PORT) -> subprocess.Popen:
+    """TCP listener inside namespace ``ns`` (accepts and closes)."""
+    return subprocess.Popen(["ip", "netns", "exec", ns, sys.executable, "-c", _LISTENER, str(port)],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def new_backend(tmp_path, **kw: Any) -> LinuxTcNetemBackend:
     params: Dict[str, Any] = dict(
         sandbox_namespace=SRC, namespace_label=SRC, allowed_subnets=[SUBNET],
-        measurer_factory=fast_measurer, watchdog_state_dir=str(tmp_path), watchdog_margin_s=5.0,
-        rollback_backoff_s=0.1,
+        measurer_factory=fast_measurer, tcp_port=TCP_PORT, tcp_measurer_factory=fast_tcp_measurer,
+        watchdog_state_dir=str(tmp_path), watchdog_margin_s=5.0, rollback_backoff_s=0.1,
     )
     params.update(kw)
     return LinuxTcNetemBackend(**params)
@@ -117,6 +139,7 @@ def is_mutation(argv: List[str]) -> bool:
 @pytest.fixture(scope="module")
 def topo():
     names = (SRC, TGT, CTL, BR)
+    listeners: List[subprocess.Popen] = []
     for n in names:
         sh("ip", "netns", "del", n, check=False)
     try:
@@ -142,8 +165,13 @@ def topo():
                 break
             time.sleep(0.2)
         assert ok, "veth/bridge topology has no connectivity"
+        listeners.extend([start_listener(TGT), start_listener(CTL)])
+        time.sleep(0.5)
         yield
     finally:
+        for p_ in listeners:
+            p_.kill()
+            p_.wait(timeout=5)
         for n in names:
             sh("ip", "netns", "del", n, check=False)
 
@@ -164,7 +192,7 @@ def test_target_vs_control_delay_within_tolerance(tmp_path):
     base_t, base_c = ping_samples(IP["tgt"]), ping_samples(IP["ctl"])
     b = new_backend(tmp_path, measurer_factory=lambda r, w: PingRttMeasurer(r, w, count=10, interval_s=0.1))
     rec = make_record(dest=IP["tgt"], control=IP["ctl"], latency_ms=100.0, jitter_ms=5.0)
-    b.apply(rec, token_for(rec, SRC))
+    b.apply(rec, token_for(rec, SRC, backend=b))
     assert rec.status == S.APPLIED, rec.notes
     during = tc_state()
     b.verify(rec)
@@ -201,7 +229,7 @@ def test_apply_rollback_200_cycles_state_equality(tmp_path):
     results = []
     for i in range(200):
         rec = make_record(dest=IP["tgt"], control=IP["ctl"], latency_ms=20.0, jitter_ms=1.0)
-        b.apply(rec, token_for(rec, SRC))
+        b.apply(rec, token_for(rec, SRC, backend=b))
         applied_ok = rec.status == S.APPLIED
         assert applied_ok, f"cycle {i}: {rec.notes}"
         mid = tc_state()
@@ -249,7 +277,7 @@ def test_injected_mid_sequence_failure_is_undone(tmp_path, needles):
     runner = FailOn(*needles)
     b = new_backend(tmp_path, runner=runner)
     rec = make_record(dest=IP["tgt"], control=IP["ctl"])
-    b.apply(rec, token_for(rec, SRC))
+    b.apply(rec, token_for(rec, SRC, backend=b))
     after = tc_state()
     art(f"injected_failure_{'_'.join(needles)}.json", {
         "kernel": os.uname().release, "status": rec.status.value, "notes": rec.notes,
@@ -261,7 +289,8 @@ def test_injected_mid_sequence_failure_is_undone(tmp_path, needles):
     assert not any(q.get("kind") in ("prio", "netem") for q in after["qdisc"])
     # and the device is usable again afterwards
     rec2 = make_record(dest=IP["tgt"], control=IP["ctl"])
-    new_backend(tmp_path).apply(rec2, token_for(rec2, SRC))
+    b2 = new_backend(tmp_path)
+    b2.apply(rec2, token_for(rec2, SRC, backend=b2))
     assert rec2.status == S.APPLIED
 
 
@@ -353,7 +382,7 @@ def test_pre_existing_foreign_qdisc_is_preserved(tmp_path):
     assert any(q.get("root") and q["handle"] == "5:" for q in before["qdisc"])
     b = new_backend(tmp_path)
     rec = make_record(dest=IP["tgt"], control=IP["ctl"])
-    b.apply(rec, token_for(rec, SRC))
+    b.apply(rec, token_for(rec, SRC, backend=b))
     after = tc_state()
     art("foreign_qdisc_preserved.json", {
         "kernel": os.uname().release, "foreign_kind": kind, "status": rec.status.value, "notes": rec.notes,
@@ -380,7 +409,8 @@ def _executor(tmp_path, fetch, kill_file=None):
         allowed_subnets=[SUBNET], budget=ProbeBudget(5, 600.0),
         slo_guard=SLOGuard([SLISpec("p99", "q", 1.0)], fetch),
         namespace_label=SRC, sandbox_namespace=SRC,
-        backend_kwargs={"measurer_factory": fast_measurer, "watchdog_state_dir": str(tmp_path),
+        backend_kwargs={"measurer_factory": fast_measurer, "tcp_port": TCP_PORT,
+                        "tcp_measurer_factory": fast_tcp_measurer, "watchdog_state_dir": str(tmp_path),
                         "watchdog_margin_s": 5.0, "rollback_backoff_s": 0.1},
         install_signal_handlers=False,
     )
@@ -442,7 +472,7 @@ def test_real_rollback_failure_is_detected_by_state_comparison(tmp_path):
     """Someone replaces our root while a rule is active: rollback must NOT report ROLLED_BACK."""
     b = new_backend(tmp_path, rollback_retries=2)
     rec = make_record(dest=IP["tgt"], control=IP["ctl"])
-    b.apply(rec, token_for(rec, SRC))
+    b.apply(rec, token_for(rec, SRC, backend=b))
     assert rec.status == S.APPLIED
     sh("ip", "netns", "exec", SRC, "tc", "qdisc", "del", "dev", "eth0", "root")
     if sh("ip", "netns", "exec", SRC, *FOREIGN_CANDIDATES[0], check=False).returncode != 0:

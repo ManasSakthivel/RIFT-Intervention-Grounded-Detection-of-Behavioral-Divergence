@@ -197,12 +197,12 @@ class _Telemetry:
                     v[n // 2:] += 60
                 if s == "B":
                     v[n // 2 + 2:] += 50
-            elif s == "B":
-                v = v + self.post_shift
-            if self.calls == 1:
-                pass
             elif self.null_post:
                 v = self._first[s]["value"].values[: n]
+            elif self.calls in (2, 3) and s == "B":
+                v = v + self.post_shift
+            elif self.calls == 4 and s == "C":
+                v = v + self.post_shift
             out[s] = pd.DataFrame({"time": t, "value": v})
         if self.calls == 1:
             self._first = out
@@ -227,9 +227,7 @@ class TestEndToEndIntegration:
     def test_valid_evidence_reaches_r4_and_definitive_without_manual_intervention(self):
         rec = _runner().run()
         cid_stage = next(s for s in rec.pipeline_stages if s.stage == "CID")
-        # P1: do(C) is now excluded by the real clean_window check (B is not a descendant of C
-        # but is shifted post-probe), so only do(A) and do(B) feed CID: 2 probes x 2 outcomes.
-        assert cid_stage.output_summary["n_pairs"] == 4
+        assert cid_stage.output_summary["n_pairs"] == 6
         assert set(cid_stage.output_summary["grades"]) >= {"A→B", "B→A"}  # (intervened, outcome)
         assert not any(".downstream" in k for k in cid_stage.output_summary["grades"])
         a = next(e for e in rec.ebd_results if e["service_id"] == "A")

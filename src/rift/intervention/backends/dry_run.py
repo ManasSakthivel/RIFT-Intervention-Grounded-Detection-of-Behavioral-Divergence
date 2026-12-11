@@ -42,6 +42,10 @@ class DryRunBackend:
         self._applied: dict = {}
         self.namespace_label = namespace_label
 
+    def netns_identifier(self) -> str:
+        """Dry-run has no kernel namespace; a stable label stands in for the inode."""
+        return f"dry-run:{self.namespace_label or ''}"
+
     def apply(
         self,
         record: NetworkInterventionRecord,
@@ -49,7 +53,8 @@ class DryRunBackend:
     ) -> NetworkInterventionRecord:
         """Log apply commands. Requires a valid AuthorizationToken like the live backend."""
         verify_and_consume(
-            token, record, self.namespace_label or getattr(token, "namespace", "")
+            token, record, self.namespace_label or getattr(token, "namespace", ""),
+            netns_id=self.netns_identifier(),
         )
         for cmd in self._build_apply_commands(record):
             self._log.append(f"[DRY_RUN APPLY] {' '.join(cmd)}")

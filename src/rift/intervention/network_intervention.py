@@ -122,6 +122,8 @@ class NetworkInterventionRecord:
     precision_check_pass: Optional[bool] = None
     isolation_verified: bool = False
     rollback_attempts: int = 0
+    budget_id: str = ""          # probe-budget reservation key the token is bound to
+    ttl_s: float = 0.0            # authorised rule lifetime (token max_lifetime_s)
     notes: str = ""
     control_ip: Optional[str] = None
     rollback_verified: Optional[bool] = None   # True only if post-rollback state == snapshot

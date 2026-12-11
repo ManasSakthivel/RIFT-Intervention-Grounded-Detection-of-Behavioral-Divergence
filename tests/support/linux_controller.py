@@ -15,8 +15,11 @@ import time
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..")))
 
 from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend  # noqa: E402
-from src.rift.intervention.delay_measurement import PingRttMeasurer  # noqa: E402
+from src.rift.intervention.delay_measurement import PingRttMeasurer, TcpConnectRttMeasurer  # noqa: E402
 from tests.support.tokens import make_record, token_for  # noqa: E402
+
+
+TCP_PORT = 18080
 
 
 def main() -> int:
@@ -32,10 +35,11 @@ def main() -> int:
     backend = LinuxTcNetemBackend(
         sandbox_namespace=ns, namespace_label=ns, allowed_subnets=["10.200.0.0/24"],
         measurer_factory=lambda r, w: PingRttMeasurer(r, w, count=5, interval_s=0.05),
-        arm_watchdog=arm, watchdog_state_dir=wd_dir, watchdog_margin_s=float(margin),
+        arm_watchdog=arm, watchdog_state_dir=wd_dir, tcp_port=TCP_PORT,
+        tcp_measurer_factory=lambda r, w, port: TcpConnectRttMeasurer(r, w, port=port, count=5, interval_s=0.05), watchdog_margin_s=float(margin),
     )
     rec = make_record(dest=dest, control=ctl, latency_ms=100.0)
-    backend.apply(rec, token_for(rec, ns, max_lifetime_s=float(ttl)))
+    backend.apply(rec, token_for(rec, ns, max_lifetime_s=float(ttl), backend=backend))
     pid = handles[0].pid if handles else -1
     log = handles[0].log_path if handles else ""
     print(f"APPLIED {rec.status.value} {pid} {log}", flush=True)

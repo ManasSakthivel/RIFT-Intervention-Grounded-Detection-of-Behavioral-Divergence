@@ -205,8 +205,6 @@ def test_engine_cannot_execute_live_tc_even_if_constructed():
 def test_legacy_blind_watchdog_is_not_imported_by_any_source_or_script():
     offenders = []
     for rel, tree, _ in FILES:
-        if rel == "src/rift/intervention/watchdog.py":
-            continue
         for n in ast.walk(tree):
             if isinstance(n, ast.ImportFrom):
                 mod = n.module or ""
@@ -247,10 +245,9 @@ def _tc_mutation_strings(rel: str, tree: ast.AST) -> List[str]:
 
 def test_tc_mutating_commands_are_built_only_in_tc_plan():
     allowed = {"src/rift/intervention/tc_plan.py"}
-    legacy_unreferenced = {"src/rift/intervention/watchdog.py"}   # see test above: nothing imports it
     offenders: List[str] = []
     for rel, tree, _ in FILES:
-        if rel in allowed or rel in legacy_unreferenced:
+        if rel in allowed:
             continue
         offenders += _tc_mutation_strings(rel, tree)
     assert offenders == [], "\n".join(offenders)

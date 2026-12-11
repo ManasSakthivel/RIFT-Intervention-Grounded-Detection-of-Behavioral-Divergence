@@ -42,7 +42,7 @@ def new_backend(kernel: FakeKernel, wd: Optional[WatchdogFactory] = None, **kw: 
     sleeps: List[float] = []
     params: Dict[str, Any] = dict(
         sandbox_namespace=NS, namespace_label=NS, runner=kernel, allowed_subnets=[SUBNET],
-        arm_watchdog=wd or WatchdogFactory(), sleep=sleeps.append,
+        arm_watchdog=wd or WatchdogFactory(), sleep=sleeps.append, tcp_port=8080,
     )
     params.update(kw)
     b = LinuxTcNetemBackend(**params)

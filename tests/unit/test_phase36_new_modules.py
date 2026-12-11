@@ -331,10 +331,11 @@ class TestHeldOutGuard:
 class TestDryRunBackend:
 
     @staticmethod
-    def _token(record):
+    def _token(record, backend):
         # P1: backend.apply now requires an AuthorizationToken (tests/support/tokens.py).
+        # P1b: the token is bound to the backend's own namespace identifier.
         from tests.support.tokens import token_for
-        return token_for(record, "rift-eval-test")
+        return token_for(record, "rift-eval-test", backend=backend)
 
     def _make_record(self):
         from src.rift.intervention.network_intervention import NetworkInterventionRecord
@@ -355,7 +356,7 @@ class TestDryRunBackend:
         from src.rift.intervention.backends.dry_run import DryRunBackend
         backend = DryRunBackend()
         record = self._make_record()
-        result = backend.apply(record, self._token(record))
+        result = backend.apply(record, self._token(record, backend))
         assert result.status.value == "APPLIED"
         log = backend.get_log()
         assert len(log) >= 3  # 3 tc commands
@@ -365,7 +366,7 @@ class TestDryRunBackend:
         from src.rift.intervention.backends.dry_run import DryRunBackend
         backend = DryRunBackend()
         record = self._make_record()
-        backend.apply(record, self._token(record))
+        backend.apply(record, self._token(record, backend))
         backend.rollback(record)
         log = backend.get_log()
         rollback_entries = [e for e in log if "ROLLBACK" in e]
@@ -375,7 +376,7 @@ class TestDryRunBackend:
         from src.rift.intervention.backends.dry_run import DryRunBackend
         backend = DryRunBackend()
         record = self._make_record()
-        backend.apply(record, self._token(record))
+        backend.apply(record, self._token(record, backend))
         result = backend.verify(record)
         assert "DRY_RUN" in result.notes
 

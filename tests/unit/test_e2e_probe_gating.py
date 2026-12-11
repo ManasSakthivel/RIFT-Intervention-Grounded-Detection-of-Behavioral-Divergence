@@ -227,10 +227,11 @@ def test_default_thresholds_deny_high_blast_radius_probe_and_it_is_excluded_from
     by_svc = {o.request.candidate.service_id: o for o in runner._probe_executor.outcomes}
     assert by_svc["A"].status == ProbeStatus.DENIED and "blast_radius" in by_svc["A"].reason
     assert not by_svc["A"].usable_for_attribution
-    cid = _stage(rec, "CID")
-    assert all(not k.startswith("A→") for k in cid.output_summary["grades"])      # no CID for denied probe
+    assert "CID" not in [s.stage for s in rec.pipeline_stages]      # fail closed: no CID produced on validation failure
     assert _stage(rec, "INTERVENTION_VALIDATION").status == "FAILED"
-    assert rec.attribution_confidence != "DEFINITIVE"
+    assert rec.final_state == "ABSTAINED"
+    assert rec.attribution_confidence == "NONE"
+    assert rec.attribution is None
     assert rec.is_valid_for_gate is False
 
 

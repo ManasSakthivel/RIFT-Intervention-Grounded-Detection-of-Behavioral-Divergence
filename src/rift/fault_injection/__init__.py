@@ -1,18 +1,7 @@
-"""RIFT Fault Injection module — Phase 3.5D.
+"""RIFT Fault Injection module — Phase 3.5D / Recovery P1b.
 
-Provides FaultInjector and FaultInjectionRecord for controlled, verified
-fault injection against the RIFT fault benchmark (datasets/rift_faults/).
-
-Scientific constraints:
-- dry_run=True by default; never execute against production systems.
-- verify_injection() is NOT optional: command success does not imply
-  that the fault was measurably applied. All injection records must
-  carry an explicit injection_verified flag set by an independent
-  measurement.
-- The manifest split (DEVELOPMENT=36, VALIDATION=18, HELD_OUT_TEST=15,
-  seed=42) is immutable and checked at import time.
-
-Authority: docs/PHASE_3_SPEC_FREEZE.md §11 / RIFT GATE 3.5D
+Provides FaultInjector and FaultInjectionRecord stub and data structures.
+Sealed ground-truth benchmark execution is isolated in `harness.faults`.
 """
 
 from src.rift.fault_injection.fault_injector import (
@@ -21,6 +10,11 @@ from src.rift.fault_injection.fault_injector import (
     FaultInjector,
     FaultScenario,
     FaultType,
+    SplitLabel,
+    MANIFEST_SEED,
+    MANIFEST_SPLIT_DEVELOPMENT,
+    MANIFEST_SPLIT_VALIDATION,
+    MANIFEST_SPLIT_HELD_OUT_TEST,
 )
 
 __all__ = [
@@ -29,4 +23,9 @@ __all__ = [
     "FaultInjectionStatus",
     "FaultScenario",
     "FaultType",
+    "SplitLabel",
+    "MANIFEST_SEED",
+    "MANIFEST_SPLIT_DEVELOPMENT",
+    "MANIFEST_SPLIT_VALIDATION",
+    "MANIFEST_SPLIT_HELD_OUT_TEST",
 ]

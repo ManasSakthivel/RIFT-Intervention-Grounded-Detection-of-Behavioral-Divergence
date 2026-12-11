@@ -18,7 +18,7 @@ from tests.support.builders import (
     CONTROL_IP, NS, SRC_IP, SUBNET, TARGET_IP, WatchdogFactory, new_backend, new_kernel,
 )
 from tests.support.fake_tc import HOST_INODE, foreign_htb_root
-from tests.support.tokens import denied_assessment, make_record, token_for
+from tests.support.tokens import approved_assessment, denied_assessment, make_record, token_for
 
 WRAP = ["ip", "netns", "exec", NS]
 PRIOMAP = ["2"] * 16
@@ -466,8 +466,9 @@ class TestNamespaceIsolation:
             return res
 
         rec = make_record()
+        b = new_backend(k, runner=runner)
         with pytest.raises(ValueError, match="Host network namespace"):
-            new_backend(k, runner=runner).apply(rec, token_for(rec, NS))
+            b.apply(rec, token_for(rec, NS, backend=b))
         assert k.tc_mutations() == []
 
 
@@ -531,14 +532,129 @@ class TestTokenEnforcement:
     def test_token_cannot_be_minted_from_denied_assessment(self):
         from src.rift.intervention.authorization import mint_token
         with pytest.raises(AuthorizationError):
-            mint_token(denied_assessment(), make_record(), "lc", NS, 60.0)
+            mint_token(denied_assessment(), make_record(), "lc", NS, 60.0, netns_id="1", budget_id="b")
         with pytest.raises(AuthorizationError):
-            mint_token(None, make_record(), "lc", NS, 60.0)
+            mint_token(None, make_record(), "lc", NS, 60.0, netns_id="1", budget_id="b")
 
     def test_dry_run_backend_also_requires_token(self):
         from src.rift.intervention.backends.dry_run import DryRunBackend
         with pytest.raises(AuthorizationError):
             DryRunBackend().apply(make_record(), None)
+
+
+class TestTokenBindingP1b:
+    """H3: token bound to (netns id, device, destination, latency, TTL, budget id), HMAC, single use, expiry."""
+
+    def _refused(self, k, b, rec, tok, match):
+        with pytest.raises(AuthorizationError, match=match):
+            b.apply(rec, tok)
+        assert k.tc_mutations() == []
+        assert not any(e["label"].startswith(("show:", "add:", "del:")) for e in k.log), \
+            "no tc command may run before the token is verified"
+
+    def test_wrong_destination(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        rec.destination_ip = "10.200.0.9"                      # record changed after authorisation
+        self._refused(k, b, rec, tok, "destination_ip mismatch")
+
+    def test_wrong_device(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        rec.interface = "eth1"
+        self._refused(k, b, rec, tok, "interface mismatch")
+
+    def test_wrong_latency(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        rec.latency_ms = 500.0
+        self._refused(k, b, rec, tok, "latency_ms mismatch")
+
+    def test_wrong_ttl(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b, max_lifetime_s=30.0)
+        rec.ttl_s = 3600.0                                     # attempt to extend the rule lifetime
+        self._refused(k, b, rec, tok, "max_lifetime_s mismatch")
+
+    def test_wrong_budget_id(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b, budget_id="inc-1")
+        rec.budget_id = "inc-2"
+        self._refused(k, b, rec, tok, "budget_id mismatch")
+
+    def test_wrong_netns_identifier(self):
+        """Token minted for another namespace inode is refused although the label matches."""
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record()
+        tok = token_for(rec, NS, backend=b)
+        other = AuthorizationToken(**{**tok.__dict__, "netns_id": "999"})   # tampered => signature fails
+        self._refused(k, b, rec, other, "signature invalid")
+        # correctly signed for a different inode (mint with a different netns id)
+        from src.rift.intervention.authorization import mint_token
+        rec2 = make_record()
+        rec2.budget_id, rec2.ttl_s = "b", 60.0
+        tok2 = mint_token(approved_assessment(), rec2, "lc", NS, 60.0, netns_id="999", budget_id="b")
+        self._refused(k, b, rec2, tok2, "netns_id mismatch")
+
+    def test_failed_verification_does_not_consume_token(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        rec.ttl_s = 1.0
+        with pytest.raises(AuthorizationError):
+            b.apply(rec, tok)
+        rec.ttl_s = tok.max_lifetime_s
+        b.apply(rec, tok)
+        assert rec.status == S.APPLIED
+
+    def test_replay_is_refused_before_any_tc_command(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        b.apply(rec, tok); b.rollback(rec)
+        mark = k.mark()
+        with pytest.raises(AuthorizationError, match="already used"):
+            b.apply(rec, tok)
+        assert not any(e["label"].startswith(("show:", "add:", "del:")) for e in k.log[mark:])
+
+    def test_expired_token_refused_before_any_tc_command(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b, validity_s=1.0, now=1000.0)
+        self._refused(k, b, rec, tok, "expired")
+
+    def test_tampered_signature_and_fields(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        for field, val in (("budget_id", "x"), ("max_lifetime_s", 1e9), ("issuer_pid", 1), ("netns_id", "1"),
+                           ("interface", "eth9"), ("expires_at", tok.expires_at + 1e6)):
+            bad = AuthorizationToken(**{**tok.__dict__, field: val})
+            self._refused(k, b, rec, bad, "signature invalid")
+
+    def test_token_minted_by_another_process_is_refused(self):
+        import json, subprocess, sys, os
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record()
+        rec.budget_id, rec.ttl_s = "inc-test", 60.0
+        code = (
+            "import json,sys;sys.path.insert(0,%r);"
+            "from tests.support.tokens import make_record, approved_assessment;"
+            "from src.rift.intervention.authorization import mint_token;"
+            "r=make_record();r.record_id=%r;r.budget_id='inc-test';r.ttl_s=60.0;"
+            "t=mint_token(approved_assessment(),r,'lc',%r,60.0,netns_id=%r,budget_id='inc-test');"
+            "print(json.dumps(t.__dict__))"
+        ) % (os.getcwd(), rec.record_id, NS, b.netns_identifier())
+        out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
+        foreign = AuthorizationToken(**json.loads(out))
+        assert foreign.issuer_pid != os.getpid()
+        self._refused(k, b, rec, foreign, "signature invalid")     # different per-process HMAC key
+
+    def test_correctly_signed_token_with_foreign_pid_is_refused(self):
+        """Simulates a forked child that inherited the key: pid binding still refuses."""
+        import src.rift.intervention.authorization as A
+        k = new_kernel(); b = new_backend(k)
+        rec = make_record(); tok = token_for(rec, NS, backend=b)
+        f = {x: getattr(tok, x) for x in tok.__dataclass_fields__ if x != "signature"}
+        f["issuer_pid"] = f["issuer_pid"] + 1
+        forged = AuthorizationToken(signature=A._sign(f), **f)
+        self._refused(k, b, rec, forged, "another process")
 
 
 # ----------------------------------------------------------------------------
@@ -593,6 +709,52 @@ class TestMeasuredVerification:
         k = new_kernel(base_rtt_ms={CONTROL_IP: 1.0})      # target never answers
         rec = _apply(new_backend(k))
         assert rec.status == S.FAILED and "baseline RTT measurement failed" in rec.notes
+        assert k.tc_mutations() == []
+
+    # ---- P1b/H4: ICMP and TCP-connect must both measure the delay and agree ----
+
+    def test_icmp_and_tcp_agree_verified_and_both_recorded(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = b.verify(_apply(b))
+        assert rec.status == S.VERIFIED
+        assert rec.measurement["dual"]["passed"] is True
+        assert abs(rec.measurement["tcp"]["added_target_ms"] - 100.0) <= 20.0
+        assert any(e["label"] == "tcp" for e in k.log) and any(e["label"] == "ping" for e in k.log)
+
+    def test_icmp_blocked_after_apply_is_failure(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = _apply(b)
+        k._s["cfg"]["unreachable"] += [TARGET_IP, CONTROL_IP]          # ICMP dropped, TCP still answers
+        rec = b.verify(rec)
+        assert rec.status == S.CONFOUNDED and rec.precision_check_pass is False
+        assert "ICMP measurement unavailable" in rec.notes
+
+    def test_tcp_blocked_after_apply_is_failure(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = _apply(b)
+        k._s["cfg"]["tcp_unreachable"] = [TARGET_IP, CONTROL_IP]       # ICMP answers, TCP filtered
+        rec = b.verify(rec)
+        assert rec.status == S.CONFOUNDED and rec.precision_check_pass is False
+        assert "TCP measurement unavailable" in rec.notes
+
+    def test_methods_disagree_is_failure(self):
+        k = new_kernel(); b = new_backend(k)
+        rec = _apply(b)
+        k._s["cfg"]["tcp_bias_ms"] = {TARGET_IP: -35.0}                # TCP sees only ~65 ms, ICMP ~100 ms
+        rec = b.verify(rec)
+        assert rec.status == S.CONFOUNDED
+        assert "disagree" in rec.notes or "TCP verdict failed" in rec.notes
+
+    def test_tcp_blocked_at_baseline_refuses_before_any_mutation(self):
+        k = new_kernel(); k._s["cfg"]["tcp_unreachable"] = [TARGET_IP]
+        rec = _apply(new_backend(k))
+        assert rec.status == S.FAILED and "baseline RTT measurement failed" in rec.notes
+        assert k.tc_mutations() == []
+
+    def test_backend_without_tcp_port_refuses_to_apply(self):
+        k = new_kernel(); b = new_backend(k, tcp_port=None)
+        rec = _apply(b)
+        assert rec.status == S.FAILED and "tcp_port is required" in rec.notes
         assert k.tc_mutations() == []
 
     def test_verify_without_apply_does_not_pass(self):

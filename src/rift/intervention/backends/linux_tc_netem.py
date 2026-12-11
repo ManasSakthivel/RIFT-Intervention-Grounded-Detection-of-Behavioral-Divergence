@@ -70,7 +70,9 @@ from src.rift.intervention.command_runner import (
 from src.rift.intervention.delay_measurement import (
     MeasurementError,
     PingRttMeasurer,
+    TcpConnectRttMeasurer,
     evaluate_added_delay,
+    evaluate_dual_method,
 )
 from src.rift.intervention.destination import DestinationError, DestinationPolicy
 from src.rift.intervention.errors import RollbackFailedError
@@ -107,6 +109,8 @@ class LinuxTcNetemBackend:
         runner: Optional[CommandRunner] = None,
         allowed_subnets: Sequence[str] = (),
         measurer_factory: Optional[Callable[[CommandRunner, Sequence[str]], Any]] = None,
+        tcp_port: Optional[int] = None,
+        tcp_measurer_factory: Optional[Callable[[CommandRunner, Sequence[str], int], Any]] = None,
         tolerance: float = 0.20,
         control_max_delta_ms: float = 5.0,
         rollback_retries: int = 3,
@@ -127,6 +131,12 @@ class LinuxTcNetemBackend:
         self._run: CommandRunner = self.transcript_runner
         self.policy = DestinationPolicy(allowed_subnets)
         self._measurer_factory = measurer_factory or (lambda r, w: PingRttMeasurer(r, w))
+        # Second, independent measurement (TCP connect to a listener on ``tcp_port`` on BOTH the
+        # target and the control address).  Mandatory: without it apply is refused (fail closed).
+        self.tcp_port = tcp_port
+        self._tcp_measurer_factory = tcp_measurer_factory or (
+            lambda r, w, port: TcpConnectRttMeasurer(r, w, port=port)
+        )
         self.tolerance = tolerance
         self.control_max_delta_ms = control_max_delta_ms
         self.rollback_retries = max(1, rollback_retries)
@@ -199,6 +209,10 @@ class LinuxTcNetemBackend:
         if res.returncode != 0 or not res.stdout.strip().isdigit():
             raise RuntimeError(f"cannot stat netns {path}: {res.stderr.strip()}")
         return int(res.stdout.strip())
+
+    def netns_identifier(self) -> str:
+        """Kernel identifier (inode) of the target network namespace, as ``stat -L %i``."""
+        return str(self._inode(self._ns_ref_path()))
 
     def _assert_not_host_netns(self) -> None:
         target = self._inode(self._ns_ref_path())
@@ -318,7 +332,9 @@ class LinuxTcNetemBackend:
         token: Optional[AuthorizationToken] = None,
     ) -> NetworkInterventionRecord:
         """Apply per-destination netem. Requires an AuthorizationToken."""
-        verify_and_consume(token, record, self.namespace_label or "")
+        # The backend reads the namespace identifier itself (never from the token/caller)
+        # and verifies the HMAC/binding/expiry/single-use BEFORE any tc command is built.
+        verify_and_consume(token, record, self.namespace_label or "", netns_id=self.netns_identifier())
         t_mark = len(self.transcript_runner.entries)
         try:
             return self._apply_checked(record, token)
@@ -332,6 +348,11 @@ class LinuxTcNetemBackend:
             return self._fail(record, "REFUSED: only delay probes (latency_ms > 0) are verifiable")
         if not record.control_ip:
             return self._fail(record, "REFUSED: control_ip is required for measured verification")
+        if self.tcp_port is None:
+            return self._fail(
+                record,
+                "REFUSED: tcp_port is required (verification needs ICMP and TCP-connect to agree)",
+            )
         key = self._ns_key(record.interface)
         if key in self._active:
             return self._fail(
@@ -367,10 +388,13 @@ class LinuxTcNetemBackend:
 
         # Baseline RTT (nothing applied yet)
         measurer = self._measurer_factory(self._run, self._wrap_ns([]))
+        tcp = self._tcp_measurer_factory(self._run, self._wrap_ns([]), self.tcp_port)
         try:
             baseline = {
                 "target_pre": measurer.sample(record.destination_ip),
                 "control_pre": measurer.sample(record.control_ip),
+                "tcp_target_pre": tcp.sample(record.destination_ip),
+                "tcp_control_pre": tcp.sample(record.control_ip),
             }
         except MeasurementError as exc:
             return self._fail(record, f"REFUSED: baseline RTT measurement failed: {exc}")
@@ -451,34 +475,54 @@ class LinuxTcNetemBackend:
             return record
         t_mark = len(self.transcript_runner.entries)
         measurer = self._measurer_factory(self._run, self._wrap_ns([]))
-        try:
-            verdict = evaluate_added_delay(
-                record.latency_ms,
-                active.baseline["target_pre"],
-                measurer.sample(record.destination_ip),
-                active.baseline["control_pre"],
-                measurer.sample(record.control_ip),
-                tolerance=self.tolerance,
-                control_max_delta_ms=self.control_max_delta_ms,
-            )
-        except MeasurementError as exc:
+        tcp = self._tcp_measurer_factory(self._run, self._wrap_ns([]), self.tcp_port)
+        kw = dict(tolerance=self.tolerance, control_max_delta_ms=self.control_max_delta_ms)
+        verdicts: Dict[str, Any] = {"icmp": None, "tcp": None}
+        errors: Dict[str, str] = {}
+        for name, m, pre_t, pre_c in (
+            ("icmp", measurer, "target_pre", "control_pre"),
+            ("tcp", tcp, "tcp_target_pre", "tcp_control_pre"),
+        ):
+            try:
+                verdicts[name] = evaluate_added_delay(
+                    record.latency_ms,
+                    active.baseline[pre_t], m.sample(record.destination_ip),
+                    active.baseline[pre_c], m.sample(record.control_ip),
+                    **kw,
+                )
+            except MeasurementError as exc:
+                errors[name] = str(exc)
+        dual = evaluate_dual_method(
+            verdicts["icmp"], verdicts["tcp"], agreement_tolerance=self.tolerance,
+            icmp_error=errors.get("icmp"), tcp_error=errors.get("tcp"),
+        )
+        if verdicts["icmp"] is None or verdicts["tcp"] is None:
             record.precision_check_pass = False
             record.isolation_verified = False
             record.status = NetworkInterventionStatus.CONFOUNDED
-            record.notes += f" | verification impossible (treated as failure): {exc}"
+            record.notes += (
+                " | verification impossible (treated as failure): " + "; ".join(dual.reasons)
+            )
+            record.measurement = {"dual": dual.to_dict(), "errors": errors}
             record.tc_transcript.extend(self.transcript_runner.entries[t_mark:])
             return record
-        record.measurement = verdict.to_dict()
+        verdict = verdicts["icmp"]
+        record.measurement = dict(verdict.to_dict())          # ICMP verdict at top level (unchanged keys)
+        record.measurement["tcp"] = verdicts["tcp"].to_dict()
+        record.measurement["dual"] = {k: v for k, v in dual.to_dict().items() if k not in ("icmp", "tcp")}
         record.precision_achieved = verdict.precision
-        record.precision_check_pass = abs(verdict.added_target_ms - record.latency_ms) <= (
-            self.tolerance * record.latency_ms
+        record.precision_check_pass = all(
+            abs(v.added_target_ms - record.latency_ms) <= self.tolerance * record.latency_ms
+            for v in (verdicts["icmp"], verdicts["tcp"])
         )
-        record.isolation_verified = abs(verdict.delta_control_ms) <= self.control_max_delta_ms
-        if verdict.passed:
+        record.isolation_verified = all(
+            abs(v.delta_control_ms) <= self.control_max_delta_ms for v in (verdicts["icmp"], verdicts["tcp"])
+        )
+        if dual.passed:
             record.status = NetworkInterventionStatus.VERIFIED
         else:
             record.status = NetworkInterventionStatus.CONFOUNDED
-            record.notes += " | verification failed: " + "; ".join(verdict.reasons)
+            record.notes += " | verification failed: " + "; ".join(dual.reasons)
         record.tc_transcript.extend(self.transcript_runner.entries[t_mark:])
         return record
 

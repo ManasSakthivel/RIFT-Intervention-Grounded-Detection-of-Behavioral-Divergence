@@ -638,6 +638,16 @@ class RIFTEndToEndRunner:
         """
         Execute the complete 17-stage RIFT pipeline.
 
+        Fail-Closed Validation Rule:
+            ALL executed probes must pass all 5 validity checks (precision,
+            clean_window, concurrent_event_free, recovery_confirmed, isolation_verified)
+            with usable completed lifecycles. If any probe fails validation (e.g. k/n
+            valid probes where k < n, or 0 probes executed), the pipeline fails closed:
+            the run ABSTAINs with final_state="ABSTAINED", records a reason
+            (e.g. 'VALIDATION_FAILED: k/n probes valid'), and produces no CID evidence
+            or attribution. Only when 100% of probes are valid (n/n) may the run proceed
+            to CID, EBD, and potentially reach final_state="PASS".
+
         Args:
             incident_window: (t_start, t_end) of the incident window in seconds.
                              Defaults to the full observation window.
@@ -1203,10 +1213,15 @@ class RIFTEndToEndRunner:
             "n_probes_observed": sum(1 for o in outcomes if o.observations),
         }
 
-        if not valid_outcomes:
-            reasons = " | ".join(
+        # Fail-closed validation rule: ALL executed probes must pass all validity checks.
+        # If any probe fails (e.g. k/n probes valid where k < n, or 0 probes executed),
+        # the run must ABSTAIN with a recorded reason ('VALIDATION_FAILED: k/n probes valid')
+        # and no CID or attribution is produced.
+        if not all_valid:
+            invalid_reasons = " | ".join(
                 f"{k}: {v.reason()}" for k, v in validity_reports.items() if not v.valid
-            ) or "no probes executed"
+            ) or ("no probes executed" if not outcomes else "probe validation failed")
+            reason_msg = f"VALIDATION_FAILED: {len(valid_outcomes)}/{len(outcomes)} probes valid. {invalid_reasons}"
             return self._build_record(
                 run_id, run_start, stage_records,
                 "ABSTAINED", None, "NONE",
@@ -1216,8 +1231,7 @@ class RIFTEndToEndRunner:
                 ebd_results=[],
                 provenance=provenance_map,
                 notes=(
-                    "ABSTAIN: no valid intervention. Failed lifecycles / validity checks "
-                    "are excluded from CID and attribution. Reasons: " + reasons + " " + extra_notes
+                    f"ABSTAIN: {reason_msg} " + extra_notes
                 ),
             )
         selected_services = [o.request.candidate.service_id for o in valid_outcomes]

@@ -40,9 +40,21 @@ def make_record(
     )
 
 
+def fake_netns_id(namespace: str) -> str:
+    """What FakeKernel reports for ``stat -L -c %i /var/run/netns/<namespace>``."""
+    path = f"/var/run/netns/{namespace}"
+    return str(4026532000 + (sum(map(ord, path)) % 900))
+
+
 def token_for(record: NetworkInterventionRecord, namespace: str, max_lifetime_s: float = 60.0,
-              validity_s: float = 60.0, now: float = None) -> AuthorizationToken:
+              validity_s: float = 60.0, now: float = None, backend=None,
+              budget_id: str = "inc-test") -> AuthorizationToken:
+    """Mint like ProbeExecutor does; ``backend`` supplies the namespace id (default: FakeKernel's)."""
+    record.budget_id = budget_id
+    record.ttl_s = max_lifetime_s
+    netns_id = backend.netns_identifier() if backend is not None else fake_netns_id(namespace)
     return mint_token(
         approved_assessment(), record, "lc-test", namespace,
         max_lifetime_s=max_lifetime_s, validity_s=validity_s, now=now,
+        netns_id=netns_id, budget_id=budget_id,
     )

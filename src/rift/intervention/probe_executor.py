@@ -404,12 +404,15 @@ class ProbeExecutor:
             control_ip=ctrl, interface=req.interface,
         )
         outcome.network_record = net
+        net.budget_id = req.incident_id
+        net.ttl_s = req.observation_s + req.lifetime_grace_s
         try:
             token = mint_token(
                 assessment, net, lc.record.lifecycle_id, req.namespace,
-                max_lifetime_s=req.observation_s + req.lifetime_grace_s,
+                max_lifetime_s=net.ttl_s,
+                netns_id=self.backend.netns_identifier(), budget_id=net.budget_id,
             )
-        except AuthorizationError as exc:
+        except (AuthorizationError, RuntimeError) as exc:
             return self._fail(outcome, ProbeStatus.DENIED, str(exc))
         if self._interrupt_signal is not None:
             return self._fail(outcome, ProbeStatus.INTERRUPTED, "signal received before apply")

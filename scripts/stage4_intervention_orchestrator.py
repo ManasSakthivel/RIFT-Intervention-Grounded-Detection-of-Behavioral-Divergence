@@ -162,6 +162,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--latency-ms", type=float, default=50.0)
     p.add_argument("--observation-s", type=float, default=30.0)
     p.add_argument("--poll-interval-s", type=float, default=5.0)
+    p.add_argument("--tcp-port", type=int, required=True,
+                   help="TCP port that accepts connections on the target AND control service (TCP-connect verification; "
+                        "ICMP and TCP-connect must agree or the probe aborts)")
     p.add_argument("--interface", default="eth0")
     p.add_argument("--incident-id", default=f"stage4-{int(time.time())}")
     p.add_argument("--container-tool", choices=("podman", "docker"), default="podman")
@@ -199,6 +202,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         namespace_label=args.namespace_label,
         container_pid=pid,
         runner=runner,
+        backend_kwargs={"tcp_port": args.tcp_port},
         supervisor_approval=None,  # SUPERVISED probes are denied unless an operator hook is wired in
     )
 

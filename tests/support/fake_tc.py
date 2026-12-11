@@ -58,6 +58,8 @@ def classify(tc: Sequence[str]) -> str:
         return "stat"
     if a[:1] == ["ping"]:
         return "ping"
+    if a[:2] == ["python3", "-c"] or a[:2] == ["python", "-c"]:
+        return "tcp"          # TCP-connect sampler helper (delay_measurement._TCP_CONNECT_SCRIPT)
     if a[:1] == ["ip"]:
         return "ip"
     if a[:1] != ["tc"]:
@@ -205,6 +207,8 @@ class FakeKernel:
             return self._ip(a)
         if label == "ping":
             return self._ping(a)
+        if label == "tcp":
+            return self._tcp(a)
         if label.startswith("show:"):
             return self._show(a, label)
         if label.startswith(("add:", "del:")):
@@ -227,6 +231,10 @@ class FakeKernel:
         return CommandResult(0, str(4026532000 + (sum(map(ord, path)) % 900)) + "\n")
 
     def _ip(self, a: List[str]) -> CommandResult:
+        if "dev" not in a and a[1:] in (["-j", "link", "show"], ["-j", "link"]):
+            # additive (stream C): enumerate devices, including a loopback entry
+            out = [{"ifname": "lo"}] + [{"ifname": d} for d in self._s["devs"]]
+            return CommandResult(0, json.dumps(out))
         dev = a[a.index("dev") + 1]
         if dev not in self._s["devs"]:
             return CommandResult(1, "", f'Cannot find device "{dev}"')
@@ -252,6 +260,21 @@ class FakeKernel:
                     if q.get("kind") == "netem" and q.get("parent") == flow:
                         return float(q["options"]["delay"]["delay"]) * 1000.0
         return 0.0
+
+    def _tcp(self, a: List[str]) -> CommandResult:
+        """argv: python3 -c SCRIPT host port count timeout interval.  Additive (P1b/H4).
+
+        cfg["tcp_unreachable"] (list of ips) => every attempt ERR; cfg["tcp_bias_ms"] {ip: ms}
+        adds a constant to the connect time (simulates a method that disagrees with ICMP).
+        """
+        dst, count = a[3], int(a[5])
+        cfg = self._s["cfg"]
+        if dst in cfg.get("tcp_unreachable", []) or dst not in cfg["base_rtt_ms"]:
+            return CommandResult(0, "ERR timeout\n" * count)
+        extra = self._delay_for(self._s["devs"]["eth0"], dst) + float(cfg.get("tcp_bias_ms", {}).get(dst, 0.0))
+        base = float(cfg["base_rtt_ms"][dst])
+        out = [f"{base + extra + self._rng.uniform(-0.05, 0.05) * max(1.0, base):.3f}" for _ in range(count)]
+        return CommandResult(0, "\n".join(out) + "\n")
 
     def _ping(self, a: List[str]) -> CommandResult:
         dst = a[-1]

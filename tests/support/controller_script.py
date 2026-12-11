@@ -39,7 +39,7 @@ def main() -> int:
 
     backend = LinuxTcNetemBackend(
         sandbox_namespace=NS, namespace_label=NS, runner=kernel, allowed_subnets=["10.200.0.0/24"],
-        arm_watchdog=arm, watchdog_state_dir=wd_dir, watchdog_margin_s=margin,
+        arm_watchdog=arm, watchdog_state_dir=wd_dir, tcp_port=8080, watchdog_margin_s=margin,
     )
     rec = make_record()
     backend.apply(rec, token_for(rec, NS, max_lifetime_s=ttl))
