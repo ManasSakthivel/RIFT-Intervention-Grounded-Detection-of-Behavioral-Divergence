@@ -1,11 +1,13 @@
 """RIFT Intervention Lifecycle — Phase 3.6 §5.
 
-Provides the canonical 7-phase intervention lifecycle interface:
-    prepare() → authorize() → apply() → verify() → observe() → rollback() → finalize()
+Provides the canonical 7-phase intervention lifecycle record:
+    prepare() → authorize() → apply → verify → observe() → rollback → finalize()
 
-This abstraction wraps the underlying NetworkInterventionEngine and
-separates business logic (lifecycle phases) from execution backend
-(tc netem vs dry-run vs future backends).
+Recovery P1: the lifecycle is pure bookkeeping + the safety gate.  It holds NO
+reference to any backend/engine and cannot execute tc.  Execution is done only
+by ``ProbeExecutor`` (probe_executor.py), which drives the phases and records
+their outcomes through ``begin_apply / record_apply_result /
+record_verify_result / record_rollback_result``.
 
 Authority: Phase 3.6 specification §5, docs/PHASE_3_SPEC_FREEZE.md §11, §14.
 """
@@ -20,11 +22,10 @@ from typing import Any, Dict, List, Optional
 import numpy as np
 
 from src.rift.intervention.network_intervention import (
-    NetworkInterventionEngine,
     NetworkInterventionRecord,
     NetworkInterventionStatus,
 )
-from src.rift.safety.safety import SafetyController, SafetyDecision
+from src.rift.safety.safety import SafetyAssessment, SafetyController, SafetyDecision
 from src.rift.optimizer.cost_model import InterventionCandidate, InterventionCost
 from src.rift.models.failure_codes import FailureCode, FailureRecord
 
@@ -116,25 +117,23 @@ class InterventionLifecycle:
     """
     Manages a single intervention through all 7 lifecycle phases.
 
-    Usage:
-        lc = InterventionLifecycle(candidate, cost, engine, safety, namespace)
+    Used only by ProbeExecutor:
+        lc = InterventionLifecycle(candidate, cost, safety, namespace)
         if lc.prepare() and lc.authorize(cumulative_ed):
-            lc.apply()
-            lc.verify()
+            net = lc.begin_apply(...)          # executor then mints token + backend.apply
+            lc.record_apply_result(net)
+            lc.record_verify_result(net)
             lc.observe(collect_fn, duration_s=30.0)
-        lc.rollback()
+        lc.record_rollback_result(verified)
         lc.finalize()
-        record = lc.record
 
-    The lifecycle is strictly sequential. Phases must be called in order.
-    rollback() may be called from any phase; it is always safe.
+    The lifecycle is strictly sequential.
     """
 
     def __init__(
         self,
         candidate: InterventionCandidate,
         cost: InterventionCost,
-        engine: NetworkInterventionEngine,
         safety: SafetyController,
         namespace: str,
         cumulative_ed_s: float = 0.0,
@@ -142,7 +141,6 @@ class InterventionLifecycle:
     ):
         self.candidate = candidate
         self.cost = cost
-        self.engine = engine
         self.safety = safety
         self.namespace = namespace
         self.cumulative_ed_s = cumulative_ed_s
@@ -153,6 +151,7 @@ class InterventionLifecycle:
             candidate=candidate,
         )
         self._net_record: Optional[NetworkInterventionRecord] = None
+        self.assessment: Optional[SafetyAssessment] = None
 
     # ------------------------------------------------------------------
     # Phase 1: prepare
@@ -218,6 +217,7 @@ class InterventionLifecycle:
             cumulative_ed=ed,
         )
 
+        self.assessment = assessment
         self.record.authorization_level = assessment.authorization_level
 
         if assessment.decision in (SafetyDecision.APPROVED_AUTONOMOUS,
@@ -237,117 +237,102 @@ class InterventionLifecycle:
         return False
 
     # ------------------------------------------------------------------
-    # Phase 3: apply
+    # Phase 3: apply (bookkeeping only -- ProbeExecutor owns execution)
     # ------------------------------------------------------------------
 
-    def apply(self) -> bool:
+    def begin_apply(
+        self,
+        *,
+        source_service: str,
+        destination_ip: str,
+        control_ip: str,
+        interface: str,
+        jitter_fraction: float = 0.1,
+    ) -> NetworkInterventionRecord:
         """
-        APPLY: Execute the tc netem command (or dry-run log).
+        Build the NetworkInterventionRecord for an AUTHORIZED lifecycle.
 
-        Only callable after successful authorize().
-        Returns True if the apply command succeeded.
+        This method never touches a backend.  The destination and control
+        addresses are supplied by the caller (ProbeExecutor resolves and
+        validates them); nothing is hard-coded here.  Only LATENCY
+        interventions are executable: the live path verifies a measured added
+        delay, which is undefined for other types.
         """
         if self.record.phase != LifecyclePhase.AUTHORIZED:
-            return False
-
+            raise RuntimeError(
+                f"begin_apply() requires phase AUTHORIZED, got {self.record.phase.value}"
+            )
+        if self.candidate.intervention_type != "LATENCY":
+            raise ValueError(
+                f"intervention_type {self.candidate.intervention_type!r} is not executable; "
+                "only LATENCY probes can be verified"
+            )
+        lat_ms = float(self.candidate.target_value)
         self.record.t_apply = time.time()
-
-        # Build NetworkInterventionRecord from candidate
-        iface = "eth0"
-        dest_ip = "0.0.0.0"  # to be resolved from service discovery in live execution
-        lat_ms = (
-            self.candidate.target_value
-            if self.candidate.intervention_type in ("LATENCY",)
-            else 0.0
-        )
-        loss_pct = (
-            self.candidate.target_value
-            if self.candidate.intervention_type in ("PACKET_LOSS",)
-            else 0.0
-        )
-
         self._net_record = NetworkInterventionRecord(
             record_id=str(uuid.uuid4()),
-            source_service=self.namespace,
+            source_service=source_service,
             destination_service=self.candidate.service_id,
-            destination_ip=dest_ip,
-            interface=iface,
+            destination_ip=destination_ip,
+            interface=interface,
             latency_ms=lat_ms,
-            jitter_ms=lat_ms * 0.1,  # 10% jitter
-            packet_loss_pct=loss_pct,
-            tc_handle="10:",
+            jitter_ms=lat_ms * jitter_fraction,
+            packet_loss_pct=0.0,
+            tc_handle="1:",
             tc_parent="1:",
+            control_ip=control_ip,
         )
+        self.record.network_record_id = self._net_record.record_id
+        return self._net_record
 
-        applied = self.engine.apply(self._net_record)
-        self.record.network_record_id = applied.record_id
-
-        if applied.status in (NetworkInterventionStatus.APPLIED,):
+    def record_apply_result(self, net_record: NetworkInterventionRecord) -> bool:
+        """Record the backend's apply outcome. True iff the rule is active."""
+        if net_record.status == NetworkInterventionStatus.APPLIED:
             self.record.applied = True
             self.record.phase = LifecyclePhase.APPLIED
             return True
-
-        # dry_run returns APPLIED too via NetworkInterventionEngine
-        if self.dry_run:
-            self.record.applied = True
-            self.record.phase = LifecyclePhase.APPLIED
-            return True
-
         self.record.phase = LifecyclePhase.ABORTED
         self.record.add_failure(
             FailureCode.INTERVENTION_FAILURE,
-            f"apply() failed: tc command returned non-zero. {applied.notes}"
+            f"apply failed (status={net_record.status.value}): {net_record.notes}",
         )
         return False
 
     # ------------------------------------------------------------------
-    # Phase 4: verify
+    # Phase 4: verify (bookkeeping only)
     # ------------------------------------------------------------------
 
-    def verify(self, measured_latency_ms: Optional[float] = None) -> bool:
+    def record_verify_result(self, net_record: NetworkInterventionRecord) -> bool:
         """
-        VERIFY: Independently confirm the intervention is measurably active.
+        Record the backend's verification outcome.
 
-        In dry-run mode: returns True but marks as DRY_RUN (not confirmed).
-        In live mode: requires independent ping/tc measurement.
-
-        Returns True if verified (or dry_run).
-        Returns False if independent measurement shows intervention not active.
+        ``verified`` is True only when the backend actually measured the added
+        delay (``precision_check_pass is True``).  A dry-run backend measures
+        nothing: the phase advances (so the pipeline can be exercised) but
+        ``verified`` stays False and the note says so.
         """
         if self.record.phase != LifecyclePhase.APPLIED:
             return False
-
         self.record.t_verify = time.time()
-
-        if self._net_record is None:
-            self.record.add_failure(
-                FailureCode.INTERVENTION_NOT_VERIFIED,
-                "verify(): no network record available"
-            )
-            return False
-
-        verified_record = self.engine.verify(self._net_record, measured_latency_ms)
-
-        if verified_record.status == NetworkInterventionStatus.VERIFIED:
-            self.record.verified = True
+        if net_record.status == NetworkInterventionStatus.VERIFIED:
+            measured = net_record.precision_check_pass is True
+            self.record.verified = measured
             self.record.phase = LifecyclePhase.VERIFIED
-            return True
-
-        if self.dry_run:
-            # Dry-run: cannot verify, but not a failure — mark explicitly
-            self.record.verified = False
-            self.record.phase = LifecyclePhase.VERIFIED
-            self.record.notes = (
-                (self.record.notes + "; " if self.record.notes else "") +
-                "DRY_RUN: verify() skipped — measurement not performed."
-            )
-            return True  # allow pipeline to continue in dry-run
-
+            if not measured:
+                note = "verification NOT MEASURED"
+                if not self.dry_run:
+                    self.record.add_failure(FailureCode.INTERVENTION_NOT_VERIFIED, note)
+                else:
+                    self.record.notes = (
+                        (self.record.notes + "; " if self.record.notes else "")
+                        + "DRY_RUN: " + note + "."
+                    )
+            return measured or self.dry_run
         self.record.phase = LifecyclePhase.ABORTED
         self.record.add_failure(
             FailureCode.INTERVENTION_NOT_VERIFIED,
-            f"verify() failed: independent measurement did not confirm intervention. "
-            f"{verified_record.notes}"
+            f"measured verification failed (status={net_record.status.value}): "
+            f"{net_record.notes}",
         )
         return False
 
@@ -359,6 +344,7 @@ class InterventionLifecycle:
         self,
         collect_fn,
         duration_s: float = 30.0,
+        services: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
         """
         OBSERVE: Collect post-intervention metrics for duration_s seconds.
@@ -375,7 +361,7 @@ class InterventionLifecycle:
         self.record.t_observe_start = time.time()
 
         try:
-            services = [self.candidate.service_id]
+            services = list(services) if services else [self.candidate.service_id]
             observations = collect_fn(services=services, window_s=duration_s)
         except Exception as exc:
             self.record.add_failure(
@@ -394,37 +380,27 @@ class InterventionLifecycle:
         return observations
 
     # ------------------------------------------------------------------
-    # Phase 6: rollback
+    # Phase 6: rollback (bookkeeping only)
     # ------------------------------------------------------------------
 
-    def rollback(self) -> bool:
+    def record_rollback_result(self, rolled_back_verified: bool) -> bool:
         """
-        ROLLBACK: Remove the tc netem rule and restore baseline traffic.
+        Record the outcome of the executor's rollback.
 
-        Must always be called — even after failure at earlier phases.
-        Returns True if rollback succeeded or if there was nothing to roll back.
+        ``rolled_back`` becomes True only if the backend verified the device
+        state equals the pre-apply snapshot (or nothing was ever applied).
         """
         self.record.t_rollback = time.time()
-
-        if self._net_record is None:
-            # Nothing was applied; nothing to roll back
+        if rolled_back_verified:
             self.record.rolled_back = True
-            self.record.phase = LifecyclePhase.ROLLED_BACK
+            if self.record.phase != LifecyclePhase.ABORTED:
+                self.record.phase = LifecyclePhase.ROLLED_BACK
             return True
-
-        rolled = self.engine.rollback(self._net_record)
-        success = rolled.status == NetworkInterventionStatus.ROLLED_BACK
-
-        if success or self.dry_run:
-            self.record.rolled_back = True
-            self.record.phase = LifecyclePhase.ROLLED_BACK
-            return True
-
-        # Rollback failed — this is a safety-critical state
+        self.record.rolled_back = False
         self.record.add_failure(
             FailureCode.SAFETY_ABORT,
-            "rollback() failed. tc netem rule may still be active. "
-            "Safety controller must be consulted. Operator action required."
+            "rollback NOT verified. tc rule may still be active. "
+            "Kill switch tripped; operator action required.",
         )
         self.record.phase = LifecyclePhase.ABORTED
         return False

@@ -1,6 +1,7 @@
 """RIFT Safety Controller — Phase 3N. Hard stops enforced independently."""
 from __future__ import annotations
 
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -27,6 +28,8 @@ class HardStopReason(str, Enum):
     HOST_NAMESPACE_INTERVENTION = "HOST_NAMESPACE_INTERVENTION"
     MISSING_NAMESPACE = "MISSING_NAMESPACE"
     INVALID_NAMESPACE = "INVALID_NAMESPACE"
+    SLO_BREACH = "SLO_BREACH"
+    SLO_UNAVAILABLE = "SLO_UNAVAILABLE"
 
 
 @dataclass
@@ -69,6 +72,7 @@ class SafetyController:
         cascade_error_threshold: float = 0.5,
         cascade_duration_threshold_s: float = 30.0,
         non_target_sigma_threshold: float = 2.0,
+        kill_switch_file: Optional[str] = None,
     ):
         self.approved_namespaces = approved_namespaces or []
         self.approved_targets = approved_targets or set()
@@ -82,7 +86,27 @@ class SafetyController:
         self.cascade_duration_threshold_s = cascade_duration_threshold_s
         self.non_target_sigma_threshold = non_target_sigma_threshold
         self._kill_switch_activated = False
+        # File-based kill switch: if this path exists, every pre/during
+        # assessment returns SAFE_ABORT(KILL_SWITCH). Checked on every call.
+        self.kill_switch_file = kill_switch_file
         self._cascade_start_time: Optional[float] = None
+
+    @property
+    def kill_switch_active(self) -> bool:
+        """True if the in-memory flag is set OR the kill-switch file exists."""
+        if self._kill_switch_activated:
+            return True
+        return bool(self.kill_switch_file) and os.path.exists(self.kill_switch_file)
+
+    def trip_kill_switch(self, reason: str = "") -> None:
+        """Latch the in-memory flag and, if configured, create the kill-switch file."""
+        self._kill_switch_activated = True
+        if self.kill_switch_file:
+            try:
+                with open(self.kill_switch_file, "w") as f:
+                    f.write(f"{time.time()} {reason}\n")
+            except OSError:
+                pass  # the in-memory latch is already set
 
     def is_production_namespace(self, namespace: str) -> bool:
         """Returns True if namespace is NOT a valid rift-eval-* namespace."""
@@ -134,7 +158,7 @@ class SafetyController:
 
         # Hard stop 1: Kill-switch
         checks_performed.append("kill_switch")
-        if self._kill_switch_activated:
+        if self.kill_switch_active:
             checks_failed.append("kill_switch")
             return SafetyAssessment(
                 decision=SafetyDecision.SAFE_ABORT,
@@ -279,22 +303,30 @@ class SafetyController:
 
     def assess_during_intervention(
         self,
-        non_target_metrics: Dict[str, float],
-        system_error_rate: float,
-        elapsed_s: float,
+        non_target_metrics: Optional[Dict[str, float]] = None,
+        system_error_rate: float = 0.0,
+        elapsed_s: float = 0.0,
         non_target_baseline_stats: Optional[Dict[str, Dict[str, float]]] = None,
+        slo_guard=None,
     ) -> SafetyAssessment:
         """
-        Mid-intervention monitoring. Call every 5s during active intervention.
+        Mid-intervention monitoring. Call every poll interval during an active probe.
         Triggers SAFE_ABORT if conditions deteriorate.
+
+        slo_guard (``rift.safety.slo_guard.SLOGuard``): when supplied, its live
+        Prometheus SLIs are polled here.  Any breach -> SAFE_ABORT(SLO_BREACH);
+        SLIs that cannot be read for more than the guard's tolerated number of
+        consecutive polls -> SAFE_ABORT(SLO_UNAVAILABLE) (fail closed).  The
+        file-based kill switch is checked on every call, before anything else.
         """
+        non_target_metrics = non_target_metrics or {}
         checks_performed = []
         checks_passed = []
         checks_failed = []
 
-        # Hard stop: kill-switch
+        # Hard stop: kill-switch (in-memory flag or kill-switch file)
         checks_performed.append("kill_switch")
-        if self._kill_switch_activated:
+        if self.kill_switch_active:
             checks_failed.append("kill_switch")
             return SafetyAssessment(
                 decision=SafetyDecision.SAFE_ABORT,
@@ -306,6 +338,41 @@ class SafetyController:
                 rollback_required=True,
             )
         checks_passed.append("kill_switch")
+
+        # Hard stop: protected SLIs (live Prometheus)
+        if slo_guard is not None:
+            checks_performed.append("slo_guard")
+            poll = slo_guard.poll()
+            if poll.breaches:
+                checks_failed.append("slo_guard")
+                return SafetyAssessment(
+                    decision=SafetyDecision.SAFE_ABORT,
+                    hard_stop_reason=HardStopReason.SLO_BREACH,
+                    authorization_level="DENIED",
+                    checks_performed=checks_performed,
+                    checks_passed=checks_passed,
+                    checks_failed=checks_failed,
+                    rollback_required=True,
+                    notes="SLO breach: " + "; ".join(
+                        f"{r.name}={r.value} {'>' if r.comparator == 'gt' else '<'} {r.threshold}"
+                        for r in poll.breaches
+                    ),
+                )
+            if poll.abort_unavailable:
+                checks_failed.append("slo_guard")
+                return SafetyAssessment(
+                    decision=SafetyDecision.SAFE_ABORT,
+                    hard_stop_reason=HardStopReason.SLO_UNAVAILABLE,
+                    authorization_level="DENIED",
+                    checks_performed=checks_performed,
+                    checks_passed=checks_passed,
+                    checks_failed=checks_failed,
+                    rollback_required=True,
+                    notes="SLI unreadable (fail closed): " + "; ".join(
+                        f"{r.name}: {r.error}" for r in poll.unavailable
+                    ),
+                )
+            checks_passed.append("slo_guard")
 
         # Hard stop: cascade failure detection
         checks_performed.append("cascade_check")
@@ -394,7 +461,7 @@ class SafetyController:
 
         if not rollback_succeeded or attempts > max_attempts:
             # Activate kill-switch: no further interventions permitted
-            self._kill_switch_activated = True
+            self.trip_kill_switch("rollback failure")
             return SafetyAssessment(
                 decision=SafetyDecision.SAFE_ABORT,
                 hard_stop_reason=HardStopReason.ROLLBACK_FAILURE,

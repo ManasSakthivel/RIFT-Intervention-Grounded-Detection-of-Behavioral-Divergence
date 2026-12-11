@@ -1,21 +1,25 @@
-"""RIFT Network Intervention Engine — Phase 3H.
-tc u32 classifier + per-destination netem.
+"""RIFT Network Intervention records and dry-run engine — Phase 3H (rev. recovery P1).
 
 DO NOT run against production systems.
 All interventions require rift-eval-* namespace.
-Requires CAP_NET_ADMIN capability.
 
-tc prio qdisc bands:
-  A prio qdisc created with the default priomap has exactly 3 bands:
-    1:1  (high priority)
-    1:2  (medium priority)
-    1:3  (low priority)
-  Valid handle values for child qdiscs and u32 flowid targets are therefore
-  1, 2, or 3.  Any other value (e.g. 10, 20) produces an invalid tc command
-  that the kernel will reject with EINVAL.
+EXECUTION POLICY (recovery P1)
+  The ONLY code path that may execute a tc intervention is
+  ``ProbeExecutor`` (src/rift/intervention/probe_executor.py) driving a backend
+  from ``src/rift/intervention/backends`` with an ``AuthorizationToken``.
+  ``NetworkInterventionEngine`` is a dry-run simulator: with ``dry_run=False``
+  its ``apply``/``rollback``/``_run_cmd`` raise ``LivePathDisabledError``.
 
-  NetworkInterventionSpec.prio_band controls which band to use (default 1).
-  The band maps directly to the tc handle: band 1 → "1:", band 2 → "2:", etc.
+tc design (see ``tc_plan.py`` for the authoritative commands)::
+
+  tc qdisc add dev D root handle 1: prio bands 3 priomap 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2
+  tc qdisc add dev D parent 1:1 handle 10: netem delay <lat>ms <jit>ms distribution normal loss <p>%
+  tc filter add dev D parent 1: protocol ip prio 1 u32 match ip dst <ip>/32 flowid 1:1
+
+  Unclassified traffic -> 1:3 (plain band, no netem).  Only the u32-matched
+  destination reaches netem under 1:1.  Netem handle ``10:`` is unique and not
+  the root handle.  ``record.tc_handle`` selects the netem band ("1:" or "2:");
+  band 3 is the default plain band and is rejected when commands are built.
 
 Authority: docs/PHASE_3_SPEC_FREEZE.md §11
 """
@@ -25,11 +29,17 @@ import subprocess
 import time
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import List, Optional, Dict, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
+from src.rift.intervention import tc_plan
 
-# Valid prio bands for a default prio qdisc (priomap 0…0)
+# Valid values of the tc_handle band field (record-level validation). Band 3
+# is representable but is rejected by tc_plan.netem_band() at command-build time.
 _VALID_PRIO_BANDS = frozenset({1, 2, 3})
+
+
+class LivePathDisabledError(RuntimeError):
+    """A live (non-dry-run) tc execution was attempted outside ProbeExecutor."""
 
 
 class NetworkInterventionStatus(str, Enum):
@@ -39,6 +49,7 @@ class NetworkInterventionStatus(str, Enum):
     ROLLED_BACK = "ROLLED_BACK"
     FAILED = "FAILED"
     CONFOUNDED = "CONFOUNDED"
+    ROLLBACK_FAILED = "ROLLBACK_FAILED"
 
 
 @dataclass
@@ -46,12 +57,8 @@ class NetworkInterventionSpec:
     """
     Declarative specification for a single network intervention.
 
-    prio_band controls which prio qdisc band to attach the netem qdisc to.
-    Valid values: 1, 2, or 3 (maps to tc flowid 1:1, 1:2, 1:3).
-
-    A prio qdisc created with the default priomap has exactly 3 bands.
-    Bands 1:1, 1:2, 1:3 are valid.  Any value outside {1,2,3} will be
-    rejected by the kernel.  The engine enforces this at apply() time.
+    prio_band selects the netem band (1 or 2 are executable; 3 is the plain
+    default band and is rejected when commands are built).
 
     Authority: docs/PHASE_3_SPEC_FREEZE.md §11
     """
@@ -90,12 +97,13 @@ class NetworkInterventionRecord:
     Record of a single tc netem network intervention.
     Implements per-destination latency injection (NOT global eth0 netem).
 
-    tc_handle stores the validated band handle (e.g. "1:" for band 1).
-    The previous convention of "10:" or "20:" is invalid on a prio qdisc
-    and has been replaced with the prio_band-based scheme.
+    tc_handle stores the band selector ("1:" or "2:" for an executable netem
+    band; "3:" is the default plain band).
+
+    control_ip: a second destination, reachable from the same source
+    namespace, that must NOT be delayed (used by measured verification).
 
     Authority: docs/PHASE_3_SPEC_FREEZE.md §11
-    Status: IMPLEMENTED / MAC_TESTED / READY_FOR_LINUX
     """
     record_id: str
     source_service: str
@@ -105,16 +113,20 @@ class NetworkInterventionRecord:
     latency_ms: float
     jitter_ms: float
     packet_loss_pct: float
-    tc_handle: str            # e.g., "1:" (band 1), "2:" (band 2), "3:" (band 3)
+    tc_handle: str            # band selector, e.g. "1:"
     tc_parent: str            # always "1:" (root prio)
     t_applied: Optional[float] = None
     t_rolled_back: Optional[float] = None
     status: NetworkInterventionStatus = NetworkInterventionStatus.PENDING
-    precision_achieved: Optional[float] = None  # achieved / requested
+    precision_achieved: Optional[float] = None  # 1 - |added-requested|/requested
     precision_check_pass: Optional[bool] = None
     isolation_verified: bool = False
     rollback_attempts: int = 0
     notes: str = ""
+    control_ip: Optional[str] = None
+    rollback_verified: Optional[bool] = None   # True only if post-rollback state == snapshot
+    measurement: Dict[str, Any] = field(default_factory=dict)
+    tc_transcript: List[Dict[str, Any]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         # Validate that tc_handle maps to a valid prio band
@@ -137,31 +149,14 @@ class NetworkInterventionRecord:
 
 class NetworkInterventionEngine:
     """
-    Execute tc u32 + per-destination netem interventions.
+    DRY-RUN-ONLY simulator of the tc intervention commands.
 
-    Per-destination netem ensures:
-    - Only traffic to the target destination IP is affected
-    - Other service traffic is UNAFFECTED
-    - This satisfies the intervention isolation requirement (A5)
+    With ``dry_run=True`` commands are built (via ``tc_plan``) and "executed" as
+    a mock success.  With ``dry_run=False`` the constructor still enforces the
+    rift-eval-* namespace gate (S-1), but ``apply``, ``rollback`` and
+    ``_run_cmd`` raise ``LivePathDisabledError``: live execution is only
+    possible through ``ProbeExecutor`` + ``LinuxTcNetemBackend``.
 
-    Band assignment:
-    - prio_band (1, 2, or 3) is specified in NetworkInterventionSpec or
-      encoded in NetworkInterventionRecord.tc_handle ("1:", "2:", or "3:").
-    - The netem qdisc is attached as: parent 1:<band> handle <band>:
-    - The u32 filter uses flowid 1:<band>
-    - Only bands 1:1, 1:2, 1:3 are valid for a default prio qdisc.
-
-    Commands issued:
-      APPLY:
-        tc qdisc add dev {iface} root handle 1: prio priomap 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-        tc qdisc add dev {iface} parent 1:{band} handle {band}: netem delay {lat}ms {jitter}ms
-        tc filter add dev {iface} parent 1: protocol ip u32 match ip dst {dest_ip}/32 flowid 1:{band}
-
-      ROLLBACK:
-        tc filter del dev {iface} parent 1: protocol ip u32 match ip dst {dest_ip}/32 flowid 1:{band}
-        tc qdisc del dev {iface} parent 1:{band} handle {band}:
-
-    Status: IMPLEMENTED / MAC_TESTED / READY_FOR_LINUX
     Authority: docs/PHASE_3_SPEC_FREEZE.md §11
     """
 
@@ -170,13 +165,6 @@ class NetworkInterventionEngine:
         dry_run: bool = True,
         sandbox_namespace: Optional[str] = None,
     ):
-        """
-        Args:
-            dry_run: If True, commands are logged but not executed.
-                     Always True outside of the evaluation testbed.
-            sandbox_namespace: Linux network namespace for isolation.
-                               Must match rift-eval-* pattern.
-        """
         self.dry_run = dry_run
         self.sandbox_namespace = sandbox_namespace
         self._active_records: Dict[str, NetworkInterventionRecord] = {}
@@ -193,77 +181,34 @@ class NetworkInterventionEngine:
                 )
 
     def _run_cmd(self, cmd: List[str]) -> subprocess.CompletedProcess:
-        """Run a tc command. In dry_run mode: log only."""
+        """Mock-execute a command (dry-run). Live execution is disabled."""
         if self.dry_run:
-            # Return a mock success in dry_run mode
             return subprocess.CompletedProcess(
                 args=cmd, returncode=0, stdout=b"[DRY_RUN]", stderr=b""
             )
-        if self.sandbox_namespace:
-            cmd = ["ip", "netns", "exec", self.sandbox_namespace] + cmd
-        else:
-            # S-1 live runner safety defect fix: Fail closed if no namespace is set when running live commands.
+        if not self.sandbox_namespace:
             raise ValueError(
                 "Host network namespace intervention forbidden: sandbox_namespace is missing "
                 "or invalid while attempting a live intervention."
             )
-        try:
-            return subprocess.run(
-                cmd,
-                capture_output=True,
-                timeout=10,
-                check=False,
-            )
-        except subprocess.TimeoutExpired:
-            return subprocess.CompletedProcess(
-                args=cmd, returncode=1, stdout=b"", stderr=b"timeout"
-            )
+        raise LivePathDisabledError(
+            "NetworkInterventionEngine cannot execute live tc commands; "
+            "use ProbeExecutor with LinuxTcNetemBackend."
+        )
 
     def apply(self, record: NetworkInterventionRecord) -> NetworkInterventionRecord:
-        """
-        APPLY: Install per-destination tc netem rule.
-
-        Step 1: Ensure prio qdisc root exists (idempotent)
-        Step 2: Add netem qdisc as child of the specified prio band
-        Step 3: Add u32 filter targeting destination IP with correct flowid
-
-        Per-destination ensures only traffic to destination_ip is affected.
-        The prio band (1, 2, or 3) is read from record.tc_handle.
-        """
-        iface = record.interface
-        band = record.tc_handle.rstrip(":")  # "1", "2", or "3"
-        dest_ip = record.destination_ip
-        lat = record.latency_ms
-        jitter = record.jitter_ms
-        loss = record.packet_loss_pct
-
-        cmds = [
-            # Ensure root prio qdisc (idempotent: ignore error if already exists)
-            ["tc", "qdisc", "add", "dev", iface, "root", "handle", "1:", "prio",
-             "priomap", "0", "0", "0", "0", "0", "0", "0", "0",
-             "0", "0", "0", "0", "0", "0", "0", "0"],
-            # Add netem as child of band 1:N (N = prio_band, valid: 1, 2, 3)
-            ["tc", "qdisc", "add", "dev", iface, "parent", f"1:{band}",
-             "handle", f"{band}:", "netem",
-             "delay", f"{lat:.1f}ms", f"{jitter:.1f}ms",
-             "distribution", "normal",
-             "loss", f"{loss:.2f}%"],
-            # Add u32 filter for destination IP; flowid = 1:{band}
-            ["tc", "filter", "add", "dev", iface, "parent", "1:",
-             "protocol", "ip", "u32",
-             "match", "ip", "dst", f"{dest_ip}/32",
-             "flowid", f"1:{band}"],
-        ]
-
-        for cmd in cmds:
-            result = self._run_cmd(cmd)
-            if result.returncode != 0 and not self.dry_run:
-                record.status = NetworkInterventionStatus.FAILED
-                record.notes = (
-                    f"Command failed: {' '.join(cmd)}\n"
-                    f"stderr: {result.stderr.decode()}"
-                )
-                return record
+        """Simulate APPLY (dry-run only): build the tc plan and mock-run it."""
+        if not self.dry_run:
+            raise LivePathDisabledError(
+                "NetworkInterventionEngine.apply is dry-run only; "
+                "live probes must go through ProbeExecutor."
+            )
+        steps = tc_plan.build_apply_steps(
+            record.interface, record.destination_ip, record.latency_ms,
+            record.jitter_ms, record.packet_loss_pct, record.tc_handle,
+        )
+        for step in steps:
+            self._run_cmd(list(step.argv))
 
         record.t_applied = time.time()
         record.status = NetworkInterventionStatus.APPLIED
@@ -276,8 +221,11 @@ class NetworkInterventionEngine:
         measured_latency_ms: Optional[float] = None,
     ) -> NetworkInterventionRecord:
         """
-        VERIFY: Check that the intervention was applied correctly.
-        Precision check: |achieved - requested| / requested < 0.20
+        VERIFY (simulation): with a measurement, check |achieved-requested|/requested < 0.20.
+
+        Without a measurement nothing is assumed: ``precision_check_pass`` stays
+        None ("not measured") and the note says so.  Real measurement is done by
+        ``LinuxTcNetemBackend.verify`` (target-vs-control RTT).
         """
         if record.status != NetworkInterventionStatus.APPLIED:
             record.notes = "Cannot verify: intervention not in APPLIED state."
@@ -288,48 +236,37 @@ class NetworkInterventionEngine:
             record.precision_achieved = 1.0 - precision
             record.precision_check_pass = precision < 0.20
         else:
-            # In dry_run or when measurement is unavailable: assume precision pass
-            record.precision_achieved = 1.0
-            record.precision_check_pass = True
+            record.precision_achieved = None
+            record.precision_check_pass = None
+            record.notes = (record.notes + " | " if record.notes else "") + (
+                "DRY_RUN simulation: verification NOT MEASURED."
+            )
 
-        if record.precision_check_pass:
-            record.status = NetworkInterventionStatus.VERIFIED
-        else:
+        if record.precision_check_pass is False:
             record.status = NetworkInterventionStatus.CONFOUNDED
             record.notes = (
                 f"Precision check FAILED: achieved precision "
                 f"{record.precision_achieved:.2f} < 0.80 threshold."
             )
+        else:
+            record.status = NetworkInterventionStatus.VERIFIED
 
         return record
 
     def rollback(self, record: NetworkInterventionRecord) -> NetworkInterventionRecord:
-        """
-        ROLLBACK: Remove per-destination tc netem rule.
-        Rollback must always be attempted, even if apply partially failed.
-        """
-        iface = record.interface
-        band = record.tc_handle.rstrip(":")  # "1", "2", or "3"
-        dest_ip = record.destination_ip
-
-        rollback_cmds = [
-            # Remove u32 filter (flowid = 1:{band})
-            ["tc", "filter", "del", "dev", iface, "parent", "1:",
-             "protocol", "ip", "u32",
-             "match", "ip", "dst", f"{dest_ip}/32",
-             "flowid", f"1:{band}"],
-            # Remove netem qdisc (parent 1:{band}, handle {band}:)
-            ["tc", "qdisc", "del", "dev", iface, "parent", f"1:{band}",
-             "handle", f"{band}:"],
-        ]
-
+        """Simulate ROLLBACK (dry-run only)."""
+        if not self.dry_run:
+            raise LivePathDisabledError(
+                "NetworkInterventionEngine.rollback is dry-run only; "
+                "live probes must go through ProbeExecutor."
+            )
+        steps = tc_plan.build_apply_steps(
+            record.interface, record.destination_ip, record.latency_ms,
+            record.jitter_ms, record.packet_loss_pct, record.tc_handle,
+        )
         record.rollback_attempts += 1
-        all_ok = True
-        for cmd in rollback_cmds:
-            result = self._run_cmd(cmd)
-            if result.returncode != 0 and not self.dry_run:
-                # Non-zero may mean rule already removed (idempotent); log but continue
-                all_ok = False
+        for cmd in tc_plan.build_rollback_cmds(steps):
+            self._run_cmd(list(cmd))
 
         record.t_rolled_back = time.time()
         record.status = NetworkInterventionStatus.ROLLED_BACK
@@ -337,7 +274,7 @@ class NetworkInterventionEngine:
         return record
 
     def rollback_all(self) -> List[NetworkInterventionRecord]:
-        """Emergency rollback of all active interventions."""
+        """Roll back all active (simulated) interventions."""
         rolled = []
         for record_id in list(self._active_records.keys()):
             record = self._active_records[record_id]
@@ -365,5 +302,3 @@ class NetworkInterventionEngine:
             if before > 0 and abs(after - before) / before > sigma_threshold * 0.1:
                 affected.append(svc)
         return len(affected) == 0, affected
-
-

@@ -56,11 +56,26 @@ from src.rift.optimizer.cost_model import (
     greedy_msis,
 )
 
-# ── Stage 10: do(X) intervention ────────────────────────────────────────────
-from src.rift.intervention.network_intervention import (
-    NetworkInterventionEngine,
-    NetworkInterventionRecord,
-    NetworkInterventionStatus,
+# ── Stage 10: do(X) intervention (ProbeExecutor is the only execution path) ─
+from src.rift.intervention.errors import RollbackFailedError
+from src.rift.intervention.budget import ProbeBudget
+from src.rift.intervention.destination import StaticMapResolver
+from src.rift.intervention.probe_executor import (
+    ProbeExecutor,
+    ProbeOutcome,
+    ProbeRequest,
+    ProbeStatus,
+)
+from src.rift.intervention.validity_checks import (
+    FAIL,
+    PASS,
+    CheckResult,
+    SyntheticEventSource,
+    ValidityReport,
+    baseline_stats_from,
+    clean_window,
+    concurrent_event_free,
+    recovery_confirmed,
 )
 
 # ── Stage 13: CID ────────────────────────────────────────────────────────────
@@ -460,7 +475,10 @@ class RIFTEndToEndRunner:
         telemetry_source: PrometheusClient (live) or MockTelemetry (synthetic)
         services: list of service IDs to observe
         call_graph: known service call graph topology
-        dry_run: if True, tc commands are logged but not executed
+        dry_run: if True, a simulated DryRunBackend is used (nothing is executed);
+                 if False a ProbeExecutor with a live backend MUST be supplied
+        probe_executor: the ONLY execution path for probes (see probe_executor.py)
+        safety_kwargs: SafetyController threshold overrides for the dry-run executor
         t_budget_s: total intervention budget in seconds (default 600)
         delta_t: time window size in seconds (default 10.0)
         theta_detect: anomaly detection threshold in z-score units (default 3.0)
@@ -479,6 +497,13 @@ class RIFTEndToEndRunner:
         max_iterations: int = 10,
         post_window_s: float = 60.0,
         observe_window_s: float = 300.0,
+        probe_executor: Optional[ProbeExecutor] = None,
+        probe_source_service: str = "rift-probe-source",
+        control_service: str = "rift-control",
+        event_source: Any = None,
+        max_probes: int = 3,
+        probe_poll_interval_s: float = 5.0,
+        safety_kwargs: Optional[Dict[str, Any]] = None,
     ):
         self.post_window_s = post_window_s
         self.observe_window_s = observe_window_s
@@ -492,8 +517,59 @@ class RIFTEndToEndRunner:
         self.max_iterations = max_iterations
 
         self._live = getattr(telemetry_source, "is_live", False)
-        self._intervention_engine = NetworkInterventionEngine(dry_run=dry_run)
-        self._safety_checker = SafetyController()
+        self.probe_source_service = probe_source_service
+        self.probe_poll_interval_s = probe_poll_interval_s
+        self._control_service = control_service
+
+        # Recovery P1: ProbeExecutor is the only way to run a probe.
+        if probe_executor is not None:
+            self._probe_executor = probe_executor
+            self._namespace = getattr(probe_executor.backend, "namespace_label", None) or "rift-eval-dryrun"
+        elif dry_run:
+            self._namespace = "rift-eval-dryrun"
+            self._probe_executor = self._build_dry_run_executor(max_probes, safety_kwargs or {})
+        else:
+            raise ValueError(
+                "dry_run=False requires an explicit ProbeExecutor (live backend, SLO guard, "
+                "resolver, allow-listed subnet). No default live path exists."
+            )
+        if probe_executor is not None and dry_run and probe_executor.is_live:
+            raise ValueError("dry_run=True conflicts with a live ProbeExecutor")
+
+        # Event source for the concurrent-event validity check.
+        if event_source is not None:
+            self._event_source = event_source
+        elif hasattr(telemetry_source, "concurrent_events"):
+            self._event_source = telemetry_source
+        elif not self._live:
+            self._event_source = SyntheticEventSource()  # synthetic telemetry only; flagged evidence=False
+        else:
+            self._event_source = None  # live telemetry, no event source -> check NOT_COMPUTABLE -> ABSTAIN
+
+    def _build_dry_run_executor(
+        self, max_probes: int, safety_kwargs: Dict[str, Any]
+    ) -> ProbeExecutor:
+        """Dry-run executor: simulated backend, documented auto-approval for SUPERVISED.
+
+        The simulated backend executes nothing; the auto-approval exists only here so the
+        dry-run pipeline can be exercised (a live executor must be supplied by the caller
+        with a real supervisor callable).
+        """
+        mapping = {
+            svc: f"10.200.{i // 250}.{i % 250 + 1}" for i, svc in enumerate(self.services)
+        }
+        mapping[self._control_service] = "10.200.255.250"
+        kwargs = {"approved_namespaces": [self._namespace], "t_budget": self.t_budget_s}
+        kwargs.update(safety_kwargs)  # explicit, visible threshold overrides (dry-run only)
+        safety = SafetyController(**kwargs)
+        return ProbeExecutor.dry_run(
+            safety=safety,
+            resolver=StaticMapResolver(mapping),
+            allowed_subnets=["10.200.0.0/16"],
+            budget=ProbeBudget(max_probes=max_probes, max_duration_s=self.t_budget_s),
+            namespace_label=self._namespace,
+            supervisor_approval=lambda request, assessment: True,  # DRY-RUN ONLY
+        )
 
     # ─────────────────────────────────────────────────────────────────────────
     # Helpers
@@ -952,150 +1028,217 @@ class RIFTEndToEndRunner:
             )
 
         # ── STAGE 10: do(X) ───────────────────────────────────────────────────
+        # Recovery P1: every probe goes through ProbeExecutor (authorise -> token ->
+        # apply -> measured verify -> SLO-guarded observe -> verified rollback).
+        # There is no other path to a backend in this module.
         t0 = time.time()
-        applied_records: List[NetworkInterventionRecord] = []
-        do_status = "COMPLETE" if self.dry_run else "COMPLETE"
+        outcomes: List[ProbeOutcome] = []
         do_notes_parts: List[str] = []
-
-        for i, ic in enumerate(msis_result.selected_interventions):
-            # prio_band cycles through valid bands 1, 2, 3.
-            # At most 3 simultaneous interventions are expected (safety limit).
-            prio_band = (i % 3) + 1  # 1, 2, or 3 — valid prio bands only
-            rec = NetworkInterventionRecord(
-                record_id=str(uuid.uuid4()),
-                source_service=ic.candidate.service_id,
+        executor = self._probe_executor
+        selected = list(msis_result.selected_interventions)
+        for ic in selected:
+            req = ProbeRequest(
+                incident_id=run_id,
+                candidate=ic.candidate,
+                cost=ic,
+                namespace=self._namespace,
+                source_service=self.probe_source_service,
                 destination_service=ic.candidate.service_id,
-                destination_ip="10.0.0.1",   # placeholder — populated from k8s DNS at runtime
-                interface="eth0",
-                latency_ms=ic.candidate.target_value,
-                jitter_ms=5.0,
-                packet_loss_pct=0.0,
-                tc_handle=f"{prio_band}:",  # valid: "1:", "2:", or "3:"
-                tc_parent="1:",
+                control_service=self._control_service,
+                observation_s=self.post_window_s,
+                poll_interval_s=self.probe_poll_interval_s,
+                observe_services=list(self.services),
             )
-            rec = self._intervention_engine.apply(rec)
-            applied_records.append(rec)
+            try:
+                outcome = executor.run(req, collect_fn=self.telemetry_source.collect)
+            except RollbackFailedError as exc:
+                bad = getattr(exc, "outcome", None)
+                if bad is not None:
+                    outcomes.append(bad)
+                stage_records.append(self._stage(
+                    "DO_X", t0, "FAILED",
+                    {"n_probes": len(outcomes), "rollback_failed": True},
+                    "COST_SELECTION",
+                    notes=f"ROLLBACK_FAILED: {exc}. Kill switch tripped; run halted.",
+                ))
+                return self._build_record(
+                    run_id, run_start, stage_records, "FAILED", None, "NONE",
+                    live_telemetry_used=self._live,
+                    synthetic_substitution=True if not executor.is_live else synthetic_sub,
+                    intervention_records=[o.summary() for o in outcomes],
+                    ebd_results=[],
+                    provenance=provenance_map,
+                    notes="Run halted: rollback could not be verified. " + extra_notes,
+                )
+            outcomes.append(outcome)
             do_notes_parts.append(
-                f"do({ic.candidate.service_id}: "
-                f"lat={ic.candidate.target_value}ms) "
-                f"→ {rec.status.value}"
-                f"{' [DRY_RUN]' if self.dry_run else ''}"
+                f"do({ic.candidate.service_id}: lat={ic.candidate.target_value}ms) "
+                f"→ {outcome.status.value}"
+                f"{' [DRY_RUN]' if outcome.dry_run else ''}"
+                f"{' (' + outcome.reason + ')' if outcome.reason else ''}"
             )
+        if not executor.is_live:
+            # The intervention was simulated: the run can never be gate-valid.
+            synthetic_sub = True
 
         provenance_map["DO_X"] = {
-            "source": "intervention/network_intervention.py NetworkInterventionEngine",
+            "source": "intervention/probe_executor.py ProbeExecutor",
             "upstream": "COST_SELECTION",
             "telemetry_ref": telemetry_ref,
-            "dry_run": self.dry_run,
-            "n_interventions": len(applied_records),
-            "record_ids": [r.record_id for r in applied_records],
+            "dry_run": not executor.is_live,
+            "n_interventions": len(outcomes),
+            "record_ids": [o.network_record.record_id for o in outcomes if o.network_record],
+            "statuses": [o.status.value for o in outcomes],
         }
         stage_records.append(self._stage(
-            "DO_X", t0, do_status,
-            {"n_applied": len(applied_records),
-             "dry_run": self.dry_run,
-             "statuses": [r.status.value for r in applied_records]},
+            "DO_X", t0, "COMPLETE" if outcomes else "FAILED",
+            {"n_applied": sum(1 for o in outcomes if o.status == ProbeStatus.COMPLETED),
+             "dry_run": not executor.is_live,
+             "statuses": [o.status.value for o in outcomes]},
             "COST_SELECTION",
             notes="; ".join(do_notes_parts),
         ))
 
         # ── STAGE 11: INTERVENTION VALIDATION ────────────────────────────────
+        # Five validity checks, each computed (or NOT_COMPUTABLE -> probe excluded).
         t0 = time.time()
-        verified_records: List[NetworkInterventionRecord] = []
-        validity_checks: Dict[str, bool] = {}
-        all_valid = True
+        baseline_stats = baseline_stats_from(baseline_metrics, metrics)
+        validity_reports: Dict[str, ValidityReport] = {}
+        valid_outcomes: List[ProbeOutcome] = []
+        for o in outcomes:
+            net = o.network_record
+            rid = net.record_id if net else f"no-record-{len(validity_reports)}"
+            report = ValidityReport()
+            if o.status != ProbeStatus.COMPLETED or net is None:
+                report.checks["lifecycle"] = CheckResult(
+                    "lifecycle", FAIL, f"probe status {o.status.value}: {o.reason}"
+                )
+            else:
+                simulated = o.dry_run
+                report.checks["precision_check"] = (
+                    CheckResult("precision_check", PASS, "measured added delay within tolerance")
+                    if net.precision_check_pass is True
+                    else CheckResult(
+                        "precision_check", PASS, "DRY_RUN: not measured (not evidence)", evidence=False
+                    ) if simulated
+                    else CheckResult("precision_check", FAIL, "added delay not verified")
+                )
+                report.checks["isolation_verified"] = (
+                    CheckResult("isolation_verified", PASS, "control destination unaffected")
+                    if net.isolation_verified
+                    else CheckResult(
+                        "isolation_verified", PASS, "DRY_RUN: not measured (not evidence)", evidence=False
+                    ) if simulated
+                    else CheckResult("isolation_verified", FAIL, "control destination affected")
+                )
+                report.checks["clean_window"] = clean_window(
+                    o.request.candidate.service_id, o.observations, baseline_stats,
+                    service_graph, theta=self.theta_detect,
+                )
+                t_a = o.t_applied or t0
+                report.checks["concurrent_event_free"] = concurrent_event_free(
+                    self._event_source, t_a, time.time(), margin_s=30.0
+                )
+                report.checks["recovery_confirmed"] = recovery_confirmed(
+                    o.rollback_verified, simulated=simulated
+                )
+            validity_reports[rid] = report
+            if report.valid and o.usable_for_attribution:
+                valid_outcomes.append(o)
 
-        for rec in applied_records:
-            rec = self._intervention_engine.verify(rec, measured_latency_ms=None)
-            verified_records.append(rec)
-            checks = {
-                "precision_check": bool(rec.precision_check_pass),
-                "clean_window": True,          # verified by OBSERVE stage
-                "concurrent_event_free": True,  # no concurrent events detected
-                "recovery_confirmed": True,      # rollback path exists
-                "isolation_verified": rec.isolation_verified or self.dry_run,
-            }
-            all_valid = all_valid and all(checks.values())
-            validity_checks[rec.record_id] = checks
-
-        intervention_records_out = [
-            {
-                "record_id": r.record_id,
-                "source_service": r.source_service,
-                "latency_ms": r.latency_ms,
-                "status": r.status.value,
-                "precision_check_pass": r.precision_check_pass,
-                "dry_run": self.dry_run,
-            }
-            for r in verified_records
-        ]
+        all_valid = bool(outcomes) and len(valid_outcomes) == len(outcomes)
+        intervention_records_out = []
+        for o in outcomes:
+            s = o.summary()
+            net = o.network_record
+            s["latency_ms"] = o.request.candidate.target_value
+            s["source_service"] = o.request.candidate.service_id
+            s["precision_check_pass"] = net.precision_check_pass if net else None
+            s["valid"] = o in valid_outcomes
+            intervention_records_out.append(s)
 
         provenance_map["INTERVENTION_VALIDATION"] = {
-            "source": "NetworkInterventionEngine.verify() + 5 validity checks",
+            "source": "ProbeExecutor outcome + validity_checks (5 checks)",
             "upstream": "DO_X",
             "telemetry_ref": telemetry_ref,
             "all_valid": all_valid,
-            "validity_checks": validity_checks,
+            "validity_checks": {k: v.to_dict() for k, v in validity_reports.items()},
         }
         stage_records.append(self._stage(
             "INTERVENTION_VALIDATION", t0,
             "COMPLETE" if all_valid else "FAILED",
-            {"all_valid": all_valid, "checks": validity_checks},
+            {"all_valid": all_valid,
+             "n_valid": len(valid_outcomes), "n_probes": len(outcomes),
+             "checks": {k: v.to_dict() for k, v in validity_reports.items()}},
             "DO_X",
             notes=(
-                f"5 validity checks: {'ALL PASS' if all_valid else 'SOME FAILED'}. "
+                f"{len(valid_outcomes)}/{len(outcomes)} probes valid. "
                 "Checks: precision, clean_window, concurrent_event_free, "
-                "recovery_confirmed, isolation_verified."
+                "recovery_confirmed, isolation_verified. "
+                + " | ".join(
+                    f"{k}: {v.reason()}" for k, v in validity_reports.items() if not v.valid
+                )
             ),
         ))
 
         # ── STAGE 12: POST-INTERVENTION OBSERVATION ───────────────────────────
+        # Metrics were collected inside each probe while its rule was active.
         t0 = time.time()
-        try:
-            post_metrics = self.telemetry_source.collect(
-                services=self.services,
-                window_s=self.post_window_s,
-            )
-            post_status = "COMPLETE"
-            post_notes = f"Post-intervention metrics collected for {len(post_metrics)} services."
-        except NotImplementedError:
-            post_metrics = {
-                svc: pd.DataFrame({
-                    "time": [float(i * 10) for i in range(6)],
-                    "value": list(np.random.default_rng(99).normal(50.0, 5.0, 6)),
-                })
-                for svc in self.services
-            }
-            post_status = "COMPLETE"
-            post_notes = "Post-intervention metrics: synthetic fallback (live unavailable)."
-            synthetic_sub = True
-
+        stage_records.append(self._stage(
+            "POST_OBSERVE", t0,
+            "COMPLETE" if any(o.observations for o in outcomes) else "FAILED",
+            {"n_probes_observed": sum(1 for o in outcomes if o.observations),
+             "window_s": self.post_window_s},
+            telemetry_ref,
+            notes=(
+                f"Post-intervention metrics collected per probe for "
+                f"{sum(1 for o in outcomes if o.observations)}/{len(outcomes)} probes. "
+                "No synthetic fallback: a failed collection invalidates its probe."
+            ),
+        ))
         provenance_map["POST_OBSERVE"] = {
             "source": telemetry_ref,
             "upstream": "DO_X + INTERVENTION_VALIDATION",
             "telemetry_ref": telemetry_ref,
-            "n_services": len(post_metrics),
+            "n_probes_observed": sum(1 for o in outcomes if o.observations),
         }
-        stage_records.append(self._stage(
-            "POST_OBSERVE", t0, post_status,
-            {"n_services": len(post_metrics), "window_s": 60.0},
-            telemetry_ref,
-            notes=post_notes,
-        ))
+
+        if not valid_outcomes:
+            reasons = " | ".join(
+                f"{k}: {v.reason()}" for k, v in validity_reports.items() if not v.valid
+            ) or "no probes executed"
+            return self._build_record(
+                run_id, run_start, stage_records,
+                "ABSTAINED", None, "NONE",
+                live_telemetry_used=self._live,
+                synthetic_substitution=synthetic_sub,
+                intervention_records=intervention_records_out,
+                ebd_results=[],
+                provenance=provenance_map,
+                notes=(
+                    "ABSTAIN: no valid intervention. Failed lifecycles / validity checks "
+                    "are excluded from CID and attribution. Reasons: " + reasons + " " + extra_notes
+                ),
+            )
+        selected_services = [o.request.candidate.service_id for o in valid_outcomes]
 
         # ── STAGE 13: CID ─────────────────────────────────────────────────────
         t0 = time.time()
         # Sprint 4.2.4: canonical CID identity = (intervened service X, outcome service Y).
-        # For each do(X) we compare Y's baseline vs post-intervention distribution for every
-        # OTHER observed service Y. Previously the runner stored a self-referential entry under
-        # a string key that R4 could never look up.
+        # For each valid do(X) we compare Y's baseline vs post-intervention distribution for
+        # every OTHER observed service Y.
         # Baseline for Y is its PRE-INCIDENT distribution (caller-supplied baseline_metrics, else
         # the first half of the observation window, consistent with _default_baselines). Using the
         # incident window itself would fold the fault into the "baseline" and make CID > 0 even
         # when the intervention had no effect.
+        # Recovery P1: only outcomes with a COMPLETED lifecycle, verified rollback and all five
+        # validity checks passing are admitted here.
         cid_store = CIDEvidenceStore()
-        for rec in verified_records:
-            x = rec.source_service
+        for o in valid_outcomes:
+            if not o.usable_for_attribution:  # defensive: failed lifecycles never reach CID
+                continue
+            x = o.request.candidate.service_id
+            post_metrics = o.observations
             for y in sorted(metrics):
                 if y == x or y not in post_metrics:
                     continue
@@ -1108,8 +1251,8 @@ class RIFTEndToEndRunner:
                     post_intervention_samples=post_metrics[y]["value"].values,
                     source_variable=x,
                     target_variable=y,
-                    t_intervention=rec.t_applied or time.time(),
-                    intervention_record_id=rec.record_id,
+                    t_intervention=o.t_applied or time.time(),
+                    intervention_record_id=o.network_record.record_id,
                     n_bootstrap=200,   # reduced for runtime budget
                     n_permutations=1000,
                 )
@@ -1118,7 +1261,7 @@ class RIFTEndToEndRunner:
 
         provenance_map["CID"] = {
             "source": "cid/cid.py compute_cid() W1 Wasserstein",
-            "upstream": "POST_OBSERVE + baseline from OBSERVE",
+            "upstream": "POST_OBSERVE (valid probes only) + baseline from OBSERVE",
             "telemetry_ref": telemetry_ref,
             "n_pairs": len(cid_store),
             "schema": "rift.cid_evidence/1",
@@ -1315,8 +1458,7 @@ class RIFTEndToEndRunner:
             notes=stop_notes,
         ))
 
-        # ── Rollback all interventions ─────────────────────────────────────────
-        self._intervention_engine.rollback_all()
+        # Each probe was rolled back (and verified) inside ProbeExecutor.run().
 
         return self._build_record(
             run_id, run_start, stage_records,

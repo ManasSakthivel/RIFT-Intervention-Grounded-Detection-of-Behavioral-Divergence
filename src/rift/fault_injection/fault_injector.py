@@ -38,11 +38,7 @@ from enum import Enum
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from src.rift.intervention.network_intervention import (
-    NetworkInterventionEngine,
-    NetworkInterventionRecord,
-    NetworkInterventionStatus,
-)
+from src.rift.intervention.network_intervention import LivePathDisabledError
 
 # ---------------------------------------------------------------------------
 # Manifest constants (must match datasets/rift_faults/manifest.json exactly)
@@ -355,7 +351,6 @@ class FaultInjector:
     ) -> None:
         self.dry_run = dry_run
         self.allow_held_out = allow_held_out
-        self._network_engine = NetworkInterventionEngine(dry_run=dry_run)
         self._active_records: Dict[str, FaultInjectionRecord] = {}
 
     # ------------------------------------------------------------------
@@ -373,8 +368,8 @@ class FaultInjector:
         the fault is measurably active.  Always call verify_injection()
         immediately after inject().
 
-        For NETWORK_LATENCY / PACKET_LOSS the underlying
-        NetworkInterventionEngine (tc netem per-destination) is used.
+        For NETWORK_LATENCY / PACKET_LOSS only a dry-run record is produced; live
+        tc faults raise LivePathDisabledError (use ProbeExecutor).
         For SERVICE_DEGRADATION stress-ng is launched via kubectl exec.
         For RESOURCE_CONTENTION memory pressure is applied via kubectl exec.
         For DEPENDENCY_FAILURE tc is used to drop all packets to the dependency.
@@ -555,7 +550,7 @@ class FaultInjector:
         """Roll back the injected fault associated with *record*.
 
         Rollback must always be attempted, even if verification failed.
-        For network faults the NetworkInterventionEngine rollback is called.
+        For network faults (dry-run only) there is no tc state to roll back.
         For resource/stress faults the stress-ng or tc drop processes are
         killed via kubectl exec.
 
@@ -565,17 +560,9 @@ class FaultInjector:
         success = True
 
         if record.network_record_id is not None:
-            net_record = self._network_engine._active_records.get(
-                record.network_record_id
-            )
-            if net_record is not None:
-                rolled = self._network_engine.rollback(net_record)
-                success = rolled.status == NetworkInterventionStatus.ROLLED_BACK
-            else:
-                record.notes += (
-                    " [rollback: NetworkInterventionRecord not found in engine; "
-                    "may have been already rolled back]"
-                )
+            # P1: network faults are never executed here (live path disabled, see
+            # _inject_network), so there is nothing to roll back for a dry-run record.
+            record.notes += " [rollback: dry-run network fault; no tc state was created]"
 
         elif "SERVICE_DEGRADATION" in record.notes or "RESOURCE_CONTENTION" in record.notes:
             # stress-ng processes are killed by their session; if dry_run they
@@ -608,43 +595,28 @@ class FaultInjector:
         namespace: str,
         record: FaultInjectionRecord,
     ) -> FaultInjectionRecord:
-        """Inject NETWORK_LATENCY or PACKET_LOSS via NetworkInterventionEngine."""
+        """NETWORK_LATENCY or PACKET_LOSS: dry-run record only; live path disabled (P1)."""
+        if not self.dry_run:
+            # Recovery P1: tc faults are only executable through ProbeExecutor
+            # (authorisation token, validated destination, snapshot/verified rollback,
+            # watchdog). The former placeholders (0.0.0.0, tc_handle "10:") are gone.
+            raise LivePathDisabledError(
+                "FaultInjector cannot apply tc network faults; use ProbeExecutor "
+                "with LinuxTcNetemBackend."
+            )
         iface = scenario.interface or "eth0"
-        dest_ip = scenario.target_ip or "0.0.0.0"
         lat = scenario.latency_ms or 100.0
-        jitter = scenario.jitter_ms or 10.0
         loss = scenario.packet_loss_pct or 0.0
-        handle = "10"
 
-        net_record = NetworkInterventionRecord(
-            record_id=str(uuid.uuid4()),
-            source_service=namespace,
-            destination_service=scenario.target_service,
-            destination_ip=dest_ip,
-            interface=iface,
-            latency_ms=lat,
-            jitter_ms=jitter,
-            packet_loss_pct=loss,
-            tc_handle=f"{handle}:",
-            tc_parent="1:",
-        )
-        self._network_engine.sandbox_namespace = namespace
-        applied = self._network_engine.apply(net_record)
-
-        record.network_record_id = applied.record_id
+        # Dry-run only: nothing is built or executed, the record merely documents intent.
+        record.network_record_id = str(uuid.uuid4())
         record.expected_delta = lat if scenario.fault_type == FaultType.NETWORK_LATENCY else loss
-        record.notes = f"{scenario.fault_type.value} injected via tc netem on {iface} → {dest_ip}"
-
-        if self.dry_run:
-            record.injected_at = time.time()
-            record.status = FaultInjectionStatus.DRY_RUN
-        elif applied.status == NetworkInterventionStatus.APPLIED:
-            record.injected_at = time.time()
-            record.status = FaultInjectionStatus.INJECTED
-        else:
-            record.status = FaultInjectionStatus.ABORTED
-            record.notes += f" | tc apply failed: {applied.notes}"
-
+        record.notes = (
+            f"{scenario.fault_type.value} DRY_RUN (no tc executed) on {iface} -> "
+            f"{scenario.target_service}"
+        )
+        record.injected_at = time.time()
+        record.status = FaultInjectionStatus.DRY_RUN
         return record
 
     def _inject_service_degradation(
