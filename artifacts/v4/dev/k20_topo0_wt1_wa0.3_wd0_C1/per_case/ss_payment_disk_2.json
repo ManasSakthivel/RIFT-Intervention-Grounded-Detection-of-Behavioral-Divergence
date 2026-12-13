@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "TIMEOUT",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "payment",
+  "rabbitmq",
+  "queue-master",
+  "orders",
+  "catalogue"
+ ],
+ "runtime_s": 240.62,
+ "score": 0.6530408205720301,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

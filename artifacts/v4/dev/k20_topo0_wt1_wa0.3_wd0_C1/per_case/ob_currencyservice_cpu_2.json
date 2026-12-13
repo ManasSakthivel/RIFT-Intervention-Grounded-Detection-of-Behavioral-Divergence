@@ -1,0 +1,24 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "ranking": [
+  "currencyservice",
+  "cartservice",
+  "recommendationservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.4,
+ "score": 0.9939485858586637,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

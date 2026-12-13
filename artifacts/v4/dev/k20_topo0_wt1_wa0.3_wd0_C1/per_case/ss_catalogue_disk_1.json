@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "TIMEOUT",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "catalogue",
+  "orders-db",
+  "front-end",
+  "queue-master",
+  "orders"
+ ],
+ "runtime_s": 240.63,
+ "score": 0.38039808603370784,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}
