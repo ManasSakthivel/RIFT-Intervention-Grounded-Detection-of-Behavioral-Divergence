@@ -1,0 +1,81 @@
+{
+ "aliases": {
+  "frontend-external": "frontend",
+  "redis": "redis-cart"
+ },
+ "edges": [
+  [
+   "frontend",
+   "productcatalogservice"
+  ],
+  [
+   "frontend",
+   "currencyservice"
+  ],
+  [
+   "frontend",
+   "cartservice"
+  ],
+  [
+   "frontend",
+   "recommendationservice"
+  ],
+  [
+   "frontend",
+   "shippingservice"
+  ],
+  [
+   "frontend",
+   "checkoutservice"
+  ],
+  [
+   "frontend",
+   "adservice"
+  ],
+  [
+   "checkoutservice",
+   "productcatalogservice"
+  ],
+  [
+   "checkoutservice",
+   "shippingservice"
+  ],
+  [
+   "checkoutservice",
+   "paymentservice"
+  ],
+  [
+   "checkoutservice",
+   "emailservice"
+  ],
+  [
+   "checkoutservice",
+   "currencyservice"
+  ],
+  [
+   "checkoutservice",
+   "cartservice"
+  ],
+  [
+   "recommendationservice",
+   "productcatalogservice"
+  ],
+  [
+   "cartservice",
+   "redis-cart"
+  ]
+ ],
+ "external_knowledge": true,
+ "kpi": [
+  "frontend"
+ ],
+ "note": "EXTERNAL KNOWLEDGE (documented call graph), not derived from RCAEval data. Undirected adjacency semantics: services that do not communicate directly are forbidden to be adjacent in the learned PAG. *-db/*-mongo/*-mysql columns map to their owning service by name rule in topology.py.",
+ "open_nodes": [
+  "main",
+  "PassthroughCluster"
+ ],
+ "sources": [
+  "https://github.com/GoogleCloudPlatform/microservices-demo @313886e99b (kubernetes-manifests/*.yaml: *_SERVICE_ADDR env vars of frontend, checkoutservice, recommendationservice; REDIS_ADDR of cartservice)"
+ ],
+ "system": "ob"
+}
