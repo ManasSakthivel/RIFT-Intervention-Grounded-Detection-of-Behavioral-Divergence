@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.5.1 — Internal Scientific Review of the Sprint 4.5.0 Preregistration
 
 > **This is an INTERNAL adversarial review performed by an AI agent.** It is not external independent validation, not peer review, and it does not satisfy decision **D7** (a named independent human reviewer of the generator and analysis script). No document in this repository claims otherwise.

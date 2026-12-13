@@ -85,6 +85,7 @@ class LinuxTcNetemBackend:
         sandbox_namespace: Optional[str] = None,
         container_pid: Optional[int] = None,
         netns_path: Optional[str] = None,
+        runner=None,
     ):
         """
         Parameters
@@ -101,6 +102,8 @@ class LinuxTcNetemBackend:
         self.container_pid = container_pid
         self.netns_path = netns_path
         self._active: dict = {}
+        # Injectable tc runner (tests use a fake; default executes real tc).
+        self._runner = runner if runner is not None else _run_tc
 
         # Validate that a namespace wrapper is present and does not target host
         self._validate_isolation_target()
@@ -157,8 +160,15 @@ class LinuxTcNetemBackend:
              "flowid", f"1:{handle}"],
         ]
 
-        for cmd in cmds:
-            result = _run_tc(self._wrap_ns(cmd))
+        for idx, cmd in enumerate(cmds):
+            result = self._runner(self._wrap_ns(cmd))
+            if (
+                idx == 0
+                and result.returncode != 0
+                and b"exist" in (result.stderr or b"").lower()
+            ):
+                # Shared root prio qdisc already installed by a sibling band.
+                continue
             if result.returncode != 0:
                 record.status = NetworkInterventionStatus.FAILED
                 record.notes = (
@@ -193,7 +203,7 @@ class LinuxTcNetemBackend:
             record.precision_check_pass = precision < 0.20
         else:
             # Independent verification via tc show
-            result = _run_tc(["tc", "qdisc", "show", "dev", record.interface])
+            result = self._runner(self._wrap_ns(["tc", "qdisc", "show", "dev", record.interface]))
             handle_str = record.tc_handle.rstrip(":")
             found = handle_str in result.stdout.decode(errors="replace")
             record.precision_check_pass = found
@@ -224,13 +234,33 @@ class LinuxTcNetemBackend:
              "flowid", f"1:{handle}"],
             ["tc", "qdisc", "del", "dev", iface, "parent", f"1:{handle}",
              "handle", f"{handle}:"],
-            ["tc", "qdisc", "del", "dev", iface, "root", "handle", "1:"],
         ]
+        # S-5: the root prio qdisc is shared by all bands on this interface.
+        # Only delete it when no sibling record is still active on it.
+        siblings = [
+            r for rid, r in self._active.items()
+            if rid != record.record_id and r.interface == iface
+        ]
+        if not siblings:
+            rollback_cmds.append(
+                ["tc", "qdisc", "del", "dev", iface, "root", "handle", "1:"]
+            )
 
         record.rollback_attempts += 1
+        failures = []
         for cmd in rollback_cmds:
-            _run_tc(self._wrap_ns(cmd))
-            # Ignore non-zero returns (rule may already be removed)
+            result = self._runner(self._wrap_ns(cmd))
+            if result.returncode != 0:
+                failures.append(
+                    f"{' '.join(cmd)} -> rc={result.returncode} "
+                    f"stderr={(result.stderr or b'').decode(errors='replace')}"
+                )
+
+        if failures:
+            # S-2: report failure (record stays active for retry).
+            record.status = NetworkInterventionStatus.ROLLBACK_FAILED
+            record.notes = "Rollback failed: " + " | ".join(failures)
+            return record
 
         record.t_rolled_back = time.time()
         record.status = NetworkInterventionStatus.ROLLED_BACK

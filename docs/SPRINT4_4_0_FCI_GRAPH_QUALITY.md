@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.4.0 — FCI / PAG Graph Quality
 
 Scope: offline, synthetic, **dev and val only**. Truth = the simulator's direct-edge set restricted to observed services

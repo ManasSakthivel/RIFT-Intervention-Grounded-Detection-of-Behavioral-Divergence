@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # RIFT — Final Scientific Validity Closure (Part 3)
 
 **Status: ANALYSIS DOCUMENT. It changes no label, threshold, utility definition, preregistered endpoint or frozen artifact.** It generates no confirmatory data and opens no sealed held-out material. Every proposal below that would alter the preregistered design is a *proposal requiring researcher approval and independent human review*; nothing here is an approval.

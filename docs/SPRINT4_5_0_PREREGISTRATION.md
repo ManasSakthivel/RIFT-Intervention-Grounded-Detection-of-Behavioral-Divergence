@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.5.0 — Preregistration of the Confirmatory Evaluation of Frozen RIFT-FULL-V3
 
 **Status: PROPOSED (revision 3, Sprint 4.5.1). Not binding until the researcher approves the items in §14 and the document is hashed and recorded (§13) before any confirmatory scenario is generated.**

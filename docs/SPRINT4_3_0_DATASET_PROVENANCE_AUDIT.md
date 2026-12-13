@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.3.0 — Dataset Provenance Audit (legacy `rift_faults`)
 
 Scope: the 83 legacy scenario records in `datasets/rift_faults/` (development 50, validation 18, held-out v1 15) plus the 30-record adversarial cohort.

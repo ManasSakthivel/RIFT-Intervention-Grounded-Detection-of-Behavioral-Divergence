@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Stage 4 Attribution Analysis — Predictions Separated from Ground Truth (Sprint 4.2.4)
 
 **Status:** supersedes the *attribution* statements of `docs/SPRINT4_2_1_STAGE4_INTERVENTION_EXECUTION_REPORT.md` (§1 item 5, §5, §7 gate 5). That report is a historical record and is left unchanged. Its network-intervention, rollback and coexistence findings are not affected by this document.

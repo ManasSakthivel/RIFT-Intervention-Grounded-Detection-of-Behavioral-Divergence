@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.5.1 — Reproducibility and Protected-Verification Report
 
 Machine: macOS arm64, CPython 3.9.6. **Only this platform was exercised. No cross-platform or other-Python claim is made.** Base commit `be5e0318fcd9cb17285ce6b8dff632cb68274b65`. Source: `artifacts/sprint4_5_1/repro/REPRO_FINDINGS.md` and the final re-runs recorded below.

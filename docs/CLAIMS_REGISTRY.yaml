@@ -18,6 +18,7 @@
 # See docs/phase4/PHASE4_EVIDENCE_RECONCILIATION.md for evidence categories.
 
 metadata:
+  status_authority: "docs/STATUS.md (authoritative; wins on any conflict). No hypothesis H1-H5 is confirmed; legacy n=15 held-out results and 'H2/H4 confirmed' are WITHDRAWN."
   version: "4.6"
   last_updated: "2024"
   note: >
@@ -151,6 +152,9 @@ claims:
       6/8 hard stops validated in dry-run (Category B).
       tc infrastructure confirmed on Linux (Category A: artifacts/phase4/safety/live_safety_results.json).
       2/8 PENDING_LINUX for full Category C validation.
+      QUALIFIED (Phase 0): rollback_success_rate was previously computed from a rollback that
+      ignored nonzero tc exits and deleted a shared root qdisc; fixed in v4 (S-2/S-5) with
+      fake-runner unit tests only, not live-validated. See docs/STATUS.md.
 
   C009:
     claim: "RIFT can run reproducibly with the same seed producing identical results."
@@ -185,6 +189,8 @@ claims:
       In paper: may be cited only as synthetic pre-validation baseline.
       Final publication results come from held-out test set after Linux execution.
       Any paper that presents these as live results is committing scientific error.
+      QUALIFIED (Phase 0): dev-set synthetic number only; the legacy n=15 held-out
+      is contaminated (content twins in dev/val) and yields no valid claim. See docs/STATUS.md.
 
   C011:
     claim: "tc/netem works correctly for per-destination latency injection on Linux."

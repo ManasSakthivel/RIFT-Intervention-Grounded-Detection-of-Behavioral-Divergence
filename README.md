@@ -98,7 +98,7 @@ Automated tests (local run)   1,017 passed, 8 failed (all 8 = installed library 
 Automated tests (CI, py3.11)  earlier figure: 664 passed, 2 protected-material checks UNAVAILABLE (not a pass); not re-verified
 Linux environment             PASS (RHEL 9.6, Podman, tc/netem confirmed) - single host
 Online Boutique testbed       PASS (14/14 containers healthy) - one feasibility trial
-Safety hard stops             IMPLEMENTED + unit/dry-run tested; NOT enforced on the executed live path (see audit SF-1)
+Safety hard stops             IMPLEMENTED + unit/dry-run tested; v4 Phase 0 gates the e2e live path (fake-tc tests only, not live-validated; see docs/STATUS.md)
 tc/netem injection            PASS for one N=1 trial (inline commands, 50 ms on cartservice, rollback confirmed);
                               the library backend has a known qdisc-handle defect and was never run live
 
@@ -130,7 +130,7 @@ None of these represent live system performance. Two different synthetic benchma
 | P@1 on non-confounded scenarios | 10/12 = 83.3% with a ground-truth PAG built from the data-generating path |
 | Confounded scenarios flagged | 24/24, **because the oracle graph is given the confounder flag**; they are 4 distinct scenarios, and the simulator does not put confounding in the data. With a learned graph the same pipeline abstains on 0/24. This is not evidence that RIFT detects confounding. |
 
-Figures `analysis/figures/*` and tables `analysis/tables/*` are empty templates (marked "RESULTS NOT YET AVAILABLE" / `PENDING`); they contain no results.
+Figures `analysis/figures/*` and tables `analysis/tables/*` are empty templates (all-PENDING csv tables were deleted in Phase 0; see docs/STATUS.md) (marked "RESULTS NOT YET AVAILABLE" / `PENDING`); they contain no results.
 
 ---
 

@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.5.0 — Statistical Analysis Plan (SAP)
 
 **Status: PROPOSED (revised in Sprint 4.5.1, fixed-strata design); binding only when recorded under [`SPRINT4_5_0_PREREGISTRATION.md`](SPRINT4_5_0_PREREGISTRATION.md) §13.**

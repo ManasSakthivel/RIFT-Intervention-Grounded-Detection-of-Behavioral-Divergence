@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.3.0 — Scenario Diversity Report
 
 > Machine-rendered tables: every table below is produced by `python3 scripts/sprint430_build_docs.py` from

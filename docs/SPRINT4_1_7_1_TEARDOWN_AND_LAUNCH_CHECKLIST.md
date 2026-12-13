@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # RIFT Sprint 4.1.7.1 — Teardown Safety & Stage 2 Launch Checklist
 
 **Document Version:** 1.0  

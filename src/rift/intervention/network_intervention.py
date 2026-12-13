@@ -37,6 +37,7 @@ class NetworkInterventionStatus(str, Enum):
     APPLIED = "APPLIED"
     VERIFIED = "VERIFIED"
     ROLLED_BACK = "ROLLED_BACK"
+    ROLLBACK_FAILED = "ROLLBACK_FAILED"
     FAILED = "FAILED"
     CONFOUNDED = "CONFOUNDED"
 
@@ -255,8 +256,16 @@ class NetworkInterventionEngine:
              "flowid", f"1:{band}"],
         ]
 
-        for cmd in cmds:
+        for idx, cmd in enumerate(cmds):
             result = self._run_cmd(cmd)
+            if (
+                idx == 0
+                and result.returncode != 0
+                and not self.dry_run
+                and b"exist" in (result.stderr or b"").lower()
+            ):
+                # Shared root prio qdisc already installed by a sibling band.
+                continue
             if result.returncode != 0 and not self.dry_run:
                 record.status = NetworkInterventionStatus.FAILED
                 record.notes = (
@@ -324,12 +333,21 @@ class NetworkInterventionEngine:
         ]
 
         record.rollback_attempts += 1
-        all_ok = True
+        failures = []
         for cmd in rollback_cmds:
             result = self._run_cmd(cmd)
             if result.returncode != 0 and not self.dry_run:
-                # Non-zero may mean rule already removed (idempotent); log but continue
-                all_ok = False
+                failures.append(
+                    f"{' '.join(cmd)} -> rc={result.returncode} "
+                    f"stderr={(result.stderr or b'').decode(errors='replace')}"
+                )
+
+        if failures:
+            # S-2: never report success when tc exited nonzero; keep the record
+            # active so rollback_all()/retries can see it.
+            record.status = NetworkInterventionStatus.ROLLBACK_FAILED
+            record.notes = "Rollback failed: " + " | ".join(failures)
+            return record
 
         record.t_rolled_back = time.time()
         record.status = NetworkInterventionStatus.ROLLED_BACK

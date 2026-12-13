@@ -77,7 +77,8 @@ from src.rift.loop.closed_loop import (
 )
 
 # ── Stage 17: Safety ────────────────────────────────────────────────────────
-from src.rift.safety.safety import SafetyController
+from src.rift.safety.safety import SafetyController, SafetyDecision
+from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -479,7 +480,28 @@ class RIFTEndToEndRunner:
         max_iterations: int = 10,
         post_window_s: float = 60.0,
         observe_window_s: float = 300.0,
+        safety_controller: Optional[SafetyController] = None,
+        namespace: Optional[str] = None,
+        tc_backend: Optional[LinuxTcNetemBackend] = None,
+        service_ips: Optional[Dict[str, str]] = None,
+        allow_supervised: bool = False,
     ):
+        # S-1: a live (non-dry-run) runner must be gated by a SafetyController
+        # and a validated rift-eval-* namespace; fail closed otherwise.
+        if not dry_run:
+            if safety_controller is None:
+                raise ValueError(
+                    "dry_run=False requires an explicit SafetyController; "
+                    "live interventions are never dispatched without a safety gate."
+                )
+            if not namespace or safety_controller.is_production_namespace(namespace):
+                raise ValueError(
+                    f"dry_run=False requires an approved rift-eval-* namespace "
+                    f"(got {namespace!r})."
+                )
+        self.namespace = namespace
+        self.service_ips = dict(service_ips or {})
+        self.allow_supervised = allow_supervised
         self.post_window_s = post_window_s
         self.observe_window_s = observe_window_s
         self.telemetry_source = telemetry_source
@@ -492,8 +514,16 @@ class RIFTEndToEndRunner:
         self.max_iterations = max_iterations
 
         self._live = getattr(telemetry_source, "is_live", False)
-        self._intervention_engine = NetworkInterventionEngine(dry_run=dry_run)
-        self._safety_checker = SafetyController()
+        if dry_run:
+            self._intervention_engine = NetworkInterventionEngine(dry_run=True)
+            self._safety_checker = safety_controller or SafetyController()
+        else:
+            # S-1: live tc actions go ONLY through LinuxTcNetemBackend.
+            self._intervention_engine = tc_backend or LinuxTcNetemBackend(
+                sandbox_namespace=namespace
+            )
+            self._safety_checker = safety_controller
+        self._cumulative_ed_s = 0.0
 
     # ─────────────────────────────────────────────────────────────────────────
     # Helpers
@@ -554,6 +584,23 @@ class RIFTEndToEndRunner:
     # ─────────────────────────────────────────────────────────────────────────
 
     def run(
+        self,
+        incident_window: Optional[Tuple[float, float]] = None,
+        baseline_metrics: Optional[Dict[str, pd.DataFrame]] = None,
+        extra_notes: str = "",
+    ) -> RIFTRunRecord:
+        """Run the pipeline; in live mode always attempt rollback on exit."""
+        if not self.dry_run and self._safety_checker is None:
+            raise RuntimeError("Live run without a SafetyController is forbidden.")
+        self._cumulative_ed_s = 0.0
+        try:
+            return self._run_pipeline(incident_window, baseline_metrics, extra_notes)
+        finally:
+            if not self.dry_run:
+                # Idempotent: only still-active records are rolled back.
+                self._intervention_engine.rollback_all()
+
+    def _run_pipeline(
         self,
         incident_window: Optional[Tuple[float, float]] = None,
         baseline_metrics: Optional[Dict[str, pd.DataFrame]] = None,
@@ -965,7 +1012,9 @@ class RIFTEndToEndRunner:
                 record_id=str(uuid.uuid4()),
                 source_service=ic.candidate.service_id,
                 destination_service=ic.candidate.service_id,
-                destination_ip="10.0.0.1",   # placeholder — populated from k8s DNS at runtime
+                destination_ip=self.service_ips.get(
+                    ic.candidate.service_id, "10.0.0.1"
+                ),   # dry-run placeholder; live runs require service_ips
                 interface="eth0",
                 latency_ms=ic.candidate.target_value,
                 jitter_ms=5.0,
@@ -973,6 +1022,16 @@ class RIFTEndToEndRunner:
                 tc_handle=f"{prio_band}:",  # valid: "1:", "2:", or "3:"
                 tc_parent="1:",
             )
+            if not self.dry_run:
+                refusal = self._live_gate(ic, rec)
+                if refusal is not None:
+                    rec.status = NetworkInterventionStatus.FAILED
+                    rec.notes = refusal
+                    applied_records.append(rec)
+                    do_notes_parts.append(
+                        f"do({ic.candidate.service_id}) REFUSED: {refusal}"
+                    )
+                    continue
             rec = self._intervention_engine.apply(rec)
             applied_records.append(rec)
             do_notes_parts.append(
@@ -1316,7 +1375,15 @@ class RIFTEndToEndRunner:
         ))
 
         # ── Rollback all interventions ─────────────────────────────────────────
-        self._intervention_engine.rollback_all()
+        rolled = self._intervention_engine.rollback_all()
+        failed_rb = [
+            r.record_id for r in rolled
+            if r.status != NetworkInterventionStatus.ROLLED_BACK
+        ]
+        if failed_rb:
+            extra_notes += f" ROLLBACK_FAILED for records {failed_rb}."
+            if self._safety_checker is not None:
+                self._safety_checker.activate_kill_switch()
 
         return self._build_record(
             run_id, run_start, stage_records,
@@ -1332,6 +1399,27 @@ class RIFTEndToEndRunner:
     # ─────────────────────────────────────────────────────────────────────────
     # Record construction
     # ─────────────────────────────────────────────────────────────────────────
+
+    def _live_gate(self, ic, rec: NetworkInterventionRecord) -> Optional[str]:
+        """S-1 live gate. Returns a refusal reason, or None if approved."""
+        if self._safety_checker is None:
+            return "no SafetyController"
+        svc = ic.candidate.service_id
+        if svc not in self.service_ips:
+            return f"no resolved destination IP for service {svc!r}"
+        assessment = self._safety_checker.assess_pre_intervention(
+            ic.candidate, ic, self.namespace, self._cumulative_ed_s
+        )
+        ok = {SafetyDecision.APPROVED_AUTONOMOUS}
+        if self.allow_supervised:
+            ok.add(SafetyDecision.APPROVED_SUPERVISED)
+        if assessment.decision not in ok:
+            return (
+                f"SafetyController decision={assessment.decision.value} "
+                f"reason={assessment.hard_stop_reason}"
+            )
+        self._cumulative_ed_s += ic.execution_duration_s
+        return None
 
     def _build_record(
         self,

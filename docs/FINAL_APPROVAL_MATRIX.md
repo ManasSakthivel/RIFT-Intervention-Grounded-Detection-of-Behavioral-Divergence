@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # RIFT — Final Approval Matrix (pre-publication closure, Part 4)
 
 **Nothing in this matrix is approved. No human approval exists for any row.** Every "status" below describes what was found on disk or in a document. A row marked "mechanically verified" means a file or fact was checked. It does not mean anyone approved it. This file was written by an AI agent. It is not an independent review and it grants no approval (see N5).

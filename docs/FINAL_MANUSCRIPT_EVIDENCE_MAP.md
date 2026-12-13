@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # RIFT — IEEE Access Manuscript Evidence Map
 
 This document establishes the bidirectional traceability matrix connecting every quantitative figure, empirical claim, architectural specification, and methodological assertion in [`docs/IEEE_ACCESS_MANUSCRIPT_DRAFT.md`](docs/IEEE_ACCESS_MANUSCRIPT_DRAFT.md) to verified files, line numbers, commit hashes, and JSON keys within the repository.

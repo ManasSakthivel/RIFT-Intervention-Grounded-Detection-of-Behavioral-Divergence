@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.3.0 — Failure Taxonomy
 
 > Evidence: `artifacts/sprint4_3_0/failure_taxonomy_evidence.json`, produced by `scripts/sprint430_failure_analysis.py` and rendered

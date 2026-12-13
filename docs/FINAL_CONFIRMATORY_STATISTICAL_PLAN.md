@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # RIFT — Final Confirmatory Statistical Plan (Agent 3)
 
 **Status: PROPOSED. Not frozen. Not preregistered.** Binding only after the owner answers D19–D22 and the files below are hashed at Gate G2/G3 (`docs/CONFIRMATORY_INFRASTRUCTURE_PLAN.md` §7). No external reviewer has seen this document. All numbers here are **non-confirmatory** simulations driven by the dev/val marginal (N = 252); no confirmatory or held-out data was opened, generated or analysed. Historical artifacts (`artifacts/sprint4_5_1/power/*`, `docs/SPRINT4_5_0_*`) were **not modified**; this plan supplements `docs/SPRINT4_5_0_STATISTICAL_ANALYSIS_PLAN.md` (the SAP) and where it differs says so explicitly (§9).

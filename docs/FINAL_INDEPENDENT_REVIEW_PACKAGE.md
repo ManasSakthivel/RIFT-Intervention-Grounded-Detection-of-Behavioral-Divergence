@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # RIFT — Independent Review Package for Bob
 
 **Repository** `/Users/manassakthivel/Desktop/RIFT FINAL` · **branch** `sprint-4.5.1-prereg-finalization` · **HEAD** `1efc229783a4adece3c4041efb6ae8a9aa29b326` (verified with `git rev-parse HEAD` when this file was written).

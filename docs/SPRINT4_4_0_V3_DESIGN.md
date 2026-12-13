@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.4.0 — RIFT-FULL-V3 Design
 
 V3 is a **new, separate** method (`src/rift/attribution_v3/rift_v3.py::run_v3`). RIFT-FULL-V2 and every Sprint 4.3.0 frozen file are

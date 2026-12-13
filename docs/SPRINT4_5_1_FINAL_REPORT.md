@@ -1,3 +1,5 @@
+> **HISTORICAL — SUPERSEDED.** This document is kept for provenance only and may contain claims since withdrawn or qualified (e.g. "H2/H4 confirmed", 0% FAR, n=15 held-out results). The authoritative current status is [`docs/STATUS.md`](STATUS.md).
+
 # Sprint 4.5.1 — Final Report: Finalisation and Verification of the Confirmatory Preregistration
 
 Base commit `be5e0318fcd9cb17285ce6b8dff632cb68274b65` (branch `sprint-4.4.2-reproducibility-hardening`). Work branch `sprint-4.5.1-prereg-finalization`.

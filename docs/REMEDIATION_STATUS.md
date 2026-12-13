@@ -1,3 +1,5 @@
+> **QUALIFIED (see [`docs/STATUS.md`](STATUS.md)).** Claims below that H2/H4 are "confirmed", that false attributions are "eliminated" / 0.00% FAR, or that MSIS gives a 50% cost reduction are **not supported**: they rest on small synthetic splits, an oracle graph given the confounder flag, and hard-coded constants. No hypothesis is confirmed.
+
 # RIFT Remediation and Research Completion Status
 
 **Date:** 2026-11-02  
