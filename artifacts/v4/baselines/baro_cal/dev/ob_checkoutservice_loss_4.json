@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6397089134994555,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_checkoutservice_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "redis",
+ "ranked": [
+  "redis",
+  "emailservice",
+  "paymentservice",
+  "checkoutservice",
+  "cartservice",
+  "shippingservice",
+  "frontend-external",
+  "productcatalogservice",
+  "frontend",
+  "currencyservice"
+ ],
+ "runtime_s": 0.098,
+ "scores": [
+  30.99999999999924,
+  29.319296706301337,
+  15.014729782481455,
+  6.5,
+  5.580233016770655,
+  4.532445234849965,
+  3.5,
+  3.4942528735632186,
+  2.392696700430488,
+  2.294478527607362
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

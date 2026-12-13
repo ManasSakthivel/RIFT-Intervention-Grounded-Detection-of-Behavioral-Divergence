@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15427712216410067,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-basic-service",
+  "ts-train-service",
+  "ts-station-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-order-other-service",
+  "ts-payment-service",
+  "ts-price-service"
+ ],
+ "runtime_s": 1.582,
+ "scores": [
+  0.061550221522811255,
+  0.05392109984362684,
+  0.05140974362637008,
+  0.04943326779355032,
+  0.048833193627236586,
+  0.048593089398304715,
+  0.03614036643669692,
+  0.03459991891597817,
+  0.03446434383813808,
+  0.029582322177515087
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

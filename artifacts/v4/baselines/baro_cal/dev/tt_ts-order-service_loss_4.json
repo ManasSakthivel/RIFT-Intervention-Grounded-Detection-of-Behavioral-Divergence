@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08877744990519669,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "192-168-29-237-9100",
+  "ts-order-service",
+  "ts-rebook-service",
+  "ts-avatar-service",
+  "ts-execute-service",
+  "ts-user-service",
+  "ts-inside-payment-service",
+  "ts-food-service",
+  "ts-consign-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 1.415,
+ "scores": [
+  293426.94667615846,
+  20785.39940229315,
+  8192.0,
+  4096.0,
+  4096.0,
+  4096.0,
+  3519.375000000059,
+  3279.8717027025555,
+  287.181818181826,
+  126.68377269069795
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

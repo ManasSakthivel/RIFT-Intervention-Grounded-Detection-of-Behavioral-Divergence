@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "192-168-29-237-9100",
+  "ts-food-map-service",
+  "ts-assurance-service",
+  "ts-ticket-office-mongo",
+  "ts-auth-mongo",
+  "ts-food-service",
+  "ts-train-service",
+  "ts-security-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 1.141,
+ "scores": [
+  319401984.0,
+  2123481.973779819,
+  675840.0,
+  180224.0,
+  159744.0,
+  135168.0,
+  135168.0,
+  28672.0,
+  12288.0,
+  8192.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

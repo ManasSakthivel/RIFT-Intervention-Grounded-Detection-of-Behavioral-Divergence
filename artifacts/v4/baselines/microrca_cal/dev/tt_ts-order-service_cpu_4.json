@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.17496516430530568,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-order-service",
+  "ts-consign-price-service",
+  "ts-order-other-service",
+  "ts-admin-travel-service",
+  "ts-basic-service",
+  "ts-consign-service",
+  "ts-train-service",
+  "ts-food-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 1.615,
+ "scores": [
+  0.07426557078650275,
+  0.07085233860868721,
+  0.05831487280861373,
+  0.04880753670174461,
+  0.04207044887677986,
+  0.041934178932635145,
+  0.041628574065844325,
+  0.03900884877810368,
+  0.03841629168700294,
+  0.0374556068002683
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

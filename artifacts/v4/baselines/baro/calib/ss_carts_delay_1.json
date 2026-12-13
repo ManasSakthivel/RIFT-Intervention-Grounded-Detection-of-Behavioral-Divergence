@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranked": [
+  "user",
+  "rabbitmq",
+  "session-db",
+  "front-end",
+  "carts",
+  "orders",
+  "192-168-33-0-9100",
+  "carts-db",
+  "shipping",
+  "queue-master"
+ ],
+ "runtime_s": 0.618,
+ "scores": [
+  1081344.0,
+  139264.0,
+  131072.0,
+  10179.738872729133,
+  7079.538505377678,
+  5067.117175325024,
+  250.72955449453247,
+  25.5,
+  22.217514091478566,
+  13.6099746123331
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

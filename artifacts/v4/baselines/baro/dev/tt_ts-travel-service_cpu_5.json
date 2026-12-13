@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-29-237-9100",
+ "ranked": [
+  "192-168-29-237-9100",
+  "ts-travel-service",
+  "ts-order-other-service",
+  "ts-consign-price-service",
+  "ts-food-map-service",
+  "ts-ticket-office-service",
+  "ts-travel-plan-service",
+  "ts-user-service",
+  "ts-contacts-service",
+  "ts-news-service"
+ ],
+ "runtime_s": 1.345,
+ "scores": [
+  20349821.682825956,
+  2027520.0,
+  1081344.0,
+  540672.0,
+  270336.0,
+  135168.0,
+  28672.0,
+  28672.0,
+  24576.0,
+  16384.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

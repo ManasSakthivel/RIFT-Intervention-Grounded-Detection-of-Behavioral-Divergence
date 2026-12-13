@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_loss_4",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-preserve-other-service",
+  "ts-preserve-service",
+  "ts-route-service",
+  "ts-train-service",
+  "ts-order-other-service",
+  "ts-travel2-service",
+  "ts-food-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.877,
+ "scores": [
+  0.04285462525005919,
+  0.039918721117555775,
+  0.03884626620474082,
+  0.03795373084514627,
+  0.03706862432909597,
+  0.03460605988592382,
+  0.03000915034230795,
+  0.028532475112770954,
+  0.028315702426736044,
+  0.02689267060184056
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

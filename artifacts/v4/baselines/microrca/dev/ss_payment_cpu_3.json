@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_cpu_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "catalogue",
+  "front-end",
+  "carts",
+  "queue-master",
+  "shipping",
+  "payment",
+  "rabbitmq",
+  "user",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.447,
+ "scores": [
+  0.13370471228074005,
+  0.08856930331011839,
+  0.08503418171581262,
+  0.0756476854115933,
+  0.06345425885925489,
+  0.061541767568311305,
+  0.05649699017093179,
+  0.04987623921627553,
+  0.04652774785778394,
+  0.023537983964715084
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

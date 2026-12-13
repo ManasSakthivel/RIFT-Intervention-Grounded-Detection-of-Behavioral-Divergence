@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "ranked": [
+  "ts-train-service",
+  "ts-preserve-service",
+  "ts-auth-service",
+  "192-168-45-158-9100",
+  "ts-train-mongo",
+  "ts-admin-travel-service",
+  "192-168-51-251-9100",
+  "ts-admin-user-service",
+  "ts-inside-payment-service",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 2.486,
+ "scores": [
+  3919872.0,
+  405504.0,
+  270336.0,
+  190708.4675953484,
+  135168.0,
+  19423.40237227384,
+  10877.075050436322,
+  8192.0,
+  4916.833335245217,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

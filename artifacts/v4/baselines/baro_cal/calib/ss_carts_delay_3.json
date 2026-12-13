@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.05199109049113328,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_carts_delay_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts-db",
+  "shipping",
+  "payment",
+  "carts",
+  "orders",
+  "front-end",
+  "queue-master",
+  "192-168-33-0-9100",
+  "192-168-76-116-9100",
+  "192-168-37-154-9100"
+ ],
+ "runtime_s": 0.479,
+ "scores": [
+  2027520.0,
+  405504.0,
+  24576.0,
+  10972.073818376462,
+  6771.389253635748,
+  6197.998373052981,
+  88.82420217672191,
+  11.8,
+  11.466463414634154,
+  5.216783216783188
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

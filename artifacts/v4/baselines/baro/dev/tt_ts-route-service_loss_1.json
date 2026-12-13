@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-45-158-9100",
+ "ranked": [
+  "192-168-45-158-9100",
+  "ts-admin-travel-service",
+  "ts-travel-service",
+  "ts-assurance-service",
+  "ts-station-service",
+  "ts-travel2-service",
+  "ts-route-service",
+  "ts-cancel-service",
+  "ts-inside-payment-service",
+  "ts-ui-dashboard"
+ ],
+ "runtime_s": 1.142,
+ "scores": [
+  39924473.31660676,
+  4595712.0,
+  811008.0,
+  540672.0,
+  32768.0,
+  25389.930667504832,
+  12887.07718865704,
+  4096.0,
+  2212.511249481183,
+  703.441805677781
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

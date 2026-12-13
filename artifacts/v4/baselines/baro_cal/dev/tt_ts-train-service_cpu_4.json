@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08925095496422589,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_cpu_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-other-service",
+  "ts-assurance-mongo",
+  "ts-assurance-service",
+  "ts-consign-service",
+  "ts-admin-travel-service",
+  "ts-inside-payment-service",
+  "ts-avatar-service",
+  "ts-notification-service",
+  "ts-train-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 1.27,
+ "scores": [
+  675840.0,
+  286720.0,
+  270336.0,
+  270336.0,
+  135168.0,
+  4164.963319418005,
+  4096.0,
+  4096.0,
+  1131.0,
+  710.8824343015035
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

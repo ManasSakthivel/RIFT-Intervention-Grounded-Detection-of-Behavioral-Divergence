@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "checkoutservice",
+  "paymentservice",
+  "shippingservice",
+  "frontend",
+  "currencyservice",
+  "cartservice",
+  "productcatalogservice",
+  "redis-cart",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.047,
+ "scores": [
+  0.2627882998644662,
+  0.22960677436568014,
+  0.21403916916637927,
+  0.019598286371074785,
+  0.012060687543709465,
+  0.009481710119497822,
+  0.008973895729205638,
+  0.006534478708334697,
+  0.004192511819687854,
+  0.00197282939070555
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

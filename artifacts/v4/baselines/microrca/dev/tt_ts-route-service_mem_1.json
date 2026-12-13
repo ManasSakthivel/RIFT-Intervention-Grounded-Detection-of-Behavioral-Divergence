@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_mem_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-travel-service",
+  "ts-travel2-service",
+  "ts-basic-service",
+  "ts-preserve-other-service",
+  "ts-station-service",
+  "ts-route-service",
+  "ts-order-service",
+  "ts-consign-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 2.285,
+ "scores": [
+  0.05499431628603013,
+  0.05301974105720339,
+  0.049621201480602437,
+  0.04927703967551653,
+  0.04712871683847367,
+  0.04473902711447204,
+  0.04411444459876663,
+  0.043514742095171415,
+  0.03893332856758588,
+  0.03847957978546679
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

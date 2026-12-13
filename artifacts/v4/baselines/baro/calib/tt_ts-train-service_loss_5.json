@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-station-service",
+  "ts-news-service",
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-admin-travel-service",
+  "ts-consign-service",
+  "ts-consign-price-service",
+  "ts-auth-service",
+  "ts-basic-service"
+ ],
+ "runtime_s": 1.451,
+ "scores": [
+  675840.0,
+  135168.0,
+  12288.0,
+  11713.554596684222,
+  7831.616069810858,
+  1296.0340250395136,
+  534.0540082252386,
+  421.01190476189015,
+  223.0,
+  136.3192989929318
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

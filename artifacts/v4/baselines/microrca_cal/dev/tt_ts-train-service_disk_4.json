@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.13295043428245643,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_disk_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-travel-service",
+  "ts-preserve-other-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-order-other-service",
+  "ts-consign-service",
+  "ts-train-service",
+  "ts-security-service",
+  "ts-user-service",
+  "ts-inside-payment-service"
+ ],
+ "runtime_s": 3.249,
+ "scores": [
+  0.040120354674980284,
+  0.038261545038399444,
+  0.02712625027031982,
+  0.026352171698852622,
+  0.026092469688205618,
+  0.025089532884021083,
+  0.022043170769091708,
+  0.021396341194966563,
+  0.021093887046348903,
+  0.020163297403554905
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

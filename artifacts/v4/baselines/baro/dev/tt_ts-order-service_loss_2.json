@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_loss_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-payment-service",
+ "ranked": [
+  "ts-payment-service",
+  "ts-ticket-office-service",
+  "ts-admin-travel-service",
+  "ts-ticket-office-mongo",
+  "ts-admin-user-service",
+  "ts-verification-code-service",
+  "ts-security-service",
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 1.521,
+ "scores": [
+  675840.0,
+  405504.0,
+  135168.0,
+  28672.0,
+  24576.0,
+  12288.0,
+  3764.050324417747,
+  3487.735685869078,
+  3403.7556428572007,
+  632.2572049018779
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

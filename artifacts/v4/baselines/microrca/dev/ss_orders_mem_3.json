@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_mem_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranked": [
+  "front-end",
+  "orders",
+  "rabbitmq",
+  "orders-db",
+  "user",
+  "carts",
+  "queue-master",
+  "payment",
+  "shipping",
+  "session-db"
+ ],
+ "runtime_s": 0.386,
+ "scores": [
+  0.12270685649160178,
+  0.03323412522212619,
+  0.027287835355139862,
+  0.022084698859784,
+  0.02058221051776256,
+  0.01831877303458921,
+  0.017799001385259854,
+  0.015234042698292522,
+  0.013583401557167613,
+  0.00757844406418368
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

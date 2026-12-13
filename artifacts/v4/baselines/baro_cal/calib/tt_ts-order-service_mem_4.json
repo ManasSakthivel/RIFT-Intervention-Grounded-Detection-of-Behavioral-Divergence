@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09225389376828104,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-station-service",
+  "ts-config-service",
+  "ts-admin-basic-info-service",
+  "ts-basic-service",
+  "ts-preserve-service",
+  "ts-consign-mongo",
+  "ts-notification-service",
+  "ts-verification-code-service",
+  "ts-travel2-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.43,
+ "scores": [
+  4460544.0,
+  675840.0,
+  270336.0,
+  270336.0,
+  86016.0,
+  28672.0,
+  8192.0,
+  8192.0,
+  4102.460036521062,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

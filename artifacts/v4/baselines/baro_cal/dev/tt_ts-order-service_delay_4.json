@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09001867524870685,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-travel-service",
+  "ts-consign-mongo",
+  "ts-order-other-mongo",
+  "ts-consign-service",
+  "ts-ticketinfo-service",
+  "ts-config-service",
+  "ts-auth-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 1.529,
+ "scores": [
+  675840.0,
+  270336.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  12288.0,
+  8192.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

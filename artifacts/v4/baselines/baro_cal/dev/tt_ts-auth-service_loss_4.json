@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08816484696543687,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service",
+  "ts-ticket-office-service",
+  "ts-train-service",
+  "ts-preserve-service",
+  "ts-verification-code-service",
+  "ts-travel-plan-service",
+  "ts-seat-service",
+  "ts-user-service",
+  "ts-inside-payment-service",
+  "ts-admin-order-service"
+ ],
+ "runtime_s": 1.294,
+ "scores": [
+  540672.0,
+  270336.0,
+  147456.0,
+  135168.0,
+  86016.0,
+  73728.0,
+  28672.0,
+  8192.0,
+  4986.441586465155,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_mem_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "queue-master",
+ "ranked": [
+  "queue-master",
+  "payment",
+  "session-db",
+  "orders",
+  "front-end",
+  "shipping",
+  "carts",
+  "192-168-90-135-9100",
+  "192-168-10-83-9100",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.711,
+ "scores": [
+  2703360.0,
+  229938.55416446758,
+  131072.0,
+  29852.808438139826,
+  9866.501251814403,
+  1212.6973460014729,
+  51.97812372025048,
+  15.370370370370367,
+  10.804240428159723,
+  8.69239643904377
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

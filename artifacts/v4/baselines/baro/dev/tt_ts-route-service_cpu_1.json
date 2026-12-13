@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_cpu_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-price-mongo",
+ "ranked": [
+  "ts-price-mongo",
+  "ts-travel2-mongo",
+  "ts-rebook-service",
+  "ts-cancel-service",
+  "ts-news-service",
+  "ts-route-service",
+  "ts-basic-service",
+  "ts-train-service",
+  "ts-seat-service",
+  "ts-config-service"
+ ],
+ "runtime_s": 1.539,
+ "scores": [
+  163840.0,
+  135168.0,
+  36864.0,
+  16384.0,
+  12288.0,
+  583.6313630498033,
+  176.05276266151913,
+  100.7949828105261,
+  77.8207913661934,
+  67.7431438590092
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

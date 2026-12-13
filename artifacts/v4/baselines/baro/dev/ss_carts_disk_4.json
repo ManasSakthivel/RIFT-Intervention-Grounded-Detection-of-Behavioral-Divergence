@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_disk_4",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "rabbitmq",
+  "10-192-15-195-9100",
+  "session-db",
+  "shipping",
+  "front-end",
+  "catalogue",
+  "orders",
+  "queue-master",
+  "payment"
+ ],
+ "runtime_s": 0.474,
+ "scores": [
+  471040.0,
+  12288.0,
+  2282.934282818594,
+  586.2175893900722,
+  67.31804491785175,
+  58.62499999999993,
+  57.45123862611898,
+  49.28508167641991,
+  6.1463963747173205,
+  4.379339551110831
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

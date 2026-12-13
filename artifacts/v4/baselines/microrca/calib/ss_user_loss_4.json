@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_loss_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "carts",
+  "front-end",
+  "user",
+  "shipping",
+  "payment",
+  "queue-master",
+  "rabbitmq",
+  "carts-db",
+  "user-db"
+ ],
+ "runtime_s": 0.38,
+ "scores": [
+  0.16602004787457814,
+  0.10695744033471329,
+  0.09075448700555824,
+  0.08478846202160899,
+  0.0797343014286916,
+  0.055133746192522974,
+  0.051971950718409037,
+  0.04897574443615068,
+  0.03623350379908496,
+  0.035589909770940203
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

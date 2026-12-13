@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.3737293105677601,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_adservice_disk_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "cartservice",
+  "frontend",
+  "productcatalogservice",
+  "recommendationservice",
+  "adservice",
+  "shippingservice",
+  "checkoutservice",
+  "currencyservice",
+  "emailservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.081,
+ "scores": [
+  0.2863794705266181,
+  0.16086133610215597,
+  0.0564874952278312,
+  0.05579632360769254,
+  0.05296781049345205,
+  0.04012626740351597,
+  0.024080788536761173,
+  0.016625977025161352,
+  0.01507489898022864,
+  0.013116659101471698
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": false
+}

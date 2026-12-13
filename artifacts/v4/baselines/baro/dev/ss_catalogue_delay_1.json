@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "ranked": [
+  "rabbitmq",
+  "catalogue",
+  "front-end",
+  "payment",
+  "session-db",
+  "user-db",
+  "orders",
+  "shipping",
+  "catalogue-db",
+  "192-168-85-112-9100"
+ ],
+ "runtime_s": 0.56,
+ "scores": [
+  135168.0,
+  41514.335696851536,
+  412.2064759904546,
+  39.37902674227389,
+  31.0,
+  15.0,
+  9.521968640279823,
+  8.0,
+  6.310180337351946,
+  6.29703178932561
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

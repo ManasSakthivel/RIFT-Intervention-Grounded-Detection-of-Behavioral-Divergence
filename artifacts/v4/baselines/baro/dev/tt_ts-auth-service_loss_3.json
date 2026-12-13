@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-consign-service",
+ "ranked": [
+  "ts-consign-service",
+  "ts-preserve-service",
+  "ts-notification-service",
+  "ts-travel2-service",
+  "ts-avatar-service",
+  "ts-admin-order-service",
+  "ts-travel-plan-service",
+  "ts-station-service",
+  "ts-admin-basic-info-service",
+  "ts-inside-payment-service"
+ ],
+ "runtime_s": 1.424,
+ "scores": [
+  1351680.0,
+  1351680.0,
+  946176.0,
+  675840.0,
+  135168.0,
+  73728.0,
+  20480.0,
+  293.91815214104093,
+  246.61195003570458,
+  102.70195913247174
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

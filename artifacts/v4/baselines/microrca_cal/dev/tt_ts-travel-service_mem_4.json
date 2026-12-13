@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15119328515847774,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-preserve-other-service",
+  "ts-travel-service",
+  "ts-consign-service",
+  "ts-basic-service",
+  "ts-admin-travel-service",
+  "ts-consign-price-service",
+  "ts-travel2-service",
+  "ts-inside-payment-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 1.494,
+ "scores": [
+  0.05440669564983335,
+  0.05417384148529954,
+  0.04246233519311886,
+  0.041317029397254165,
+  0.03773134232522594,
+  0.036836349090198645,
+  0.03529945193556905,
+  0.03477816503520913,
+  0.03401278816443187,
+  0.03347975781541226
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

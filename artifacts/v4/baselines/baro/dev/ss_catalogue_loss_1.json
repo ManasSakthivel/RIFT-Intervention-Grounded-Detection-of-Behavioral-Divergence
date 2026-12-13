@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_loss_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-33-0-9100",
+ "ranked": [
+  "192-168-33-0-9100",
+  "catalogue",
+  "session-db",
+  "user",
+  "192-168-76-116-9100",
+  "front-end",
+  "orders",
+  "carts",
+  "queue-master",
+  "shipping"
+ ],
+ "runtime_s": 0.534,
+ "scores": [
+  50774981.09399179,
+  529243.3455120495,
+  131072.0,
+  36864.0,
+  7934.488483261129,
+  2945.8446380110713,
+  679.3655089034371,
+  75.27477722058511,
+  58.42857142857143,
+  21.60752740040602
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

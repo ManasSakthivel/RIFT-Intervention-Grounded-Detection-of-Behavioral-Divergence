@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.0852139237796706,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_cpu_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-travel-service",
+  "192-168-51-251-9100",
+  "ts-order-mongo",
+  "ts-contacts-mongo",
+  "ts-ticketinfo-service",
+  "ts-ticket-office-mongo",
+  "ts-food-mongo",
+  "ts-verification-code-service",
+  "ts-inside-payment-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 1.342,
+ "scores": [
+  405504.0,
+  253430.0,
+  212992.0,
+  163840.0,
+  135168.0,
+  45056.0,
+  24576.0,
+  4096.0,
+  3108.474620966631,
+  297.2409746635859
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

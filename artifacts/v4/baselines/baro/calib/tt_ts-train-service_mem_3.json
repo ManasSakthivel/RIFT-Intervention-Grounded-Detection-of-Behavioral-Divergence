@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_mem_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-29-237-9100",
+ "ranked": [
+  "192-168-29-237-9100",
+  "ts-order-service",
+  "ts-travel-service",
+  "ts-payment-mongo",
+  "ts-train-service",
+  "ts-rebook-service",
+  "ts-execute-service",
+  "ts-travel2-service",
+  "ts-admin-user-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 1.456,
+ "scores": [
+  19463081.22033898,
+  7110656.0,
+  2945024.0,
+  135168.0,
+  109956.5,
+  57344.0,
+  8192.0,
+  6312.888652702893,
+  4096.0,
+  823.848648648669
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

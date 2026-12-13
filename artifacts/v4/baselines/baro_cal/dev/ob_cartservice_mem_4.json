@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6397278232436361,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_mem_4",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "adservice",
+  "currencyservice",
+  "frontend",
+  "paymentservice",
+  "shippingservice",
+  "checkoutservice",
+  "frontend-external",
+  "productcatalogservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.096,
+ "scores": [
+  6684.47058823543,
+  7.7020998379522565,
+  5.265116279069767,
+  4.3,
+  3.5,
+  2.8,
+  2.6544045614150984,
+  2.5,
+  2.472441529772909,
+  2.0625
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

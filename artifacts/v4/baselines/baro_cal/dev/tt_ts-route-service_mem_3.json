@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08910116858940614,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service",
+  "ts-assurance-service",
+  "ts-ticket-office-service",
+  "ts-config-mongo",
+  "ts-admin-travel-service",
+  "ts-food-map-service",
+  "ts-route-service",
+  "ts-avatar-service",
+  "ts-inside-payment-service",
+  "ts-config-service"
+ ],
+ "runtime_s": 1.205,
+ "scores": [
+  1081344.0,
+  806912.0,
+  405504.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  71750.28579871776,
+  4096.0,
+  3324.024594137483,
+  1666.9360933333107
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

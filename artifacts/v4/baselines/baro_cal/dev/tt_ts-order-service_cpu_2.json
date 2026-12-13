@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08608580985186269,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-consign-price-service",
+  "ts-consign-service",
+  "ts-news-service",
+  "ts-food-service",
+  "ts-travel2-service",
+  "ts-assurance-service",
+  "ts-inside-payment-service",
+  "ts-auth-service",
+  "ts-order-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.286,
+ "scores": [
+  675840.0,
+  540672.0,
+  16384.0,
+  723.7040349196417,
+  676.1873115378754,
+  409.2125048710134,
+  358.9286774240231,
+  292.9172752914066,
+  220.29619220287915,
+  169.63740423672138
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_mem_5",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "cartservice",
+  "checkoutservice",
+  "frontend",
+  "productcatalogservice",
+  "paymentservice",
+  "recommendationservice",
+  "currencyservice",
+  "shippingservice",
+  "adservice"
+ ],
+ "runtime_s": 0.081,
+ "scores": [
+  0.2801752653457675,
+  0.0528220527028788,
+  0.0448388919921868,
+  0.03584875143771645,
+  0.01540754605984288,
+  0.013223085286625998,
+  0.011902592937149611,
+  0.008221183995091814,
+  0.005730982071363815,
+  0.002343317762550105
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_cpu_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "adservice",
+  "paymentservice",
+  "shippingservice",
+  "cartservice",
+  "productcatalogservice",
+  "checkoutservice",
+  "emailservice",
+  "frontend",
+  "frontend-external"
+ ],
+ "runtime_s": 0.098,
+ "scores": [
+  254.00000000018562,
+  92.32726493685139,
+  4.6964285714286635,
+  3.8360655737704707,
+  3.5132177974672603,
+  3.212976964159707,
+  2.8305833333333332,
+  2.0,
+  1.75,
+  1.6153846153846154
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": true
+}

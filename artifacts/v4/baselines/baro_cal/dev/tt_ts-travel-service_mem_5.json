@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.8108097236843496,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_mem_5",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-preserve-other-service",
+  "ts-user-service",
+  "192-168-25-221-9100",
+  "ts-assurance-service",
+  "ts-order-other-mongo",
+  "ts-station-mongo",
+  "ts-admin-travel-service",
+  "192-168-57-5-9100",
+  "ts-contacts-service"
+ ],
+ "runtime_s": 1.288,
+ "scores": [
+  311156736.0,
+  540672.0,
+  405504.0,
+  321478.39672519267,
+  270336.0,
+  135168.0,
+  135168.0,
+  2745.4616618501896,
+  1735.946294161524,
+  1121.48291709749
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15540858052982687,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-preserve-other-service",
+  "ts-travel-service",
+  "ts-order-service",
+  "ts-train-service",
+  "ts-inside-payment-service",
+  "ts-preserve-service",
+  "ts-user-service",
+  "ts-route-service",
+  "ts-route-plan-service",
+  "ts-auth-service"
+ ],
+ "runtime_s": 2.293,
+ "scores": [
+  0.06958536869667954,
+  0.050719205073814416,
+  0.04730216678802198,
+  0.042539462621119975,
+  0.041106304563189845,
+  0.039992503331499604,
+  0.03952892320852715,
+  0.03944343340421415,
+  0.03857101667940594,
+  0.038286133968950385
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

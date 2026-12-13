@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08937559764083386,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-station-mongo",
+  "ts-travel-mongo",
+  "ts-auth-mongo",
+  "ts-consign-service",
+  "ts-contacts-mongo",
+  "ts-order-other-mongo",
+  "ts-travel-service",
+  "192-168-93-129-9100",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 1.283,
+ "scores": [
+  270336.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  28672.0,
+  28672.0,
+  12345.488916058655,
+  10602.923537128887,
+  4916.749995917359
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_cpu_2",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "orders",
+  "front-end",
+  "user",
+  "carts-db",
+  "rabbitmq",
+  "queue-master",
+  "catalogue",
+  "shipping",
+  "orders-db"
+ ],
+ "runtime_s": 0.518,
+ "scores": [
+  0.223881507201291,
+  0.14682883457712625,
+  0.13248963509195927,
+  0.060793312698465496,
+  0.055250817883931415,
+  0.05284203540685842,
+  0.043830959255236106,
+  0.04214495556938116,
+  0.03881938535026095,
+  0.032656809796481834
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

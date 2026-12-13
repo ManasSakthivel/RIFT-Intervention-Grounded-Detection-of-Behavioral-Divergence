@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_delay_3",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "ranked": [
+  "currencyservice",
+  "frontend",
+  "checkoutservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "paymentservice",
+  "adservice",
+  "redis-cart",
+  "shippingservice",
+  "cartservice"
+ ],
+ "runtime_s": 0.102,
+ "scores": [
+  0.2780319724731497,
+  0.25739136424493386,
+  0.21731247973492665,
+  0.04973189108944793,
+  0.025058469424679666,
+  0.020044447791958186,
+  0.015321563160024629,
+  0.013215150219364286,
+  0.011894881812608378,
+  0.007035433013497542
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

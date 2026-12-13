@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-consign-price-mongo",
+  "ts-consign-price-service",
+  "ts-food-service",
+  "ts-auth-service",
+  "ts-price-service",
+  "ts-security-mongo",
+  "ts-admin-travel-service",
+  "ts-food-map-service",
+  "ts-avatar-service"
+ ],
+ "runtime_s": 1.962,
+ "scores": [
+  1916928.0,
+  131072.0,
+  102400.0,
+  73728.0,
+  72336.06555609217,
+  61440.0,
+  57344.0,
+  20480.0,
+  12288.0,
+  8192.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

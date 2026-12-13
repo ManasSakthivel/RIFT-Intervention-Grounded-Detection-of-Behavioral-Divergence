@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08614301496415948,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-route-service",
+  "ts-admin-route-service",
+  "ts-admin-travel-service",
+  "ts-admin-order-service",
+  "ts-avatar-service",
+  "ts-contacts-service",
+  "ts-basic-service",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 1.53,
+ "scores": [
+  262144.0,
+  35392.29941162481,
+  12431.315577545414,
+  12288.0,
+  10965.199112426593,
+  8192.0,
+  4096.0,
+  3806.195628303114,
+  3097.4967929718127,
+  2367.712534908927
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

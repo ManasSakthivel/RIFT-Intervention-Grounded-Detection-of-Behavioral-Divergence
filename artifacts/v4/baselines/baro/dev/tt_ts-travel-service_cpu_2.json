@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-contacts-service",
+ "ranked": [
+  "ts-contacts-service",
+  "ts-inside-payment-mongo",
+  "ts-order-other-service",
+  "ts-travel-service",
+  "ts-food-service",
+  "ts-seat-service",
+  "ts-config-service",
+  "ts-order-other-mongo",
+  "ts-route-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 1.742,
+ "scores": [
+  135168.0,
+  135168.0,
+  135168.0,
+  291.25,
+  125.74584819417514,
+  117.43164422480044,
+  42.128579320508386,
+  38.0,
+  34.0,
+  33.978369950732436
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

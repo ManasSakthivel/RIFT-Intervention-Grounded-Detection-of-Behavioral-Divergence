@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_loss_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-service",
+ "ranked": [
+  "ts-consign-price-service",
+  "ts-route-mongo",
+  "ts-travel-service",
+  "ts-station-service",
+  "ts-travel2-mongo",
+  "ts-order-mongo",
+  "ts-security-mongo",
+  "ts-news-service",
+  "ts-security-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 1.281,
+ "scores": [
+  540672.0,
+  135168.0,
+  135168.0,
+  131072.0,
+  32768.0,
+  24576.0,
+  20480.0,
+  8192.0,
+  8192.0,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

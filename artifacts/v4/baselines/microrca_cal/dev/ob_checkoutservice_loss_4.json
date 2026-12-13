@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.35579767033293447,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_checkoutservice_loss_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "emailservice",
+  "checkoutservice",
+  "productcatalogservice",
+  "frontend",
+  "paymentservice",
+  "shippingservice",
+  "cartservice",
+  "redis-cart",
+  "recommendationservice",
+  "adservice"
+ ],
+ "runtime_s": 0.161,
+ "scores": [
+  0.19938020023464736,
+  0.1981341248231214,
+  0.1921673014235285,
+  0.09994710419355847,
+  0.07470487017361423,
+  0.03281430416630861,
+  0.005052974860395663,
+  0.0036261501583929193,
+  0.002841814411189199,
+  0.0008256448907119248
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

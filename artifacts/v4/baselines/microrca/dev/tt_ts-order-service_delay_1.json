@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_delay_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-consign-service",
+ "ranked": [
+  "ts-consign-service",
+  "ts-travel-service",
+  "ts-preserve-service",
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-route-plan-service",
+  "ts-user-service",
+  "ts-seat-service",
+  "ts-preserve-other-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 1.864,
+ "scores": [
+  0.06018264463882448,
+  0.04710833291475064,
+  0.04250246356721624,
+  0.04077215331693004,
+  0.03976496263654787,
+  0.034021923860573115,
+  0.032326395148931306,
+  0.03018348092324556,
+  0.029214118184550053,
+  0.026402503669531955
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

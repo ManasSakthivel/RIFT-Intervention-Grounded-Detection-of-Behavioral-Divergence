@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.050891171175771806,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_loss_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "front-end",
+  "catalogue",
+  "session-db",
+  "catalogue-db",
+  "user",
+  "payment",
+  "orders",
+  "rabbitmq",
+  "192-168-2-165-9100",
+  "orders-db"
+ ],
+ "runtime_s": 0.582,
+ "scores": [
+  561152.0,
+  290816.0,
+  131072.0,
+  69632.0,
+  16384.0,
+  4978.35597205416,
+  726.4715209643886,
+  14.0,
+  7.884780590655012,
+  6.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

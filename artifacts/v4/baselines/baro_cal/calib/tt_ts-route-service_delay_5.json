@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09114185731839088,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel2-service",
+  "ts-admin-travel-service",
+  "ts-consign-service",
+  "ts-consign-price-mongo",
+  "ts-payment-mongo",
+  "ts-assurance-service",
+  "ts-security-mongo",
+  "ts-travel-service",
+  "ts-user-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 1.449,
+ "scores": [
+  1757184.0,
+  675840.0,
+  405504.0,
+  155648.0,
+  151552.0,
+  45056.0,
+  28672.0,
+  21653.640753127216,
+  8192.0,
+  4506.362169068078
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

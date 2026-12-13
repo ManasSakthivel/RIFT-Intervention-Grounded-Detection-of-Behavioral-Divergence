@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.13850943551246567,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-assurance-service",
+  "ts-notification-service",
+  "ts-admin-travel-service",
+  "ts-auth-service",
+  "ts-travel-plan-service",
+  "ts-inside-payment-service",
+  "ts-preserve-other-service",
+  "ts-route-plan-service",
+  "ts-admin-order-service",
+  "ts-avatar-service"
+ ],
+ "runtime_s": 1.309,
+ "scores": [
+  44335104.0,
+  675840.0,
+  540672.0,
+  270336.0,
+  20480.0,
+  16857.142857159695,
+  16384.0,
+  16384.0,
+  4096.0,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_loss_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "ranked": [
+  "rabbitmq",
+  "session-db",
+  "user",
+  "front-end",
+  "orders",
+  "192-168-26-82-9100",
+  "catalogue",
+  "payment",
+  "192-168-77-58-9100",
+  "user-db"
+ ],
+ "runtime_s": 0.54,
+ "scores": [
+  405504.0,
+  131072.0,
+  42879.053598901475,
+  12828.993460880316,
+  4207.14797697437,
+  948.5,
+  165.5058038362972,
+  46.15702107852152,
+  33.21276595744683,
+  10.54606336250468
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

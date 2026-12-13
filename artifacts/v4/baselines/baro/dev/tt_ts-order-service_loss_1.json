@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_loss_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-29-237-9100",
+ "ranked": [
+  "192-168-29-237-9100",
+  "ts-order-other-service",
+  "ts-consign-mongo",
+  "ts-payment-service",
+  "ts-food-map-mongo",
+  "ts-preserve-service",
+  "ts-seat-service",
+  "ts-train-mongo",
+  "ts-inside-payment-mongo",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 1.408,
+ "scores": [
+  55707391.22328254,
+  811008.0,
+  405504.0,
+  405504.0,
+  270336.0,
+  270336.0,
+  270336.0,
+  270336.0,
+  135168.0,
+  135168.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

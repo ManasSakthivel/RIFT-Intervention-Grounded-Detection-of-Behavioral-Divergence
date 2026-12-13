@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_disk_4",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "ranked": [
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-consign-service",
+  "ts-order-other-mongo",
+  "ts-route-mongo",
+  "ts-consign-mongo",
+  "ts-preserve-service",
+  "ts-security-service",
+  "10-192-15-225-9100",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 1.867,
+ "scores": [
+  320612.66404715186,
+  262144.0,
+  69632.0,
+  57344.0,
+  8192.0,
+  8192.0,
+  7437.656240170637,
+  6155.236621565297,
+  4816.264902736052,
+  4483.101554613599
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

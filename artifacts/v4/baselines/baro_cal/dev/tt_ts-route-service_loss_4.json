@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08925109704356479,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-service",
+  "ts-price-service",
+  "ts-assurance-service",
+  "ts-payment-mongo",
+  "ts-user-mongo",
+  "ts-consign-price-service",
+  "ts-auth-mongo",
+  "ts-price-mongo",
+  "ts-admin-travel-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 1.227,
+ "scores": [
+  2023424.0,
+  811008.0,
+  675840.0,
+  675840.0,
+  675840.0,
+  540672.0,
+  270336.0,
+  135168.0,
+  133574.95652051066,
+  110592.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

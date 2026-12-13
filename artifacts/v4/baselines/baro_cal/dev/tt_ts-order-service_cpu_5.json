@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.2622921522330182,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "192-168-45-158-9100",
+  "192-168-29-237-9100",
+  "ts-order-service",
+  "ts-order-other-service",
+  "ts-food-service",
+  "ts-ticket-office-service",
+  "ts-travel2-mongo",
+  "ts-notification-service",
+  "ts-consign-price-service",
+  "ts-inside-payment-service"
+ ],
+ "runtime_s": 1.315,
+ "scores": [
+  199556525.712736,
+  183107445.15254238,
+  2838528.0,
+  946176.0,
+  270336.0,
+  270336.0,
+  270336.0,
+  4096.0,
+  291.5644900558901,
+  56.99999999999997
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

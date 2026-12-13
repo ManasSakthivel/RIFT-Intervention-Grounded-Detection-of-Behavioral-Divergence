@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08810947502313601,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_mem_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-ticket-office-service",
+  "ts-station-service",
+  "ts-auth-service",
+  "ts-food-map-service",
+  "ts-assurance-service",
+  "ts-travel2-service",
+  "ts-consign-service",
+  "ts-ticketinfo-service",
+  "ts-food-service",
+  "192-168-93-129-9100"
+ ],
+ "runtime_s": 1.374,
+ "scores": [
+  135168.0,
+  28672.0,
+  17771.0,
+  2910.012192723515,
+  2212.805626972744,
+  1840.5589735354579,
+  1178.6666666668257,
+  367.8686672344489,
+  279.6695580841913,
+  141.31235431235433
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

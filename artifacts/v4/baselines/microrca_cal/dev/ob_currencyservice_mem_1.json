@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.29021589498892536,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_currencyservice_mem_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "frontend",
+  "checkoutservice",
+  "productcatalogservice",
+  "cartservice",
+  "recommendationservice",
+  "currencyservice",
+  "adservice",
+  "shippingservice",
+  "redis-cart",
+  "emailservice"
+ ],
+ "runtime_s": 0.109,
+ "scores": [
+  0.19375870869157538,
+  0.1530369582771234,
+  0.10253276028792731,
+  0.08865015798268704,
+  0.08770133969746313,
+  0.08323571557200146,
+  0.07789771361082724,
+  0.035131476740670874,
+  0.02472842448453119,
+  0.023315900544006236
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

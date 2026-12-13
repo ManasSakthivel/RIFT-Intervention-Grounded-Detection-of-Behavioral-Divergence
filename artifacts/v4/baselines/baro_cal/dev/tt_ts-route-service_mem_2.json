@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08997999864888048,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-auth-service",
+  "ts-food-map-service",
+  "ts-travel2-service",
+  "192-168-29-237-9100",
+  "ts-route-service",
+  "ts-travel2-mongo",
+  "ts-consign-price-service",
+  "192-168-93-129-9100",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 1.453,
+ "scores": [
+  4005888.0,
+  3784704.0,
+  675840.0,
+  618496.0,
+  201849.99999951044,
+  85958.0,
+  81920.0,
+  12884.335521002115,
+  6449.225814471244,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

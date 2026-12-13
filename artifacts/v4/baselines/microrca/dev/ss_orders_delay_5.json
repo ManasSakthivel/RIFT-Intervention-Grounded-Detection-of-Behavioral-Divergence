@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_delay_5",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "carts",
+  "front-end",
+  "shipping",
+  "queue-master",
+  "payment",
+  "catalogue-db",
+  "user",
+  "rabbitmq",
+  "catalogue"
+ ],
+ "runtime_s": 0.432,
+ "scores": [
+  0.13926243614519265,
+  0.10382929019578283,
+  0.09267074838657736,
+  0.06446273870394478,
+  0.06298864651160174,
+  0.056337286096248815,
+  0.05334869749188724,
+  0.04652471502802092,
+  0.04072351779395525,
+  0.036695348771059975
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1735896726880032,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_5",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-admin-basic-info-service",
+  "ts-preserve-other-service",
+  "ts-station-service",
+  "ts-order-other-service",
+  "ts-preserve-service",
+  "ts-travel-service",
+  "ts-train-service",
+  "ts-basic-service"
+ ],
+ "runtime_s": 1.813,
+ "scores": [
+  0.11815597530058602,
+  0.04423934388722687,
+  0.038316072034880105,
+  0.036739821016802,
+  0.03441868154969863,
+  0.03370725294940612,
+  0.032379661168000555,
+  0.031180619373428795,
+  0.029528222103313934,
+  0.028247483975924154
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.23909594946793622,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_checkoutservice_delay_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "cartservice",
+  "frontend",
+  "checkoutservice",
+  "currencyservice",
+  "shippingservice",
+  "productcatalogservice",
+  "adservice",
+  "recommendationservice",
+  "paymentservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.081,
+ "scores": [
+  0.18235542951220357,
+  0.11724864230103146,
+  0.043976617735609715,
+  0.0312325431565653,
+  0.030500004836719368,
+  0.02927814440387609,
+  0.025417242655952008,
+  0.024444277403116627,
+  0.007192252113662925,
+  0.003165144621668571
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

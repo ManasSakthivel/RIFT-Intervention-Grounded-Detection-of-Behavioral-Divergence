@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.21398140541700242,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_loss_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "cartservice",
+  "frontend",
+  "checkoutservice",
+  "currencyservice",
+  "shippingservice",
+  "productcatalogservice",
+  "redis-cart",
+  "recommendationservice",
+  "adservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.089,
+ "scores": [
+  0.2351867445555399,
+  0.06401583790383174,
+  0.061700856586361166,
+  0.04692042825990897,
+  0.024148277761909177,
+  0.023503519655332778,
+  0.019171510121849585,
+  0.014463526949802893,
+  0.013093388099785833,
+  0.013071427452223729
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}
