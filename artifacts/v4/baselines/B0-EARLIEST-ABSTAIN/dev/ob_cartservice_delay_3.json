@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_cartservice_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "cartservice",
+  "frontend",
+  "checkoutservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.0267,
+ "score": 0.296834435924375,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": false
+}

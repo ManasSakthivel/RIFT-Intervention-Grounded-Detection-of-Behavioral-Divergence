@@ -1,0 +1,17 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_cpu_5",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "ALWAYS-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

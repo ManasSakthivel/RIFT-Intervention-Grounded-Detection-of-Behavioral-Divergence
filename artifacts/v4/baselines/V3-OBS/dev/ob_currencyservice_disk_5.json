@@ -1,0 +1,19 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_disk_5",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "paymentservice",
+ "ranking": [
+  "paymentservice"
+ ],
+ "runtime_s": 0.518,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

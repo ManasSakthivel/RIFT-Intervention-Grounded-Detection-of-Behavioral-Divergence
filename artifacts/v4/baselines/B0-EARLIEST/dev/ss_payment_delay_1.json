@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_delay_1",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "catalogue-db",
+  "192-168-2-165-9100",
+  "payment",
+  "front-end"
+ ],
+ "runtime_s": 0.0503,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

@@ -1,0 +1,17 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.134,
+ "score": null,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

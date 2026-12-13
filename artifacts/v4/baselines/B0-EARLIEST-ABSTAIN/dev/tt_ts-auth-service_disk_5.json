@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_5",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-225-9100",
+  "ts-admin-basic-info-service",
+  "ts-admin-user-service",
+  "ts-auth-service",
+  "ts-config-service"
+ ],
+ "runtime_s": 0.1364,
+ "score": 0.10680999661739961,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

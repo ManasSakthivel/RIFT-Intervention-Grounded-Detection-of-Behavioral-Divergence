@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "10-192-15-222-9100",
+ "ranking": [
+  "10-192-15-222-9100",
+  "10-192-15-223-9100",
+  "ts-assurance-mongo",
+  "ts-basic-service",
+  "ts-preserve-other-service"
+ ],
+ "runtime_s": 0.1416,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

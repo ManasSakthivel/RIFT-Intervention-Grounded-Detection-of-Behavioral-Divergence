@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-196-9100",
+  "catalogue",
+  "catalogue-db",
+  "front-end",
+  "orders-db"
+ ],
+ "runtime_s": 0.0291,
+ "score": 0.22332817114960307,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

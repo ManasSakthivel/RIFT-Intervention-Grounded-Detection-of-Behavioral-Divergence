@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "ranking": [
+  "ts-assurance-service",
+  "ts-auth-service",
+  "ts-notification-service",
+  "ts-route-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 0.1137,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_loss_1",
+ "correct": true,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "orders",
+  "front-end",
+  "orders-db",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.0416,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

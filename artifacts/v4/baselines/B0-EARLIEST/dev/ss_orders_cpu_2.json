@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_cpu_2",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-33-0-9100",
+ "ranking": [
+  "192-168-33-0-9100",
+  "192-168-37-154-9100",
+  "192-168-27-60-9100",
+  "orders",
+  "payment"
+ ],
+ "runtime_s": 0.0534,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

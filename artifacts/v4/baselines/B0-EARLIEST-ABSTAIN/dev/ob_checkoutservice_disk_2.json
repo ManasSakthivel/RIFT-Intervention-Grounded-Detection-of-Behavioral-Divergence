@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_checkoutservice_disk_2",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "emailservice",
+  "checkoutservice",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.0229,
+ "score": 0.24971237195904084,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

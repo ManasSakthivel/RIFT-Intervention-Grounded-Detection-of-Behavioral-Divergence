@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_cpu_1",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "ranking": [
+  "ts-assurance-service",
+  "ts-auth-service",
+  "ts-contacts-service",
+  "ts-food-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 0.1377,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

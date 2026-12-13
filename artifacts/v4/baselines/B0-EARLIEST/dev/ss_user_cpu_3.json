@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-15-8-9100",
+ "ranking": [
+  "192-168-15-8-9100",
+  "192-168-76-116-9100",
+  "front-end",
+  "queue-master",
+  "user"
+ ],
+ "runtime_s": 0.048,
+ "score": 0.09090909090909091,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

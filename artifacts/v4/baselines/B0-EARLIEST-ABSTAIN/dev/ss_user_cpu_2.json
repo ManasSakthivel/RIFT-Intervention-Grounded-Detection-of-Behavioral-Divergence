@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_cpu_2",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "user",
+  "front",
+  "front-end",
+  "rabbitmq",
+  "192-168-37-154-9100"
+ ],
+ "runtime_s": 0.05,
+ "score": 0.2713553924558006,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

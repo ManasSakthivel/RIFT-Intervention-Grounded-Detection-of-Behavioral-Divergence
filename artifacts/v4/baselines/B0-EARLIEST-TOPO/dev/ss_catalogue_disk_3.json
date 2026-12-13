@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_disk_3",
+ "correct": true,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue",
+  "carts",
+  "queue-master",
+  "user",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.034,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

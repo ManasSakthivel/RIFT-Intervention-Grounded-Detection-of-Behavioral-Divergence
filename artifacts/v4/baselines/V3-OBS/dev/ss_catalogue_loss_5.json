@@ -1,0 +1,17 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.038,
+ "score": null,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

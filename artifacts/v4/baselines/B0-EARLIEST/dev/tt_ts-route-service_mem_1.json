@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_mem_1",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-29-237-9100",
+ "ranking": [
+  "192-168-29-237-9100",
+  "ts-admin-order-service",
+  "ts-consign-mongo",
+  "ts-food-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 0.1346,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

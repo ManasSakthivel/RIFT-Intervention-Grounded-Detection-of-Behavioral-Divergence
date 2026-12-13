@@ -1,0 +1,19 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_mem_2",
+ "correct": true,
+ "fault_type": "mem",
+ "method": "ORACLE-ROOT",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

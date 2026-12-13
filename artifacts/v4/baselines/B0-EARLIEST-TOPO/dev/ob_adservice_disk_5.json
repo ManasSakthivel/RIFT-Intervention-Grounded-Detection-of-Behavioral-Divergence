@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_disk_5",
+ "correct": true,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "productcatalogservice",
+  "emailservice",
+  "paymentservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 0.0183,
+ "score": 0.047619047619047616,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

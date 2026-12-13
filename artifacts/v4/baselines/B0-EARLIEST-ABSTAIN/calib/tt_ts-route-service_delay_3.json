@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-93-129-9100",
+  "ts-admin-route-service",
+  "ts-consign-price-mongo",
+  "ts-food-map-mongo",
+  "ts-food-service"
+ ],
+ "runtime_s": 0.1534,
+ "score": 0.11504753442852995,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

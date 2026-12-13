@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_loss_2",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-29-237-9100",
+  "192-168-93-129-9100",
+  "ts-admin-travel-service",
+  "ts-auth-mongo",
+  "ts-station-service"
+ ],
+ "runtime_s": 0.1154,
+ "score": 0.11086181211462003,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

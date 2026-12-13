@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "payment",
+  "192-168-27-60-9100",
+  "orders",
+  "queue",
+  "192-168-33-0-9100"
+ ],
+ "runtime_s": 0.0308,
+ "score": 0.2672448070497804,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

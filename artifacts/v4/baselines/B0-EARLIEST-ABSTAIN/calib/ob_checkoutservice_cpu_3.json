@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_checkoutservice_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "main",
+  "checkoutservice",
+  "paymentservice",
+  "frontend",
+  "cartservice"
+ ],
+ "runtime_s": 0.0231,
+ "score": 0.38756237834785645,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

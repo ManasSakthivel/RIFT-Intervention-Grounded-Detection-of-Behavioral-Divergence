@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_cpu_5",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranking": [
+  "user",
+  "front-end",
+  "orders",
+  "rabbitmq",
+  "carts"
+ ],
+ "runtime_s": 0.0475,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

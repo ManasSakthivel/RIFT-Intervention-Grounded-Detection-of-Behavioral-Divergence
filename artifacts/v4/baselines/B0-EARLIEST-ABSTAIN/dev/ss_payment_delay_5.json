@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "shipping",
+  "192-168-76-116-9100",
+  "queue-master",
+  "user"
+ ],
+ "runtime_s": 0.0444,
+ "score": 0.21972572820518907,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

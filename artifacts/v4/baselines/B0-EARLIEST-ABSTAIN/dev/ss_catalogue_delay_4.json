@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_delay_4",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "orders",
+  "192-168-2-165-9100",
+  "carts-db",
+  "catalogue"
+ ],
+ "runtime_s": 0.0391,
+ "score": 0.21616522192633528,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

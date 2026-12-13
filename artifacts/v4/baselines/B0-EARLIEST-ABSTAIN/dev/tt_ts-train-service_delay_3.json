@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-travel-service",
+  "ts-consign-mongo",
+  "ts-consign-price-service",
+  "ts-order-mongo",
+  "ts-train-service"
+ ],
+ "runtime_s": 0.1408,
+ "score": 0.10097687308074686,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

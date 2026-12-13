@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_cpu_2",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-76-138-9100",
+  "ts-basic-service",
+  "ts-food-map-service",
+  "ts-payment-service",
+  "ts-station-mongo"
+ ],
+ "runtime_s": 0.1451,
+ "score": 0.10288913194036317,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

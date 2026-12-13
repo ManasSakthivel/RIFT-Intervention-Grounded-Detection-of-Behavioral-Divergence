@@ -1,0 +1,17 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "ALWAYS-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

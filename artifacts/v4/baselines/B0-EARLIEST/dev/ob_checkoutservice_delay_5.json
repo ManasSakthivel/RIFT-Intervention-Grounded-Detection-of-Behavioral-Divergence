@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_delay_5",
+ "correct": true,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "shippingservice",
+  "currencyservice",
+  "emailservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.0201,
+ "score": 0.047619047619047616,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

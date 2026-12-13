@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_loss_3",
+ "correct": true,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "checkoutservice",
+  "shippingservice",
+  "adservice",
+  "currencyservice"
+ ],
+ "runtime_s": 0.0182,
+ "score": 0.047619047619047616,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

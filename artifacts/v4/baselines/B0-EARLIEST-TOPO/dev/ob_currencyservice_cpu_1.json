@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_1",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "currencyservice",
+  "emailservice",
+  "redis-cart",
+  "shippingservice"
+ ],
+ "runtime_s": 0.0196,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

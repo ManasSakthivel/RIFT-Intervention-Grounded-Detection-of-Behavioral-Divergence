@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_delay_5",
+ "correct": true,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "checkoutservice",
+  "frontend",
+  "frontend-external",
+  "main"
+ ],
+ "runtime_s": 0.029,
+ "score": 0.047619047619047616,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

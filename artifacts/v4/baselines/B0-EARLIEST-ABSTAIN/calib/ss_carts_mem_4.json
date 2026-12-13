@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "front-end",
+  "192-168-76-116-9100",
+  "carts-db",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.0412,
+ "score": 0.22332817114960307,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

@@ -1,0 +1,17 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "ALWAYS-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

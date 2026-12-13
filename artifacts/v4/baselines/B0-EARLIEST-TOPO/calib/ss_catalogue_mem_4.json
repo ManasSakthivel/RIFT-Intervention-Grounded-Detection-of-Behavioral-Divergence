@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "catalogue",
+  "catalogue-db",
+  "carts-db",
+  "front-end"
+ ],
+ "runtime_s": 0.0383,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

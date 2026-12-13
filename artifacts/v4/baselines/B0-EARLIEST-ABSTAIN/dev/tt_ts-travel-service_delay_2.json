@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_2",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-basic-info-service",
+  "ts-config-mongo",
+  "ts-consign-service",
+  "ts-food-map-service",
+  "ts-notification-service"
+ ],
+ "runtime_s": 0.1185,
+ "score": 0.112937751726181,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

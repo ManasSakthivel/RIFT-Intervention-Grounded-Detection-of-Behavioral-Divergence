@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_mem_3",
+ "correct": true,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranking": [
+  "user",
+  "192-168-77-58-9100",
+  "front-end",
+  "orders",
+  "payment"
+ ],
+ "runtime_s": 0.0505,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

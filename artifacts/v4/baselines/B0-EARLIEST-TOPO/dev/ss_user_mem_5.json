@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_mem_5",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "ranking": [
+  "rabbitmq",
+  "user-db",
+  "carts-db",
+  "catalogue",
+  "front-end"
+ ],
+ "runtime_s": 0.0467,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_disk_2",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-223-9100",
+  "ts-consign-mongo",
+  "ts-consign-price-service",
+  "ts-execute-service",
+  "ts-inside-payment-mongo"
+ ],
+ "runtime_s": 0.1385,
+ "score": 0.10680999661739961,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

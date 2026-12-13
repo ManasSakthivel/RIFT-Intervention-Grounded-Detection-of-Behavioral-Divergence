@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_delay_5",
+ "correct": true,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "front-end",
+  "user",
+  "orders",
+  "queue-master"
+ ],
+ "runtime_s": 0.0336,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

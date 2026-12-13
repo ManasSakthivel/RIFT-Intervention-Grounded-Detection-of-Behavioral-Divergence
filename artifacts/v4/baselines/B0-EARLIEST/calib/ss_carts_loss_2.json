@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_loss_2",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-37-154-9100",
+ "ranking": [
+  "192-168-37-154-9100",
+  "carts",
+  "192-168-15-8-9100",
+  "front-end",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.044,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

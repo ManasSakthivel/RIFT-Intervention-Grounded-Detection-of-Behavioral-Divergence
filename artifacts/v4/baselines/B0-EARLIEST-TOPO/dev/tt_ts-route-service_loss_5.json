@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-config-service",
+ "ranking": [
+  "ts-config-service",
+  "ts-contacts-service",
+  "ts-order-service",
+  "ts-admin-travel-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 0.1315,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

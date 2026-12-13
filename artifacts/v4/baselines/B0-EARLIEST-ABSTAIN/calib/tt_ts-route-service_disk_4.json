@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_disk_4",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-224-9100",
+  "ts-basic-service",
+  "ts-consign-price-mongo",
+  "ts-route-mongo",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.2438,
+ "score": 0.10483338158200882,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

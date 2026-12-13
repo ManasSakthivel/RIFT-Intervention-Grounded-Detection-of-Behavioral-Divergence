@@ -1,0 +1,19 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_1",
+ "correct": true,
+ "fault_type": "disk",
+ "method": "ORACLE-ROOT",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "ranking": [
+  "ts-auth-service"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

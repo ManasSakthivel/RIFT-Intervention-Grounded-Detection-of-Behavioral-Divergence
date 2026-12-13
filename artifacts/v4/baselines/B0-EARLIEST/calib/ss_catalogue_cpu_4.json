@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_cpu_4",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue",
+  "front",
+  "front-end",
+  "carts",
+  "user-db"
+ ],
+ "runtime_s": 0.0477,
+ "score": 0.09090909090909091,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

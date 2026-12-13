@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_2",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "emailservice",
+  "adservice",
+  "redis",
+  "paymentservice"
+ ],
+ "runtime_s": 0.0298,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

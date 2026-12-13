@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_mem_2",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "ranking": [
+  "rabbitmq",
+  "user-db",
+  "front-end",
+  "orders",
+  "shipping"
+ ],
+ "runtime_s": 0.0304,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

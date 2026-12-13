@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_mem_5",
+ "correct": true,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "frontend",
+  "frontend-external",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.0222,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

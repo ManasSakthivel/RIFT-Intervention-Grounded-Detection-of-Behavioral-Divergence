@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_delay_2",
+ "correct": true,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "192-168-33-0-9100",
+  "carts",
+  "catalogue-db",
+  "front-end"
+ ],
+ "runtime_s": 0.048,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

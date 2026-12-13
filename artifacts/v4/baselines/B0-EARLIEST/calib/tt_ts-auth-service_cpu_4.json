@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_cpu_4",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-93-129-9100",
+ "ranking": [
+  "192-168-93-129-9100",
+  "ts-auth-service",
+  "ts-inside-payment-mongo",
+  "ts-user-service",
+  "ts-price-service"
+ ],
+ "runtime_s": 0.1436,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

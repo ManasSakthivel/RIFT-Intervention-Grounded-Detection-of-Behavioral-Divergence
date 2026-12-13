@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_mem_1",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-29-237-9100",
+ "ranking": [
+  "192-168-29-237-9100",
+  "ts-admin-user-service",
+  "ts-cancel-service",
+  "ts-execute-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.1342,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

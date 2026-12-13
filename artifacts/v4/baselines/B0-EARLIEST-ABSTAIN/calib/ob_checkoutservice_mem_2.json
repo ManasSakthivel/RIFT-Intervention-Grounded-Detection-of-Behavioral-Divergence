@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_mem_2",
+ "correct": true,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "emailservice",
+  "redis",
+  "frontend",
+  "cartservice"
+ ],
+ "runtime_s": 0.0237,
+ "score": 0.541178872146975,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

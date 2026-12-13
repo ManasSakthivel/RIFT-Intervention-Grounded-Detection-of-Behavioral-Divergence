@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "frontend",
+  "checkoutservice",
+  "currencyservice",
+  "frontend-external"
+ ],
+ "runtime_s": 0.0253,
+ "score": 0.24971237195904084,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

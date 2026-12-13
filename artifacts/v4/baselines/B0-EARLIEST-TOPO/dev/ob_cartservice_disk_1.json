@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "cartservice",
+  "checkoutservice",
+  "recommendationservice",
+  "frontend"
+ ],
+ "runtime_s": 0.0281,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

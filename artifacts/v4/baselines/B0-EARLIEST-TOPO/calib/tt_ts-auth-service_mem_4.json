@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "ranking": [
+  "ts-assurance-service",
+  "ts-food-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 0.1075,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

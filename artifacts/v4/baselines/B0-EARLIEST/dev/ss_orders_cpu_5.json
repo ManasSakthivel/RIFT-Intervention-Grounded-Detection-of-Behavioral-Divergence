@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_cpu_5",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "queue-master",
+  "rabbitmq",
+  "192-168-15-8-9100",
+  "orders"
+ ],
+ "runtime_s": 0.0478,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

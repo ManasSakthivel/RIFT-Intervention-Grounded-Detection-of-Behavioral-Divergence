@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-config-mongo",
+  "ts-consign-price-mongo",
+  "ts-route-service",
+  "ts-seat-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.1381,
+ "score": 0.112937751726181,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_loss_4",
+ "correct": true,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "ranking": [
+  "currencyservice",
+  "frontend",
+  "main",
+  "recommendationservice",
+  "adservice"
+ ],
+ "runtime_s": 0.0278,
+ "score": 0.09090909090909091,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

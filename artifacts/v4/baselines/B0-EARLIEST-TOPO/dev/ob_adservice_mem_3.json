@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_mem_3",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend",
+  "adservice",
+  "productcatalogservice",
+  "paymentservice",
+  "cartservice"
+ ],
+ "runtime_s": 0.0248,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": true
+}

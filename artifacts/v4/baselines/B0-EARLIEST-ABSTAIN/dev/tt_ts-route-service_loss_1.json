@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_1",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-45-158-9100",
+  "ts-consign-service",
+  "ts-food-service",
+  "ts-order-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.1232,
+ "score": 0.108819349875454,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

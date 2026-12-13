@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_loss_1",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-order-service",
+  "ts-admin-route-service",
+  "ts-admin-travel-service",
+  "ts-admin-user-service",
+  "ts-execute-service"
+ ],
+ "runtime_s": 0.1119,
+ "score": 0.10097687308074686,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

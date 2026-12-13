@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_disk_3",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-196-9100",
+  "carts",
+  "catalogue-db",
+  "orders",
+  "payment"
+ ],
+ "runtime_s": 0.0406,
+ "score": 0.21972572820518907,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

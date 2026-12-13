@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_delay_4",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "ranking": [
+  "ts-admin-basic-info-service",
+  "ts-admin-user-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-user-service"
+ ],
+ "runtime_s": 0.1071,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_mem_2",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-admin-travel-service",
+ "ranking": [
+  "ts-admin-travel-service",
+  "ts-assurance-service",
+  "ts-auth-service",
+  "ts-inside-payment-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.1427,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

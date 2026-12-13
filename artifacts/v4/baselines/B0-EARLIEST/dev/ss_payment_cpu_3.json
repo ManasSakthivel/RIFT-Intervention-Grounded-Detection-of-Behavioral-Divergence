@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-27-60-9100",
+ "ranking": [
+  "192-168-27-60-9100",
+  "192-168-76-116-9100",
+  "front-end",
+  "rabbitmq",
+  "192-168-37-154-9100"
+ ],
+ "runtime_s": 0.0377,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

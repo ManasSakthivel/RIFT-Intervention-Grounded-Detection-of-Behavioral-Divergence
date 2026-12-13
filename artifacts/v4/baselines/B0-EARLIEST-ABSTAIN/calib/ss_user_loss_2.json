@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_loss_2",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-27-60-9100",
+  "front-end",
+  "queue-master",
+  "user",
+  "carts"
+ ],
+ "runtime_s": 0.0521,
+ "score": 0.22332817114960307,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

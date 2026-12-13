@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_loss_5",
+ "correct": true,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "catalogue-db",
+  "user",
+  "carts-db",
+  "orders"
+ ],
+ "runtime_s": 0.0447,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

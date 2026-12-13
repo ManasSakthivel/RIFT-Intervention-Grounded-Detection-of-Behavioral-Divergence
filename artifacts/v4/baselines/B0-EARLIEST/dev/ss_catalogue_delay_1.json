@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_delay_1",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-2-165-9100",
+ "ranking": [
+  "192-168-2-165-9100",
+  "catalogue",
+  "catalogue-db",
+  "front-end",
+  "192-168-33-39-9100"
+ ],
+ "runtime_s": 0.0486,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

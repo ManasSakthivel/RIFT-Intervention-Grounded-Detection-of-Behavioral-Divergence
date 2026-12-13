@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_mem_5",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "frontend-external",
+ "ranking": [
+  "frontend-external",
+  "checkoutservice",
+  "currencyservice",
+  "emailservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.0227,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

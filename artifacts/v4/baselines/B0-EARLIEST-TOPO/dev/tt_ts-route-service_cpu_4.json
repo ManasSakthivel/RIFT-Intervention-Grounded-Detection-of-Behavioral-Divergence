@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_cpu_4",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-order-other-service",
+ "ranking": [
+  "ts-order-other-service",
+  "ts-route-plan-service",
+  "ts-assurance-service",
+  "ts-route-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 0.1158,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

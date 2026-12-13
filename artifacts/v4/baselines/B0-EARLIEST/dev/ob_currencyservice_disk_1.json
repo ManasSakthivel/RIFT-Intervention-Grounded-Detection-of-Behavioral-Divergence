@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "currencyservice",
+  "frontend",
+  "main",
+  "cartservice"
+ ],
+ "runtime_s": 0.0253,
+ "score": 0.09090909090909091,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

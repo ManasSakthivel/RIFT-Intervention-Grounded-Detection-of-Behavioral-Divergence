@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_cpu_4",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-33-39-9100",
+  "carts-db",
+  "catalogue",
+  "192-168-64-231-9100",
+  "front-end"
+ ],
+ "runtime_s": 0.0536,
+ "score": 0.22697249615904674,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

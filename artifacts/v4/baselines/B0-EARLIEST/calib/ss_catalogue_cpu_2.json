@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_cpu_2",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-27-60-9100",
+ "ranking": [
+  "192-168-27-60-9100",
+  "catalogue",
+  "orders",
+  "192-168-15-8-9100",
+  "192-168-76-116-9100"
+ ],
+ "runtime_s": 0.0477,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

@@ -1,0 +1,19 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_adservice_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice"
+ ],
+ "runtime_s": 0.498,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": true
+}

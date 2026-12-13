@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_2",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-admin-travel-service",
+ "ranking": [
+  "ts-admin-travel-service",
+  "ts-execute-service",
+  "ts-food-service",
+  "ts-train-mongo",
+  "ts-travel-service"
+ ],
+ "runtime_s": 0.1438,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

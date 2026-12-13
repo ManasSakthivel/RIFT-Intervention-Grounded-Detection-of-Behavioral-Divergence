@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_mem_5",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "catalogue",
+  "192-168-15-8-9100",
+  "carts",
+  "192-168-37-154-9100",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.0417,
+ "score": 0.2672448070497804,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

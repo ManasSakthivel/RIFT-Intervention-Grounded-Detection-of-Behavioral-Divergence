@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_mem_3",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "frontend-external",
+ "ranking": [
+  "frontend-external",
+  "adservice",
+  "productcatalogservice",
+  "frontend",
+  "main"
+ ],
+ "runtime_s": 0.0265,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": true
+}

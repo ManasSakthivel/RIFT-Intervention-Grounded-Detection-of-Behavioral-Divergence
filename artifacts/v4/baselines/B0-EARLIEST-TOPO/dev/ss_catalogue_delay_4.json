@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_catalogue_delay_4",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "orders",
+  "carts-db",
+  "catalogue",
+  "payment"
+ ],
+ "runtime_s": 0.0412,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

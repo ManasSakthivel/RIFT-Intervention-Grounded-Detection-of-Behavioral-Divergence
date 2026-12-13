@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_1",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-mongo",
+  "ts-avatar-service",
+  "ts-notification-service",
+  "ts-seat-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.1167,
+ "score": 0.10680999661739961,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

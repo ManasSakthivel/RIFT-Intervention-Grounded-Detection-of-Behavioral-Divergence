@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_1",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-93-129-9100",
+ "ranking": [
+  "192-168-93-129-9100",
+  "ts-basic-service",
+  "ts-inside-payment-service",
+  "ts-preserve-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.1228,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

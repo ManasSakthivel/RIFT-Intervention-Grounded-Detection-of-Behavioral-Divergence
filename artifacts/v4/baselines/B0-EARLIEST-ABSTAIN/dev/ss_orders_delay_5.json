@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-37-154-9100",
+  "catalogue-db",
+  "front",
+  "queue-master",
+  "192-168-33-0-9100"
+ ],
+ "runtime_s": 0.0356,
+ "score": 0.21616522192633528,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

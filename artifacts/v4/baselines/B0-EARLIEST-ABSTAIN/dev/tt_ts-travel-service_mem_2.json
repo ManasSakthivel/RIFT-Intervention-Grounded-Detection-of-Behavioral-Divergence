@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-29-237-9100",
+  "ts-admin-basic-info-service",
+  "ts-admin-order-service",
+  "ts-admin-user-service",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 0.1166,
+ "score": 0.09909622888732349,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

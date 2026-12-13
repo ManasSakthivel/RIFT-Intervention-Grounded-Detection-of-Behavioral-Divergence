@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_cpu_2",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "carts",
+  "rabbitmq",
+  "user",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.0388,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_disk_3",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-224-9100",
+  "ts-admin-route-service",
+  "ts-admin-travel-service",
+  "ts-assurance-service",
+  "ts-contacts-service"
+ ],
+ "runtime_s": 0.1311,
+ "score": 0.10483338158200882,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

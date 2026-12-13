@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_delay_4",
+ "correct": true,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-route-service",
+ "ranking": [
+  "ts-route-service",
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-verification-code-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 0.1431,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

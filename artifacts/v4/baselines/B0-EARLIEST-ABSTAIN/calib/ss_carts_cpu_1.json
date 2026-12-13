@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_cpu_1",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-15-8-9100",
+  "carts",
+  "front-end",
+  "catalogue",
+  "orders"
+ ],
+ "runtime_s": 0.0469,
+ "score": 0.2672448070497804,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_cpu_4",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "recommendationservice",
+  "shippingservice",
+  "frontend",
+  "main"
+ ],
+ "runtime_s": 0.0207,
+ "score": 0.42983835745729493,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-seat-service",
+  "ts-ticketinfo-service",
+  "ts-verification-code-service"
+ ],
+ "runtime_s": 0.1515,
+ "score": 0.12383229908464871,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

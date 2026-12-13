@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_disk_2",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-196-9100",
+  "catalogue",
+  "rabbitmq",
+  "queue-master",
+  "user-db"
+ ],
+ "runtime_s": 0.041,
+ "score": 0.2381559187064089,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

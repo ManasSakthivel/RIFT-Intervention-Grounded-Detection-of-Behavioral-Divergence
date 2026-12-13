@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_cpu_4",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "192-168-33-0-9100",
+  "catalogue",
+  "front-end",
+  "queue"
+ ],
+ "runtime_s": 0.0471,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

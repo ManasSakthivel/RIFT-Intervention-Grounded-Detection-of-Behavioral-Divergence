@@ -1,0 +1,14 @@
+{
+ "ac1_all": 0.25833333333333336,
+ "ac1_rank": 0.25833333333333336,
+ "ac3_rank": 0.5583333333333333,
+ "coverage": 1.0,
+ "mean_runtime_s": 0.06790000000000003,
+ "method": "B0-EARLIEST",
+ "n": 120,
+ "precision": 0.25833333333333336,
+ "split": "calib",
+ "tuned_configs": 0,
+ "unsafe_rate": 0.7416666666666667,
+ "utility_lam2": -1.225
+}

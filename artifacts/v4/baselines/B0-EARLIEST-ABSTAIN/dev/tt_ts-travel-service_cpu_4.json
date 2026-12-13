@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_4",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-mongo",
+  "ts-config-service",
+  "ts-contacts-mongo",
+  "ts-order-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 0.1204,
+ "score": 0.108819349875454,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

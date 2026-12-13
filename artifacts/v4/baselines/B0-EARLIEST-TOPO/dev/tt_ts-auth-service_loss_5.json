@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-execute-service",
+ "ranking": [
+  "ts-execute-service",
+  "ts-food-service",
+  "ts-preserve-other-service",
+  "ts-route-plan-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 0.1159,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

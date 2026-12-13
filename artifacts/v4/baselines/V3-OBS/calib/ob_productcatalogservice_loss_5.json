@@ -1,0 +1,19 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend"
+ ],
+ "runtime_s": 0.366,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

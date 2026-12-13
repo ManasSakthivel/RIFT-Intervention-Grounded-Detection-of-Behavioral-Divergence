@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-food-map-mongo",
+  "ts-inside-payment-service",
+  "ts-route-service",
+  "ts-admin-travel-service",
+  "ts-config-service"
+ ],
+ "runtime_s": 0.1408,
+ "score": 0.1380846213915923,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

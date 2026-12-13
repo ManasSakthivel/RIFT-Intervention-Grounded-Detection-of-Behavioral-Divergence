@@ -1,0 +1,19 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "main",
+ "ranking": [
+  "main"
+ ],
+ "runtime_s": 0.312,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

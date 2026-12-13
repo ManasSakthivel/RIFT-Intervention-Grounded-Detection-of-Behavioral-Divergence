@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-37-154-9100",
+  "carts",
+  "payment",
+  "catalogue",
+  "orders"
+ ],
+ "runtime_s": 0.0525,
+ "score": 0.22697249615904674,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_loss_5",
+ "correct": true,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "currencyservice",
+  "frontend",
+  "recommendationservice",
+  "main"
+ ],
+ "runtime_s": 0.0304,
+ "score": 0.09090909090909091,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

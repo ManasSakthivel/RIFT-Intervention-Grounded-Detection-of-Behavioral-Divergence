@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "productcatalogservice",
+  "redis",
+  "adservice",
+  "recommendationservice",
+  "frontend"
+ ],
+ "runtime_s": 0.0271,
+ "score": 0.26569262047118974,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

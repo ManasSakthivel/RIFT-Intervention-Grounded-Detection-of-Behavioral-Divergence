@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_disk_5",
+ "correct": true,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "queue-master",
+  "user",
+  "catalogue",
+  "orders-db"
+ ],
+ "runtime_s": 0.044,
+ "score": 0.09090909090909091,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_cpu_3",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranking": [
+  "front-end",
+  "payment",
+  "user-db",
+  "carts",
+  "orders"
+ ],
+ "runtime_s": 0.0462,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

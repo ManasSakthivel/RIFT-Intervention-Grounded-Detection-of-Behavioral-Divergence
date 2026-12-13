@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_disk_5",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-196-9100",
+  "carts",
+  "catalogue-db",
+  "rabbitmq",
+  "user"
+ ],
+ "runtime_s": 0.0334,
+ "score": 0.2306586288691141,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

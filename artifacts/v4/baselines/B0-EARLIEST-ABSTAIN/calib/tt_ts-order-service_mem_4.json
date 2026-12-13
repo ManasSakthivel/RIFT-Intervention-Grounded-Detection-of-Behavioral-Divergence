@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-29-237-9100",
+  "ts-admin-order-service",
+  "ts-auth-mongo",
+  "ts-auth-service",
+  "ts-execute-service"
+ ],
+ "runtime_s": 0.1546,
+ "score": 0.10288913194036317,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

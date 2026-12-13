@@ -1,0 +1,15 @@
+{
+ "ac1_all": 0.21568627450980393,
+ "ac1_rank": 0.21568627450980393,
+ "ac3_rank": 0.21568627450980393,
+ "coverage": 0.30196078431372547,
+ "mean_runtime_s": 0.3225254901960785,
+ "method": "V3-OBS",
+ "n": 255,
+ "note": "frozen V3 front end, single answer = first intervention target; ranking has 1 entry",
+ "precision": 0.7142857142857143,
+ "split": "dev",
+ "tuned_configs": 0,
+ "unsafe_rate": 0.08627450980392157,
+ "utility_lam2": 0.043137254901960784
+}

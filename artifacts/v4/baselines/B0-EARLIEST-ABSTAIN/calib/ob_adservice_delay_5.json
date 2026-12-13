@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_delay_5",
+ "correct": true,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "checkoutservice",
+  "recommendationservice",
+  "main",
+  "frontend-external"
+ ],
+ "runtime_s": 0.0215,
+ "score": 0.6143152514695013,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

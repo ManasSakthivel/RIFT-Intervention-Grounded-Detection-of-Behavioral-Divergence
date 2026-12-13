@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_3",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-mongo",
+  "ts",
+  "ts-food-map-service",
+  "ts-order-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 0.1408,
+ "score": 0.16888342917791227,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_cpu_5",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "rabbitmq",
+  "carts-db",
+  "catalogue",
+  "front-end"
+ ],
+ "runtime_s": 0.036,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

@@ -1,0 +1,14 @@
+{
+ "ac1_all": 1.0,
+ "ac1_rank": 1.0,
+ "ac3_rank": 1.0,
+ "coverage": 1.0,
+ "mean_runtime_s": 0.0,
+ "method": "ORACLE-ROOT",
+ "n": 120,
+ "precision": 1.0,
+ "split": "calib",
+ "tuned_configs": 0,
+ "unsafe_rate": 0.0,
+ "utility_lam2": 1.0
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_delay_4",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend",
+  "recommendationservice",
+  "checkoutservice",
+  "currencyservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.0268,
+ "score": 0.09090909090909091,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

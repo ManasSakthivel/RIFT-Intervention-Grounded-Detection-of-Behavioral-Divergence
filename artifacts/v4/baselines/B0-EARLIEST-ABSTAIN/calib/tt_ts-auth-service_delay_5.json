@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-51-251-9100",
+  "ts-assurance-mongo",
+  "ts-auth-mongo",
+  "ts-notification-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.1181,
+ "score": 0.11504753442852995,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

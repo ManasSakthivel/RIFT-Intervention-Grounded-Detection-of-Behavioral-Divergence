@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-76-138-9100",
+ "ranking": [
+  "192-168-76-138-9100",
+  "ts",
+  "ts-config-service",
+  "ts-contacts-mongo",
+  "ts-order-mongo"
+ ],
+ "runtime_s": 0.1211,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

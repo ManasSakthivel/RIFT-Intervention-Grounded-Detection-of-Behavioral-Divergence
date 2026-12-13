@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-food-map-service",
+  "ts-food-service",
+  "ts-station-service",
+  "ts-user-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 0.119,
+ "score": 0.11504753442852995,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

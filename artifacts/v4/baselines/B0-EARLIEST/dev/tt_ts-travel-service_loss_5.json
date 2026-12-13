@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-contacts-mongo",
+ "ranking": [
+  "ts-contacts-mongo",
+  "ts-payment-mongo",
+  "ts-security-mongo",
+  "ts-train-service",
+  "ts-admin-basic-info-service"
+ ],
+ "runtime_s": 0.1278,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

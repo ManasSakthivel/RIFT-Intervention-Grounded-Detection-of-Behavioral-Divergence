@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "queue-master",
+ "ranking": [
+  "queue-master",
+  "rabbitmq",
+  "carts",
+  "orders",
+  "payment"
+ ],
+ "runtime_s": 0.0317,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

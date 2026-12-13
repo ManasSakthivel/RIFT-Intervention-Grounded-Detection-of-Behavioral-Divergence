@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_1",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-76-138-9100",
+ "ranking": [
+  "192-168-76-138-9100",
+  "192-168-93-129-9100",
+  "ts-food-map-service",
+  "ts-payment-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 0.145,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

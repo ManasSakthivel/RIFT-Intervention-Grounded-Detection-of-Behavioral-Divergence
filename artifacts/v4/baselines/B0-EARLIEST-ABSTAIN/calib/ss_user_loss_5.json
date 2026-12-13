@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_loss_5",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-64-231-9100",
+  "shipping",
+  "user",
+  "192-168-2-165-9100",
+  "user-db"
+ ],
+ "runtime_s": 0.0428,
+ "score": 0.21972572820518907,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

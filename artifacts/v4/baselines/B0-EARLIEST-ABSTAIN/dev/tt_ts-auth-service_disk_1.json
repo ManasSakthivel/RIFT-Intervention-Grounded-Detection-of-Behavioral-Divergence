@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-225-9100",
+  "ts-auth-mongo",
+  "ts-auth-service",
+  "ts-consign-price-service",
+  "ts-consign-service"
+ ],
+ "runtime_s": 0.143,
+ "score": 0.10483338158200882,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_loss_4",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-61-95-9100",
+  "orders-db",
+  "payment",
+  "user",
+  "192-168-64-231-9100"
+ ],
+ "runtime_s": 0.0474,
+ "score": 0.22697249615904674,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

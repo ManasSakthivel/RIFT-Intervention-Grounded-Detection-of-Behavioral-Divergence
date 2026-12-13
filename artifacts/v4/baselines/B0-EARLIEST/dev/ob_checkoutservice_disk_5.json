@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_disk_5",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "frontend-external",
+ "ranking": [
+  "frontend-external",
+  "checkoutservice",
+  "frontend",
+  "cartservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.0233,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

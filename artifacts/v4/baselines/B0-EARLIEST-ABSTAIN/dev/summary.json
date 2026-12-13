@@ -1,0 +1,15 @@
+{
+ "C": 0.1,
+ "ac1_all": 0.10196078431372549,
+ "ac1_rank": 0.25098039215686274,
+ "ac3_rank": 0.5254901960784314,
+ "coverage": 0.11372549019607843,
+ "mean_runtime_s": 0.0672109803921569,
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n": 255,
+ "precision": 0.896551724137931,
+ "split": "dev",
+ "tuned_configs": 3,
+ "unsafe_rate": 0.011764705882352941,
+ "utility_lam2": 0.0784313725490196
+}

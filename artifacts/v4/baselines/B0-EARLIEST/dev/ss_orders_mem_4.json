@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_mem_4",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-27-60-9100",
+ "ranking": [
+  "192-168-27-60-9100",
+  "192-168-15-8-9100",
+  "catalogue",
+  "front-end",
+  "orders"
+ ],
+ "runtime_s": 0.0374,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

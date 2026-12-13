@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_disk_5",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-225-9100",
+  "ts-admin-user-service",
+  "ts-auth-service",
+  "ts-config-mongo",
+  "ts-consign-mongo"
+ ],
+ "runtime_s": 0.1481,
+ "score": 0.09724682200985389,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

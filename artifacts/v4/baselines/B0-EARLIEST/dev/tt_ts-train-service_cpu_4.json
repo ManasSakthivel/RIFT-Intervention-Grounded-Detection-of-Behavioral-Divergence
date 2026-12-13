@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_4",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-29-237-9100",
+ "ranking": [
+  "192-168-29-237-9100",
+  "192-168-45-158-9100",
+  "192-168-51-251-9100",
+  "192-168-76-138-9100",
+  "192-168-93-129-9100"
+ ],
+ "runtime_s": 0.1319,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

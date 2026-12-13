@@ -1,0 +1,14 @@
+{
+ "ac1_all": 0.3411764705882353,
+ "ac1_rank": 0.3411764705882353,
+ "ac3_rank": 0.611764705882353,
+ "coverage": 1.0,
+ "mean_runtime_s": 0.06210745098039217,
+ "method": "B0-EARLIEST-TOPO",
+ "n": 255,
+ "precision": 0.3411764705882353,
+ "split": "dev",
+ "tuned_configs": 0,
+ "unsafe_rate": 0.6588235294117647,
+ "utility_lam2": -0.9764705882352941
+}

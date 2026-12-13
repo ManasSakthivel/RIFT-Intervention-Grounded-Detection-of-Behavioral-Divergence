@@ -1,0 +1,19 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_disk_4",
+ "correct": true,
+ "fault_type": "disk",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice"
+ ],
+ "runtime_s": 0.308,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

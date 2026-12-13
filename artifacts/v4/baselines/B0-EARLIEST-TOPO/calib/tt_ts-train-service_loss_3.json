@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_3",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-seat-service",
+ "ranking": [
+  "ts-seat-service",
+  "ts-station-service",
+  "ts-admin-travel-service",
+  "ts-basic-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 0.1419,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

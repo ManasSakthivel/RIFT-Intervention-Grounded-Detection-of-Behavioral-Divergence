@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_mem_3",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-2-165-9100",
+  "192-168-33-39-9100",
+  "carts",
+  "orders",
+  "queue-master"
+ ],
+ "runtime_s": 0.0437,
+ "score": 0.21972572820518907,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

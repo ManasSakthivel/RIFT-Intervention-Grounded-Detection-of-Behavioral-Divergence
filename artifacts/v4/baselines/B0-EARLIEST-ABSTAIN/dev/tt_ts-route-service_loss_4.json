@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_4",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-mongo",
+  "ts-food-map-mongo",
+  "ts-train-mongo",
+  "ts-user-mongo",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 0.1226,
+ "score": 0.112937751726181,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-27-60-9100",
+ "ranking": [
+  "192-168-27-60-9100",
+  "192-168-76-116-9100",
+  "front-end",
+  "orders-db",
+  "user"
+ ],
+ "runtime_s": 0.0426,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

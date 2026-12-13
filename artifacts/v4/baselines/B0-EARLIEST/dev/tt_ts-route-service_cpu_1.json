@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_cpu_1",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "ts-admin-order-service",
+ "ranking": [
+  "ts-admin-order-service",
+  "ts-config-mongo",
+  "ts-config-service",
+  "ts-contacts-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 0.1616,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

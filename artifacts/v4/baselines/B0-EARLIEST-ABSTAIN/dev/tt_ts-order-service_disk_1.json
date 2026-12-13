@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_1",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "10-192-15-221-9100",
+  "ts-basic-service",
+  "ts-cancel-service",
+  "ts-config-service",
+  "ts-contacts-service"
+ ],
+ "runtime_s": 0.1503,
+ "score": 0.09724682200985389,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

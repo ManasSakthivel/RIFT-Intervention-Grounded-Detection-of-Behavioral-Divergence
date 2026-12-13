@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "correct": false,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-execute-service",
+ "ranking": [
+  "ts-execute-service",
+  "ts-station-service",
+  "ts-consign-price-service",
+  "ts-order-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.1141,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

@@ -1,0 +1,19 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_delay_3",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "main",
+ "ranking": [
+  "main"
+ ],
+ "runtime_s": 0.284,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

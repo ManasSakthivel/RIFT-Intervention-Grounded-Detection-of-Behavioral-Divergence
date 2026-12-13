@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_5",
+ "correct": false,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-service",
+ "ranking": [
+  "ts-consign-price-service",
+  "ts-consign-service",
+  "ts-order-service",
+  "ts-route-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 0.1074,
+ "score": 1.0,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_disk_2",
+ "correct": false,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "10-192-15-195-9100",
+ "ranking": [
+  "10-192-15-195-9100",
+  "carts",
+  "orders",
+  "payment",
+  "shipping"
+ ],
+ "runtime_s": 0.0332,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

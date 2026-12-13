@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_cpu_2",
+ "correct": true,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "payment",
+  "rabbitmq",
+  "front-end",
+  "user"
+ ],
+ "runtime_s": 0.0358,
+ "score": 0.047619047619047616,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

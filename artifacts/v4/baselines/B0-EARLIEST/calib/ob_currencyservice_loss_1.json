@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_loss_1",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "frontend-external",
+ "ranking": [
+  "frontend-external",
+  "shippingservice",
+  "cartservice",
+  "currencyservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.023,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

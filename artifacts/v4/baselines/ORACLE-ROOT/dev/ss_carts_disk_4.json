@@ -1,0 +1,19 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_disk_4",
+ "correct": true,
+ "fault_type": "disk",
+ "method": "ORACLE-ROOT",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

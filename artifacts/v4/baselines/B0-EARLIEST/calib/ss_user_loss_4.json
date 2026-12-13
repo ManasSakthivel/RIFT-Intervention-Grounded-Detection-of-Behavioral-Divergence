@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_loss_4",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-33-0-9100",
+ "ranking": [
+  "192-168-33-0-9100",
+  "192-168-37-154-9100",
+  "carts-db",
+  "front-end",
+  "orders"
+ ],
+ "runtime_s": 0.0549,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

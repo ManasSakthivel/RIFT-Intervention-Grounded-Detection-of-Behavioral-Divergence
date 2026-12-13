@@ -1,0 +1,14 @@
+{
+ "ac1_all": 0.0,
+ "ac1_rank": 0.0,
+ "ac3_rank": 0.0,
+ "coverage": 0.0,
+ "mean_runtime_s": 0.0,
+ "method": "ALWAYS-ABSTAIN",
+ "n": 120,
+ "precision": null,
+ "split": "calib",
+ "tuned_configs": 0,
+ "unsafe_rate": 0.0,
+ "utility_lam2": 0.0
+}

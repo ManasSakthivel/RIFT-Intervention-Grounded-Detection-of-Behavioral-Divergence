@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_loss_4",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "cartservice",
+  "currencyservice",
+  "frontend",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.0256,
+ "score": 0.24971237195904084,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

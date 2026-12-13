@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_loss_3",
+ "correct": false,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_do": 0,
+ "predicted_root": "192-168-77-58-9100",
+ "ranking": [
+  "192-168-77-58-9100",
+  "catalogue",
+  "rabbitmq",
+  "user",
+  "192-168-18-57-9100"
+ ],
+ "runtime_s": 0.0519,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

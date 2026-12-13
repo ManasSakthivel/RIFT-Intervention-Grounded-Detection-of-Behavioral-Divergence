@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_5",
+ "correct": false,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "192-168-25-221-9100",
+  "ts-admin-travel-service",
+  "ts-consign-price-mongo",
+  "ts-preserve-service",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 0.1182,
+ "score": 0.10097687308074686,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}
