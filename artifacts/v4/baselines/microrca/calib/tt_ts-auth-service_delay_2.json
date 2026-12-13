@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-user-service",
+ "ranked": [
+  "ts-user-service",
+  "ts-preserve-service",
+  "ts-auth-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-security-service",
+  "ts-inside-payment-service",
+  "ts-config-service",
+  "ts-station-service",
+  "ts-price-service"
+ ],
+ "runtime_s": 1.938,
+ "scores": [
+  0.047232966591412,
+  0.047183464123634,
+  0.046855403197858164,
+  0.046637639765708006,
+  0.0421183547323553,
+  0.039044355523462,
+  0.03671171781504241,
+  0.03524995557332156,
+  0.03408822781834308,
+  0.03359499105587883
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

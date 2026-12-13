@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_delay_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-45-158-9100",
+ "ranked": [
+  "192-168-45-158-9100",
+  "ts-preserve-other-service",
+  "ts-assurance-service",
+  "ts-inside-payment-mongo",
+  "ts-security-service",
+  "ts-ticketinfo-service",
+  "ts-travel2-mongo",
+  "ts-train-service",
+  "ts-admin-route-service",
+  "ts-news-service"
+ ],
+ "runtime_s": 1.329,
+ "scores": [
+  37944024.94915254,
+  405504.0,
+  270336.0,
+  270336.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  131072.0,
+  32768.0,
+  24576.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

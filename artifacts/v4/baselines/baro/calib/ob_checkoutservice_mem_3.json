@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_mem_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranked": [
+  "checkoutservice",
+  "adservice",
+  "recommendationservice",
+  "emailservice",
+  "paymentservice",
+  "productcatalogservice",
+  "cartservice",
+  "frontend-external",
+  "shippingservice",
+  "frontend"
+ ],
+ "runtime_s": 0.095,
+ "scores": [
+  2157.9655172413673,
+  84.71428571428494,
+  55.294376022146956,
+  29.000000000020815,
+  25.915359694232954,
+  14.758296604033669,
+  7.275445121129832,
+  5.9375,
+  5.285714285714286,
+  3.902857142857143
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

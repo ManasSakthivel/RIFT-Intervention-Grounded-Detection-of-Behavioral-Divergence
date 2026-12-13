@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15664900674232293,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-inside-payment-service",
+  "ts-seat-service",
+  "ts-security-service",
+  "ts-preserve-other-service",
+  "ts-food-service",
+  "ts-station-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 2.346,
+ "scores": [
+  0.05897093302605276,
+  0.058297303449352314,
+  0.05300793518599189,
+  0.05053554722270493,
+  0.04856457114913857,
+  0.04738716305618627,
+  0.04443182219934446,
+  0.03963929975864044,
+  0.03279053089634908,
+  0.02322027350215254
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

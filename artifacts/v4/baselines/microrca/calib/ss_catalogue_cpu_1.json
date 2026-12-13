@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_cpu_1",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "user",
+  "front-end",
+  "orders",
+  "carts",
+  "catalogue-db",
+  "user-db",
+  "queue-master",
+  "carts-db",
+  "payment"
+ ],
+ "runtime_s": 0.394,
+ "scores": [
+  0.1880335118522417,
+  0.12811196368359296,
+  0.11806450469144565,
+  0.07883604232394893,
+  0.06792887518314579,
+  0.049350094689363494,
+  0.04222846995691232,
+  0.0323520662810724,
+  0.028580852168142403,
+  0.026455856137151047
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

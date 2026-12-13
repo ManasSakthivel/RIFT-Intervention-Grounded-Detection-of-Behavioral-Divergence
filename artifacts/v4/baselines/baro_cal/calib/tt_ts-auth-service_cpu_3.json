@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12870540488553767,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_cpu_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "192-168-45-158-9100",
+  "ts-auth-service",
+  "ts-preserve-service",
+  "ts-user-service",
+  "ts-contacts-service",
+  "ts-price-mongo",
+  "ts-route-service",
+  "ts-train-mongo",
+  "ts-inside-payment-service",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 1.371,
+ "scores": [
+  38202788.528035805,
+  2433024.0,
+  811008.0,
+  675840.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  32183.355370323967,
+  16384.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

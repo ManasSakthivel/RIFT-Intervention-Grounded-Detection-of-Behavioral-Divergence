@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-station-service",
+ "ranked": [
+  "ts-station-service",
+  "ts-order-other-service",
+  "ts-travel2-service",
+  "ts-inside-payment-service",
+  "ts-route-service",
+  "ts-preserve-service",
+  "ts-train-service",
+  "ts-cancel-service",
+  "ts-admin-travel-service",
+  "ts-travel-plan-service"
+ ],
+ "runtime_s": 2.333,
+ "scores": [
+  0.05387658020961749,
+  0.04907546353253756,
+  0.04835718123943477,
+  0.047861386296413254,
+  0.04709144865716341,
+  0.04494292139968527,
+  0.043409168715276704,
+  0.043299557968513376,
+  0.04224330194410003,
+  0.037474427587988794
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08725037982337061,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-travel-service",
+  "ts-consign-service",
+  "ts-seat-service",
+  "ts-ticketinfo-service",
+  "ts-contacts-service",
+  "ts-notification-service",
+  "ts-security-service",
+  "ts-route-service",
+  "ts-train-service",
+  "ts-ticket-office-mongo"
+ ],
+ "runtime_s": 1.361,
+ "scores": [
+  675840.0,
+  405504.0,
+  405504.0,
+  405504.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  131072.0,
+  20541.53929325938,
+  16384.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

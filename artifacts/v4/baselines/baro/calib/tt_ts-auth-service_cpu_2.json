@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_cpu_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-food-map-mongo",
+ "ranked": [
+  "ts-food-map-mongo",
+  "ts-food-mongo",
+  "ts-payment-mongo",
+  "ts-train-service",
+  "ts-admin-order-service",
+  "ts-payment-service",
+  "ts-inside-payment-service",
+  "ts-assurance-service",
+  "ts-station-service",
+  "ts-contacts-service"
+ ],
+ "runtime_s": 1.502,
+ "scores": [
+  200704.0,
+  188416.0,
+  135168.0,
+  131072.0,
+  12288.0,
+  2346.3832894193274,
+  903.97683167423,
+  445.6302990799039,
+  142.8703681338233,
+  123.0293361996519
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

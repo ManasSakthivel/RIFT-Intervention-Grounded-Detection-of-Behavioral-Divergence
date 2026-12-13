@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.07502285696164754,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_disk_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-train-service",
+  "ts-food-mongo",
+  "ts-inside-payment-service",
+  "ts-notification-service",
+  "ts-news-service",
+  "ts-ticketinfo-service",
+  "ts-payment-mongo",
+  "ts-consign-price-mongo",
+  "ts-payment-service",
+  "10-192-15-225-9100"
+ ],
+ "runtime_s": 2.048,
+ "scores": [
+  254195.9135069957,
+  135168.0,
+  98555.68764720726,
+  61440.0,
+  28672.0,
+  24576.0,
+  20480.0,
+  12288.0,
+  12288.0,
+  9780.809010791365
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

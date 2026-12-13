@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.3290310221025066,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_cartservice_disk_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "checkoutservice",
+  "cartservice",
+  "frontend",
+  "emailservice",
+  "productcatalogservice",
+  "currencyservice",
+  "shippingservice",
+  "paymentservice",
+  "recommendationservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.094,
+ "scores": [
+  0.22196822921146722,
+  0.16612205904139782,
+  0.11462318020445378,
+  0.07124059136030825,
+  0.05483568826053733,
+  0.0528282050900532,
+  0.04266562458359232,
+  0.042349980475505006,
+  0.034281694127007496,
+  0.032847415732172855
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15622432291955501,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service",
+  "ts-preserve-service",
+  "ts-travel2-service",
+  "ts-order-service",
+  "ts-seat-service",
+  "ts-admin-travel-service",
+  "ts-rebook-service",
+  "ts-inside-payment-service",
+  "ts-basic-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 2.342,
+ "scores": [
+  0.06185672732987256,
+  0.05613142723591582,
+  0.048562812725109816,
+  0.046924323491466094,
+  0.043893760061297055,
+  0.04384808415210975,
+  0.04359813306038539,
+  0.04266814267474139,
+  0.04056398503847393,
+  0.03958316320708604
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

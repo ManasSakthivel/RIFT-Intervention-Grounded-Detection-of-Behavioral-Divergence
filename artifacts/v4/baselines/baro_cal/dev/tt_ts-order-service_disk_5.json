@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.07492475767661408,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-notification-service",
+  "ts-news-service",
+  "ts-food-mongo",
+  "ts-assurance-service",
+  "ts-food-map-mongo",
+  "ts-travel2-mongo",
+  "10-192-15-221-9100",
+  "ts-preserve-service",
+  "ts-admin-order-service"
+ ],
+ "runtime_s": 1.875,
+ "scores": [
+  211989.32983965802,
+  57344.0,
+  24576.0,
+  12288.0,
+  8192.0,
+  8192.0,
+  8192.0,
+  7574.437009472721,
+  5450.704964105126,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

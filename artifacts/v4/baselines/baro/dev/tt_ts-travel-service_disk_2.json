@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-food-map-mongo",
+ "ranked": [
+  "ts-food-map-mongo",
+  "ts-consign-service",
+  "ts-travel-service",
+  "ts-price-service",
+  "ts-train-service",
+  "ts-admin-order-service",
+  "ts-contacts-service",
+  "ts-preserve-other-service",
+  "ts-user-service",
+  "ts-contacts-mongo"
+ ],
+ "runtime_s": 2.077,
+ "scores": [
+  450560.0,
+  315392.0,
+  94868.80911876963,
+  8192.0,
+  4096.0,
+  4096.0,
+  4096.0,
+  4096.0,
+  4096.0,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

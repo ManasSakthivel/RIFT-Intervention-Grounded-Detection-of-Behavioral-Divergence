@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_mem_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranked": [
+  "front-end",
+  "catalogue",
+  "catalogue-db",
+  "user",
+  "carts",
+  "orders",
+  "user-db",
+  "rabbitmq",
+  "carts-db",
+  "shipping"
+ ],
+ "runtime_s": 0.412,
+ "scores": [
+  0.17371283908943386,
+  0.16533554964732128,
+  0.12324055981727948,
+  0.12289290430488127,
+  0.08505801835420146,
+  0.07503451024191768,
+  0.02724578796654921,
+  0.025484245880168472,
+  0.025038213167365944,
+  0.02289761467001184
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

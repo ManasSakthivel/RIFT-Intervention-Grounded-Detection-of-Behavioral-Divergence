@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.07499114678293681,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-food-map-service",
+  "ts-auth-mongo",
+  "ts-ticket-office-mongo",
+  "ts-travel-mongo",
+  "ts-auth-service",
+  "ts-station-service",
+  "ts-inside-payment-mongo",
+  "ts-food-service",
+  "ts-notification-service",
+  "ts-train-mongo"
+ ],
+ "runtime_s": 2.068,
+ "scores": [
+  385024.0,
+  241664.0,
+  180224.0,
+  131072.0,
+  76683.04366115054,
+  49152.0,
+  24576.0,
+  20480.0,
+  20480.0,
+  8192.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

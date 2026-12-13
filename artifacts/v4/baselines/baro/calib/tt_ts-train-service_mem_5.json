@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_mem_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-station-service",
+  "ts-consign-price-service",
+  "ts-ticket-office-service",
+  "ts-user-service",
+  "ts-admin-travel-service",
+  "ts-cancel-service",
+  "ts-inside-payment-service",
+  "ts-train-service",
+  "ts-admin-user-service"
+ ],
+ "runtime_s": 1.396,
+ "scores": [
+  8245248.0,
+  4595712.0,
+  1081344.0,
+  270336.0,
+  143360.0,
+  135168.0,
+  24576.0,
+  22102.499999774715,
+  18348.416666666668,
+  12288.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

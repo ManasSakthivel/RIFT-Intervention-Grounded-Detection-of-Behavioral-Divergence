@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08592068018189139,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-payment-service",
+  "ts-auth-service",
+  "ts-travel2-mongo",
+  "ts-preserve-other-service",
+  "ts-admin-route-service",
+  "ts-food-service",
+  "ts-rebook-service",
+  "ts-seat-service",
+  "ts-train-service",
+  "ts-travel-plan-service"
+ ],
+ "runtime_s": 1.735,
+ "scores": [
+  540672.0,
+  405504.0,
+  270336.0,
+  135168.0,
+  20480.0,
+  17250.44158731084,
+  16384.0,
+  7884.901386952412,
+  5660.454927084838,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

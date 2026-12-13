@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.7247101557777217,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_cpu_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "frontend",
+  "checkoutservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "shippingservice",
+  "currencyservice",
+  "cartservice",
+  "redis-cart",
+  "paymentservice"
+ ],
+ "runtime_s": 0.051,
+ "scores": [
+  0.520834350857963,
+  0.2653589462590863,
+  0.03495488193087145,
+  0.028394384451028244,
+  0.024006199958755987,
+  0.022841211914221896,
+  0.022292000508159777,
+  0.013092077163784256,
+  0.0037896499179975907,
+  0.0028384987367738434
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

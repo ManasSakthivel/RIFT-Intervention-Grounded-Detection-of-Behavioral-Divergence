@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.2828814301655425,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_loss_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "frontend",
+  "checkoutservice",
+  "emailservice",
+  "redis-cart",
+  "cartservice",
+  "currencyservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.045,
+ "scores": [
+  0.3566368457959542,
+  0.05421034873986304,
+  0.02977593161898465,
+  0.021451305748145674,
+  0.01751406329442895,
+  0.016357814385280275,
+  0.0062766688844013915,
+  0.006120230494240216,
+  0.005533723360458469,
+  0.004687725596390584
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

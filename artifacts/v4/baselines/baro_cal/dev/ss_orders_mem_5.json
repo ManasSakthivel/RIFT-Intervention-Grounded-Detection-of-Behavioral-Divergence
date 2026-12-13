@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.05153930224261699,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_mem_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "front-end",
+  "orders",
+  "catalogue",
+  "payment",
+  "shipping",
+  "session-db",
+  "192-168-33-39-9100",
+  "user-db",
+  "carts-db"
+ ],
+ "runtime_s": 0.55,
+ "scores": [
+  1216512.0,
+  8343.657992700819,
+  5281.9066461481825,
+  240.62640267940495,
+  169.590864315381,
+  56.06247792179433,
+  31.0,
+  27.929347826086946,
+  15.0,
+  12.350515463917526
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

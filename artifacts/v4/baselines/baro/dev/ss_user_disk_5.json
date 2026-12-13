@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_disk_5",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranked": [
+  "user",
+  "carts",
+  "orders",
+  "payment",
+  "session-db",
+  "10-192-15-196-9100",
+  "catalogue",
+  "shipping",
+  "front-end",
+  "user-db"
+ ],
+ "runtime_s": 0.566,
+ "scores": [
+  368640.0,
+  77824.0,
+  16384.0,
+  8192.0,
+  4096.0,
+  4072.2911013301855,
+  51.73917671336715,
+  34.0,
+  9.862587347882425,
+  8.911301946442197
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

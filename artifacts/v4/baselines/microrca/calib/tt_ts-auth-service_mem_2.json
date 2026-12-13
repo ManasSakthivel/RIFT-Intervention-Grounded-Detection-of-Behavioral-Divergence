@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_mem_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-admin-order-service",
+ "ranked": [
+  "ts-admin-order-service",
+  "ts-basic-service",
+  "ts-order-service",
+  "ts-travel-service",
+  "ts-station-service",
+  "ts-preserve-other-service",
+  "ts-admin-travel-service",
+  "ts-consign-service",
+  "ts-travel2-service",
+  "ts-inside-payment-service"
+ ],
+ "runtime_s": 1.666,
+ "scores": [
+  0.03262939544051292,
+  0.027709494206872094,
+  0.02508841427864481,
+  0.022305741365611417,
+  0.01933706350832838,
+  0.017737943997063556,
+  0.017692361837932977,
+  0.016843501735585596,
+  0.016779867089974167,
+  0.01633429711831584
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

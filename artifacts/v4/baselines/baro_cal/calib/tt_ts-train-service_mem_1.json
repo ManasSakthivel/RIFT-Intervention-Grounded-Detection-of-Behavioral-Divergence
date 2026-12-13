@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.9997608204970122,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_mem_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "ranked": [
+  "ts-train-service",
+  "192-168-76-138-9100",
+  "ts-config-service",
+  "ts-basic-service",
+  "ts-food-mongo",
+  "ts-ticket-office-service",
+  "ts-verification-code-service",
+  "ts-contacts-mongo",
+  "ts-admin-order-service",
+  "ts-user-service"
+ ],
+ "runtime_s": 1.485,
+ "scores": [
+  879673344.0,
+  17667938.327638667,
+  5677056.0,
+  675840.0,
+  172032.0,
+  135168.0,
+  61440.0,
+  45056.0,
+  36864.0,
+  817.5630944043612
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

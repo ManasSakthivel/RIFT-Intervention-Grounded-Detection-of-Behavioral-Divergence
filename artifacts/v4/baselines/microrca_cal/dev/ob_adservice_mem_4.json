@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.25890801062103147,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_adservice_mem_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "emailservice",
+  "checkoutservice",
+  "frontend",
+  "cartservice",
+  "shippingservice",
+  "adservice",
+  "paymentservice",
+  "productcatalogservice",
+  "currencyservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.088,
+ "scores": [
+  0.3505277149118718,
+  0.03819014806957971,
+  0.02314703756575086,
+  0.014331660302499069,
+  0.013782486818439982,
+  0.010883816750989797,
+  0.00994196925082763,
+  0.005450877458026666,
+  0.005049878242773437,
+  0.0029986719290019154
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": false
+}

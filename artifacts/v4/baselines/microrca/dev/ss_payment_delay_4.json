@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_delay_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranked": [
+  "front-end",
+  "orders",
+  "shipping",
+  "payment",
+  "queue-master",
+  "carts",
+  "rabbitmq",
+  "user",
+  "catalogue",
+  "orders-db"
+ ],
+ "runtime_s": 0.36,
+ "scores": [
+  0.13904427870472494,
+  0.13014889632515173,
+  0.05847112358364692,
+  0.052796243730951306,
+  0.05195176920195517,
+  0.03806195369066407,
+  0.031261875164340966,
+  0.026417263973985795,
+  0.016976982215648216,
+  0.016859864367893582
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

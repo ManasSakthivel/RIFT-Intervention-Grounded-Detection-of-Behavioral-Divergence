@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_delay_1",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-route-service",
+ "ranked": [
+  "ts-route-service",
+  "ts-consign-service",
+  "ts-basic-service",
+  "ts-station-service",
+  "ts-travel-service",
+  "ts-admin-route-service",
+  "ts-seat-service",
+  "ts-travel-plan-service",
+  "ts-security-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 2.048,
+ "scores": [
+  0.03821390955920305,
+  0.03580484929322315,
+  0.03535227358899682,
+  0.03487700511608427,
+  0.03173681598679166,
+  0.03170956543402148,
+  0.029046648271477647,
+  0.02813021028049861,
+  0.025689634556135377,
+  0.02432909768068676
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

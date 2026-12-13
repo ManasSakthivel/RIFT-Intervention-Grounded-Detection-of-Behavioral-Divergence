@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1546116971941377,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_mem_5",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-travel-service",
+  "ts-basic-service",
+  "ts-station-service",
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-order-service",
+  "ts-admin-travel-service",
+  "ts-consign-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.715,
+ "scores": [
+  0.05853860468172634,
+  0.056053443140769786,
+  0.05271712684935368,
+  0.05204218432654329,
+  0.04817763358048354,
+  0.04744252501577719,
+  0.047272494948276636,
+  0.03959958871328186,
+  0.03862569534348922,
+  0.03825253928551574
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

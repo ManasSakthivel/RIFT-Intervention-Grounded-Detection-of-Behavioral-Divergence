@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_mem_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-mongo",
+ "ranked": [
+  "ts-train-mongo",
+  "ts-admin-basic-info-service",
+  "ts-basic-service",
+  "ts-travel2-mongo",
+  "ts-consign-service",
+  "ts-notification-service",
+  "ts-train-service",
+  "ts-order-service",
+  "ts-station-mongo",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 1.407,
+ "scores": [
+  811008.0,
+  536576.0,
+  405504.0,
+  270336.0,
+  270336.0,
+  270336.0,
+  219670.0,
+  135168.0,
+  135168.0,
+  8192.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

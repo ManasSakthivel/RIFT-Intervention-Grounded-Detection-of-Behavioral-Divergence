@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.05105887293771681,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_delay_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "192-168-37-154-9100",
+  "session-db",
+  "payment",
+  "front-end",
+  "orders",
+  "catalogue",
+  "carts",
+  "queue-master",
+  "192-168-27-60-9100",
+  "user"
+ ],
+ "runtime_s": 0.533,
+ "scores": [
+  193650.9999941879,
+  131072.0,
+  19894.6292884467,
+  1624.4587281583015,
+  1450.9633490145814,
+  111.9167780712988,
+  38.59280158603894,
+  12.2,
+  9.604444444444102,
+  8.5
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

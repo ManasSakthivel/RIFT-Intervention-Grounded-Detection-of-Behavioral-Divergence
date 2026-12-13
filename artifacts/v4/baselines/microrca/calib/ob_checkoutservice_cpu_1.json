@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "redis-cart",
+ "ranked": [
+  "redis-cart",
+  "cartservice",
+  "checkoutservice",
+  "frontend",
+  "currencyservice",
+  "productcatalogservice",
+  "adservice",
+  "emailservice",
+  "recommendationservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.051,
+ "scores": [
+  0.5470561632407888,
+  0.02485298861117698,
+  0.0066470363172527695,
+  0.0026366034056306865,
+  0.0006419107615882396,
+  0.0006233955326135972,
+  0.0005214307649063462,
+  0.0004895398638362,
+  0.0003470304198395033,
+  0.00032984704451979885
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

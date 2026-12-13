@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-payment-service",
+ "ranked": [
+  "ts-payment-service",
+  "ts-security-service",
+  "ts-assurance-service",
+  "ts-station-service",
+  "ts-verification-code-service",
+  "ts-auth-service",
+  "ts-order-service",
+  "ts-consign-service",
+  "ts-user-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 1.447,
+ "scores": [
+  270336.0,
+  135168.0,
+  4096.0,
+  4096.0,
+  4096.0,
+  174.99643112072846,
+  122.59843041187317,
+  87.33333333333333,
+  80.35663407264776,
+  46.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-consign-service",
+  "ts-travel2-service",
+  "ts-train-service",
+  "ts-admin-travel-service",
+  "ts-user-service",
+  "ts-inside-payment-service",
+  "ts-consign-price-service",
+  "ts-preserve-other-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 1.534,
+ "scores": [
+  0.05446986559084786,
+  0.05194988444095973,
+  0.05100768178794329,
+  0.05033785015361579,
+  0.04917257375257887,
+  0.038715731041077825,
+  0.038523432739336394,
+  0.03758503025617465,
+  0.0312793527069208,
+  0.03034288876901811
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

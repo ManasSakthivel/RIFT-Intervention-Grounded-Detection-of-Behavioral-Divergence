@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranked": [
+  "front-end",
+  "user",
+  "payment",
+  "shipping",
+  "orders",
+  "queue-master",
+  "carts",
+  "session-db",
+  "front",
+  "orders-db"
+ ],
+ "runtime_s": 0.614,
+ "scores": [
+  569344.0,
+  270336.0,
+  58586.456257555175,
+  4024.820892348809,
+  3453.383811059445,
+  902.7171717171803,
+  57.5,
+  32.0,
+  20.995045272140928,
+  13.706331059299881
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.085117942134365,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-consign-price-service",
+  "ts-payment-service",
+  "ts-inside-payment-mongo",
+  "ts-ticket-office-service",
+  "ts-news-service",
+  "ts-verification-code-service",
+  "ts-inside-payment-service",
+  "ts-travel-service",
+  "ts-contacts-service"
+ ],
+ "runtime_s": 1.945,
+ "scores": [
+  1486848.0,
+  1351680.0,
+  1081344.0,
+  135168.0,
+  135168.0,
+  32768.0,
+  8192.0,
+  4918.015447743011,
+  2834.5172413793102,
+  2475.8948650043894
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

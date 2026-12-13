@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.13230826225881936,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_cpu_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-travel-service",
+  "ts-preserve-service",
+  "ts-security-service",
+  "ts-travel2-service",
+  "ts-preserve-other-service",
+  "ts-travel-service",
+  "ts-user-service",
+  "ts-admin-basic-info-service",
+  "ts-seat-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 2.201,
+ "scores": [
+  0.055426962660769165,
+  0.028619069963345834,
+  0.025953208447689863,
+  0.017726688743704457,
+  0.017029977448844113,
+  0.014621374750434846,
+  0.013859448076534827,
+  0.011878344890373206,
+  0.011287794059741955,
+  0.010343326685727893
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15800895852541516,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-preserve-service",
+  "ts-travel-service",
+  "ts-order-service",
+  "ts-admin-travel-service",
+  "ts-seat-service",
+  "ts-route-service",
+  "ts-train-service",
+  "ts-food-service",
+  "ts-consign-price-service",
+  "ts-consign-service"
+ ],
+ "runtime_s": 2.352,
+ "scores": [
+  0.06172282814284862,
+  0.05837304550597712,
+  0.046780401380016025,
+  0.043730970248413534,
+  0.04293075755458919,
+  0.040834658283009244,
+  0.03879129631068355,
+  0.034820520134565824,
+  0.03292644251313271,
+  0.0303464861206806
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

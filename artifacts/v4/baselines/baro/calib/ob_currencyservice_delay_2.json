@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_delay_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranked": [
+  "checkoutservice",
+  "currencyservice",
+  "frontend",
+  "emailservice",
+  "cartservice",
+  "recommendationservice",
+  "adservice",
+  "productcatalogservice",
+  "frontend-external",
+  "paymentservice"
+ ],
+ "runtime_s": 0.089,
+ "scores": [
+  3515.5068282580046,
+  2482.382011846915,
+  160.62237205018545,
+  21.848220233042337,
+  17.186125404180824,
+  4.846153846153846,
+  4.843105949873967,
+  4.166666666666633,
+  2.888888888888889,
+  2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

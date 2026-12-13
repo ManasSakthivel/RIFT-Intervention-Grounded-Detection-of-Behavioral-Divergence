@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_mem_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranked": [
+  "frontend",
+  "checkoutservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "currencyservice",
+  "cartservice",
+  "shippingservice",
+  "adservice",
+  "paymentservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.109,
+ "scores": [
+  0.1763334278957381,
+  0.1671173392257546,
+  0.09196303017019804,
+  0.07679641282420596,
+  0.07484070922934503,
+  0.07370501998624243,
+  0.06544815816301025,
+  0.06330779871562334,
+  0.041320944078243986,
+  0.029876365005801552
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08633054684053888,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel2-service",
+  "ts-route-mongo",
+  "ts-auth-service",
+  "ts-food-map-mongo",
+  "ts-travel2-mongo",
+  "ts-consign-mongo",
+  "ts-order-other-mongo",
+  "ts-train-service",
+  "ts-food-mongo",
+  "ts-verification-code-service"
+ ],
+ "runtime_s": 1.3,
+ "scores": [
+  2666496.0,
+  811008.0,
+  270336.0,
+  270336.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  135168.0,
+  122880.0,
+  12288.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

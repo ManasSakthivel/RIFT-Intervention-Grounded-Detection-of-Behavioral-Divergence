@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6397269440729695,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_mem_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "ranked": [
+  "currencyservice",
+  "checkoutservice",
+  "adservice",
+  "cartservice",
+  "frontend",
+  "productcatalogservice",
+  "recommendationservice",
+  "shippingservice",
+  "emailservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.128,
+ "scores": [
+  8075.939174720062,
+  3299.643449171009,
+  194.74337220697652,
+  179.35155960570452,
+  176.9175052739963,
+  101.80566097002564,
+  95.22144004927121,
+  81.37671025160459,
+  5.077715355805359,
+  4.630434782608598
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

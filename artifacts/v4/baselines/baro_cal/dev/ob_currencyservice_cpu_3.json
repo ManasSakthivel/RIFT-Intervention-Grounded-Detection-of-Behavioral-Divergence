@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6374899452809837,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_cpu_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "currencyservice",
+  "redis",
+  "main",
+  "shippingservice",
+  "cartservice",
+  "checkoutservice",
+  "paymentservice",
+  "emailservice",
+  "productcatalogservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.097,
+ "scores": [
+  361.2019352536976,
+  32.99999999999924,
+  18.41867458012439,
+  18.276163877157433,
+  14.658023612254796,
+  8.568548387096774,
+  8.51916812828865,
+  8.517034068136272,
+  4.318523962867422,
+  4.040456177280526
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6397092857924392,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_cpu_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "productcatalogservice",
+  "paymentservice",
+  "currencyservice",
+  "adservice",
+  "frontend-external",
+  "recommendationservice",
+  "emailservice",
+  "checkoutservice",
+  "frontend"
+ ],
+ "runtime_s": 0.094,
+ "scores": [
+  149.73580729922995,
+  5.180232558139535,
+  4.5,
+  4.421052631578948,
+  4.078431372549019,
+  3.9166666666666665,
+  3.6875,
+  3.665087336691096,
+  3.25,
+  2.8085106382978724
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

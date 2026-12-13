@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1571757793002169,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_cpu_5",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-travel-service",
+  "ts-user-service",
+  "ts-basic-service",
+  "ts-preserve-other-service",
+  "ts-order-service",
+  "ts-admin-basic-info-service",
+  "ts-train-service",
+  "ts-config-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 1.692,
+ "scores": [
+  0.06609750157337631,
+  0.054865202506082955,
+  0.04778705142913982,
+  0.04320149248331929,
+  0.0411847006808996,
+  0.03980307123438003,
+  0.03666516428577072,
+  0.036347098858066404,
+  0.0357334016564696,
+  0.029136551135597707
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

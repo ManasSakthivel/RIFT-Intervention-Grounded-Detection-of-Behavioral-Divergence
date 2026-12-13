@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_mem_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-93-129-9100",
+ "ranked": [
+  "192-168-93-129-9100",
+  "ts-auth-service",
+  "ts-ticket-office-service",
+  "ts-verification-code-service",
+  "ts-food-mongo",
+  "ts-order-other-mongo",
+  "ts-inside-payment-mongo",
+  "ts-assurance-service",
+  "ts-route-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 1.409,
+ "scores": [
+  606675878.2290325,
+  2568192.0,
+  270336.0,
+  270336.0,
+  139264.0,
+  73728.0,
+  69632.0,
+  59001.999998981184,
+  43109.5,
+  40100.74111593177
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.4729552418060636,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_delay_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "checkoutservice",
+  "cartservice",
+  "paymentservice",
+  "redis-cart",
+  "frontend",
+  "productcatalogservice",
+  "recommendationservice",
+  "currencyservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.388,
+ "scores": [
+  0.2609901344429567,
+  0.240913052487822,
+  0.022462936420289653,
+  0.02038160498329687,
+  0.020270711351493376,
+  0.016453813689977725,
+  0.014103652892461968,
+  0.006508659810109158,
+  0.006336820208009286,
+  0.0052295200500846765
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

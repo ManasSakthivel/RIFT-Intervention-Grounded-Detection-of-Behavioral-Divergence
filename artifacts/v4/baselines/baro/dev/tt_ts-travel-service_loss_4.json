@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-price-mongo",
+ "ranked": [
+  "ts-price-mongo",
+  "192-168-51-251-9100",
+  "ts-admin-travel-service",
+  "ts-execute-service",
+  "ts-train-mongo",
+  "ts-travel-service",
+  "ts-food-service",
+  "ts-admin-user-service",
+  "ts-avatar-service",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 1.54,
+ "scores": [
+  675840.0,
+  305889.09106788546,
+  270336.0,
+  73728.0,
+  45056.0,
+  4165.21420465077,
+  4116.600517057713,
+  4096.0,
+  4096.0,
+  3540.083996897976
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

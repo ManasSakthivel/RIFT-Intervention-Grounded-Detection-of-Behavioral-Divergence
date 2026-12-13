@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-preserve-service",
+ "ranked": [
+  "ts-preserve-service",
+  "ts-price-service",
+  "ts-food-mongo",
+  "ts-order-mongo",
+  "ts-order-other-mongo",
+  "ts-execute-service",
+  "ts-admin-route-service",
+  "ts-user-service",
+  "ts-station-service",
+  "ts-auth-service"
+ ],
+ "runtime_s": 1.377,
+ "scores": [
+  9330688.0,
+  2433024.0,
+  135168.0,
+  73728.0,
+  32768.0,
+  8192.0,
+  4096.0,
+  581.6576660528399,
+  239.45745133278473,
+  44.75600747264862
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

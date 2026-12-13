@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-basic-service",
+  "ts-admin-travel-service",
+  "ts-preserve-service",
+  "ts-seat-service",
+  "ts-order-service",
+  "ts-food-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 1.956,
+ "scores": [
+  0.06618264192207023,
+  0.05948498231315382,
+  0.0583190540558522,
+  0.056614741268314055,
+  0.053066119988328005,
+  0.052774110037565714,
+  0.04924757870100548,
+  0.043705066042275045,
+  0.03959070899568122,
+  0.03727548977347017
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

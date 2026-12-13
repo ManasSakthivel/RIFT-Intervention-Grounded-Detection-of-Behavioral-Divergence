@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.0881775214427834,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_loss_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-ticket-office-service",
+  "ts-travel-plan-service",
+  "ts-route-mongo",
+  "192-168-29-237-9100",
+  "ts-admin-travel-service",
+  "ts-preserve-other-service",
+  "ts-payment-service",
+  "192-168-76-138-9100",
+  "ts-travel-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 1.212,
+ "scores": [
+  270336.0,
+  266240.0,
+  135168.0,
+  95212.80289437267,
+  58935.32672182403,
+  20480.0,
+  16384.0,
+  6272.139167959948,
+  5420.362284071077,
+  4837.571751484848
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

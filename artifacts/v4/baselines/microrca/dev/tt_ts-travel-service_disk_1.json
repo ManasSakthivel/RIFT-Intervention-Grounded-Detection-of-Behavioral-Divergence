@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-basic-service",
+ "ranked": [
+  "ts-basic-service",
+  "ts-user-service",
+  "ts-travel-service",
+  "ts-preserve-other-service",
+  "ts-notification-service",
+  "ts-inside-payment-service",
+  "ts-price-service",
+  "ts-cancel-service",
+  "ts-execute-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 2.721,
+ "scores": [
+  0.05043504671969328,
+  0.039745155423361274,
+  0.03447686004661862,
+  0.024397650191264362,
+  0.023816367413618356,
+  0.022728130937903882,
+  0.0223533928188743,
+  0.020837764044996647,
+  0.0206809887268165,
+  0.02017991632554285
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

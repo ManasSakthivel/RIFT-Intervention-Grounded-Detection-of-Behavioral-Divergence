@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.07499061390418289,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-preserve-service",
+  "ts-order-service",
+  "ts-admin-basic-info-service",
+  "ts-payment-mongo",
+  "ts-food-service",
+  "10-192-15-221-9100",
+  "ts-auth-service",
+  "ts-consign-price-mongo",
+  "ts-admin-user-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 2.046,
+ "scores": [
+  786432.0,
+  296261.52129305736,
+  294912.0,
+  131072.0,
+  32768.0,
+  15378.16763510038,
+  12288.0,
+  8192.0,
+  4096.0,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

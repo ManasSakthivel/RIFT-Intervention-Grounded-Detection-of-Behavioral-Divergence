@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6374890817963142,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_disk_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "currencyservice",
+  "checkoutservice",
+  "adservice",
+  "cartservice",
+  "paymentservice",
+  "emailservice",
+  "frontend",
+  "productcatalogservice",
+  "recommendationservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.098,
+ "scores": [
+  67.7103774994158,
+  52.39864396183088,
+  52.20434025148892,
+  31.470129212060126,
+  20.767246337367244,
+  19.494943195274455,
+  17.211937879368087,
+  13.846362987516274,
+  4.644572228313592,
+  2.426372116175173
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

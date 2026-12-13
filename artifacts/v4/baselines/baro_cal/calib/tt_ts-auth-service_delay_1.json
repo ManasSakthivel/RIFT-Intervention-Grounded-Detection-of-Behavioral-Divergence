@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08603035970181737,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-travel-service",
+  "ts-security-mongo",
+  "192-168-93-129-9100",
+  "ts-contacts-service",
+  "ts-notification-service",
+  "ts-food-map-service",
+  "ts-auth-service",
+  "ts-travel-service",
+  "192-168-45-158-9100",
+  "ts-food-service"
+ ],
+ "runtime_s": 1.685,
+ "scores": [
+  1331200.0,
+  405504.0,
+  285934.12331044726,
+  270336.0,
+  270336.0,
+  188416.0,
+  135168.0,
+  135168.0,
+  64056.99999984464,
+  3968.675833017759
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

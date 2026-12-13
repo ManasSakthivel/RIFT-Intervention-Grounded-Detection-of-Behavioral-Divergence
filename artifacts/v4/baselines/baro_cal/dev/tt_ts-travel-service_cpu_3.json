@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.13886978449334417,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "192-168-93-129-9100",
+  "ts-order-other-service",
+  "ts-ticket-office-service",
+  "ts-contacts-service",
+  "ts-rebook-service",
+  "ts-inside-payment-service",
+  "ts-travel-service",
+  "ts-security-service",
+  "ts-admin-travel-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.275,
+ "scores": [
+  43412597.21947702,
+  270336.0,
+  135168.0,
+  32182.777003224393,
+  4096.0,
+  1498.48436543645,
+  391.0,
+  208.70000000000118,
+  92.93207311453273,
+  92.28527973925257
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

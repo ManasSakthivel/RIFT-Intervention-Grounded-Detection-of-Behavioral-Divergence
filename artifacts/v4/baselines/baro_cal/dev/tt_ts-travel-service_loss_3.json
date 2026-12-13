@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08952571749654717,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-ticket-office-mongo",
+  "ts-payment-mongo",
+  "ts-security-mongo",
+  "ts-station-service",
+  "ts-user-mongo",
+  "ts-order-other-mongo",
+  "ts-auth-service",
+  "ts-route-mongo",
+  "ts-admin-user-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 1.719,
+ "scores": [
+  2027520.0,
+  1486848.0,
+  1351680.0,
+  1351680.0,
+  540672.0,
+  405504.0,
+  135168.0,
+  135168.0,
+  61440.0,
+  41388.35518129202
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

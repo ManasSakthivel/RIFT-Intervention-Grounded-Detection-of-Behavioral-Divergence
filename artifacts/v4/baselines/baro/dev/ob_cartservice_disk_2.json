@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_disk_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "emailservice",
+  "checkoutservice",
+  "adservice",
+  "redis",
+  "currencyservice",
+  "shippingservice",
+  "productcatalogservice",
+  "frontend",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.101,
+ "scores": [
+  912.4686140532941,
+  120.00000000008848,
+  44.60486394094993,
+  36.43784575760135,
+  30.99999999999924,
+  21.205740629884176,
+  13.713596780521808,
+  13.506988854133612,
+  11.005373241784664,
+  10.083150753635056
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

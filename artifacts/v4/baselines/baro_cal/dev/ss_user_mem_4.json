@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.050926207591554744,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_mem_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "queue-master",
+  "user",
+  "rabbitmq",
+  "session-db",
+  "front-end",
+  "shipping",
+  "orders",
+  "catalogue",
+  "payment",
+  "carts"
+ ],
+ "runtime_s": 0.522,
+ "scores": [
+  946176.0,
+  380212.6679932741,
+  135168.0,
+  131072.0,
+  7336.291957522677,
+  5814.132747812649,
+  5250.296041481394,
+  1501.0991388578495,
+  422.30649482780393,
+  251.02638279753728
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

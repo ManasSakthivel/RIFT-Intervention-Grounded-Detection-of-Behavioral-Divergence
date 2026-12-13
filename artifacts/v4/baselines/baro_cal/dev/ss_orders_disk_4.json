@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.051171911470327174,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_disk_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "rabbitmq",
+  "10-192-15-196-9100",
+  "orders",
+  "catalogue",
+  "payment",
+  "queue-master",
+  "orders-db",
+  "user-db",
+  "front-end"
+ ],
+ "runtime_s": 0.537,
+ "scores": [
+  32768.0,
+  8192.0,
+  6374.723705089174,
+  193.88824807490974,
+  53.85280770879197,
+  19.576965032784884,
+  17.019607843137255,
+  14.395925245671222,
+  8.859765774481735,
+  7.271359127703549
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

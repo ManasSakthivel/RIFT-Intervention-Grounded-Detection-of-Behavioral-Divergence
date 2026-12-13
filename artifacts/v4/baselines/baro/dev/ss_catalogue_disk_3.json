@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_catalogue_disk_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "catalogue-db",
+ "ranked": [
+  "catalogue-db",
+  "orders",
+  "queue-master",
+  "carts",
+  "payment",
+  "10-192-15-196-9100",
+  "catalogue",
+  "user",
+  "10-192-15-195-9100",
+  "10-192-15-197-9100"
+ ],
+ "runtime_s": 0.49,
+ "scores": [
+  126976.0,
+  81920.0,
+  4644.007860725207,
+  4096.0,
+  4096.0,
+  3011.601916633002,
+  1448.8785032338892,
+  7.557336258542242,
+  6.399951144698113,
+  4.909955240438551
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

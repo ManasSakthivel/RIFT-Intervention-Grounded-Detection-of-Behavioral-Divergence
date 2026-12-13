@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_5",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "192-168-93-129-9100",
+ "ranked": [
+  "192-168-93-129-9100",
+  "ts-user-mongo",
+  "ts-inside-payment-service",
+  "ts-payment-mongo",
+  "ts-assurance-service",
+  "ts-travel-service",
+  "ts-contacts-mongo",
+  "ts-food-map-mongo",
+  "ts-rebook-service",
+  "ts-news-service"
+ ],
+ "runtime_s": 1.324,
+ "scores": [
+  22414700.474576272,
+  675840.0,
+  540672.0,
+  540672.0,
+  405504.0,
+  270336.0,
+  135168.0,
+  135168.0,
+  131072.0,
+  24576.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

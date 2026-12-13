@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_1",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-seat-service",
+  "ts-admin-travel-service",
+  "ts-order-service",
+  "ts-route-service",
+  "ts-order-other-service",
+  "ts-basic-service",
+  "ts-food-service",
+  "ts-payment-service",
+  "ts-user-service"
+ ],
+ "runtime_s": 2.421,
+ "scores": [
+  0.058951441744357576,
+  0.04396159653749112,
+  0.037732237536832636,
+  0.03747343382055125,
+  0.03644028156059657,
+  0.035005742901571574,
+  0.0341433949238495,
+  0.03285409833141106,
+  0.03199111668862588,
+  0.03164507081064794
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

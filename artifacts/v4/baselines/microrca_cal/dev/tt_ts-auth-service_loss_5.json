@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12448622585638511,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_loss_5",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-other-service",
+  "ts-order-service",
+  "ts-rebook-service",
+  "ts-user-service",
+  "ts-preserve-service",
+  "ts-inside-payment-service",
+  "ts-cancel-service",
+  "ts-route-service",
+  "ts-preserve-other-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 1.659,
+ "scores": [
+  0.04463207559852674,
+  0.02355427130308833,
+  0.02306840221216884,
+  0.022574689465170307,
+  0.020135210272824812,
+  0.016002891411940227,
+  0.01549471311443227,
+  0.015093271065655885,
+  0.014502682406610292,
+  0.014380267023600696
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

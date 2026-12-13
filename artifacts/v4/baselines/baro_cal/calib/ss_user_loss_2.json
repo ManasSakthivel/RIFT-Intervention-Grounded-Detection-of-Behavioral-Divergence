@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.051040676299465466,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_loss_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "shipping",
+  "192-168-76-116-9100",
+  "user",
+  "orders",
+  "front-end",
+  "queue-master",
+  "payment",
+  "carts",
+  "carts-db",
+  "catalogue"
+ ],
+ "runtime_s": 0.642,
+ "scores": [
+  946176.0,
+  278638.44393592677,
+  7005.338522286984,
+  810.3425003842483,
+  645.0932055865159,
+  354.2954545454574,
+  32.0,
+  25.842105263157894,
+  13.34301187325806,
+  10.73684210526268
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

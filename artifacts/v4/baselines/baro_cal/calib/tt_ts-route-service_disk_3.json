@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.0746867780534561,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_disk_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-payment-mongo",
+  "ts-consign-service",
+  "ts-contacts-mongo",
+  "ts-food-map-mongo",
+  "ts-food-map-service",
+  "ts-station-service",
+  "ts-route-service",
+  "ts-news-service",
+  "ts-contacts-service",
+  "ts-auth-service"
+ ],
+ "runtime_s": 1.988,
+ "scores": [
+  364544.0,
+  241664.0,
+  204800.0,
+  163840.0,
+  86016.0,
+  65536.0,
+  41244.00694268352,
+  20480.0,
+  16384.0,
+  12288.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

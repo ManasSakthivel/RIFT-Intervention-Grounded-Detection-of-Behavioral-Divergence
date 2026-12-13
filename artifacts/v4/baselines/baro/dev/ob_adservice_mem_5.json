@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_mem_5",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranked": [
+  "adservice",
+  "cartservice",
+  "productcatalogservice",
+  "currencyservice",
+  "paymentservice",
+  "checkoutservice",
+  "emailservice",
+  "recommendationservice",
+  "shippingservice",
+  "frontend-external"
+ ],
+ "runtime_s": 0.097,
+ "scores": [
+  5816.245283019143,
+  25.33333333333367,
+  8.104477611940325,
+  4.930875576036908,
+  4.5,
+  3.0,
+  3.0,
+  2.7058823529411766,
+  2.046511627906977,
+  1.5629583333333332
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

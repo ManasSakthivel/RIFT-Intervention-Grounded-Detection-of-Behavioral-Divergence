@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.14262332902351188,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_4",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-order-other-service",
+  "ts-user-service",
+  "ts-travel2-service",
+  "ts-admin-travel-service",
+  "ts-seat-service",
+  "ts-rebook-service",
+  "ts-auth-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 2.502,
+ "scores": [
+  0.04854854805026251,
+  0.04653194484602681,
+  0.0459402875404745,
+  0.04239437898450234,
+  0.04094653158921786,
+  0.0391035910134171,
+  0.038951684823882955,
+  0.035373644490609674,
+  0.034270468864148994,
+  0.03349770814082333
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

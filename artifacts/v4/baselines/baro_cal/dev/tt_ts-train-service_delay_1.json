@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.10647210072674955,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "192-168-93-129-9100",
+  "192-168-45-158-9100",
+  "ts-consign-price-service",
+  "ts-payment-service",
+  "ts-ticket-office-service",
+  "ts-news-service",
+  "ts-execute-service",
+  "ts-rebook-service",
+  "ts-train-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 1.351,
+ "scores": [
+  20330932.0947893,
+  808468.0000125,
+  675840.0,
+  405504.0,
+  270336.0,
+  32768.0,
+  16384.0,
+  8192.0,
+  4273.29331760685,
+  4096.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

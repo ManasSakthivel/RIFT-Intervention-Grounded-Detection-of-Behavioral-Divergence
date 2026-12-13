@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-service",
+ "ranked": [
+  "ts-ticket-office-service",
+  "ts-station-service",
+  "ts-avatar-service",
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-auth-service",
+  "ts-consign-service",
+  "ts-assurance-service",
+  "ts-ui-dashboard",
+  "ts-food-mongo"
+ ],
+ "runtime_s": 1.188,
+ "scores": [
+  135168.0,
+  131072.0,
+  4096.0,
+  827.9150354094929,
+  180.8352532405127,
+  33.0,
+  23.678598239562916,
+  17.92345517617276,
+  16.5,
+  13.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

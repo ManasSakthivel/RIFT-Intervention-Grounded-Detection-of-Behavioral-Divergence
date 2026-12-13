@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.0895844897595453,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_mem_4",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-service",
+  "ts-user-mongo",
+  "ts-train-service",
+  "ts-auth-service",
+  "ts-news-service",
+  "ts-consign-price-service",
+  "ts-admin-basic-info-service",
+  "ts-price-service",
+  "ts-travel-service",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 1.213,
+ "scores": [
+  241664.0,
+  151552.0,
+  131072.0,
+  81676.06675363333,
+  24576.0,
+  14921.084542375065,
+  1091.4749383527428,
+  900.273168635736,
+  414.55869787510005,
+  282.093029012967
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}
