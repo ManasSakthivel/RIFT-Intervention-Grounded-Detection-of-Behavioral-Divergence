@@ -12,9 +12,9 @@ Configured compose limits total 2.5 GiB / 4.5 cores: trivially fits.
 Pulled OK (all v0.8.1, gcr.io/google-samples/microservices-demo/): emailservice, checkoutservice, recommendationservice,
 frontend, paymentservice, productcatalogservice, cartservice, loadgenerator, currencyservice, shippingservice, adservice
 (sizes 29-320 MB). Also docker.io/otel/opentelemetry-collector-contrib:0.98.0 and docker.io/library/debian:bookworm-slim.
-NOT yet pulled: docker.io/library/redis:alpine (pull stalled > 8 min, possibly docker.io throttling; retry) and
+redis:alpine later pulled OK (slow, ~10 min). NOT yet pulled:
 quay.io/prometheus/prometheus:v2.51.0 (slow, timed out at 300s; retry with longer timeout / nohup).
-Redis is REQUIRED (cartservice backend). Prometheus is optional if metrics are scraped from podman/cgroup stats instead.
+Prometheus is optional if metrics are scraped from podman/cgroup stats instead.
 Lightweight subset suggestion: frontend, productcatalog, currency, cart(+redis), checkout, shipping, payment, email,
 recommendation, loadgenerator (skip adservice, JVM 250 MB, frontend tolerates its absence with degraded ads; skip prometheus/otel
 if traces are not needed).
@@ -49,7 +49,7 @@ nsenter -t $PID -n tc qdisc del dev eth0 root           # rc=0 ; back to noqueue
   limits via `podman update` (preferred, reversible: restore original limits).
 
 ## Blockers for H-C
-None hard. Open items: (1) pull redis:alpine and prometheus (registry slowness); (2) validate u32/prio tree on a container pair;
+None hard. Open items: (1) pull prometheus (registry slowness); (2) validate u32/prio tree on a container pair;
 (3) compose file uses `deploy.resources.limits`, supported by podman-compose 1.6 but verify limits actually land in cpu.max/memory.max;
 (4) compose network rift-net subnet 10.89.100.0/24 and host ports 18080/19090/18888/14317 must be free (not checked as nothing was started);
 (5) the experiment network should be named riftv4-* / labelled rift-v4=1 per ledger rules, so compose names need overriding.
