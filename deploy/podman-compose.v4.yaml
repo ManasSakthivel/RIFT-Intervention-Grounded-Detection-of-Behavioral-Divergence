@@ -1,0 +1,116 @@
+version: "3.8"
+
+# RIFT v4 Phase-5 live testbed (Online Boutique v0.8.1, lightweight subset).
+# Excluded: adservice (JVM), prometheus, otel-collector. Metrics come from cgroup v2 stats,
+# /proc/<pid>/net/dev and an HTTP probe against the frontend (see scripts/v4_live_collect.py).
+# Up/down via scripts/v4_live_stack.py (registers every container in ledger/started.txt).
+# No host ports are published; the host reaches containers by bridge IP.
+# Network riftv4-net is pre-created and external. All resources: name riftv4-*, label rift-v4=1.
+
+x-podman:
+  in_pod: false
+
+networks:
+  riftv4-net:
+    external: true
+    name: riftv4-net
+
+x-common: &common
+  networks: [riftv4-net]
+  labels:
+    rift-v4: "1"
+
+services:
+  redis-cart:
+    <<: *common
+    image: docker.io/library/redis:alpine
+    container_name: riftv4-redis-cart
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  emailservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/emailservice:v0.8.1
+    container_name: riftv4-email
+    environment: [PORT=8080, DISABLE_PROFILER=1]
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  paymentservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/paymentservice:v0.8.1
+    container_name: riftv4-payment
+    environment: [PORT=50051, DISABLE_PROFILER=1]
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  currencyservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/currencyservice:v0.8.1
+    container_name: riftv4-currency
+    environment: [PORT=7000, DISABLE_PROFILER=1]
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  shippingservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/shippingservice:v0.8.1
+    container_name: riftv4-shipping
+    environment: [PORT=50051, DISABLE_PROFILER=1]
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  productcatalogservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/productcatalogservice:v0.8.1
+    container_name: riftv4-productcatalog
+    environment: [PORT=3550, DISABLE_PROFILER=1]
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  cartservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/cartservice:v0.8.1
+    container_name: riftv4-cart
+    environment: [PORT=7070, "REDIS_ADDR=riftv4-redis-cart:6379"]
+    # dotnet needs headroom; 128M (old file) risks OOM at start.
+    deploy: {resources: {limits: {memory: 256M, cpus: "0.25"}}}
+
+  recommendationservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/recommendationservice:v0.8.1
+    container_name: riftv4-recommendation
+    environment: [PORT=8080, DISABLE_PROFILER=1, "PRODUCT_CATALOG_SERVICE_ADDR=riftv4-productcatalog:3550"]
+    deploy: {resources: {limits: {memory: 192M, cpus: "0.25"}}}
+
+  checkoutservice:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/checkoutservice:v0.8.1
+    container_name: riftv4-checkout
+    environment:
+      - PORT=5050
+      - DISABLE_PROFILER=1
+      - PRODUCT_CATALOG_SERVICE_ADDR=riftv4-productcatalog:3550
+      - SHIPPING_SERVICE_ADDR=riftv4-shipping:50051
+      - PAYMENT_SERVICE_ADDR=riftv4-payment:50051
+      - EMAIL_SERVICE_ADDR=riftv4-email:8080
+      - CURRENCY_SERVICE_ADDR=riftv4-currency:7000
+      - CART_SERVICE_ADDR=riftv4-cart:7070
+    deploy: {resources: {limits: {memory: 128M, cpus: "0.25"}}}
+
+  frontend:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/frontend:v0.8.1
+    container_name: riftv4-frontend
+    environment:
+      - PORT=8080
+      - DISABLE_PROFILER=1
+      - PRODUCT_CATALOG_SERVICE_ADDR=riftv4-productcatalog:3550
+      - CURRENCY_SERVICE_ADDR=riftv4-currency:7000
+      - CART_SERVICE_ADDR=riftv4-cart:7070
+      - RECOMMENDATION_SERVICE_ADDR=riftv4-recommendation:8080
+      - SHIPPING_SERVICE_ADDR=riftv4-shipping:50051
+      - CHECKOUT_SERVICE_ADDR=riftv4-checkout:5050
+      - AD_SERVICE_ADDR=riftv4-adservice:9555
+    deploy: {resources: {limits: {memory: 256M, cpus: "0.5"}}}
+
+  loadgenerator:
+    <<: *common
+    image: gcr.io/google-samples/microservices-demo/loadgenerator:v0.8.1
+    container_name: riftv4-loadgen
+    environment: ["FRONTEND_ADDR=riftv4-frontend:8080", USERS=5]
+    deploy: {resources: {limits: {memory: 256M, cpus: "0.5"}}}
