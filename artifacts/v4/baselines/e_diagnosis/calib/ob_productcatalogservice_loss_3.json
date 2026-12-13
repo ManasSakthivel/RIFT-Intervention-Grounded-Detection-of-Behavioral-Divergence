@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_loss_3",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "main",
+ "ranked": [
+  "main",
+  "cartservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 2.116,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

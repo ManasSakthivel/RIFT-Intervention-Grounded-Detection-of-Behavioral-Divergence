@@ -1,0 +1,26 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-ticket-office-service",
+  "ts-travel2-mongo"
+ ],
+ "runtime_s": 38.095,
+ "scores": [
+  -0.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

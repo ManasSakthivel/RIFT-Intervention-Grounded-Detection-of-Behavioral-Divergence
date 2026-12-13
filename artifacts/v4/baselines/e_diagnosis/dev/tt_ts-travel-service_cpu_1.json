@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_1",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-mongo",
+ "ranked": [
+  "ts-ticket-office-mongo",
+  "ts-security-mongo"
+ ],
+ "runtime_s": 39.174,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_delay_3",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "orders-db",
+ "ranked": [
+  "orders-db",
+  "user-db"
+ ],
+ "runtime_s": 13.861,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

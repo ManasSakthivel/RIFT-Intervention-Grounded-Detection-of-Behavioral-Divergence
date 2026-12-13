@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_mem_2",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-service",
+ "ranked": [
+  "ts-ticket-office-service",
+  "ts-order-other-mongo"
+ ],
+ "runtime_s": 33.876,
+ "scores": [
+  -0.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

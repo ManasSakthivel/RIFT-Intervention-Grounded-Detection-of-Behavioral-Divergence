@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_cpu_4",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "user-db",
+ "ranked": [
+  "user-db",
+  "carts-db"
+ ],
+ "runtime_s": 14.207,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

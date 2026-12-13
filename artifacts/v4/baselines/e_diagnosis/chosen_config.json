@@ -1,0 +1,40 @@
+{
+ "abstainer": {
+  "C": 1.0,
+  "coef": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "degenerate": "ALWAYS_ABSTAIN",
+  "intercept": -10.0,
+  "mean": [
+   0.0,
+   1.2666666666666666,
+   1.2063801405593737,
+   1.3862943611198921,
+   0.3333333333333333,
+   0.3333333333333333
+  ],
+  "scale": [
+   1e-09,
+   0.44221663971405334,
+   0.17634982548348724,
+   1.0000015543122345e-09,
+   0.47140452179103143,
+   0.47140452179103143
+  ],
+  "threshold": 1.01
+ },
+ "config_id": "rows300",
+ "method": "e_diagnosis",
+ "n_configs_tried": 6,
+ "params": {
+  "alpha": 0.01,
+  "rows": 300
+ },
+ "rule": "max dev utility of the calibrated-abstention variant (tie: dev AC@1, then default)"
+}
