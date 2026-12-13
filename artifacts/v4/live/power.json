@@ -1,0 +1,108 @@
+{
+ "hypothesis": "H-C paired difference in correct-root accuracy, interventional v4 (+control) vs observational v4",
+ "test": "exact McNemar, two-sided",
+ "alpha": 0.05,
+ "power": 0.8,
+ "design_effect": {
+  "icc_prior": 0.1,
+  "reps_hint": 4,
+  "unusable_frac": 0.1
+ },
+ "scenario_grid": [
+  {
+   "delta": 0.1,
+   "psi": 0.25,
+   "n_analytic": 194,
+   "n_inflated": 281,
+   "mc_power_at_n": 0.77
+  },
+  {
+   "delta": 0.1,
+   "psi": 0.35,
+   "n_analytic": 273,
+   "n_inflated": 395,
+   "mc_power_at_n": 0.782
+  },
+  {
+   "delta": 0.1,
+   "psi": 0.45,
+   "n_analytic": 351,
+   "n_inflated": 507,
+   "mc_power_at_n": 0.782
+  },
+  {
+   "delta": 0.15,
+   "psi": 0.25,
+   "n_analytic": 85,
+   "n_inflated": 123,
+   "mc_power_at_n": 0.752
+  },
+  {
+   "delta": 0.15,
+   "psi": 0.35,
+   "n_analytic": 120,
+   "n_inflated": 174,
+   "mc_power_at_n": 0.758
+  },
+  {
+   "delta": 0.15,
+   "psi": 0.45,
+   "n_analytic": 155,
+   "n_inflated": 224,
+   "mc_power_at_n": 0.767
+  },
+  {
+   "delta": 0.2,
+   "psi": 0.25,
+   "n_analytic": 47,
+   "n_inflated": 68,
+   "mc_power_at_n": 0.755
+  },
+  {
+   "delta": 0.2,
+   "psi": 0.35,
+   "n_analytic": 67,
+   "n_inflated": 97,
+   "mc_power_at_n": 0.752
+  },
+  {
+   "delta": 0.2,
+   "psi": 0.45,
+   "n_analytic": 86,
+   "n_inflated": 125,
+   "mc_power_at_n": 0.749
+  },
+  {
+   "delta": 0.25,
+   "psi": 0.25,
+   "n_analytic": 29,
+   "n_inflated": 42,
+   "mc_power_at_n": 0.764
+  },
+  {
+   "delta": 0.25,
+   "psi": 0.35,
+   "n_analytic": 42,
+   "n_inflated": 61,
+   "mc_power_at_n": 0.752
+  },
+  {
+   "delta": 0.25,
+   "psi": 0.45,
+   "n_analytic": 55,
+   "n_inflated": 80,
+   "mc_power_at_n": 0.745
+  }
+ ],
+ "target": {
+  "basis": "prior conservative scenario (smallest effect worth detecting: 15 pts)",
+  "delta": 0.15,
+  "psi": 0.35,
+  "n_analytic": 120,
+  "n_inflated": 174,
+  "reps_per_cell": 6,
+  "target_N_treated_runs": 192,
+  "null_windows": 24,
+  "mc_power_at_target": 0.941
+ }
+}
