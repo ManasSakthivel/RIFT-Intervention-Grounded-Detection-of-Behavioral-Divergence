@@ -167,6 +167,7 @@ def summarize(rows_by_method, cases, AN, S451, B=4000):
         mm = AN._metrics(rl)
         n = len(rl)
         mm["ac3_all"] = sum(bool(r.get("ac3")) for r in rl) / n if m.startswith("V4") else (mm["ac1_all"] if m != "ALWAYS-ABSTAIN" else 0.0)
+        mm["ac1_rank"] = (sum(bool(r.get("top1_ok")) for r in rl) / n) if m.startswith("V4") else None   # ranking-only AC@1 (ignores abstention)
         mm["ac3_note"] = "top-3 of full ranking" if m.startswith("V4") else "top-1-only method: AC@3 = AC@1"
         mm["U_ci95"] = ci(uvec(m))["pct95"]
         out["overall"][m] = mm
@@ -229,7 +230,7 @@ def main():
             _, s.true_root, s.system, s.fault_type = meta[cid]
             s.case_id = cid
     cases_dev = [{"case_id": c, "system": meta[c][2], "fault_type": meta[c][3]} for c in ids["dev"]]
-    v3 = {c: json.load(open(V3_CACHE / f"{c}.json")) for c in ids["dev"]} if not a.skip_v3 else {}
+    v3 = {c: json.load(open(V3_CACHE / (c + ".json"))) for c in ids["dev"]} if (V3_CACHE / (ids["dev"][0] + ".json")).exists() else {}
     for k in a.ks:
         for topo in a.topology:
             cfg = V4Config(k=k, topology=bool(topo))
@@ -261,7 +262,7 @@ def main():
                         ranking = rk[c]["ranking"]
                         ans = ab.decide(rk[c]["conf"])
                         r = M.make_record(Case(c), "V4", ans, ranking[0] if ranking else None, feats[c].get("runtime_s", 0.0),
-                                          None, ranking=ranking[:5], ac3=bool(meta[c][1] in ranking[:3]),
+                                          None, ranking=ranking[:5], top1_ok=bool(ranking and ranking[0] == meta[c][1]), ac3=bool(meta[c][1] in ranking[:3]),
                                           score=(ab.score(rk[c]["conf"]) if rk[c]["conf"] else None), fci=feats[c].get("fci"))
                         v4rows[c] = r
                     rows = {"V4": v4rows}

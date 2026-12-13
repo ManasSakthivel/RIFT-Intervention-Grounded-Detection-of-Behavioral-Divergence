@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_checkoutservice_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "paymentservice",
+ "ranking": [
+  "paymentservice",
+  "productcatalogservice",
+  "emailservice",
+  "checkoutservice",
+  "currencyservice"
+ ],
+ "runtime_s": 0.45,
+ "score": 0.6404684925474867,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

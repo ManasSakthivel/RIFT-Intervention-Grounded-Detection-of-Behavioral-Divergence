@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "user",
+  "carts",
+  "queue-master",
+  "payment",
+  "front-end"
+ ],
+ "runtime_s": 0.58,
+ "score": 0.44553694415498235,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

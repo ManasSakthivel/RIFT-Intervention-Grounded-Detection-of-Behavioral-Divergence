@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_disk_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "paymentservice",
+  "emailservice",
+  "productcatalogservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.4,
+ "score": 0.7685532012908479,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

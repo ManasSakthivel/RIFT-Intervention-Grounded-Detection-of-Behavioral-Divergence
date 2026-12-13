@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "catalogue",
+  "front-end",
+  "queue-master",
+  "catalogue-db"
+ ],
+ "runtime_s": 21.88,
+ "score": 0.7255293070414167,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

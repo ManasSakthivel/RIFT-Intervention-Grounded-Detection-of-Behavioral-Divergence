@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-consign-price-service",
+  "ts-price-service",
+  "ts-assurance-service",
+  "ts-consign-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 58.4,
+ "score": 0.049591264232953264,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

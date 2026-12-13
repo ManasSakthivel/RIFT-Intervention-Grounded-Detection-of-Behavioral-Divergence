@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-consign-service",
+  "ts-consign-price-service",
+  "ts-admin-basic-info-service",
+  "ts-travel2-service",
+  "ts-config-service"
+ ],
+ "runtime_s": 1.36,
+ "score": 0.3549517528931752,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

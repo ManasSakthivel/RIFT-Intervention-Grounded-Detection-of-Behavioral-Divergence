@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "catalogue",
+  "front-end",
+  "orders",
+  "queue-master"
+ ],
+ "runtime_s": 0.47,
+ "score": 0.777738659544574,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

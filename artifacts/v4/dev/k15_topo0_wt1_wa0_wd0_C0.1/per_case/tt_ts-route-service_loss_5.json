@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-config-service",
+  "ts-admin-travel-service",
+  "ts-food-service",
+  "ts-route-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 1.24,
+ "score": 0.15576330142226477,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

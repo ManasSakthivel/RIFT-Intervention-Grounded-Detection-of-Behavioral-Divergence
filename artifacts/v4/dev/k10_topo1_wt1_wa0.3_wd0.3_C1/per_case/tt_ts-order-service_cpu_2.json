@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-order-service",
+  "ts-station-service",
+  "ts-consign-price-service",
+  "ts-inside-payment-service",
+  "ts-verification-code-service"
+ ],
+ "runtime_s": 1.14,
+ "score": 0.08455995202847187,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

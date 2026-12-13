@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-cancel-service",
+  "ts-contacts-service",
+  "ts-execute-service",
+  "ts-notification-service",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 46.26,
+ "score": 0.09163886087719919,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

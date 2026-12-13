@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_cpu_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "carts",
+  "catalogue",
+  "orders",
+  "front-end"
+ ],
+ "runtime_s": 21.07,
+ "score": 0.8407784941947828,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "cartservice",
+  "currencyservice",
+  "productcatalogservice",
+  "shippingservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 0.35,
+ "score": 0.1291231670771456,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

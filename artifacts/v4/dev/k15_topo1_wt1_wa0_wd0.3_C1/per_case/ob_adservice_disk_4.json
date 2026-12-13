@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_disk_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "emailservice",
+  "productcatalogservice",
+  "paymentservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.33,
+ "score": 0.8040524422499383,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

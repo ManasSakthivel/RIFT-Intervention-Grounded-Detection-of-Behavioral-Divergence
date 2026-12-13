@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranking": [
+  "front-end",
+  "carts",
+  "user",
+  "payment",
+  "orders"
+ ],
+ "runtime_s": 0.58,
+ "score": 0.6289605000103786,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

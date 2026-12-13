@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "catalogue",
+  "front-end",
+  "carts",
+  "user-db",
+  "catalogue-db"
+ ],
+ "runtime_s": 21.52,
+ "score": 0.5672572057217066,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

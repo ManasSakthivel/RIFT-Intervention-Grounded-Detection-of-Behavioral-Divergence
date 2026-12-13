@@ -1,0 +1,23 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "ts-config-service",
+ "ranking": [
+  "ts-config-service",
+  "ts-consign-price-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 1.64,
+ "score": 0.8308279520454628,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

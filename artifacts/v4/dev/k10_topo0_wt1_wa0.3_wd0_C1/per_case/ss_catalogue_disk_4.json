@@ -1,0 +1,24 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_disk_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue",
+  "queue-master",
+  "user-db",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.49,
+ "score": 0.7099781858261149,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

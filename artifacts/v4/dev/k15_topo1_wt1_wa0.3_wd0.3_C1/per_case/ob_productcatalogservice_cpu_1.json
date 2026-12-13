@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "ranking": [
+  "productcatalogservice",
+  "paymentservice",
+  "adservice",
+  "cartservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.46,
+ "score": 0.9999445408353362,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

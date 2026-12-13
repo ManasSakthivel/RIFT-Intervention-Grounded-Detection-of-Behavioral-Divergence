@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_loss_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-preserve-other-service",
+  "ts-seat-service",
+  "ts-station-service",
+  "ts-train-service",
+  "ts-travel-plan-service"
+ ],
+ "runtime_s": 26.52,
+ "score": 0.009267303185800595,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

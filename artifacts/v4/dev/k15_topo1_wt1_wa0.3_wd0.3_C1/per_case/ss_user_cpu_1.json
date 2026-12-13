@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranking": [
+  "user",
+  "front-end",
+  "orders",
+  "shipping",
+  "carts"
+ ],
+ "runtime_s": 25.08,
+ "score": 0.7289353969856238,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

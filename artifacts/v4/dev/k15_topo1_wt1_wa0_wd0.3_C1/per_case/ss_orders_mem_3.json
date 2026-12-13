@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "queue-master",
+ "ranking": [
+  "queue-master",
+  "carts",
+  "orders",
+  "front-end",
+  "shipping"
+ ],
+ "runtime_s": 0.61,
+ "score": 0.606533719066649,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

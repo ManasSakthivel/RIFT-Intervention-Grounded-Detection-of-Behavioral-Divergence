@@ -125,7 +125,7 @@ def extract_features(obs: Mapping[str, Any], system: str, cfg: V4Config,
     return out
 
 
-FEATURE_NAMES = ("s1", "margin", "tgap", "logA1", "n_div", "desc_net1", "t_is_min")
+FEATURE_NAMES = ("s1", "margin", "tgap", "logA1", "n_div", "desc_net1", "t_is_min", "sys_ob", "sys_ss")
 
 
 def rank(feat: Mapping[str, Any], w: RankWeights = RankWeights()) -> Dict[str, Any]:
@@ -147,5 +147,6 @@ def rank(feat: Mapping[str, Any], w: RankWeights = RankWeights()) -> Dict[str, A
     s2 = s[i2] if i2 is not None else s[i1] - 1.0           # a sole candidate gets a full-unit margin
     t2 = ts[i2] if i2 is not None else ts[i1] + 60.0
     conf = [float(s[i1]), float(s[i1] - s2), float(t2 - ts[i1]), float(A[i1]), float(n),
-            float(net[i1]), float(ts[i1] <= ts.min() + 1e-9)]
+            float(net[i1]), float(ts[i1] <= ts.min() + 1e-9),
+            float(feat.get("system") == "ob"), float(feat.get("system") == "ss")]
     return {"ranking": [cands[i]["service"] for i in order], "conf": conf}

@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-route-service",
+  "ts-order-other-service",
+  "ts-route-plan-service",
+  "ts-travel2-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 1.41,
+ "score": 0.15951982811437992,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

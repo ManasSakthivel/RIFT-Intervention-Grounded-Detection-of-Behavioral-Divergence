@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-notification-service",
+  "ts-travel-plan-service",
+  "ts-verification-code-service",
+  "ts-admin-order-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 38.41,
+ "score": 0.20251718231063306,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

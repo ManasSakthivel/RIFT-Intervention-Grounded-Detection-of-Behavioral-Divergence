@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-seat-service",
+  "ts-auth-service",
+  "ts-rebook-service",
+  "ts-order-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 1.27,
+ "score": 0.3006307447159819,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}
