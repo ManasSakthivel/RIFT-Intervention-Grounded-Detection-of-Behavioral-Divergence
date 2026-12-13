@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_disk_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "orders",
+  "carts-db",
+  "shipping",
+  "front-end"
+ ],
+ "runtime_s": 44.26,
+ "score": 0.5863872784970744,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

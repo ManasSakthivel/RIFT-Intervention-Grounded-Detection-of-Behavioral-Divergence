@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "user",
+  "carts",
+  "shipping",
+  "orders",
+  "front-end"
+ ],
+ "runtime_s": 0.56,
+ "score": 0.6373436190446717,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

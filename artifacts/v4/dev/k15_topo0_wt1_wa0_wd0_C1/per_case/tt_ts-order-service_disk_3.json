@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-config-service",
+  "ts-consign-price-service",
+  "ts-order-service",
+  "ts-train-service",
+  "ts-consign-service"
+ ],
+ "runtime_s": 55.29,
+ "score": 0.5269393811072354,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

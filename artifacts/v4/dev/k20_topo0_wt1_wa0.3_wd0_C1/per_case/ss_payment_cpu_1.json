@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "TIMEOUT",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "payment",
+  "carts",
+  "shipping",
+  "carts-db",
+  "orders"
+ ],
+ "runtime_s": 240.65,
+ "score": 0.6904263185707875,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

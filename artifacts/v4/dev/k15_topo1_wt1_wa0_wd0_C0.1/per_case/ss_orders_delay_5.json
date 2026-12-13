@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_delay_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "catalogue-db",
+ "ranking": [
+  "catalogue-db",
+  "queue-master",
+  "carts",
+  "orders",
+  "user"
+ ],
+ "runtime_s": 26.41,
+ "score": 0.707908632762949,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

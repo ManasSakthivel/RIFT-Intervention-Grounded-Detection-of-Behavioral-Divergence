@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "orders",
+  "rabbitmq",
+  "front-end",
+  "catalogue-db",
+  "user-db"
+ ],
+ "runtime_s": 0.42,
+ "score": 0.2222082807820187,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

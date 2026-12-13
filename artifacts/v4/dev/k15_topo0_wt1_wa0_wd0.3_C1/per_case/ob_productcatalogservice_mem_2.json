@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "currencyservice",
+  "shippingservice",
+  "checkoutservice",
+  "productcatalogservice",
+  "frontend"
+ ],
+ "runtime_s": 0.38,
+ "score": 0.10247964918800756,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

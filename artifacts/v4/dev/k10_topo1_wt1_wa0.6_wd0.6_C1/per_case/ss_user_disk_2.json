@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_disk_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranking": [
+  "user",
+  "carts",
+  "catalogue",
+  "front-end",
+  "orders"
+ ],
+ "runtime_s": 0.85,
+ "score": 0.8092753984322658,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

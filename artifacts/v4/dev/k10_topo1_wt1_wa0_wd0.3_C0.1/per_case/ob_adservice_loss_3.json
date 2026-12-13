@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_loss_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "checkoutservice",
+  "frontend",
+  "emailservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.31,
+ "score": 0.7874960707234099,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-travel-service",
+  "ts-food-service",
+  "ts-admin-travel-service",
+  "ts-cancel-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 1.68,
+ "score": 0.3169691457784394,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

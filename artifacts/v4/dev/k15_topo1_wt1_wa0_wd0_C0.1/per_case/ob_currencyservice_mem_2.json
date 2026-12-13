@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "checkoutservice",
+  "currencyservice",
+  "frontend",
+  "productcatalogservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.37,
+ "score": 0.5252500182614149,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

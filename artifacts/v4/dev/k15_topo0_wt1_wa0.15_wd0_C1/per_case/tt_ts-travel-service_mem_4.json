@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-station-service",
+  "ts-train-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 19.91,
+ "score": 0.27198178023296476,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

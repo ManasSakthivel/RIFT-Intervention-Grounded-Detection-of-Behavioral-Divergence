@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_disk_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "TIMEOUT",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "orders",
+  "catalogue",
+  "shipping",
+  "payment"
+ ],
+ "runtime_s": 240.63,
+ "score": 0.7183460993579068,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

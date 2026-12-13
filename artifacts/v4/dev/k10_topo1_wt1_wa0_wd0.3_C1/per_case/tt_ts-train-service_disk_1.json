@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-food-service",
+  "ts-user-service",
+  "ts-order-other-service",
+  "ts-auth-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 3.9,
+ "score": 0.006671500164611396,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

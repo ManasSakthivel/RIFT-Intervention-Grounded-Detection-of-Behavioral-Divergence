@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-user-service",
+  "ts-assurance-service",
+  "ts-preserve-other-service",
+  "ts-order-other-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 3.28,
+ "score": 0.09684915044213498,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

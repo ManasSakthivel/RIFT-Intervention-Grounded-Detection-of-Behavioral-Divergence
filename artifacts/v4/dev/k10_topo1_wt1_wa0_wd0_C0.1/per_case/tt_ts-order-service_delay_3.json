@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-route-service",
+  "ts-admin-travel-service",
+  "ts-config-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 1.45,
+ "score": 0.47137900350126416,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

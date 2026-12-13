@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-food-service",
+  "ts-order-service",
+  "ts-train-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 20.24,
+ "score": 0.03421861636018134,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,85 @@
+{
+ "aliases": {
+  "carts-db": "carts-db",
+  "front": "front-end",
+  "queue": "queue-master",
+  "rabbitmq-exporter": "rabbitmq"
+ },
+ "edges": [
+  [
+   "front-end",
+   "catalogue"
+  ],
+  [
+   "front-end",
+   "carts"
+  ],
+  [
+   "front-end",
+   "orders"
+  ],
+  [
+   "front-end",
+   "user"
+  ],
+  [
+   "front-end",
+   "session-db"
+  ],
+  [
+   "orders",
+   "payment"
+  ],
+  [
+   "orders",
+   "shipping"
+  ],
+  [
+   "orders",
+   "carts"
+  ],
+  [
+   "orders",
+   "user"
+  ],
+  [
+   "orders",
+   "orders-db"
+  ],
+  [
+   "carts",
+   "carts-db"
+  ],
+  [
+   "catalogue",
+   "catalogue-db"
+  ],
+  [
+   "user",
+   "user-db"
+  ],
+  [
+   "shipping",
+   "rabbitmq"
+  ],
+  [
+   "queue-master",
+   "rabbitmq"
+  ],
+  [
+   "queue-master",
+   "orders"
+  ]
+ ],
+ "external_knowledge": true,
+ "kpi": [
+  "front-end"
+ ],
+ "note": "EXTERNAL KNOWLEDGE (documented call graph), not derived from RCAEval data. Undirected adjacency semantics: services that do not communicate directly are forbidden to be adjacent in the learned PAG. *-db/*-mongo/*-mysql columns map to their owning service by name rule in topology.py.",
+ "open_nodes": [],
+ "sources": [
+  "https://github.com/microservices-demo/orders @546a10c (OrdersConfigurationProperties: orders -> payment /paymentAuth, shipping /shipping)",
+  "https://github.com/microservices-demo/microservices-demo (Sock Shop design/architecture diagram: front-end -> catalogue/carts/orders/user; shipping -> RabbitMQ -> queue-master; per-service DBs). Edges other than orders->payment/shipping are from the published architecture diagram and general knowledge, NOT machine-verified in this repo; queue-master->orders is the consumer-side edge, weakly supported"
+ ],
+ "system": "ss"
+}
