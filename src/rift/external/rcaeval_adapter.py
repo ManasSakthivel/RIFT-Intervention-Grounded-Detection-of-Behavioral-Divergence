@@ -55,11 +55,20 @@ class RCACase:
 
 
 # --------------------------------------------------------------------------------------------- discovery
+def _suite_of(data_root: str, base: str) -> str:
+    # v4: the same loader serves RE2/RE3 metric views (suite autodetected; RE1 behaviour unchanged).
+    for suite in ("RE1", "RE2", "RE3"):
+        if os.path.isdir(os.path.join(base, f"{suite}-OB")):
+            return suite
+    raise FileNotFoundError(f"no RE*-OB directory under {base}")
+
+
 def _re1_dir(data_root: str) -> str:
-    for cand in (os.path.join(data_root, "data", "RE1"), os.path.join(data_root, "RE1"), data_root):
-        if os.path.isdir(os.path.join(cand, "RE1-OB")):
-            return cand
-    raise FileNotFoundError(f"RE1 directory not found under {data_root}")
+    for suite in ("RE1", "RE2", "RE3"):
+        for cand in (os.path.join(data_root, "data", suite), os.path.join(data_root, suite), data_root):
+            if os.path.isdir(os.path.join(cand, f"{suite}-OB")):
+                return cand
+    raise FileNotFoundError(f"RE1/RE2/RE3 directory not found under {data_root}")
 
 
 @lru_cache(maxsize=8)
@@ -67,8 +76,9 @@ def _index(data_root: str) -> Dict[str, str]:
     """case_id -> case directory (listing directory NAMES only)."""
     base = _re1_dir(data_root)
     out: Dict[str, str] = {}
+    suite = _suite_of(data_root, base)
     for system, sysdir in _SYSTEM_DIRS.items():
-        sp = os.path.join(base, sysdir)
+        sp = os.path.join(base, sysdir.replace("RE1", suite))
         for sf in sorted(os.listdir(sp)):
             fp = os.path.join(sp, sf)
             if not os.path.isdir(fp) or "_" not in sf:
