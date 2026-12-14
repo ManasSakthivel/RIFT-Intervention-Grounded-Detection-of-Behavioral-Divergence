@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "cartservice",
+  "checkoutservice",
+  "recommendationservice",
+  "currencyservice"
+ ],
+ "runtime_s": 0.32,
+ "score": 0.25808934153782664,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "ts-basic-service",
+ "ranking": [
+  "ts-basic-service",
+  "ts-station-service",
+  "ts-admin-travel-service",
+  "ts-train-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 1.15,
+ "score": 0.07805688515635875,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

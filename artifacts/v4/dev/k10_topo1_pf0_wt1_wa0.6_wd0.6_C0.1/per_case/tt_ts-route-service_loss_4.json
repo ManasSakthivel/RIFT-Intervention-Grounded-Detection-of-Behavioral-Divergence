@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-user-service",
+  "ts-execute-service",
+  "ts-admin-order-service",
+  "ts-inside-payment-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 0.74,
+ "score": 0.1184228292697562,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

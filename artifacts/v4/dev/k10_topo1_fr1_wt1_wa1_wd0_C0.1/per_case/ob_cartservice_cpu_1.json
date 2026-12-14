@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "emailservice",
+  "shippingservice",
+  "currencyservice",
+  "adservice"
+ ],
+ "runtime_s": 0.27,
+ "score": 0.9806953333682156,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

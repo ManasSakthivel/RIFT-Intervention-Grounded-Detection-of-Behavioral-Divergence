@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_catalogue_loss_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "orders-db",
+  "carts",
+  "catalogue",
+  "queue-master"
+ ],
+ "runtime_s": 0.48,
+ "score": 0.7014246842826415,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": true
+}

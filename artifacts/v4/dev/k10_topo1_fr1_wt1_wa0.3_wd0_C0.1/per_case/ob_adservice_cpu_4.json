@@ -1,0 +1,22 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_cpu_4",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.26,
+ "score": 0.99991390412964,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

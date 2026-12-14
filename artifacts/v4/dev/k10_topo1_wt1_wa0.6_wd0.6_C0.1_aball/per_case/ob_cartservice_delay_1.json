@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend",
+  "checkoutservice",
+  "cartservice",
+  "paymentservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.89,
+ "score": 0.37729644013857955,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

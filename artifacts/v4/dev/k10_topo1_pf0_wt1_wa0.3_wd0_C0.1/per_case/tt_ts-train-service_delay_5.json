@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-train-service",
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-travel2-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 0.71,
+ "score": 0.3627059220591229,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

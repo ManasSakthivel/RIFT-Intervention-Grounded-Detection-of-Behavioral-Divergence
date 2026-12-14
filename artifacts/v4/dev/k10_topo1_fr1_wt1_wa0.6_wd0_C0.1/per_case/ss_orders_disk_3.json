@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "ranking": [
+  "rabbitmq",
+  "orders",
+  "catalogue",
+  "payment",
+  "orders-db"
+ ],
+ "runtime_s": 0.41,
+ "score": 0.6353479632555527,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

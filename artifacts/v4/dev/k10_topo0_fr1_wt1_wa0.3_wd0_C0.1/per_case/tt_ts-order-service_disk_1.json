@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-config-service",
+  "ts-rebook-service",
+  "ts-contacts-service",
+  "ts-preserve-service",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 1.25,
+ "score": 0.32324009624012745,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

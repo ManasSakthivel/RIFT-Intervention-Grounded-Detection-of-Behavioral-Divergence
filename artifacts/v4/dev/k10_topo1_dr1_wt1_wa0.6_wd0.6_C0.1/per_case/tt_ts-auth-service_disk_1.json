@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-route-plan-service",
+  "ts-preserve-other-service",
+  "ts-auth-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 1.48,
+ "score": 0.25786226831586556,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}
