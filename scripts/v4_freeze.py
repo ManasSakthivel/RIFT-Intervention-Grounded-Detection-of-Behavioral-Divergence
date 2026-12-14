@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse, hashlib, json, os, platform, subprocess, sys, tempfile
 from pathlib import Path
 
+BASELINES_A = ("baro", "circa", "e_diagnosis", "rcd", "microrca")
 REPO = Path(__file__).resolve().parents[1]
 ART = REPO / "artifacts" / "v4"
 
@@ -27,7 +28,14 @@ def tracked_files(config: Path) -> list:
     cfg = json.load(open(config))
     cal = ART / "calibration" / cfg["config_id"] / "calibration.json"
     files = sorted((REPO / "src/rift/attribution_v4").glob("*.py")) + sorted((REPO / "src/rift/attribution_v4/topology").glob("*.json"))
-    files += [config, cal, ART / "splits" / "split_manifest.json", REPO / "scripts/v4_run_split.py", REPO / "scripts/v4_freeze.py"]
+    files += [config, cal, ART / "splits" / "split_manifest.json"]
+    # every script that touches the test split, the shared guard, the analyzer, the frozen V3 path and the baseline frozen configs
+    files += [REPO / "scripts" / f for f in ("v4_run_split.py", "v4_freeze.py", "v4_common.py", "v4_baseline_run.py", "v4_baseline_run_b.py",
+                                              "v4_test_all.py", "v4_analyze.py")]
+    files += [REPO / "src/rift/external/rcaeval_adapter.py", REPO / "src/rift/external/methods.py"]
+    files += sorted((REPO / "src/rift/attribution_v3").glob("*.py")) + sorted((REPO / "src/rift/fci").glob("*.py"))
+    files += [ART / "baselines_frozen_config.json", ART / "baselines" / "B0-EARLIEST-ABSTAIN" / "calibration.json"]
+    files += [ART / "baselines" / m / "chosen_config.json" for m in BASELINES_A]
     missing = [str(f) for f in files if not f.exists()]
     if missing:
         raise SystemExit(f"missing files to freeze: {missing}")
@@ -60,11 +68,41 @@ def environment() -> dict:
             "env": {k: os.environ.get(k, "") for k in ("OMP_NUM_THREADS", "PYTHONHASHSEED")}}
 
 
+def write_baselines_frozen():
+    """Collect the chosen dev configs and calibrated abstainers of every baseline into artifacts/v4/baselines_frozen_config.json."""
+    out = {"note": "chosen on DEV (max calibrated-abstention dev utility), abstainers fitted on CALIB only; applied unchanged to RE2 test", "methods": {}}
+    for m in BASELINES_A:
+        p = ART / "baselines" / m / "chosen_config.json"
+        c = json.load(open(p))
+        ab = c["abstainer"]
+        out["methods"][m] = {"config_id": c["config_id"], "params": c["params"], "n_configs_tried": c["n_configs_tried"],
+                             "abstain_threshold": ab["threshold"], "abstain_degenerate": ab.get("degenerate"),
+                             "chosen_config_sha256": sha256(p)}
+    p = ART / "baselines" / "B0-EARLIEST-ABSTAIN" / "calibration.json"
+    c = json.load(open(p))
+    out["methods"]["B0-EARLIEST-ABSTAIN"] = {"C": c["C"], "abstain_threshold": c["abstainer"]["threshold"], "n_configs_tried": c["n_configs"],
+                                             "calibration_sha256": sha256(p)}
+    out["methods"]["B0-EARLIEST"] = {"theta_abs_z": 3.0, "n_configs_tried": 0}
+    out["methods"]["B0-EARLIEST-TOPO"] = {"theta_abs_z": 3.0, "n_configs_tried": 0}
+    out["methods"]["V3-OBS"] = {"frozen": "src/rift/attribution_v3 + src/rift/fci (hashed in freeze_hashes.json); git tag v3-frozen", "n_configs_tried": 0}
+    out["methods"]["ALWAYS-ABSTAIN"] = {}
+    out["methods"]["ORACLE-ROOT"] = {"note": "upper bound reference, not a method"}
+    (ART / "baselines_frozen_config.json").write_text(json.dumps(out, indent=1, sort_keys=True))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--config", required=True)
+    ap.add_argument("--config")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--write-baselines-frozen", action="store_true")
     a = ap.parse_args()
+    if a.write_baselines_frozen:
+        write_baselines_frozen()
+        print("wrote artifacts/v4/baselines_frozen_config.json")
+        return
+    if not a.config:
+        ap.error("--config required")
     cfgp = Path(a.config).resolve()
     out = Path(tempfile.gettempdir()) / "v4_freeze_dryrun" if a.dry_run else ART
     out.mkdir(parents=True, exist_ok=True)

@@ -102,22 +102,9 @@ def _load_mod(name, rel):
 
 # ---------------------------------------------------------------------------------------------- splits
 def split_cases(split):
-    man = json.load(open(ART / "splits" / "split_manifest.json"))["roles"]
-    if split == "test":
-        if os.environ.get("RIFT_V4_TEST_UNLOCK") != "1" or not (ART / "freeze_hashes.json").exists():
-            sys.exit("REFUSING: test split needs RIFT_V4_TEST_UNLOCK=1 and artifacts/v4/freeze_hashes.json (frozen configs)")
-        role = "test"
-    elif split in ("dev", "calib"):
-        role = split
-    else:
-        sys.exit(f"unknown split {split}")
-    out = []
-    for x in man[role]:
-        suite, cid = x.split("/", 1)
-        if split != "test":
-            assert suite == "RE1", x                     # dev/calib are RE1 only; RE2 (test) is never opened here
-        out.append((suite, cid))
-    return out
+    sys.path.insert(0, str(REPO / "scripts"))
+    from v4_common import guarded_ids
+    return guarded_ids(split)                        # test: RIFT_V4_TEST_UNLOCK=1 + freeze_hashes.json + all frozen hashes must match
 
 
 # ---------------------------------------------------------------------------------------------- data prep (RCAEval main.py process() for RE1)
@@ -286,8 +273,15 @@ def case_worker(args):
     if f.exists():
         return cid
     adapter = _load_mod("rcaeval_adapter", "src/rift/external/rcaeval_adapter.py")
-    case = adapter.load_case(VIEWS[suite], cid)
-    svcs = adapter.services(case)
+    try:
+        case = adapter.load_case(VIEWS[suite], cid)
+        svcs = adapter.services(case)
+    except Exception as exc:  # noqa: BLE001 - recorded with the case id; never retried automatically
+        Path(out_dir).mkdir(parents=True, exist_ok=True)
+        (Path(out_dir) / f"{cid}.json").write_text(json.dumps({"case_id": cid, "system": None, "fault_type": None, "true_root": None,
+            "method": method, "config_id": cfg_id, "split": split, "ranked": [], "scores": [], "n_indicators": 0, "runtime_s": 0.0,
+            "error": f"LOAD:{type(exc).__name__}:{str(exc)[:200]}", "crash": True}, sort_keys=True))
+        return cid
     rec = {"case_id": cid, "system": case.system, "fault_type": case.fault_type, "true_root": case.true_root,
            "method": method, "config_id": cfg_id, "split": split, "ranked": [], "scores": [], "n_indicators": 0, "error": None}
     signal.signal(signal.SIGALRM, _alarm)
@@ -331,12 +325,14 @@ def conf_features(rec):
             float(rec["system"] == "ob"), float(rec["system"] == "ss")]
 
 
-def load_recs(method, cfg_id, split, ids):
-    d = BASE / method / "_cfg" / cfg_id / split
+def load_recs(method, cfg_id, split, ids, allow_missing=False):
+    d = stage1_dir(method, cfg_id, split)
     recs = {}
     for _, cid in ids:
         f = d / f"{cid}.json"
         if not f.exists():
+            if allow_missing:          # flat/test mode: a missing stage-1 file is a crash, logged by the orchestrator (v4_test_all.py)
+                continue
             return None
         recs[cid] = json.load(open(f))
     return recs
@@ -397,8 +393,16 @@ def log_config(entry):
         fh.write(json.dumps(entry, sort_keys=True) + "\n")
 
 
+FLAT = False                                      # True for split=test or when --out-root is given (smoke runs on spent data)
+TEST_OUT = ART / "test"                              # test: per-case json land in artifacts/v4/test/<label>/ (stage-1 rankings in test/_stage1)
+
+
+def stage1_dir(method, cfg, split):
+    return TEST_OUT / "_stage1" / method / cfg if FLAT else BASE / method / "_cfg" / cfg / split
+
+
 def write_split(label, split, rows):
-    d = BASE / label / split
+    d = TEST_OUT / label if FLAT else BASE / label / split
     d.mkdir(parents=True, exist_ok=True)
     for r in rows:
         (d / f"{r['case_id']}.json").write_text(json.dumps(r, indent=1, sort_keys=True))
@@ -407,13 +411,14 @@ def write_split(label, split, rows):
 def finalize(method, split):
     sys.path.insert(0, str(REPO))
     ids_calib = split_cases("calib")
-    if split == "test":
-        chosen = json.load(open(BASE / method / "chosen_config.json"))["config_id"]
-        ab, curve, best_u, cal = fit_abstainer(method, chosen, ids_calib)
-        recs = load_recs(method, chosen, "test", split_cases("test"))
+    if FLAT:
+        from src.rift.attribution_v4.abstain import Abstainer
+        ch = json.load(open(BASE / method / "chosen_config.json"))
+        chosen, ab = ch["config_id"], Abstainer.from_json(ch["abstainer"])      # frozen abstainer (fitted on calib), never refit
+        recs = load_recs(method, chosen, split, split_cases(split), allow_missing=True)
         assert recs is not None, "test per-case results missing"
-        write_split(method, "test", rows_for(recs))
-        write_split(method + "_cal", "test", rows_for(recs, ab))
+        write_split(method, split, rows_for(recs))
+        write_split(method + "_cal", split, rows_for(recs, ab))
         print(method, "test written with frozen config", chosen)
         return
     assert split == "dev"
@@ -458,8 +463,14 @@ def main():
     ap.add_argument("--config", default="chosen", help="config id, 'all', or 'chosen'")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--finalize", action="store_true")
+    ap.add_argument("--out-root", help="flat output root (default for split=test: artifacts/v4/test); lets a smoke run on spent data avoid dev/calib artifacts")
+    ap.add_argument("--cases-file", help="json list of case ids (subset; orchestrator retry only)")
     a = ap.parse_args()
+    global FLAT, TEST_OUT
+    if a.out_root:
+        FLAT, TEST_OUT = True, Path(a.out_root)
     if a.split == "test":
+        FLAT = True
         split_cases("test")                                  # guard first
     if a.finalize:
         return finalize(a.method, a.split)
@@ -470,8 +481,11 @@ def main():
     else:
         cfgs = [a.config]
     cases = split_cases(a.split)
+    if a.cases_file:
+        keep = set(json.load(open(a.cases_file)))
+        cases = [(s_, c) for s_, c in cases if c in keep]
     for cfg in cfgs:
-        out_dir = BASE / a.method / "_cfg" / cfg / a.split
+        out_dir = stage1_dir(a.method, cfg, a.split)
         t0 = time.time()
         jobs = [(a.method, cfg, a.split, s, c, str(out_dir)) for s, c in cases]
         with Pool(a.jobs) as pool:

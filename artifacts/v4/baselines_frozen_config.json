@@ -1,0 +1,84 @@
+{
+ "methods": {
+  "ALWAYS-ABSTAIN": {},
+  "B0-EARLIEST": {
+   "n_configs_tried": 0,
+   "theta_abs_z": 3.0
+  },
+  "B0-EARLIEST-ABSTAIN": {
+   "C": 0.1,
+   "abstain_threshold": 0.525583,
+   "calibration_sha256": "41fee345e3ee0361a6ba49849e83fe978d9deedfb8212396bbbd5e70fb7ac6bb",
+   "n_configs_tried": 3
+  },
+  "B0-EARLIEST-TOPO": {
+   "n_configs_tried": 0,
+   "theta_abs_z": 3.0
+  },
+  "ORACLE-ROOT": {
+   "note": "upper bound reference, not a method"
+  },
+  "V3-OBS": {
+   "frozen": "src/rift/attribution_v3 + src/rift/fci (hashed in freeze_hashes.json); git tag v3-frozen",
+   "n_configs_tried": 0
+  },
+  "baro": {
+   "abstain_degenerate": null,
+   "abstain_threshold": 0.637493,
+   "chosen_config_sha256": "f060205e240aac4561f335fada68d75450d564cedb3b4e9acbd4468e7dd29284",
+   "config_id": "rows150",
+   "n_configs_tried": 5,
+   "params": {
+    "rows": 150,
+    "scaler": "robust"
+   }
+  },
+  "circa": {
+   "abstain_degenerate": "ALWAYS_ABSTAIN",
+   "abstain_threshold": 1.01,
+   "chosen_config_sha256": "7586f645b5e8cd2dd5a950bcee8472cd3d74cc7966435e08edc27add885eb306",
+   "config_id": "default",
+   "n_configs_tried": 1,
+   "params": {
+    "decorr": 0.0,
+    "rows": 600
+   }
+  },
+  "e_diagnosis": {
+   "abstain_degenerate": "ALWAYS_ABSTAIN",
+   "abstain_threshold": 1.01,
+   "chosen_config_sha256": "00f5694d4dcd05bff67a3a63e3ce8823769141108406dc859de4cada51ce54c5",
+   "config_id": "rows300",
+   "n_configs_tried": 6,
+   "params": {
+    "alpha": 0.01,
+    "rows": 300
+   }
+  },
+  "microrca": {
+   "abstain_degenerate": "ALWAYS_ABSTAIN",
+   "abstain_threshold": 1.01,
+   "chosen_config_sha256": "03bcd6e101af14e28360259793512aae6d1af71c0afe5febe41247089051fa49",
+   "config_id": "damp0.5",
+   "n_configs_tried": 5,
+   "params": {
+    "damp": 0.5,
+    "rows": 600,
+    "thr": 3.0
+   }
+  },
+  "rcd": {
+   "abstain_degenerate": null,
+   "abstain_threshold": 0.473381,
+   "chosen_config_sha256": "e54e961b0f6aa840e26af23c3b38ef04f8582e67499cda8539335b3637cd32f9",
+   "config_id": "default",
+   "n_configs_tried": 1,
+   "params": {
+    "bins": 5,
+    "gamma": 5,
+    "rows": 600
+   }
+  }
+ },
+ "note": "chosen on DEV (max calibrated-abstention dev utility), abstainers fitted on CALIB only; applied unchanged to RE2 test"
+}

@@ -1,0 +1,60 @@
+{
+ "H-A": {
+  "coverage_diff": {
+   "diff": -0.03137254901960784,
+   "ci": [
+    -0.21052631578947367,
+    0.12401111111111095
+   ],
+   "p_one_sided": 0.6387361263873612,
+   "p_two_sided": 0.7569243075692431,
+   "p_holm_two_sided": 1.0,
+   "p_holm_one_sided": 1.0
+  },
+  "ac1_diff": {
+   "diff": 0.03529411764705882,
+   "ci": [
+    -0.06316431322207959,
+    0.12667307692307683
+   ],
+   "p_one_sided": 0.24727527247275272,
+   "p_two_sided": 0.49455054494550543,
+   "p_holm_two_sided": 1.0,
+   "p_holm_one_sided": 1.0
+  },
+  "p_one_sided": 0.6387361263873612,
+  "rule": "intersection-union: both diffs > 0 (p = max of the two one-sided bootstrap p)",
+  "p_holm_one_sided": 0.6387361263873612,
+  "reject_at_0.025_holm_one_sided": false
+ },
+ "H-B": {
+  "U_diff": {
+   "diff": 0.21176470588235294,
+   "ci": [
+    0.07391304347826087,
+    0.36666666666666664
+   ],
+   "p_one_sided": 0.0006999300069993001,
+   "p_two_sided": 0.0013998600139986002,
+   "p_holm_two_sided": 0.009799020097990201,
+   "p_holm_one_sided": 0.004899510048995101
+  },
+  "ci_lower_gt_0": true,
+  "p_one_sided": 0.0006999300069993001,
+  "p_holm_one_sided": 0.0013998600139986002,
+  "reject_at_0.025_holm_one_sided": true
+ },
+ "subgraph_too_large": {
+  "counts": {
+   "v4": 0,
+   "V3-OBS": 0
+  },
+  "v4_zero": true,
+  "n_cols_range": null,
+  "n_services_range": null
+ },
+ "holm_family": [
+  "H-A",
+  "H-B"
+ ]
+}
