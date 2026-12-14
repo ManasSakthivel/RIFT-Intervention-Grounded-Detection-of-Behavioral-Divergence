@@ -28,72 +28,83 @@
    "psi": 0.45,
    "n_analytic": 351,
    "n_inflated": 507,
-   "mc_power_at_n": 0.782
+   "mc_power_at_n": 0.778
   },
   {
    "delta": 0.15,
    "psi": 0.25,
    "n_analytic": 85,
    "n_inflated": 123,
-   "mc_power_at_n": 0.752
+   "mc_power_at_n": 0.756
   },
   {
    "delta": 0.15,
    "psi": 0.35,
    "n_analytic": 120,
    "n_inflated": 174,
-   "mc_power_at_n": 0.758
+   "mc_power_at_n": 0.76
   },
   {
    "delta": 0.15,
    "psi": 0.45,
    "n_analytic": 155,
    "n_inflated": 224,
-   "mc_power_at_n": 0.767
+   "mc_power_at_n": 0.768
   },
   {
    "delta": 0.2,
    "psi": 0.25,
    "n_analytic": 47,
    "n_inflated": 68,
-   "mc_power_at_n": 0.755
+   "mc_power_at_n": 0.76
   },
   {
    "delta": 0.2,
    "psi": 0.35,
    "n_analytic": 67,
    "n_inflated": 97,
-   "mc_power_at_n": 0.752
+   "mc_power_at_n": 0.757
   },
   {
    "delta": 0.2,
    "psi": 0.45,
    "n_analytic": 86,
    "n_inflated": 125,
-   "mc_power_at_n": 0.749
+   "mc_power_at_n": 0.752
   },
   {
    "delta": 0.25,
    "psi": 0.25,
    "n_analytic": 29,
    "n_inflated": 42,
-   "mc_power_at_n": 0.764
+   "mc_power_at_n": 0.765
   },
   {
    "delta": 0.25,
    "psi": 0.35,
    "n_analytic": 42,
    "n_inflated": 61,
-   "mc_power_at_n": 0.752
+   "mc_power_at_n": 0.755
   },
   {
    "delta": 0.25,
    "psi": 0.45,
    "n_analytic": 55,
    "n_inflated": 80,
-   "mc_power_at_n": 0.745
+   "mc_power_at_n": 0.749
   }
  ],
+ "pilot_variance": {
+  "runs_used": 5,
+  "control_cpu_drift_sd_cores": 0.0015073842022440625,
+  "target_cpu_change_mean_cores": -0.004144135776171951,
+  "target_cpu_change_sd_cores": 0.0022194322040628017,
+  "standardized_target_effect": -2.7492233035230975,
+  "probe_latency_change_ms_treated_mean": 424.7297246376811,
+  "probe_latency_drift_ms_null_mean": -56.77597826086957,
+  "probe_latency_drift_ms_null_sd": 13.94602109515753,
+  "note": "descriptive only; n<=6 so SDs are rough"
+ },
  "target": {
   "basis": "prior conservative scenario (smallest effect worth detecting: 15 pts)",
   "delta": 0.15,
@@ -103,6 +114,6 @@
   "reps_per_cell": 6,
   "target_N_treated_runs": 192,
   "null_windows": 24,
-  "mc_power_at_target": 0.941
+  "mc_power_at_target": 0.939
  }
 }

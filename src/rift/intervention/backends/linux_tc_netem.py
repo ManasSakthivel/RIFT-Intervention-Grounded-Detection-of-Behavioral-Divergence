@@ -157,7 +157,7 @@ class LinuxTcNetemBackend:
              "distribution", "normal",
              "loss", f"{loss:.2f}%"],
             ["tc", "filter", "add", "dev", iface, "parent", "1:",
-             "protocol", "ip", "u32",
+             "protocol", "ip", "prio", handle, "u32",
              "match", "ip", "dst", f"{dest_ip}/32",
              "flowid", f"1:{handle}"],
         ]
@@ -167,7 +167,8 @@ class LinuxTcNetemBackend:
             if (
                 idx == 0
                 and result.returncode != 0
-                and b"exist" in (result.stderr or b"").lower()
+                and any(m in (result.stderr or b"").lower()
+                        for m in (b"exist", b"exclusivity flag"))
             ):
                 # Shared root prio qdisc already installed by a sibling band.
                 continue
@@ -230,10 +231,11 @@ class LinuxTcNetemBackend:
         dest_ip = record.destination_ip
 
         rollback_cmds = [
+            # tc cannot delete a u32 filter by match spec ("Cannot flush filters with
+            # protocol, handle or kind set"); the filter is installed with an explicit
+            # per-band prio and removed by that prio (live pilot finding).
             ["tc", "filter", "del", "dev", iface, "parent", "1:",
-             "protocol", "ip", "u32",
-             "match", "ip", "dst", f"{dest_ip}/32",
-             "flowid", f"1:{handle}"],
+             "protocol", "ip", "prio", handle],
             ["tc", "qdisc", "del", "dev", iface, "parent", f"1:{handle}",
              "handle", f"{int(handle) + 10}:"],
         ]

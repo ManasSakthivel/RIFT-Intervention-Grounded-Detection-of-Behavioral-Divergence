@@ -135,3 +135,43 @@ def test_power_mcnemar_monotone_and_target():
     assert n2 < n1
     pw = P.mc_power(n1, p_obs=0.45, p_int=0.60, psi=0.30, sims=1500, seed=1)
     assert 0.65 < pw < 0.95   # analytic normal approx is near nominal 0.8
+
+
+def test_backend_rollback_deletes_filter_by_prio_not_match(tmp_path):
+    """Live pilot bug: `tc filter del ... u32 match ...` is rejected by tc, which failed every rollback."""
+    from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend
+    from src.rift.intervention.network_intervention import NetworkInterventionRecord as R, NetworkInterventionStatus as St
+    cmds = []
+
+    def runner(cmd, timeout=10):
+        cmds.append(cmd)
+        if "filter" in cmd and "del" in cmd and ("match" in cmd or "u32" in cmd):
+            return C.Result(2, b"", b"Error: Cannot flush filters with protocol, handle or kind set.")
+        return C.Result(0, b"qdisc netem 12: parent 1:2" if "show" in cmd else b"", b"")
+    be = LinuxTcNetemBackend(container_pid=4242, runner=runner)
+    r = R("x", "a", "b", "10.0.0.2", "eth0", 100, 5, 0, "2:", "1:")
+    be.apply(r)
+    be.verify(r)
+    assert be.rollback(r).status == St.ROLLED_BACK
+    fdel = [c for c in cmds if "filter" in c and "del" in c][0]
+    assert "prio" in fdel and "match" not in fdel
+    fadd = [c for c in cmds if "filter" in c and "add" in c][0]
+    assert fadd[fadd.index("prio") + 1] == "2"
+
+
+def test_backend_second_band_tolerates_existing_root_exclusivity_error():
+    """Live pilot bug: tc says 'Exclusivity flag on, cannot modify' (not 'exists') for the 2nd band root add."""
+    from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend
+    from src.rift.intervention.network_intervention import NetworkInterventionRecord as R, NetworkInterventionStatus as St
+    root = {"on": False}
+
+    def runner(cmd, timeout=10):
+        if "prio" in cmd and "qdisc" in cmd and "add" in cmd and "root" in cmd:
+            if root["on"]:
+                return C.Result(2, b"", b"Error: Exclusivity flag on, cannot modify")
+            root["on"] = True
+        return C.Result(0, b"", b"")
+    be = LinuxTcNetemBackend(container_pid=4242, runner=runner)
+    r1 = R("a", "s", "d1", "10.0.0.2", "eth0", 100, 5, 0, "1:", "1:")
+    r2 = R("b", "s", "d2", "10.0.0.3", "eth0", 100, 5, 0, "2:", "1:")
+    assert be.apply(r1).status == St.APPLIED and be.apply(r2).status == St.APPLIED

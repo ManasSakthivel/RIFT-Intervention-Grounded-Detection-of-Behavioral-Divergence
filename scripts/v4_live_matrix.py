@@ -337,8 +337,10 @@ class FaultInjector:
                 post = self.safety.assess_post_rollback(
                     rec.status == NetworkInterventionStatus.ROLLED_BACK, rec,
                     list(getattr(be, "_active", {}).values()))
+                state.setdefault("rollback_notes", []).append(rec.notes)
                 if post.decision == SafetyDecision.SAFE_ABORT:
                     ok = False
+                    self.last_rollback_notes = rec.notes
             # partial-apply leftovers (e.g. root prio installed but later command failed)
             self.runner(["nsenter", "-t", str(self.info[svc]["pid"]), "-n", "tc", "qdisc", "del",
                          "dev", "eth0", "root"]) if not self.tc_clean(svc) else None
@@ -348,7 +350,8 @@ class FaultInjector:
         bad = self.verify_all_clean()
         if bad or not ok:
             self.safety.activate_kill_switch()
-            raise RollbackError("; ".join(bad) or "backend rollback reported failure")
+            raise RollbackError("; ".join(bad) or "backend rollback reported failure: "
+                                + " | ".join(n for n in state.get("rollback_notes", []) if n))
 
 
 # ----------------------------------------------------------------------------- executor
