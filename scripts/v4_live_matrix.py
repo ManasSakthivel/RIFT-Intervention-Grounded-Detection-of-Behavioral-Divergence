@@ -81,7 +81,7 @@ TIMING = {"pre_s": 20.0, "fault_s": 45.0, "post_s": 20.0, "gap_s": 15.0, "interv
           "during_check_s": 5.0, "overhead_s": 6.0}
 # --arms timeline: pre -> fault on -> observe (phase "fault") -> <=k_probe x (base, probe on, probe off) -> probes verified
 # rolled back -> fault rolled back -> post.  A (observational v4) is computed online on pre+observe only to pick the candidates.
-ARMS_TIMING = {"pre_s": 30.0, "fault_s": 30.0, "post_s": 10.0, "base_s": 8.0, "on_s": 16.0, "off_s": 6.0, "k_probe": 3,
+ARMS_TIMING = {"pre_s": 26.0, "fault_s": 28.0, "post_s": 8.0, "base_s": 6.0, "on_s": 30.0, "off_s": 4.0, "k_probe": 3,
                "probe_during_check_s": 2.0, "online_compute_s": 15.0}
 
 
@@ -828,6 +828,7 @@ def main(argv=None) -> int:
     ap.add_argument("--arms", action="store_true", help="add the probe phase (diagnosis arms A/B) to every run's timeline")
     ap.add_argument("--smoke", action="store_true", help="smoke set (<=6 runs, seed 1004, tagged smoke, out/smoke, never confirmatory)")
     ap.add_argument("--only", default=None, help="comma list fault:target (or none:target) -> exactly those runs, in that order")
+    ap.add_argument("--tag", default=None, help="non-confirmatory tag (e.g. live_dev): run ids prefixed, rows refused by the confirmatory analysis")
     ap.add_argument("--subdir", default=None, help="output sub-directory under --out (default depends on mode)")
     ap.add_argument("--costs", default=os.path.join(ROOT, "artifacts", "v4", "costs", "measured_costs.json"))
     a = ap.parse_args(argv)
@@ -840,9 +841,12 @@ def main(argv=None) -> int:
     if a.only:
         matrix = select_runs(matrix, a.only)
     if a.smoke:
+        a.tag = "smoke"
+    if a.tag:
         for r in matrix:
-            r["run_id"] = "smoke-" + r["run_id"]
+            r["run_id"] = a.tag + "-" + r["run_id"]
             r["smoke"] = True
+            r["tag"] = a.tag
     outdir = os.path.join(a.out, a.subdir or ("smoke" if a.smoke else "pilot" if a.pilot else ("dryrun" if a.dry_run else "matrix")))
     if a.pilot:
         matrix = pilot_runs(matrix)
@@ -851,7 +855,7 @@ def main(argv=None) -> int:
     meta = {"seed": a.seed, "reps": a.reps, "null_frac": a.null_frac, "timing": TIMING,
             "config": config_hash(a.seed, a.reps, a.null_frac, {**TIMING, **(ARMS_TIMING if a.arms else {})}),
             "n_runs": len(matrix), "eta_s": eta_s(len(matrix), ARMS_TIMING if a.arms else None), "namespace": NAMESPACE,
-            "arms": a.arms, "smoke": a.smoke, "fault_params": FAULT_PARAMS, "arms_timing": ARMS_TIMING if a.arms else None,
+            "arms": a.arms, "smoke": bool(a.smoke or a.tag), "tag": a.tag, "fault_params": FAULT_PARAMS, "arms_timing": ARMS_TIMING if a.arms else None,
             "frozen_arms_config": LA.FROZEN_ID if a.arms else None, "namespace_note": "smoke runs are excluded from confirmatory data", "mode": [k for k in
             ("generate_only", "dry_run", "pilot", "execute") if getattr(a, k)][0]}
     if a.generate_only:

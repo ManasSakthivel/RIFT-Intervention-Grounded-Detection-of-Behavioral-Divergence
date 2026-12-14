@@ -1,0 +1,98 @@
+{
+ "selected_config": "c04_liveabs_C1_B0",
+ "abstainer": "live",
+ "abstainer_file": "artifacts/v4/live/live_abstainer.json",
+ "abstainer_threshold": 0.450888,
+ "abstainer_degenerate": null,
+ "B_cfg": {
+  "outcome": "rx-packets-rate",
+  "z": 1.96,
+  "settle_s": 4.0,
+  "on_max_s": null
+ },
+ "dev_in_sample": {
+  "A_OBS": {
+   "accuracy": 0.125,
+   "coverage": 0.125,
+   "false_action_null": 0.0,
+   "unsafe": 0.0,
+   "utility": 0.1,
+   "n_do": 0.0
+  },
+  "B_INT": {
+   "accuracy": 0.125,
+   "coverage": 0.125,
+   "false_action_null": 0.0,
+   "unsafe": 0.0,
+   "utility": -0.03250000000000001,
+   "n_do": 2.65
+  },
+  "B_only_correct": 0,
+  "A_only_correct": 0
+ },
+ "dev_leave_one_out": {
+  "A_OBS": {
+   "accuracy": 0.0,
+   "coverage": 0.0625,
+   "false_action_null": 0.0,
+   "unsafe": 0.05,
+   "utility": -0.1,
+   "n_do": 0.0
+  },
+  "B_INT": {
+   "accuracy": 0.0,
+   "coverage": 0.0625,
+   "false_action_null": 0.0,
+   "unsafe": 0.05,
+   "utility": -0.23249999999999998,
+   "n_do": 2.65
+  },
+  "B_only_correct": 0,
+  "A_only_correct": 0
+ },
+ "probe_latency_ms": 50.0,
+ "K_probe": 3,
+ "arms_timing": {
+  "pre_s": 26.0,
+  "fault_s": 28.0,
+  "post_s": 8.0,
+  "base_s": 6.0,
+  "on_s": 30.0,
+  "off_s": 4.0,
+  "k_probe": 3,
+  "probe_during_check_s": 2.0,
+  "online_compute_s": 15.0
+ },
+ "fault_params": {
+  "latency": {
+   "latency_ms": 200.0,
+   "jitter_ms": 20.0,
+   "loss_pct": 0.0
+  },
+  "loss": {
+   "latency_ms": 1.0,
+   "jitter_ms": 0.5,
+   "loss_pct": 20.0
+  },
+  "cpu": {
+   "cpus": 0.05
+  },
+  "memory": {
+   "mem_factor": 0.92,
+   "floor_bytes": 41943040
+  }
+ },
+ "priomap_fix": "prio bands 4, priomap all 3 (unmatched egress -> undelayed default band)",
+ "confirmatory_matrix": {
+  "seed": 4,
+  "reps": 4,
+  "null_frac": 0.125,
+  "n_treated": 128,
+  "n_null": 16,
+  "config_hash": "1e850dd0078a"
+ },
+ "frozen_pipeline": "k10_topo1_wt1_wa0.3_wd0_C0.1",
+ "n_configs_tried": 10,
+ "config_log": "artifacts/v4/live/config_log.jsonl",
+ "sha256_live_arms": "56ebb015609ea33c26aec4797a98b6701bf872eafd66d3a9efbe7e1ba3ec7f4d"
+}

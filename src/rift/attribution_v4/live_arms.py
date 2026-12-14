@@ -77,6 +77,9 @@ COUNTERS = ["cpu_usage_usec", "nr_throttled", "throttled_usec", "oom_kill", "rx_
             "tx_packets", "rx_drop", "tx_drop"]
 GAUGES = ["mem_bytes"]
 MAX_UNSAFE_RATE_FOR_PROBE = 0.2
+# Arm-B evidence configuration (tuned once on live-dev, then frozen in artifacts/v4/live/frozen_live_config.json).
+B_CFG = {"outcome": "rx-packets-rate", "z": 1.96, "settle_s": SETTLE_S, "on_max_s": None}
+LIVE_ABSTAINER = os.path.join(_REPO, "artifacts", "v4", "live", "live_abstainer.json")
 
 
 def descendants(s: str) -> set:
@@ -174,7 +177,10 @@ def build_obs(frames: Dict[str, pd.DataFrame], windows=("pre", "fault")) -> Opti
             "services": sorted(metrics), "t0": t0}
 
 
-def load_abstainer(repo: str = _REPO) -> Abstainer:
+def load_abstainer(repo: str = _REPO, live: bool = False) -> Abstainer:
+    if live and os.path.exists(LIVE_ABSTAINER):
+        with open(LIVE_ABSTAINER) as fh:
+            return Abstainer.from_json(json.load(fh)["abstainer"])
     p = os.path.join(repo, "artifacts", "v4", "calibration", FROZEN_ID, "calibration.json")
     with open(p) as fh:
         return Abstainer.from_json(json.load(fh)["abstainer"])
@@ -369,8 +375,11 @@ def probe_breaches(df: pd.DataFrame, x: str, thr: float) -> Dict[str, Any]:
 
 
 def probe_evidence(df: pd.DataFrame, x: str, observed: Sequence[str], control: Optional[str],
-                   settle_s: float = SETTLE_S) -> Dict[str, Any]:
+                   settle_s: Optional[float] = None, cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Responses of each observed service to the probe at x: DiD of relative rx-packet rate vs the concurrent control."""
+    cfg = cfg or B_CFG
+    settle_s = cfg["settle_s"] if settle_s is None else settle_s
+    col = cfg["outcome"]
     fr = service_frames(df)
     out: Dict[str, Any] = {"service": x, "control": control, "responses": {}, "valid": False}
     if control is None or control not in fr:
@@ -378,11 +387,13 @@ def probe_evidence(df: pd.DataFrame, x: str, observed: Sequence[str], control: O
 
     def rel(s):
         f = fr.get(s)
-        if f is None or "rx-packets-rate" not in f:
+        if f is None or col not in f:
             return None, None
-        b = f[f["phase"] == f"probe:{x}:base"]["rx-packets-rate"].to_numpy(float)
+        b = f[f["phase"] == f"probe:{x}:base"][col].to_numpy(float)
         on = f[f["phase"] == f"probe:{x}:on"]
-        on = on[on.index >= on.index.min() + settle_s]["rx-packets-rate"].to_numpy(float) if len(on) else np.array([])
+        if len(on) and cfg.get("on_max_s"):
+            on = on[on.index <= on.index.min() + cfg["on_max_s"]]
+        on = on[on.index >= on.index.min() + settle_s][col].to_numpy(float) if len(on) else np.array([])
         if len(b) < 2 or len(on) < 2 or not np.isfinite(b.mean()) or b.mean() <= 0:
             return None, None
         return b / b.mean(), on / b.mean()
@@ -396,7 +407,7 @@ def probe_evidence(df: pd.DataFrame, x: str, observed: Sequence[str], control: O
             continue
         r = control_arm_effect(tb, ton, cb, con)
         out["responses"][s] = {"effect": r.effect, "se": r.se, "ci_high": r.ci_high,
-                               "responds": bool(r.effect < 0 and r.ci_high < 0)}
+                               "responds": bool(r.effect < 0 and r.effect + cfg["z"] * r.se < 0)}
     out["valid"] = bool(out["responses"])
     return out
 

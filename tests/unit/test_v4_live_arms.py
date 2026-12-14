@@ -259,3 +259,41 @@ def test_pool_fills_from_anomaly_score_label_free():
 
 def test_eig_proxy_finite_for_single_candidate():
     assert np.isfinite(LA._eig(0, 1)) and LA._eig(0, 3) > 0
+
+
+def test_backend_unmatched_traffic_goes_to_undelayed_default_band():
+    from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend
+    from src.rift.intervention.network_intervention import NetworkInterventionRecord
+    cmds = []
+
+    def runner(cmd, timeout=10):
+        cmds.append(cmd)
+        return C.Result(0, b"")
+    be = LinuxTcNetemBackend(container_pid=1234, runner=runner)
+    rec = NetworkInterventionRecord(record_id="r", source_service="a", destination_service="b", destination_ip="10.0.0.2",
+                                    interface="eth0", latency_ms=200.0, jitter_ms=20.0, packet_loss_pct=0.0, tc_handle="1:", tc_parent="1:")
+    be.apply(rec)
+    root = cmds[0]
+    assert "bands" in root and root[root.index("bands") + 1] == "4"
+    pm = root[root.index("priomap") + 1:]
+    assert pm == ["3"] * 16          # every unclassified packet -> band 4, which carries no netem
+
+
+def test_b_cfg_alpha_controls_responder_decision(monkeypatch):
+    df = synth_df()
+    # fabricate probe phases: services' rx rate halves during the probe on x
+    rows = []
+    t = df["t"].max() + 2
+    rng = np.random.default_rng(0)
+    cnt = {s: float(df[df.service == s]["rx_packets"].iloc[-1]) for s in LA.TARGETS + ["frontend"]}
+    for ph, n, scale in (("probe:cart:base", 8, 1.0), ("probe:cart:on", 15, 0.8)):
+        for _ in range(n):
+            for s in cnt:
+                cnt[s] += 50 * (scale if s != "currency" else 1.0) * (1 + 0.05 * rng.standard_normal())
+                rows.append({"t": t, "run_id": "x", "phase": ph, "service": s, "cpu_usage_usec": 1.0, "rx_packets": cnt[s]})
+            t += 2.0
+    d2 = pd.concat([df, pd.DataFrame(rows)], ignore_index=True)
+    e = LA.probe_evidence(d2, "cart", ["payment", "frontend"], "currency", cfg=dict(LA.B_CFG, z=1.96))
+    assert e["valid"] and all(r["responds"] for r in e["responses"].values())
+    e2 = LA.probe_evidence(d2, "cart", ["payment"], "currency", cfg=dict(LA.B_CFG, z=1e6))
+    assert not e2["responses"]["payment"]["responds"]

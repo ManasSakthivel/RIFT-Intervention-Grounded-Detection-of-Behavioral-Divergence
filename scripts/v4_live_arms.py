@@ -85,7 +85,13 @@ def probe_log(r):
 
 def cmd_diagnose(a):
     man = json.load(open(os.path.join(a.dir, "manifest.json")))
-    ab = LA.load_abstainer()
+    fz = os.path.join(ROOT, "artifacts", "v4", "live", "frozen_live_config.json")
+    if os.path.exists(fz) and not a.rcaeval_abstainer:      # frozen live config: live abstainer + tuned arm-B evidence config
+        cfg = json.load(open(fz))
+        LA.B_CFG.update(cfg["B_cfg"])
+        ab = LA.load_abstainer(live=cfg["abstainer"] == "live")
+    else:
+        ab = LA.load_abstainer()
     raw, scored = [], []
     for r in man["runs"]:
         if not r.get("metrics_csv") or r["status"] not in ("done", "safety_aborted"):
@@ -118,6 +124,7 @@ def main(argv=None):
     d = sp.add_parser("diagnose")
     d.add_argument("dir")
     d.add_argument("--no-baro", action="store_true")
+    d.add_argument("--rcaeval-abstainer", action="store_true", help="ignore frozen_live_config.json (use the RCAEval-calibrated abstainer)")
     d.set_defaults(fn=cmd_diagnose)
     a = ap.parse_args(argv)
     a.fn(a)

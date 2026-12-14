@@ -117,9 +117,9 @@
   "mc_power_at_target": 0.939
  },
  "arms_budget": {
-  "per_run_s_measured": 183.2,
+  "per_run_s_measured": 192.0,
   "budget_h": 8.0,
-  "per_rep_s": 6595.2,
+  "per_rep_s": 6912.0,
   "max_reps_in_budget": 4,
   "design_effect": {
    "icc": 0.1,
@@ -133,7 +133,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.088
   },
   {
@@ -142,7 +142,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.21
   },
   {
@@ -151,7 +151,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.328
   },
   {
@@ -160,7 +160,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.399
   },
   {
@@ -169,7 +169,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.455
   },
   {
@@ -178,7 +178,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.507
   },
   {
@@ -187,7 +187,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.553
   },
   {
@@ -196,7 +196,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.584
   },
   {
@@ -205,7 +205,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.079
   },
   {
@@ -214,7 +214,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.166
   },
   {
@@ -223,7 +223,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.228
   },
   {
@@ -232,7 +232,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.298
   },
   {
@@ -241,7 +241,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.354
   },
   {
@@ -250,7 +250,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.393
   },
   {
@@ -259,7 +259,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.428
   },
   {
@@ -268,7 +268,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.453
   },
   {
@@ -277,7 +277,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.074
   },
   {
@@ -286,7 +286,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.135
   },
   {
@@ -295,7 +295,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.187
   },
   {
@@ -304,7 +304,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.241
   },
   {
@@ -313,7 +313,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.285
   },
   {
@@ -322,7 +322,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.299
   },
   {
@@ -331,7 +331,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.323
   },
   {
@@ -340,7 +340,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.366
   },
   {
@@ -349,7 +349,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.227
   },
   {
@@ -358,7 +358,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.501
   },
   {
@@ -367,7 +367,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.667
   },
   {
@@ -376,7 +376,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.781
   },
   {
@@ -385,7 +385,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.838
   },
   {
@@ -394,7 +394,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.878
   },
   {
@@ -403,7 +403,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.912
   },
   {
@@ -412,7 +412,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.937
   },
   {
@@ -421,7 +421,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.177
   },
   {
@@ -430,7 +430,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.379
   },
   {
@@ -439,7 +439,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.508
   },
   {
@@ -448,7 +448,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.608
   },
   {
@@ -457,7 +457,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.676
   },
   {
@@ -466,7 +466,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.738
   },
   {
@@ -475,7 +475,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.791
   },
   {
@@ -484,7 +484,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.824
   },
   {
@@ -493,7 +493,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.142
   },
   {
@@ -502,7 +502,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.294
   },
   {
@@ -511,7 +511,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.412
   },
   {
@@ -520,7 +520,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.511
   },
   {
@@ -529,7 +529,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.567
   },
   {
@@ -538,7 +538,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.633
   },
   {
@@ -547,7 +547,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.671
   },
   {
@@ -556,7 +556,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.716
   },
   {
@@ -565,7 +565,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.456
   },
   {
@@ -574,7 +574,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.82
   },
   {
@@ -583,7 +583,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.942
   },
   {
@@ -592,7 +592,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.983
   },
   {
@@ -601,7 +601,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.992
   },
   {
@@ -610,7 +610,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.997
   },
   {
@@ -619,7 +619,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 1.0
   },
   {
@@ -628,7 +628,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.999
   },
   {
@@ -637,7 +637,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.344
   },
   {
@@ -646,7 +646,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.634
   },
   {
@@ -655,7 +655,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.786
   },
   {
@@ -664,7 +664,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.871
   },
   {
@@ -673,7 +673,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.925
   },
   {
@@ -682,7 +682,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.954
   },
   {
@@ -691,7 +691,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.966
   },
   {
@@ -700,7 +700,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.98
   },
   {
@@ -709,7 +709,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.271
   },
   {
@@ -718,7 +718,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.509
   },
   {
@@ -727,7 +727,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.659
   },
   {
@@ -736,7 +736,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.77
   },
   {
@@ -745,7 +745,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.843
   },
   {
@@ -754,7 +754,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.882
   },
   {
@@ -763,7 +763,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.916
   },
   {
@@ -772,7 +772,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.934
   },
   {
@@ -781,7 +781,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.765
   },
   {
@@ -790,7 +790,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.995
   },
   {
@@ -799,7 +799,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 1.0
   },
   {
@@ -808,7 +808,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 1.0
   },
   {
@@ -817,7 +817,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 1.0
   },
   {
@@ -826,7 +826,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 1.0
   },
   {
@@ -835,7 +835,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 1.0
   },
   {
@@ -844,7 +844,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 1.0
   },
   {
@@ -853,7 +853,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.555
   },
   {
@@ -862,7 +862,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.86
   },
   {
@@ -871,7 +871,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.957
   },
   {
@@ -880,7 +880,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.986
   },
   {
@@ -889,7 +889,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.993
   },
   {
@@ -898,7 +898,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.996
   },
   {
@@ -907,7 +907,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 1.0
   },
   {
@@ -916,7 +916,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 1.0
   },
   {
@@ -925,7 +925,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.431
   },
   {
@@ -934,7 +934,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.724
   },
   {
@@ -943,7 +943,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.87
   },
   {
@@ -952,7 +952,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.939
   },
   {
@@ -961,7 +961,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.965
   },
   {
@@ -970,7 +970,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 0.984
   },
   {
@@ -979,7 +979,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 0.989
   },
   {
@@ -988,7 +988,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 0.996
   },
   {
@@ -997,7 +997,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.776
   },
   {
@@ -1006,7 +1006,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.98
   },
   {
@@ -1015,7 +1015,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.999
   },
   {
@@ -1024,7 +1024,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 1.0
   },
   {
@@ -1033,7 +1033,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 1.0
   },
   {
@@ -1042,7 +1042,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 1.0
   },
   {
@@ -1051,7 +1051,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 1.0
   },
   {
@@ -1060,7 +1060,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 1.0
   },
   {
@@ -1069,7 +1069,7 @@
    "N_treated": 32,
    "reps": 1,
    "n_effective": 29,
-   "hours": 1.83,
+   "hours": 1.92,
    "power": 0.614
   },
   {
@@ -1078,7 +1078,7 @@
    "N_treated": 64,
    "reps": 2,
    "n_effective": 52,
-   "hours": 3.66,
+   "hours": 3.84,
    "power": 0.89
   },
   {
@@ -1087,7 +1087,7 @@
    "N_treated": 96,
    "reps": 3,
    "n_effective": 72,
-   "hours": 5.5,
+   "hours": 5.76,
    "power": 0.975
   },
   {
@@ -1096,7 +1096,7 @@
    "N_treated": 128,
    "reps": 4,
    "n_effective": 89,
-   "hours": 7.33,
+   "hours": 7.68,
    "power": 0.993
   },
   {
@@ -1105,7 +1105,7 @@
    "N_treated": 160,
    "reps": 5,
    "n_effective": 103,
-   "hours": 9.16,
+   "hours": 9.6,
    "power": 0.999
   },
   {
@@ -1114,7 +1114,7 @@
    "N_treated": 192,
    "reps": 6,
    "n_effective": 115,
-   "hours": 10.99,
+   "hours": 11.52,
    "power": 1.0
   },
   {
@@ -1123,7 +1123,7 @@
    "N_treated": 224,
    "reps": 7,
    "n_effective": 126,
-   "hours": 12.82,
+   "hours": 13.44,
    "power": 1.0
   },
   {
@@ -1132,7 +1132,7 @@
    "N_treated": 256,
    "reps": 8,
    "n_effective": 136,
-   "hours": 14.66,
+   "hours": 15.36,
    "power": 1.0
   }
  ],
@@ -1140,7 +1140,7 @@
   "reps_per_cell": 4,
   "N_treated": 128,
   "null_windows": 16,
-  "hours": 7.33,
+  "hours": 7.68,
   "power_at_delta_psi": {
    "delta": 0.2,
    "psi": 0.35,

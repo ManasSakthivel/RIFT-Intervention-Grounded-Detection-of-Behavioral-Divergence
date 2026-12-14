@@ -1,0 +1,18 @@
+{
+ "confirmatory": {
+  "seed": 4,
+  "reps": 4,
+  "null_frac": 0.125
+ },
+ "smoke": {
+  "seed": 1004,
+  "reps": 2
+ },
+ "live_dev": {
+  "seed": 2004,
+  "reps": 4,
+  "n_runs": 20,
+  "spec": "memory:checkout,cpu:email,none:,cpu:payment,none:,loss:cart,none:,loss:recommendation,cpu:cart,latency:checkout,latency:productcatalog,cpu:recommendation,latency:email,memory:cart,loss:payment,latency:shipping,none:,memory:recommendation,loss:currency,memory:productcatalog"
+ },
+ "note": "seed sets disjoint; live_dev + smoke + pilot + memcheck are the only data used to tune live arms; confirmatory data never touched before freeze"
+}

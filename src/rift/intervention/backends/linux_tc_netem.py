@@ -149,8 +149,10 @@ class LinuxTcNetemBackend:
         loss = record.packet_loss_pct
 
         cmds = [
-            ["tc", "qdisc", "add", "dev", iface, "root", "handle", "1:", "prio",
-             "priomap"] + ["0"] * 16,
+            # 4 bands, priomap all -> band 4 (index 3): unmatched traffic goes to an un-netem'd default band. With the old
+            # all-zero priomap unmatched egress fell into band 1 and was delayed too (verified live, 200 ms to a non-caller).
+            ["tc", "qdisc", "add", "dev", iface, "root", "handle", "1:", "prio", "bands", "4",
+             "priomap"] + ["3"] * 16,
             ["tc", "qdisc", "add", "dev", iface, "parent", f"1:{handle}",
              "handle", f"{int(handle) + 10}:", "netem",
              "delay", f"{lat:.1f}ms", f"{jitter:.1f}ms",
