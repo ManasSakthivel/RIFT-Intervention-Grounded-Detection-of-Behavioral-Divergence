@@ -11,7 +11,9 @@ Fault mechanisms (all reversible, all verified after every run):
                    Gated by SafetyController (namespace rift-eval-riftv4, approved targets).
                    The host netns is never touched; backend refuses pid<=1.
   cpu            : podman update --cpus <x>   (cgroup cpu.max), restored to the original quota.
-  memory         : podman update --memory <0.85*current>; restored to the original limit.
+  memory         : podman update --memory <0.92*current>; restored to the original limit.
+                   (0.85x made the frontend HTTP probe time out for recommendation in the pilot -> safety abort;
+                   0.92x is the mildest squeeze that still pressures the working set. Changed before any confirmatory data.)
 
 Control design (for CID / environmental drift):
   (a) concurrent untreated control: every run names a `control_service` that is causally
@@ -41,6 +43,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 import v4_live_collect as C  # noqa: E402
+from src.rift.attribution_v4 import live_arms as LA  # noqa: E402
 from src.rift.intervention.backends.linux_tc_netem import LinuxTcNetemBackend  # noqa: E402
 from src.rift.intervention.network_intervention import (  # noqa: E402
     NetworkInterventionRecord, NetworkInterventionStatus)
@@ -55,7 +58,7 @@ FAULT_PARAMS = {
     "latency": {"latency_ms": 200.0, "jitter_ms": 20.0, "loss_pct": 0.0},
     "loss": {"latency_ms": 1.0, "jitter_ms": 0.5, "loss_pct": 20.0},
     "cpu": {"cpus": 0.05},
-    "memory": {"mem_factor": 0.85, "floor_bytes": 40 * 2 ** 20},
+    "memory": {"mem_factor": 0.92, "floor_bytes": 40 * 2 ** 20},
 }
 # who calls whom (callers of X = services whose egress to X is slowed when X is faulted)
 CALLERS = {
@@ -76,6 +79,10 @@ DOWNSTREAM = {  # direct callees
 }
 TIMING = {"pre_s": 20.0, "fault_s": 45.0, "post_s": 20.0, "gap_s": 15.0, "interval_s": 2.0,
           "during_check_s": 5.0, "overhead_s": 6.0}
+# --arms timeline: pre -> fault on -> observe (phase "fault") -> <=k_probe x (base, probe on, probe off) -> probes verified
+# rolled back -> fault rolled back -> post.  A (observational v4) is computed online on pre+observe only to pick the candidates.
+ARMS_TIMING = {"pre_s": 30.0, "fault_s": 30.0, "post_s": 10.0, "base_s": 8.0, "on_s": 16.0, "off_s": 6.0, "k_probe": 3,
+               "probe_during_check_s": 2.0, "online_compute_s": 15.0}
 
 
 def descendants(s: str) -> set:
@@ -128,11 +135,33 @@ def generate_matrix(seed: int = 4, reps: int = 4, null_frac: float = 0.125,
 
 def eta_s(n_runs: int, timing: Optional[dict] = None) -> float:
     t = dict(TIMING, **(timing or {}))
-    return n_runs * (t["pre_s"] + t["fault_s"] + t["post_s"] + t["gap_s"] * 1.25 + t["overhead_s"])
+    extra = 0.0
+    if "k_probe" in t:
+        extra = t["k_probe"] * (t["base_s"] + t["on_s"] + t["off_s"]) + t["online_compute_s"]
+    return n_runs * (t["pre_s"] + t["fault_s"] + t["post_s"] + t["gap_s"] * 1.25 + t["overhead_s"] + extra)
 
 
-def config_hash(seed, reps, null_frac, timing) -> str:
-    return hashlib.sha256(json.dumps([seed, reps, null_frac, timing], sort_keys=True).encode()).hexdigest()[:12]
+def config_hash(seed, reps, null_frac, timing, fault_params=None) -> str:
+    fp = FAULT_PARAMS if fault_params is None else fault_params
+    return hashlib.sha256(json.dumps([seed, reps, null_frac, timing, fp], sort_keys=True).encode()).hexdigest()[:12]
+
+
+SMOKE_SET = ["latency:productcatalog", "cpu:currency", "loss:cart", "latency:payment", "memory:recommendation", "none:checkout"]
+
+
+def select_runs(matrix: List[dict], spec: str) -> List[dict]:
+    """First unused run of the matrix for each fault:target in `spec` (target may be omitted for none)."""
+    pool, picked = list(matrix), []
+    for item in spec.split(","):
+        f, _, s = item.partition(":")
+        for r in pool:
+            if r["fault"] == f and (not s or r["target"] == s):
+                picked.append(r)
+                pool.remove(r)
+                break
+        else:
+            raise SystemExit(f"no run in the matrix for {item}")
+    return picked
 
 
 def pilot_runs(matrix: List[dict]) -> List[dict]:
@@ -185,6 +214,19 @@ def host_load(reader=C.read_file, sleep=time.sleep, window_s: float = 1.0) -> di
             "ncpu": ncpu, "cpu_busy": None if busy is None else round(busy, 3)}
 
 
+def declared_limits(compose_path: str) -> Dict[str, dict]:
+    """service -> expected cgroup {cpu.max, memory.max} from the compose deploy.limits (container_name riftv4-<svc>)."""
+    import yaml
+    out = {}
+    for spec in yaml.safe_load(open(compose_path))["services"].values():
+        lim = spec["deploy"]["resources"]["limits"]
+        mem = lim["memory"]
+        mult = {"K": 2 ** 10, "M": 2 ** 20, "G": 2 ** 30}[mem[-1].upper()]
+        out[spec["container_name"][len(C.PREFIX):]] = {"cpu.max": f"{int(round(float(lim['cpus']) * 100000))} 100000",
+                                                       "memory.max": str(int(mem[:-1]) * mult)}
+    return out
+
+
 # ----------------------------------------------------------------------------- injector
 class RollbackError(RuntimeError):
     pass
@@ -205,6 +247,8 @@ class FaultInjector:
         self.runner, self.info, self.safety, self.reader = runner, info, safety, reader
         self.backend_factory = backend_factory or (
             lambda pid: LinuxTcNetemBackend(container_pid=pid, runner=runner))
+        self._backends: Dict[int, object] = {}   # ONE backend per netns: fault and probes share `_active` (S-5 sibling logic)
+        self.active_fault: Optional[dict] = None
         self.baseline = self.read_limits_all()
 
     # --- state readers
@@ -267,28 +311,126 @@ class FaultInjector:
         if r.returncode != 0:
             raise RuntimeError(f"podman update failed: {r.stderr!r}")
 
+    # --- probes under a persistent fault
+    def tc_show_norm(self, svc: str) -> str:
+        """`tc qdisc show` of svc with the volatile refcnt tokens removed (exact-equality rollback check)."""
+        out = []
+        for ln in self.tc_show(svc).splitlines():
+            tok = ln.split()
+            for volatile in ("refcnt", "seed"):      # refcnt varies with filters; netem re-draws its RNG seed on every change
+                if volatile in tok:
+                    i = tok.index(volatile)
+                    tok = tok[:i] + tok[i + 2:]
+            out.append(" ".join(tok))
+        return "\n".join(sorted(out))
+
+    def snapshot_state(self) -> Dict[str, dict]:
+        """tc state of every container with a netns tree + cgroup limits; taken right after the fault is on, compared after probes."""
+        snap = {}
+        for s in self.info:
+            d = {"limits": {k: v for k, v in self.read_limits(s).items() if k != "memory.current"}}
+            if s in TARGETS or s == "frontend":
+                d["tc"] = self.tc_show_norm(s)
+            snap[s] = d
+        return snap
+
+    def diff_state(self, snap: Dict[str, dict]) -> List[str]:
+        now = self.snapshot_state()
+        return [f"{s}: {snap[s]} != {now[s]}" for s in snap if snap[s] != now[s]]
+
+    def _tc_change(self, svc: str, band: int, lat: float, jit: float, loss: float):
+        r = self.runner(["nsenter", "-t", str(self.info[svc]["pid"]), "-n", "tc", "qdisc", "change", "dev", "eth0",
+                         "parent", f"1:{band}", "handle", f"{band + 10}:", "netem", "delay", f"{lat:.1f}ms",
+                         f"{jit:.1f}ms", "distribution", "normal", "loss", f"{loss:.2f}%"])
+        if r.returncode != 0:
+            raise RuntimeError(f"tc qdisc change failed for {svc} band {band}: {r.stderr!r}")
+
+    def _netem_records(self, run_id: str, svc: str, lat: float, jit: float, loss: float) -> list:
+        return [NetworkInterventionRecord(
+            record_id=f"{run_id}-{svc}-{caller}", source_service=svc, destination_service=caller,
+            destination_ip=self.info[caller]["ip"], interface="eth0", latency_ms=lat, jitter_ms=jit,
+            packet_loss_pct=loss, tc_handle=f"{band}:", tc_parent="1:")
+            for band, caller in enumerate(CALLERS[svc], start=1)]
+
+    def probe_apply(self, x: str, run_id: str, cumulative_ed: float, duration_s: float,
+                    latency_ms: float = LA.PROBE_LATENCY_MS, jitter_ms: float = LA.PROBE_JITTER_MS) -> dict:
+        """+latency_ms on x's egress toward each of its callers while the incident fault stays on.  Same code path for every
+        candidate (the arm cannot tell whether x is the faulted service): fresh netem tree on a clean x, or `tc qdisc change`
+        adding latency_ms to the existing netem children when a latency/loss fault is installed on x."""
+        self.gate({"run_id": run_id, "fault": "latency", "target": x}, cumulative_ed, duration_s)
+        st = {"service": x, "before": self.tc_show_norm(x), "mode": None}
+        af = self.active_fault
+        if af and af.get("target") == x and "records" in af:
+            p = af["params"]
+            st.update(mode="change", n_bands=len(af["records"]), orig=(p["latency_ms"], p["jitter_ms"], p["loss_pct"]))
+            for band in range(1, st["n_bands"] + 1):
+                self._tc_change(x, band, p["latency_ms"] + latency_ms, p["jitter_ms"], p["loss_pct"])
+            return st
+        be = self.backend_for(x)
+        recs = self._netem_records(f"{run_id}-probe", x, latency_ms, jitter_ms, 0.0)
+        st.update(mode="fresh", backend=be, records=recs)
+        for rec in recs:
+            be.apply(rec)
+            if rec.status != NetworkInterventionStatus.APPLIED:
+                st["apply_error"] = rec.notes
+                return st
+            be.verify(rec)
+            if rec.status != NetworkInterventionStatus.VERIFIED:
+                st["apply_error"] = rec.notes
+                return st
+        return st
+
+    def probe_revert(self, st: dict) -> None:
+        """Undo a probe and verify x's tc state equals the snapshot taken just before it (the fault, if any, stays untouched)."""
+        x, ok = st["service"], True
+        if st["mode"] == "change":
+            lat, jit, loss = st["orig"]
+            for band in range(1, st["n_bands"] + 1):
+                self._tc_change(x, band, lat, jit, loss)
+        else:
+            be = st["backend"]
+            for rec in st["records"]:
+                if rec.status in (NetworkInterventionStatus.PENDING, NetworkInterventionStatus.FAILED):
+                    continue
+                be.rollback(rec)
+                post = self.safety.assess_post_rollback(rec.status == NetworkInterventionStatus.ROLLED_BACK, rec,
+                                                        list(getattr(be, "_active", {}).values()))
+                if post.decision == SafetyDecision.SAFE_ABORT:
+                    ok = False
+            if "records" in st and self.tc_show_norm(x) != st["before"] and "prio" not in st["before"]:
+                self.runner(["nsenter", "-t", str(self.info[x]["pid"]), "-n", "tc", "qdisc", "del", "dev", "eth0", "root"])
+        if not ok or self.tc_show_norm(x) != st["before"]:
+            self.safety.activate_kill_switch()
+            raise RollbackError(f"probe rollback on {x} failed or tc state != pre-probe state")
+
     # --- apply / revert
-    def gate(self, run: dict) -> None:
+    def backend_for(self, svc: str):
+        pid = self.info[svc]["pid"]
+        if pid not in self._backends:
+            self._backends[pid] = self.backend_factory(pid)
+        return self._backends[pid]
+
+    def gate(self, run: dict, cumulative_ed: float = 0.0, duration_s: Optional[float] = None) -> None:
         f, svc = run["fault"], run["target"]
         itype = {"latency": "LATENCY", "loss": "PACKET_LOSS", "cpu": "RESOURCE", "memory": "RESOURCE"}[f]
         cand = InterventionCandidate(service_id=svc, variable=f, intervention_type=itype,
                                      target_value=0.0, nominal_value=0.0)
-        fs = float(run.get("fault_s", TIMING["fault_s"]))
+        fs = float(duration_s if duration_s is not None else run.get("fault_s", TIMING["fault_s"]))
         cost = InterventionCost(candidate=cand, blast_radius=0.05, sla_impact=0.005,
                                 execution_duration_s=fs, rollback_cost=0.05, eig=0.0,
                                 eig_normalized=0.0, safety_compliance=1.0, cost_composite=0.1,
                                 utility=0.0, authorized=True, authorization_level="AUTONOMOUS")
-        a = self.safety.assess_pre_intervention(cand, cost, NAMESPACE, cumulative_ed=0.0)
+        a = self.safety.assess_pre_intervention(cand, cost, NAMESPACE, cumulative_ed=cumulative_ed)
         if a.decision not in (SafetyDecision.APPROVED_AUTONOMOUS, SafetyDecision.APPROVED_SUPERVISED):
             raise SafetyDenied(f"{a.decision.value} {a.hard_stop_reason}")
 
     def apply(self, run: dict) -> dict:
         f, svc, p = run["fault"], run["target"], run["params"]
         self.gate(run)
-        state = {"fault": f, "target": svc}
+        state = {"fault": f, "target": svc, "params": dict(p)}
+        self.active_fault = state
         if f in ("latency", "loss"):
-            pid = self.info[svc]["pid"]
-            be = self.backend_factory(pid)
+            be = self.backend_for(svc)
             recs = []
             for band, caller in enumerate(CALLERS[svc], start=1):
                 rec = NetworkInterventionRecord(
@@ -326,6 +468,7 @@ class FaultInjector:
         """Roll back whatever `apply` did, then verify the container is at baseline."""
         if not state:
             return
+        self.active_fault = None
         svc = state["target"]
         ok = True
         if "records" in state:
@@ -358,18 +501,28 @@ class FaultInjector:
 class Matrix:
     def __init__(self, runs, outdir, runner, reader, info, collector_factory=None, timing=None,
                  sleep=time.sleep, clock=time.monotonic, max_load_per_core: float = 0.75,
-                 log=print, probe=C.http_probe):
+                 log=print, probe=C.http_probe, arms: bool = False, cost_table: Optional[dict] = None, abstainer=None,
+                 declared: Optional[Dict[str, dict]] = None):
+        self.declared = declared
         self.runs, self.outdir, self.runner, self.reader, self.info = runs, outdir, runner, reader, info
-        self.timing = dict(TIMING, **(timing or {}))
+        self.arms = arms
+        self.timing = {**TIMING, **(ARMS_TIMING if arms else {}), **(timing or {})}
+        self.cost_table, self.abstainer = cost_table, abstainer
         self.sleep, self.clock, self.log = sleep, clock, log
         self.max_load_per_core = max_load_per_core
         self.safety = SafetyController(approved_namespaces=[NAMESPACE], approved_targets=set(TARGETS),
-                                       t_budget=self.timing["fault_s"] * 2)
+                                       t_budget=self.fault_total_s() * 2)
         self.injector = FaultInjector(runner, info, self.safety, reader)
         self.collector_factory = collector_factory or (
             lambda path, rid: C.Collector(path, rid, info, self.timing["interval_s"], reader=reader, probe=probe))
         self.manifest_path = os.path.join(outdir, "manifest.json")
         self.meta: dict = {}
+
+    def fault_total_s(self) -> float:
+        t = self.timing
+        if not self.arms:
+            return t["fault_s"]
+        return t["fault_s"] + t["k_probe"] * (t["base_s"] + t["on_s"] + t["off_s"])
 
     def write_manifest(self):
         os.makedirs(self.outdir, exist_ok=True)
@@ -378,10 +531,10 @@ class Matrix:
             json.dump({"meta": self.meta, "runs": self.runs}, f, indent=1, default=str)
         os.replace(tmp, self.manifest_path)
 
-    def _phase(self, col: C.Collector, name: str, dur: float, during=None):
+    def _phase(self, col: C.Collector, name: str, dur: float, during=None, check_every_s: Optional[float] = None):
         col.phase = name
         n = max(1, math.ceil(dur / self.timing["interval_s"]))
-        every = max(1, round(self.timing["during_check_s"] / self.timing["interval_s"]))
+        every = max(1, round((check_every_s or self.timing["during_check_s"]) / self.timing["interval_s"]))
         t0 = self.clock()
         for i in range(n):
             col.tick()
@@ -392,7 +545,7 @@ class Matrix:
 
     def execute_run(self, run: dict) -> None:
         t = self.timing
-        run["fault_s"] = t["fault_s"]
+        run["fault_s"] = self.fault_total_s()
         run["host_load_before"] = host_load(self.reader, self.sleep)
         run["load_high"] = run["host_load_before"]["load1"] / run["host_load_before"]["ncpu"] > self.max_load_per_core
         csv_path = os.path.join(self.outdir, "runs", run["run_id"] + ".csv")
@@ -418,9 +571,12 @@ class Matrix:
                 if not self._phase(col, "fault", t["fault_s"], during):
                     aborted = True
                     run["status"] = "safety_aborted"
+                elif self.arms:
+                    self.arms_phase(run, col, state, csv_path)
             if state is not None:
                 run["t_fault_off"] = time.time()
             self.injector.revert(state)      # raises RollbackError (kill switch set) on any residue
+            run["t_rollback_done"] = time.time()
             run["rollback_verified"] = True
             self._phase(col, "post", t["post_s"])
             if run["status"] == "pending":
@@ -431,6 +587,59 @@ class Matrix:
         run["host_load_after"] = host_load(self.reader, self.sleep)
         run["metrics_csv"] = os.path.relpath(csv_path, self.outdir)
         run["aborted_early"] = aborted
+
+    def arms_phase(self, run: dict, col: C.Collector, state: Optional[dict], csv_path: str) -> None:
+        """Observe window done: A online -> cost-aware top-K plan -> probes (base/on/off each) while the fault stays on -> verify
+        that everything except the incident fault is back (tc state + limits == snapshot taken right after the fault)."""
+        t = self.timing
+        run["probes"] = []
+        snap = self.injector.snapshot_state()
+        try:
+            df = LA.load_run(csv_path)
+            a = LA.observational(df, self.abstainer)
+            plan = LA.plan_probes(a, self.cost_table, int(t["k_probe"]))
+        except Exception as e:  # noqa: BLE001  (A failing = no candidates = no probes; B falls back to A)
+            run["arms_online"] = {"error": repr(e)}
+            return
+        run["arms_online"] = {k: a.get(k) for k in ("ranking", "answered", "predicted", "fci", "error")}
+        run["probe_plan"] = plan
+        thr = LA.slo_threshold(df)
+        plen = t["base_s"] + t["on_s"] + t["off_s"]
+        for i, x in enumerate(plan["order"]):
+            p = {"service": x, "control": plan["controls"].get(x), "ran": False, "aborted": False}
+            run["probes"].append(p)
+            cum = t["fault_s"] + i * plen
+            self._phase(col, f"probe:{x}:base", t["base_s"])
+            try:
+                pst = self.injector.probe_apply(x, run["run_id"], cum + t["base_s"], t["on_s"])
+            except SafetyDenied as e:
+                p["denied"] = str(e)
+                break
+            p["t_on"], p["mode"], p["ran"] = time.time(), pst["mode"], True
+            if pst.get("apply_error"):
+                p["apply_error"] = pst["apply_error"]
+            consec = [0]
+
+            def during(elapsed, col=col, consec=consec):
+                breach = (col.last_probe_status < 200 or col.last_probe_status >= 400 or col.last_probe_ms > thr)
+                consec[0] = consec[0] + 1 if breach else 0
+                a2 = self.safety.assess_during_intervention({}, col.last_probe_error_rate, elapsed)
+                return consec[0] < 3 and a2.decision != SafetyDecision.SAFE_ABORT
+            ok = True
+            if not pst.get("apply_error"):
+                ok = self._phase(col, f"probe:{x}:on", t["on_s"], during, t["probe_during_check_s"])
+            t_rb0 = time.time()
+            self.injector.probe_revert(pst)   # RollbackError -> kill switch + abort of the matrix (propagates)
+            p["t_off"], p["rollback_s"] = time.time(), time.time() - t_rb0
+            self._phase(col, f"probe:{x}:off", t["off_s"])
+            if not ok:
+                p["aborted"] = True
+                run["probe_aborted"] = True
+                break
+        bad = self.injector.diff_state(snap)
+        if bad:
+            self.safety.activate_kill_switch()
+            raise RollbackError("state after probes != state after fault on: " + "; ".join(bad))
 
     def run_all(self, force_load: bool = False) -> int:
         before = host_qdisc_snapshot(self.runner)
@@ -445,6 +654,14 @@ class Matrix:
         if self.injector.verify_all_clean():
             self.log("baseline not clean at start: " + str(self.injector.verify_all_clean()))
             return 5
+        if self.declared:
+            bad = [f"{s}: {self.injector.baseline[s]} != declared {d}" for s, d in self.declared.items()
+                   if s in self.injector.baseline and self.injector.baseline[s] != d]
+            if bad:       # a previous aborted run left a limit changed: the "baseline" would be a faulted state
+                self.log("cgroup limits differ from the compose-declared limits (leftover fault?): " + "; ".join(bad))
+                self.meta["refused"] = "limits_not_declared"
+                self.write_manifest()
+                return 5
         rc = 0
         for run in self.runs:
             if run["status"] == "done":
@@ -483,7 +700,8 @@ class Matrix:
 class DryRunEnv:
     """Stateful fake of podman/tc/cgroup for dry runs and unit tests (no real side effects)."""
 
-    def __init__(self, fail_root_del: bool = False, host_qdisc_drift: bool = False):
+    def __init__(self, fail_root_del: bool = False, host_qdisc_drift: bool = False, dynamic: bool = False):
+        self.dynamic = dynamic   # True: counters grow with noise (needed for the arms: constant columns carry no signal)
         self.svcs = [s for s in C.SERVICES]
         self.id = {s: f"id{n:02d}" for n, s in enumerate(self.svcs)}
         self.pid = {s: 1000 + n for n, s in enumerate(self.svcs)}
@@ -492,6 +710,8 @@ class DryRunEnv:
         self.mem = {s: 128 * 2 ** 20 for s in self.svcs}
         self.tc = {s: {"root": False, "bands": {}} for s in self.svcs}
         self.log: List[List[str]] = []
+        self._rng = random.Random(0)
+        self._cnt = {s: {"cpu": 0, "rx": 0, "tx": 0} for s in self.svcs}
         self.fail_root_del, self.host_qdisc_drift = fail_root_del, host_qdisc_drift
         self.host_calls = 0
         self.tick = 0
@@ -527,7 +747,8 @@ class DryRunEnv:
                 if not st["root"]:
                     return ok("qdisc noqueue 0: root refcnt 2\n")
                 return ok("qdisc prio 1: root refcnt 2 bands 3\n" + "".join(
-                    f"qdisc netem {b + 10}: parent 1:{b} limit 1000\n" for b in st["bands"]))
+                    f"qdisc netem {b + 10}: parent 1:{b} limit 1000 " + " ".join(st["bands"][b][st["bands"][b].index("delay"):]) + f" seed {self._rng.getrandbits(40)}\n"
+                    for b in sorted(st["bands"])))
             if tc[:2] == ["qdisc", "add"]:
                 if "prio" in tc:
                     if st["root"]:
@@ -535,6 +756,12 @@ class DryRunEnv:
                     st["root"] = True
                 elif "netem" in tc:
                     st["bands"][int(tc[tc.index("parent") + 1].split(":")[1])] = tc
+                return ok()
+            if tc[:2] == ["qdisc", "change"]:
+                b = int(tc[tc.index("parent") + 1].split(":")[1])
+                if b not in st["bands"]:
+                    return C.Result(2, b"", b"Error: Cannot find specified qdisc on specified device.")
+                st["bands"][b] = tc
                 return ok()
             if tc[:2] == ["qdisc", "del"]:
                 if "root" in tc:
@@ -558,7 +785,11 @@ class DryRunEnv:
             if path.startswith(base):
                 f = path[len(base) + 1:]
                 if f == "cpu.stat":
-                    return "usage_usec 12345\nnr_throttled 0\nthrottled_usec 0\n"
+                    if self.dynamic:
+                        self._cnt[s]["cpu"] += int(20000 * (1 + 0.3 * self._rng.random()))
+                    else:
+                        self._cnt[s]["cpu"] = 12345
+                    return f"usage_usec {self._cnt[s]['cpu']}\nnr_throttled 0\nthrottled_usec 0\n"
                 if f == "memory.events":
                     return "oom_kill 0\n"
                 if f == "memory.current":
@@ -569,7 +800,14 @@ class DryRunEnv:
                     return f"{self.mem[s]}\n"
         for s, p in self.pid.items():
             if path == f"/proc/{p}/net/dev":
-                return ("Inter-|   Receive\n face |bytes\n  eth0: 100 2 0 0 0 0 0 0 200 3 0 0 0 0 0 0\n")
+                c = self._cnt[s]
+                if self.dynamic:
+                    c["rx"] += int(50 * (1 + 0.5 * self._rng.random()))
+                    c["tx"] += int(40 * (1 + 0.5 * self._rng.random()))
+                else:
+                    c["rx"], c["tx"] = 1, 1
+                return ("Inter-|   Receive\n face |bytes\n  eth0: %d %d 0 0 0 0 0 0 %d %d 0 0 0 0 0 0\n"
+                        % (c["rx"] * 100, c["rx"], c["tx"] * 100, c["tx"]))
         return None
 
 
@@ -587,17 +825,34 @@ def main(argv=None) -> int:
     ap.add_argument("--force-load", action="store_true")
     ap.add_argument("--max-load-per-core", type=float, default=0.75)
     ap.add_argument("--max-runs", type=int, default=None)
+    ap.add_argument("--arms", action="store_true", help="add the probe phase (diagnosis arms A/B) to every run's timeline")
+    ap.add_argument("--smoke", action="store_true", help="smoke set (<=6 runs, seed 1004, tagged smoke, out/smoke, never confirmatory)")
+    ap.add_argument("--only", default=None, help="comma list fault:target (or none:target) -> exactly those runs, in that order")
+    ap.add_argument("--subdir", default=None, help="output sub-directory under --out (default depends on mode)")
+    ap.add_argument("--costs", default=os.path.join(ROOT, "artifacts", "v4", "costs", "measured_costs.json"))
     a = ap.parse_args(argv)
 
+    if a.smoke:
+        a.seed, a.reps = 1004, 2
     matrix = generate_matrix(a.seed, a.reps, a.null_frac)
-    outdir = os.path.join(a.out, "pilot" if a.pilot else ("dryrun" if a.dry_run else "matrix"))
+    if a.smoke and not a.only:
+        a.only = ",".join(SMOKE_SET)
+    if a.only:
+        matrix = select_runs(matrix, a.only)
+    if a.smoke:
+        for r in matrix:
+            r["run_id"] = "smoke-" + r["run_id"]
+            r["smoke"] = True
+    outdir = os.path.join(a.out, a.subdir or ("smoke" if a.smoke else "pilot" if a.pilot else ("dryrun" if a.dry_run else "matrix")))
     if a.pilot:
         matrix = pilot_runs(matrix)
     if a.max_runs:
         matrix = matrix[:a.max_runs]
     meta = {"seed": a.seed, "reps": a.reps, "null_frac": a.null_frac, "timing": TIMING,
-            "config": config_hash(a.seed, a.reps, a.null_frac, TIMING), "n_runs": len(matrix),
-            "eta_s": eta_s(len(matrix)), "namespace": NAMESPACE, "mode": [k for k in
+            "config": config_hash(a.seed, a.reps, a.null_frac, {**TIMING, **(ARMS_TIMING if a.arms else {})}),
+            "n_runs": len(matrix), "eta_s": eta_s(len(matrix), ARMS_TIMING if a.arms else None), "namespace": NAMESPACE,
+            "arms": a.arms, "smoke": a.smoke, "fault_params": FAULT_PARAMS, "arms_timing": ARMS_TIMING if a.arms else None,
+            "frozen_arms_config": LA.FROZEN_ID if a.arms else None, "namespace_note": "smoke runs are excluded from confirmatory data", "mode": [k for k in
             ("generate_only", "dry_run", "pilot", "execute") if getattr(a, k)][0]}
     if a.generate_only:
         os.makedirs(outdir, exist_ok=True)
@@ -614,8 +869,14 @@ def main(argv=None) -> int:
     if not all(s in info and info[s]["running"] for s in C.SERVICES):
         print("stack not fully running; start it with scripts/v4_live_stack.py up", file=sys.stderr)
         return 2
+    table = None
+    if a.arms:
+        from src.rift.attribution_v4 import costs as COSTS
+        table = COSTS.load_cost_table(a.costs)
+        meta["cost_table"] = {"path": a.costs, "n_entries": len(table.get("entries", []))}
     m = Matrix(matrix, outdir, runner, reader, info, sleep=sleep, max_load_per_core=a.max_load_per_core,
-               probe=(lambda ip, path: (5.0, 200)) if a.dry_run else C.http_probe)
+               probe=(lambda ip, path: (5.0, 200)) if a.dry_run else C.http_probe, arms=a.arms, cost_table=table,
+               declared=None if a.dry_run else declared_limits(os.path.join(ROOT, "deploy", "podman-compose.v4.yaml")))
     m.meta = meta
     return m.run_all(force_load=a.force_load or a.dry_run)
 

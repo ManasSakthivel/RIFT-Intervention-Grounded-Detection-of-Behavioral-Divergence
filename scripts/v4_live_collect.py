@@ -133,6 +133,8 @@ class Collector:
         self.clock, self.sleep = clock, sleep
         self.phase = "pre"
         self.last_probe_error_rate = 0.0
+        self.last_probe_ms = 0.0
+        self.last_probe_status = 200
         self._stop = threading.Event()
         self._thread: Optional[threading.Thread] = None
         self._cg = {s: cgroup_dir(i["id"], reader) for s, i in info.items()}
@@ -154,6 +156,7 @@ class Collector:
             path = PROBE_PATHS[self._probe_i % len(PROBE_PATHS)]
             self._probe_i += 1
             ms, st = self.probe(fe["ip"], path)
+            self.last_probe_ms, self.last_probe_status = ms, st
             rows.append({"t": t, "run_id": self.run_id, "phase": self.phase, "service": "_probe",
                          "probe_path": path, "probe_ms": round(ms, 2), "probe_status": st})
             ok = 1.0 if (200 <= st < 400) else 0.0

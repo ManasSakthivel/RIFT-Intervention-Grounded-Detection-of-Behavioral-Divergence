@@ -1,1 +1,50 @@
-{"schema_version": 1, "source_runs": [], "entries": [], "note": "stub: no live runs measured yet"}
+{
+ "schema_version": 1,
+ "source_runs": [
+  "artifacts/v4/live/pilot",
+  "artifacts/v4/live/memcheck"
+ ],
+ "entries": [
+  {
+   "intervention_type": "LATENCY",
+   "service": "productcatalog",
+   "n_runs": 1,
+   "latency_slo_impact_ms": 1378.2749999999999,
+   "duration_s": 46.00094962120056,
+   "rollback_s": 0.2011852264404297,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "PACKET_LOSS",
+   "service": "currency",
+   "n_runs": 1,
+   "latency_slo_impact_ms": 198.21,
+   "duration_s": 46.00186538696289,
+   "rollback_s": 0.1942152976989746,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "RESOURCE",
+   "service": "currency",
+   "n_runs": 1,
+   "latency_slo_impact_ms": 2.4450000000000003,
+   "duration_s": 46.00202965736389,
+   "rollback_s": 0.31205248832702637,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "RESOURCE",
+   "service": "recommendation",
+   "n_runs": 2,
+   "latency_slo_impact_ms": 2493.565,
+   "duration_s": 48.6180214881897,
+   "rollback_s": 0.35820698738098145,
+   "unsafe_events": 1,
+   "unsafe_event_rate": 0.5
+  }
+ ],
+ "note": "fault-run entries (200 ms / 20 % loss / cpu / memory) are upper-bound proxies for the cost of the 50 ms probe; LATENCY entries from arms probes are the direct measurements"
+}

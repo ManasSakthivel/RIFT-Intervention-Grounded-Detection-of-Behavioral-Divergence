@@ -131,6 +131,44 @@ def analyse_outcomes(pairs: List[dict]) -> dict:
             "delta_conservative": max(0.0, d_hat - 1.2816 * math.sqrt(max(psi_hat - d_hat ** 2, 1e-9) / n))}
 
 
+# ---------------------------------------------------------------------------- budget / simulation table (arms study)
+def sim_table(per_run_s: float, budget_h: float = 8.0, null_frac: float = 0.125, icc: float = 0.10, unusable: float = 0.10,
+              sims: int = 3000, seed: int = 0) -> dict:
+    """N (treated runs, one per incident) vs Monte-Carlo power of the exact McNemar test for a grid of (delta, psi).  Effective N =
+    N * (1 - unusable) / deff with deff = 1 + (reps - 1) * icc (runs of the same cell cluster), reps = ceil(N / 32).  Budget: a rep is
+    32 treated cells + round(null_frac * 32) null windows, each run `per_run_s` seconds (measured, incl. gap and arms phase)."""
+    cells, n_null = CELLS, max(1, round(null_frac * CELLS))
+    per_rep_s = (cells + n_null) * per_run_s
+    max_reps = int(budget_h * 3600 // per_rep_s)
+    Ns = sorted({cells * r for r in range(1, 9)})
+    rows = []
+    for delta in (0.10, 0.15, 0.20, 0.25, 0.30):
+        for psi in (0.25, 0.35, 0.45):
+            if psi < delta:
+                continue
+            for N in Ns:
+                reps = N // cells
+                n_eff = max(2, int(round(N * (1 - unusable) / (1 + (reps - 1) * icc))))
+                rows.append({"delta": delta, "psi": psi, "N_treated": N, "reps": reps, "n_effective": n_eff,
+                             "hours": round(reps * per_rep_s / 3600, 2),
+                             "power": round(mc_power(n_eff, 0.5 - delta / 2, 0.5 + delta / 2, psi, 0.05, sims, seed), 3)})
+    return {"per_run_s_measured": per_run_s, "budget_h": budget_h, "per_rep_s": per_rep_s, "max_reps_in_budget": max_reps,
+            "design_effect": {"icc": icc, "unusable": unusable}, "table": rows}
+
+
+def recommend(st: dict, delta: float = 0.20, psi: float = 0.35) -> dict:
+    r = st["max_reps_in_budget"]
+    N = r * CELLS
+    row = next((x for x in st["table"] if x["delta"] == delta and x["psi"] == psi and x["N_treated"] == N), None)
+    return {"reps_per_cell": r, "N_treated": N, "null_windows": r * max(1, round(0.125 * CELLS)),
+            "hours": row["hours"] if row else None,
+            "power_at_delta_psi": {"delta": delta, "psi": psi, "power": row["power"] if row else None},
+            "note": ("N = largest whole number of (fault x target) reps that fits the budget. Detectable effect at 80 % power with this N: "
+                     + ", ".join(f"delta={d}: {max((x['power'] for x in st['table'] if x['delta']==d and x['psi']==0.35 and x['N_treated']==N), default=None)}"
+                                 for d in (0.15, 0.2, 0.25, 0.3))
+                     + " (psi=.35). The prior target N=192 (delta .15) does NOT fit the budget; H-C is powered only for delta >= ~0.25.")}
+
+
 # ---------------------------------------------------------------------------- main
 def build(pilot_dir=None, outcomes=None, alpha=0.05, power=0.80, sims=3000, seed=0) -> dict:
     scen = []
@@ -171,7 +209,19 @@ def main(argv=None) -> int:
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                                                   "artifacts", "v4", "live", "power.json"))
     ap.add_argument("--sims", type=int, default=3000)
+    ap.add_argument("--arms-run-s", type=float, default=None, help="measured seconds per run incl. gap and arms phase: ADD the "
+                    "budget simulation table to an existing power.json (all prior fields kept)")
+    ap.add_argument("--budget-h", type=float, default=8.0)
     a = ap.parse_args(argv)
+    if a.arms_run_s:
+        res = json.load(open(a.out))
+        st = sim_table(a.arms_run_s, a.budget_h, sims=a.sims)
+        res["arms_budget"] = {k: v for k, v in st.items() if k != "table"}
+        res["sim_table"] = st["table"]
+        res["recommendation"] = recommend(st)
+        json.dump(res, open(a.out, "w"), indent=1)
+        print(json.dumps(res["recommendation"], indent=1))
+        return 0
     outcomes = json.load(open(a.pilot_outcomes)) if a.pilot_outcomes else None
     res = build(a.pilot_dir, outcomes, sims=a.sims)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)

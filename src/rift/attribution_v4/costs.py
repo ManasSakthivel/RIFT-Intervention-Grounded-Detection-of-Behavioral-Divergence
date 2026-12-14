@@ -61,8 +61,8 @@ def load_cost_table(path: str) -> Dict[str, Any]:
     if not p.exists():
         return {"schema_version": SCHEMA_VERSION, "source_runs": [], "entries": []}
     t = json.loads(p.read_text())
-    if t.get("schema_version") != SCHEMA_VERSION:
-        raise ValueError(f"unsupported cost table schema {t.get(schema_version)}")
+    if t.get('schema_version') != SCHEMA_VERSION:
+        raise ValueError(f"unsupported cost table schema {t.get('schema_version')}")
     t.setdefault("entries", [])
     return t
 

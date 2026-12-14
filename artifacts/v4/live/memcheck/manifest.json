@@ -1,0 +1,103 @@
+{
+ "meta": {
+  "seed": 4,
+  "reps": 4,
+  "null_frac": 0.125,
+  "timing": {
+   "pre_s": 20.0,
+   "fault_s": 45.0,
+   "post_s": 20.0,
+   "gap_s": 15.0,
+   "interval_s": 2.0,
+   "during_check_s": 5.0,
+   "overhead_s": 6.0
+  },
+  "config": "62ccc2489c7a",
+  "n_runs": 1,
+  "eta_s": 109.75,
+  "namespace": "rift-eval-riftv4",
+  "arms": false,
+  "smoke": false,
+  "fault_params": {
+   "latency": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "loss": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "cpu": {
+    "cpus": 0.05
+   },
+   "memory": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   }
+  },
+  "arms_timing": null,
+  "frozen_arms_config": null,
+  "namespace_note": "smoke runs are excluded from confirmatory data",
+  "mode": "execute",
+  "host_qdisc_before": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_load_start": {
+   "load1": 0.7,
+   "load5": 0.57,
+   "load15": 1.04,
+   "ncpu": 16,
+   "cpu_busy": 0.003
+  },
+  "host_qdisc_after": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_qdisc_unchanged": true
+ },
+ "runs": [
+  {
+   "run_id": "r0019",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.2,
+   "status": "done",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.04,
+    "load5": 0.64,
+    "load15": 1.06,
+    "ncpu": 16,
+    "cpu_busy": 0.011
+   },
+   "load_high": false,
+   "t_start": 1797216203.8789318,
+   "t_fault_on": 1797216224.0629814,
+   "t_fault_off": 1797216270.065136,
+   "t_rollback_done": 1797216270.483216,
+   "rollback_verified": true,
+   "t_end": 1797216290.485298,
+   "host_load_after": {
+    "load1": 0.25,
+    "load5": 0.48,
+    "load15": 0.96,
+    "ncpu": 16,
+    "cpu_busy": 0.013
+   },
+   "metrics_csv": "runs/r0019.csv",
+   "aborted_early": false
+  }
+ ]
+}
