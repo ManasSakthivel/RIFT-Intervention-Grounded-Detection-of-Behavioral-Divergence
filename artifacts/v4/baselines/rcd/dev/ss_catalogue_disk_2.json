@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_disk_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "carts",
+  "shipping",
+  "payment",
+  "rabbitmq",
+  "user-db",
+  "10-192-15-195-9100"
+ ],
+ "runtime_s": 138.719,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -6.0,
+  -11.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

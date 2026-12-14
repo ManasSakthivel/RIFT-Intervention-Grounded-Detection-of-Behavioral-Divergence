@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_disk_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranked": [
+  "user",
+  "10-192-15-196-9100",
+  "payment",
+  "session-db",
+  "rabbitmq-exporter",
+  "shipping",
+  "carts",
+  "front",
+  "orders",
+  "carts-db"
+ ],
+ "runtime_s": 335.491,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0,
+  -7.0,
+  -10.0,
+  -11.0,
+  -12.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

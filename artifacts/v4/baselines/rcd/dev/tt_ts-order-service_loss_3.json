@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_loss_3",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-order-service",
+ "ranked": [
+  "ts-order-service",
+  "192-168-29-237-9100",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 536.003,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

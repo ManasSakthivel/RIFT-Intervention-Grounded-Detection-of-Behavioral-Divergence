@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_disk_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "10-192-15-224-9100",
+ "ranked": [
+  "10-192-15-224-9100",
+  "ts-contacts-service",
+  "ts-route-service",
+  "ts-payment-mongo",
+  "ts-order-mongo",
+  "ts-travel2-mongo",
+  "ts-food-service"
+ ],
+ "runtime_s": 628.815,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

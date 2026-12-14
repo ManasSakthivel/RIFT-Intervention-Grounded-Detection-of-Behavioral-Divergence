@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-travel2-mongo",
+ "ranked": [
+  "ts-travel2-mongo",
+  "ts-consign-price-mongo",
+  "ts-auth-mongo",
+  "ts-travel2-service",
+  "ts-user-service",
+  "ts-contacts-mongo",
+  "192-168-76-138-9100"
+ ],
+ "runtime_s": 503.378,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_checkoutservice_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "main",
+ "ranked": [
+  "main",
+  "currencyservice"
+ ],
+ "runtime_s": 10.659,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

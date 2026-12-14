@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_disk_5",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranked": [
+  "adservice",
+  "main",
+  "productcatalogservice",
+  "emailservice",
+  "paymentservice",
+  "shippingservice",
+  "recommendationservice",
+  "checkoutservice",
+  "frontend",
+  "cartservice"
+ ],
+ "runtime_s": 5.774,
+ "scores": [
+  591.0822334125364,
+  44.669956909140275,
+  32.10732477794787,
+  25.85667866395986,
+  15.573703472029418,
+  6.911524454971091,
+  4.655891153267547,
+  4.208019006014807,
+  4.148050019915483,
+  4.1086753809155825
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

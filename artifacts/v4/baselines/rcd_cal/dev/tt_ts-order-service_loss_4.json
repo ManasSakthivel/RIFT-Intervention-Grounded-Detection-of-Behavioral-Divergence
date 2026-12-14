@@ -1,0 +1,26 @@
+{
+ "abstain_score": 0.05409962675938763,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-consign-service",
+  "ts-route-mongo"
+ ],
+ "runtime_s": 735.092,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

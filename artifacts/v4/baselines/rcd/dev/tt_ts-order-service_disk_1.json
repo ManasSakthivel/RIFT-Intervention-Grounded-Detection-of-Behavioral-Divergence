@@ -1,0 +1,24 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-order-other-mongo",
+ "ranked": [
+  "ts-order-other-mongo"
+ ],
+ "runtime_s": 610.537,
+ "scores": [
+  -0.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

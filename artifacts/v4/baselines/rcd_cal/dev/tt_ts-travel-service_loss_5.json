@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.09591741912493512,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-contacts-mongo",
+  "ts-consign-price-service",
+  "ts-payment-mongo",
+  "ts-security-mongo",
+  "ts-consign-mongo"
+ ],
+ "runtime_s": 384.354,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

@@ -1,0 +1,38 @@
+{
+ "abstain_score": 0.13886620282213274,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_disk_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "queue-master",
+  "user",
+  "10-192-15-196-9100",
+  "front-end",
+  "carts",
+  "catalogue",
+  "catalogue-db",
+  "10-192-15-197-9100"
+ ],
+ "runtime_s": 163.993,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

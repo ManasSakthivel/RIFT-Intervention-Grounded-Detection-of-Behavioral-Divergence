@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_delay_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "ranked": [
+  "productcatalogservice",
+  "frontend",
+  "recommendationservice",
+  "checkoutservice",
+  "redis",
+  "main",
+  "emailservice",
+  "adservice",
+  "paymentservice",
+  "currencyservice"
+ ],
+ "runtime_s": 12.248,
+ "scores": [
+  8450.026533748507,
+  7223.543914021208,
+  4943.529364745503,
+  1955.3234893624872,
+  533.7074518421921,
+  145.24483638689819,
+  12.923600001155817,
+  10.976565235721823,
+  7.470648523695804,
+  6.540980153411048
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

@@ -1,0 +1,34 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-service",
+ "ranked": [
+  "ts-consign-price-service",
+  "ts-preserve-other-service",
+  "ts-inside-payment-service",
+  "ts-route-mongo",
+  "ts-auth-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 583.608,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

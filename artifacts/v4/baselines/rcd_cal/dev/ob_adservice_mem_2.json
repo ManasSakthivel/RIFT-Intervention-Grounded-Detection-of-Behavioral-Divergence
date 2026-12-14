@@ -1,0 +1,40 @@
+{
+ "abstain_score": 0.26378858629574126,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "cartservice",
+  "redis",
+  "shippingservice",
+  "main",
+  "checkoutservice",
+  "frontend-external",
+  "paymentservice",
+  "currencyservice"
+ ],
+ "runtime_s": 20.686,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

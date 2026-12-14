@@ -1,0 +1,24 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-inside-payment-mongo",
+ "ranked": [
+  "ts-inside-payment-mongo"
+ ],
+ "runtime_s": 375.86,
+ "scores": [
+  -0.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

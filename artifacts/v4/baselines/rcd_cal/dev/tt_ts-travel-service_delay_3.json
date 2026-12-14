@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.13563310763099204,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-contacts-mongo",
+  "ts-user-service",
+  "ts-station-service",
+  "ts-user-mongo",
+  "ts-train-service",
+  "192-168-45-158-9100",
+  "ts-order-service"
+ ],
+ "runtime_s": 893.429,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0,
+  -9.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

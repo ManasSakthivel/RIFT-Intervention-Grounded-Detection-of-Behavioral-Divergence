@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.21223097425841436,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_cpu_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts",
+  "catalogue",
+  "catalogue-db",
+  "orders",
+  "front-end",
+  "orders-db",
+  "carts-db",
+  "user",
+  "192-168-76-116-9100",
+  "shipping"
+ ],
+ "runtime_s": 333.941,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -12.0,
+  -14.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

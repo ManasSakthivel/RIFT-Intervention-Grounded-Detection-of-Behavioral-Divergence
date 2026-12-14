@@ -1,0 +1,40 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_mem_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "user-db",
+  "shipping",
+  "carts-db",
+  "front-end",
+  "192-168-53-168-9100",
+  "user",
+  "payment",
+  "192-168-18-57-9100"
+ ],
+ "runtime_s": 368.817,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -9.0,
+  -13.0,
+  -14.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

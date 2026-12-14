@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.12436428501578102,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-food-mongo",
+  "ts-train-mongo",
+  "ts-price-mongo",
+  "ts-voucher-mysql",
+  "ts-user-mongo",
+  "ts-assurance-mongo",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 367.277,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

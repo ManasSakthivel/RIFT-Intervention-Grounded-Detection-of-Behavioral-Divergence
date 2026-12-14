@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.08344581883770322,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-ui-dashboard",
+  "ts-auth-mongo",
+  "ts-train-mongo",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 271.156,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

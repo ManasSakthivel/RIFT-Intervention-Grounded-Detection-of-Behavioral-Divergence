@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.15860419747109158,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-train-mongo",
+  "ts-ticket-office-mongo",
+  "ts-user-mongo",
+  "ts-order-mongo"
+ ],
+ "runtime_s": 465.248,
+ "scores": [
+  -0.0,
+  -2.0,
+  -4.0,
+  -5.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

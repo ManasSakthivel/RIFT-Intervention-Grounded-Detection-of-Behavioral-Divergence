@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranked": [
+  "frontend",
+  "checkoutservice",
+  "adservice",
+  "currencyservice",
+  "paymentservice",
+  "main",
+  "recommendationservice",
+  "productcatalogservice",
+  "cartservice",
+  "shippingservice"
+ ],
+ "runtime_s": 10.303,
+ "scores": [
+  5991.774479208507,
+  5371.494525524907,
+  1602.4791097481464,
+  1273.8794685785274,
+  61.345145343796105,
+  46.166259216838,
+  21.722572791169387,
+  10.572563512381787,
+  5.665839566453169,
+  5.607085763652423
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

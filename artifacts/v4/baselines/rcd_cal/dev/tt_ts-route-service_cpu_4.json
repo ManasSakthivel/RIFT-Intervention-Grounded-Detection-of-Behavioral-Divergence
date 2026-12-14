@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.14723951369181287,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-consign-service",
+  "ts-contacts-mongo",
+  "ts-ticketinfo-service",
+  "192-168-29-237-9100",
+  "ts-food-map-mongo",
+  "ts-food-map-service",
+  "ts-consign-price-service",
+  "ts-route-plan-service",
+  "ts-travel-plan-service",
+  "192-168-45-158-9100"
+ ],
+ "runtime_s": 1376.099,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

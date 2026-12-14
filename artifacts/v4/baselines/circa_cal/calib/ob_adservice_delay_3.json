@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.5696340146589964,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "checkoutservice",
+  "main",
+  "frontend",
+  "currencyservice",
+  "shippingservice",
+  "recommendationservice",
+  "cartservice",
+  "productcatalogservice",
+  "paymentservice"
+ ],
+ "runtime_s": 10.467,
+ "scores": [
+  6655.07669423257,
+  228.38170872298602,
+  225.97383687925296,
+  17.61153327593984,
+  3.6864549844602092,
+  3.295535485925763,
+  3.2766012724150704,
+  3.1181975922239413,
+  3.0023116619033123,
+  2.0816818192353614
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

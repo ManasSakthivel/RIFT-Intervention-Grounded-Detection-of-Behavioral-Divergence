@@ -1,0 +1,30 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-food-service",
+ "ranked": [
+  "ts-food-service",
+  "ts-food-mongo",
+  "192-168-45-158-9100",
+  "ts-travel2-mongo"
+ ],
+ "runtime_s": 619.697,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

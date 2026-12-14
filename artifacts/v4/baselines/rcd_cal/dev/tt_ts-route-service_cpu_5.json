@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.05047551057307429,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-mongo",
+  "ts-user-service",
+  "ts-consign-mongo"
+ ],
+ "runtime_s": 660.581,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

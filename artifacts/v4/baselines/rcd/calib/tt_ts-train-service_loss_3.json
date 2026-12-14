@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-station-mongo",
+ "ranked": [
+  "ts-station-mongo",
+  "ts-consign-price-mongo",
+  "ts-basic-service",
+  "ts-admin-basic-info-service",
+  "ts-assurance-mongo",
+  "ts-train-service",
+  "192-168-93-129-9100",
+  "ts-user-mongo",
+  "ts-route-service",
+  "ts-order-mongo"
+ ],
+ "runtime_s": 823.978,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -10.0,
+  -11.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

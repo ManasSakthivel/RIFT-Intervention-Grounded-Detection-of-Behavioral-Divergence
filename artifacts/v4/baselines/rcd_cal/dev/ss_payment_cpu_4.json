@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.12438604856293087,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_cpu_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "front-end",
+  "192-168-37-154-9100",
+  "orders-db",
+  "user-db"
+ ],
+ "runtime_s": 60.024,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -6.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

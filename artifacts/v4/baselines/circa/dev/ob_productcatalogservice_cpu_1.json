@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_cpu_1",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "ranked": [
+  "productcatalogservice",
+  "paymentservice",
+  "redis",
+  "recommendationservice",
+  "adservice",
+  "checkoutservice",
+  "main",
+  "shippingservice",
+  "currencyservice",
+  "frontend"
+ ],
+ "runtime_s": 8.286,
+ "scores": [
+  162.24778777572936,
+  26.228857479857595,
+  16.25604696420903,
+  13.844893923679333,
+  10.435359693500502,
+  9.905472322451264,
+  8.514575749104145,
+  6.5870022775161265,
+  4.258796449159469,
+  4.101645629850025
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

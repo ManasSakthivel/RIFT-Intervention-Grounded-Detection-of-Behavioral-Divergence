@@ -1,0 +1,24 @@
+{
+ "abstain_score": 0.03243955803692472,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_cpu_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "catalogue"
+ ],
+ "runtime_s": 70.883,
+ "scores": [
+  -0.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

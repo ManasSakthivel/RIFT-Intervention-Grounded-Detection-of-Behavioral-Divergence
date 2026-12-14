@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.07089391968619715,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-notification-service",
+  "ts-preserve-service",
+  "ts-ticketinfo-service",
+  "ts",
+  "ts-consign-mongo"
+ ],
+ "runtime_s": 485.841,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

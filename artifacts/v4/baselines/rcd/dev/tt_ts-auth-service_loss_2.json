@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-travel-mongo",
+ "ranked": [
+  "ts-travel-mongo",
+  "ts-news-service",
+  "192-168-29-237-9100",
+  "ts-travel2-service",
+  "ts-train-mongo",
+  "ts-contacts-mongo",
+  "ts-notification-service",
+  "ts-price-service",
+  "ts-order-service",
+  "ts-admin-order-service"
+ ],
+ "runtime_s": 455.592,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

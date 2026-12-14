@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.1697364108221582,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_cartservice_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "main",
+  "cartservice",
+  "emailservice"
+ ],
+ "runtime_s": 25.703,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": false
+}

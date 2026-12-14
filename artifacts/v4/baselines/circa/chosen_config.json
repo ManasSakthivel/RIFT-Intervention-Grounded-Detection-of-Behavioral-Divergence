@@ -1,0 +1,40 @@
+{
+ "abstainer": {
+  "C": 1.0,
+  "coef": [
+   -0.5198080939917961,
+   -0.5707153675845621,
+   8.707232212970966e-09,
+   -0.12115616750937219,
+   0.0,
+   0.0
+  ],
+  "degenerate": "ALWAYS_ABSTAIN",
+  "intercept": 0.08504016481632824,
+  "mean": [
+   32112659540062.29,
+   20633437475056.945,
+   2.39789527279837,
+   3.8208644628027466,
+   1.0,
+   0.0
+  ],
+  "scale": [
+   143475524373497.34,
+   86973683856849.98,
+   1.0000008881784198e-09,
+   0.01669998993947468,
+   1e-09,
+   1e-09
+  ],
+  "threshold": 1.01
+ },
+ "config_id": "default",
+ "method": "circa",
+ "n_configs_tried": 1,
+ "params": {
+  "decorr": 0.0,
+  "rows": 600
+ },
+ "rule": "max dev utility of the calibrated-abstention variant (tie: dev AC@1, then default)"
+}

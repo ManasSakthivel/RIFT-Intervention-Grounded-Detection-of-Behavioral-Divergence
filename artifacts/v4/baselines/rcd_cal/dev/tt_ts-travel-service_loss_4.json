@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.06090730219326866,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-order-service",
+  "ts-consign-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 883.212,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

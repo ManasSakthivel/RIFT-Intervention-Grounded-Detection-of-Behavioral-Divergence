@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6082142556094216,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_cartservice_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "cartservice",
+  "frontend",
+  "checkoutservice",
+  "redis",
+  "productcatalogservice",
+  "main",
+  "paymentservice",
+  "shippingservice",
+  "emailservice",
+  "frontend-external"
+ ],
+ "runtime_s": 8.363,
+ "scores": [
+  20313.98983864708,
+  633.0557949442752,
+  366.3269003258299,
+  188.37085770651078,
+  178.09041477499582,
+  51.849806439710406,
+  34.07647276105091,
+  8.002348525550147,
+  3.6689524424642532,
+  2.724885627935992
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

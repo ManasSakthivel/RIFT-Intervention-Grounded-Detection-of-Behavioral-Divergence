@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.09005446696450917,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "rabbitmq",
+  "session-db",
+  "orders"
+ ],
+ "runtime_s": 195.507,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

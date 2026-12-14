@@ -1,0 +1,40 @@
+{
+ "abstain_score": 0.129116455307944,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-food-map-service",
+  "ts-inside-payment-mongo",
+  "ts-payment-service",
+  "ts-contacts-mongo",
+  "ts-voucher-service",
+  "ts-verification-code-service",
+  "ts-assurance-service",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 478.819,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

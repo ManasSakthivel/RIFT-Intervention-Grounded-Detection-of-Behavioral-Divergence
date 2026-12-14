@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_disk_4",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "ranked": [
+  "productcatalogservice",
+  "recommendationservice",
+  "paymentservice",
+  "checkoutservice",
+  "emailservice",
+  "frontend",
+  "shippingservice",
+  "adservice",
+  "cartservice",
+  "frontend-external"
+ ],
+ "runtime_s": 7.265,
+ "scores": [
+  213.75754909753834,
+  147.98999152846366,
+  130.3290674555401,
+  52.776045419835704,
+  31.089745878987404,
+  11.941451242377646,
+  11.167974590529113,
+  5.660880997816118,
+  5.633339282508854,
+  5.072544788240833
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

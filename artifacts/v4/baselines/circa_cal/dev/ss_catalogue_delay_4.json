@@ -1,0 +1,20 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_delay_4",
+ "config_id": "default",
+ "correct": false,
+ "error": "ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.",
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 20.644,
+ "scores": [],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}
