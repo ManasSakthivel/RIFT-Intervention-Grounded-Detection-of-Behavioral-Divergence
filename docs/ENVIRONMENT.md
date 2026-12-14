@@ -285,3 +285,54 @@ make test-gate3a
 tc -Version
 # Expected: tc utility, iproute2-X.X.X
 ```
+
+---
+
+## 12. v4 experiment machine (specification only)
+
+This section records the machine that produced the v4 artifacts (RE2 test runs, the partial live matrix and the test suite runs). It lists specifications only; no host identity, address, account or organisation is recorded. Sources: `artifacts/v4/environment.json`, `deploy/`, and the testbed ledger kept outside the repository (`started.txt`). Sections 1-11 above describe the Phase 3 requirements and the Phase 3 reference run; where they differ from this section (for example `causal-learn`), this section is the v4 record.
+
+| Item | Value |
+|---|---|
+| Machine type | KVM virtual machine (guest) |
+| CPU | Intel Core Processor (Broadwell, IBRS), 16 vCPUs (16 sockets x 1 core x 1 thread) |
+| RAM | 62 GiB |
+| Disk | One 247 GB logical volume (LVM) holding root; about 100 GB used at close-out |
+| OS | Red Hat Enterprise Linux 9.6 (Plow), x86_64 |
+| Kernel | 5.14.0-570.148.1.el9_6.x86_64 |
+| Container engine | podman 5.8.2 (rootful) |
+| Python used for v4 runs and tests | CPython 3.9.25 (GCC 11.5.0), dedicated virtual environment |
+| Other interpreter present | CPython 3.11.18 virtual environment (its package versions differ, e.g. numpy 2.4.6; it was not used for the recorded test counts) |
+
+### v4 Python library versions (from `artifacts/v4/environment.json`, `pip freeze`)
+
+| Package | Version |
+|---|---|
+| numpy | 2.0.2 |
+| scipy | 1.13.1 |
+| pandas | 2.3.3 |
+| scikit-learn | 1.6.1 |
+| statsmodels | 0.14.6 |
+| networkx | 3.2.1 |
+| causal-learn | 0.1.4.8 |
+| pydantic / pydantic-settings | 2.13.3 / 2.11.0 |
+| PyYAML | 6.0.3 |
+| matplotlib / seaborn | 3.9.4 / 0.13.2 |
+| pyarrow | 21.0.0 |
+| jsonschema | 4.25.1 |
+| hypothesis | 6.141.1 |
+| pytest / pytest-asyncio / pytest-cov | 8.4.2 / 1.2.0 / 7.1.0 |
+
+The complete `pip freeze` is stored in `artifacts/v4/environment.json`.
+
+### Container images used by the live testbed (`deploy/`, testbed ledger)
+
+| Role | Image and tag |
+|---|---|
+| Application services (adservice image pulled, no container started; 10 services plus loadgenerator run) | `microservices-demo/{emailservice, paymentservice, currencyservice, shippingservice, productcatalogservice, cartservice, recommendationservice, checkoutservice, frontend, loadgenerator}` from the `gcr.io/google-samples` registry, tag `v0.8.1` |
+| Cart datastore | `docker.io/library/redis:alpine` (floating tag; digest not pinned) |
+| Telemetry collector | `docker.io/otel/opentelemetry-collector-contrib:0.98.0` |
+| Probe container | `docker.io/library/debian:bookworm-slim` |
+| Network | one user-defined podman network |
+
+`deploy/` also contains older or alternative compose files that reference other tags (for example `v0.9.0` application images, Prometheus 2.51/2.52, Jaeger 1.57, collector 0.100.0); the list above is what the v4 live runs started, per the ledger. The testbed (containers, network, images) was removed before the close-out and no longer exists on the machine (see `docs/OPEN_FLAWS.md`).

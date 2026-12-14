@@ -27,7 +27,7 @@ Outcome (PREREG_V4 section 6, decision-tree branch 3): **H-A FAILED, H-B HOLDS (
 
 ## Deviations from the preregistration
 
-Live matrix stopped at 30 of 144 runs; CIRCA 222 of 270; the matrix overlapped the CIRCA test tail; premature podman cleanup ran before the item-2 analysis finished (artifacts only, no testbed needed); config-log duplicate rows (12 timestamp-only repeats in `baseline_config_log.jsonl`, 39 in `config_log.jsonl`); no crash/retry ledger. Full list: `docs/RESULTS_FOR_PAPER.md` section 9, `docs/OPEN_FLAWS.md` item 40.
+Live matrix stopped at 30 of 144 runs; CIRCA 222 of 270; the matrix overlapped the CIRCA test tail; premature podman cleanup ran before the item-2 analysis finished (artifacts only, no testbed needed); config-log duplicate rows (12 timestamp-only repeats in `baseline_config_log.jsonl`, 39 in `config_log.jsonl`); no crash/retry ledger. Full list: `docs/RESULTS_FOR_PAPER.md` section 9, `docs/OPEN_FLAWS.md` item 40. The testbed (containers, network, images) was removed before the final instruction, so extending the live matrix beyond 30/144 would require redeploying it; the live matrix was stopped at 30/144 and is final (`docs/OPEN_FLAWS.md` items 42-44).
 
 ## Freeze and provenance
 
