@@ -1,0 +1,456 @@
+{
+ "meta": {
+  "seed": 1004,
+  "reps": 2,
+  "null_frac": 0.125,
+  "timing": {
+   "pre_s": 20.0,
+   "fault_s": 45.0,
+   "post_s": 20.0,
+   "gap_s": 15.0,
+   "interval_s": 2.0,
+   "during_check_s": 5.0,
+   "overhead_s": 6.0
+  },
+  "config": "ac3bd825ab48",
+  "n_runs": 6,
+  "eta_s": 1198.5,
+  "namespace": "rift-eval-riftv4",
+  "arms": true,
+  "smoke": true,
+  "fault_params": {
+   "latency": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "loss": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "cpu": {
+    "cpus": 0.05
+   },
+   "memory": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   }
+  },
+  "arms_timing": {
+   "pre_s": 30.0,
+   "fault_s": 30.0,
+   "post_s": 10.0,
+   "base_s": 8.0,
+   "on_s": 16.0,
+   "off_s": 6.0,
+   "k_probe": 3,
+   "probe_during_check_s": 2.0,
+   "online_compute_s": 15.0
+  },
+  "frozen_arms_config": "k10_topo1_wt1_wa0.3_wd0_C0.1",
+  "namespace_note": "smoke runs are excluded from confirmatory data",
+  "mode": "execute",
+  "cost_table": {
+   "path": "/root/testproj/wt/p5arms/artifacts/v4/costs/measured_costs.json",
+   "n_entries": 4
+  },
+  "host_qdisc_before": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_load_start": {
+   "load1": 0.55,
+   "load5": 0.49,
+   "load15": 0.91,
+   "ncpu": 16,
+   "cpu_busy": 0.002
+  },
+  "host_qdisc_after": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_qdisc_unchanged": true
+ },
+ "runs": [
+  {
+   "run_id": "smoke-r0027",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.0,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.55,
+    "load5": 0.49,
+    "load15": 0.91,
+    "ncpu": 16,
+    "cpu_busy": 0.001
+   },
+   "load_high": false,
+   "t_start": 1797216397.6960034,
+   "t_fault_on": 1797216428.0055828,
+   "probes": [],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {},
+    "topk": []
+   },
+   "t_fault_off": 1797216458.8852155,
+   "t_rollback_done": 1797216459.298413,
+   "rollback_verified": true,
+   "t_end": 1797216469.3006732,
+   "host_load_after": {
+    "load1": 0.33,
+    "load5": 0.45,
+    "load15": 0.86,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0027.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0026",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 17.0,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.23,
+    "load5": 0.42,
+    "load15": 0.84,
+    "ncpu": 16,
+    "cpu_busy": 0.001
+   },
+   "load_high": false,
+   "t_start": 1797216491.3293273,
+   "t_fault_on": 1797216521.4702463,
+   "probes": [],
+   "arms_online": {
+    "error": "ValueError('math domain error')"
+   },
+   "t_fault_off": 1797216552.5969088,
+   "t_rollback_done": 1797216552.9012775,
+   "rollback_verified": true,
+   "t_end": 1797216562.903525,
+   "host_load_after": {
+    "load1": 0.32,
+    "load5": 0.4,
+    "load15": 0.81,
+    "ncpu": 16,
+    "cpu_busy": 0.006
+   },
+   "metrics_csv": "runs/smoke-r0026.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0032",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "cart",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.7,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.37,
+    "load5": 0.41,
+    "load15": 0.8,
+    "ncpu": 16,
+    "cpu_busy": 0.005
+   },
+   "load_high": false,
+   "t_start": 1797216581.9305382,
+   "t_fault_on": 1797216612.1269102,
+   "probes": [
+    {
+     "service": "payment",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797216650.8781893,
+     "mode": "fresh",
+     "t_off": 1797216666.9959338,
+     "rollback_s": 0.11558294296264648
+    },
+    {
+     "service": "recommendation",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797216681.1276214,
+     "mode": "fresh",
+     "t_off": 1797216697.261744,
+     "rollback_s": 0.13199186325073242
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "payment",
+     "recommendation"
+    ],
+    "answered": true,
+    "predicted": "payment",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "payment",
+     "recommendation"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {
+     "payment": "currency",
+     "recommendation": "currency"
+    },
+    "topk": [
+     "payment",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797216703.4853396,
+   "t_rollback_done": 1797216703.8310604,
+   "rollback_verified": true,
+   "t_end": 1797216713.8334675,
+   "host_load_after": {
+    "load1": 0.24,
+    "load5": 0.32,
+    "load15": 0.71,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0032.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0002",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 18.7,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.3,
+    "load5": 0.33,
+    "load15": 0.7,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "load_high": false,
+   "t_start": 1797216735.5637379,
+   "t_fault_on": 1797216765.6565056,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797216804.3741531,
+     "mode": "fresh",
+     "t_off": 1797216820.499333,
+     "rollback_s": 0.12300610542297363
+    },
+    {
+     "service": "shipping",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797216834.6866674,
+     "mode": "fresh",
+     "t_off": 1797216850.84998,
+     "rollback_s": 0.1611766815185547
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "checkout",
+     "shipping"
+    ],
+    "answered": true,
+    "predicted": "checkout",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "shipping"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {
+     "checkout": "recommendation",
+     "shipping": "email"
+    },
+    "topk": [
+     "checkout",
+     "shipping"
+    ]
+   },
+   "t_fault_off": 1797216857.069752,
+   "t_rollback_done": 1797216857.3650775,
+   "rollback_verified": true,
+   "t_end": 1797216867.3673882,
+   "host_load_after": {
+    "load1": 0.08,
+    "load5": 0.22,
+    "load15": 0.61,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0002.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0011",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "checkout",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 22.1,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.06,
+    "load5": 0.21,
+    "load15": 0.6,
+    "ncpu": 16,
+    "cpu_busy": 0.019
+   },
+   "load_high": false,
+   "t_start": 1797216888.096704,
+   "t_fault_on": 1797216918.2632864,
+   "probes": [],
+   "arms_online": {
+    "error": "ValueError('math domain error')"
+   },
+   "t_fault_off": 1797216972.2147346,
+   "t_rollback_done": 1797216972.487736,
+   "rollback_verified": true,
+   "t_end": 1797216982.490024,
+   "host_load_after": {
+    "load1": 0.16,
+    "load5": 0.2,
+    "load15": 0.56,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0011.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0012",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {},
+   "gap_s": 16.8,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.1,
+    "load5": 0.19,
+    "load15": 0.54,
+    "ncpu": 16,
+    "cpu_busy": 0.006
+   },
+   "load_high": false,
+   "t_start": 1797217006.6228561,
+   "probes": [],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {},
+    "topk": []
+   },
+   "t_rollback_done": 1797217067.4663625,
+   "rollback_verified": true,
+   "t_end": 1797217077.4686816,
+   "host_load_after": {
+    "load1": 0.03,
+    "load5": 0.14,
+    "load15": 0.5,
+    "ncpu": 16,
+    "cpu_busy": 0.006
+   },
+   "metrics_csv": "runs/smoke-r0012.csv",
+   "aborted_early": false
+  }
+ ]
+}

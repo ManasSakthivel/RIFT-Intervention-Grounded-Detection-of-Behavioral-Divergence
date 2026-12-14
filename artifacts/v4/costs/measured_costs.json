@@ -2,16 +2,87 @@
  "schema_version": 1,
  "source_runs": [
   "artifacts/v4/live/pilot",
-  "artifacts/v4/live/memcheck"
+  "artifacts/v4/live/memcheck",
+  "artifacts/v4/live/smoke"
  ],
  "entries": [
   {
    "intervention_type": "LATENCY",
+   "service": "cart",
+   "n_runs": 2,
+   "latency_slo_impact_ms": 334.68499999999995,
+   "duration_s": 16.00118899345398,
+   "rollback_s": 0.12917804718017578,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "LATENCY",
+   "service": "checkout",
+   "n_runs": 4,
+   "latency_slo_impact_ms": 113.21125,
+   "duration_s": 16.001815140247345,
+   "rollback_s": 0.11706173419952393,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "LATENCY",
+   "service": "email",
+   "n_runs": 2,
+   "latency_slo_impact_ms": -36.462500000000006,
+   "duration_s": 16.002183437347412,
+   "rollback_s": 0.12006986141204834,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "LATENCY",
+   "service": "payment",
+   "n_runs": 3,
+   "latency_slo_impact_ms": 203.63666666666668,
+   "duration_s": 50.667598168055214,
+   "rollback_s": 0.1914976437886556,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "LATENCY",
    "service": "productcatalog",
+   "n_runs": 4,
+   "latency_slo_impact_ms": 890.78,
+   "duration_s": 49.501206159591675,
+   "rollback_s": 0.2509605288505554,
+   "unsafe_events": 1,
+   "unsafe_event_rate": 0.25
+  },
+  {
+   "intervention_type": "LATENCY",
+   "service": "recommendation",
+   "n_runs": 3,
+   "latency_slo_impact_ms": 60.855,
+   "duration_s": 16.002115567525227,
+   "rollback_s": 0.12110702196756999,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "LATENCY",
+   "service": "shipping",
+   "n_runs": 3,
+   "latency_slo_impact_ms": 18.186666666666667,
+   "duration_s": 16.001994530359905,
+   "rollback_s": 0.18073272705078125,
+   "unsafe_events": 0,
+   "unsafe_event_rate": 0.0
+  },
+  {
+   "intervention_type": "PACKET_LOSS",
+   "service": "cart",
    "n_runs": 1,
-   "latency_slo_impact_ms": 1378.2749999999999,
-   "duration_s": 46.00094962120056,
-   "rollback_s": 0.2011852264404297,
+   "latency_slo_impact_ms": 205.59,
+   "duration_s": 120.0,
+   "rollback_s": 0.3082590103149414,
    "unsafe_events": 0,
    "unsafe_event_rate": 0.0
   },
@@ -28,22 +99,22 @@
   {
    "intervention_type": "RESOURCE",
    "service": "currency",
-   "n_runs": 1,
-   "latency_slo_impact_ms": 2.4450000000000003,
-   "duration_s": 46.00202965736389,
-   "rollback_s": 0.31205248832702637,
+   "n_runs": 2,
+   "latency_slo_impact_ms": 1.6174999999999997,
+   "duration_s": 83.00101482868195,
+   "rollback_s": 0.3408951759338379,
    "unsafe_events": 0,
    "unsafe_event_rate": 0.0
   },
   {
    "intervention_type": "RESOURCE",
    "service": "recommendation",
-   "n_runs": 2,
-   "latency_slo_impact_ms": 2493.565,
-   "duration_s": 48.6180214881897,
-   "rollback_s": 0.35820698738098145,
+   "n_runs": 3,
+   "latency_slo_impact_ms": 1662.3266666666668,
+   "duration_s": 72.4120143254598,
+   "rollback_s": 0.3679375648498535,
    "unsafe_events": 1,
-   "unsafe_event_rate": 0.5
+   "unsafe_event_rate": 0.3333333333333333
   }
  ],
  "note": "fault-run entries (200 ms / 20 % loss / cpu / memory) are upper-bound proxies for the cost of the 50 ms probe; LATENCY entries from arms probes are the direct measurements"

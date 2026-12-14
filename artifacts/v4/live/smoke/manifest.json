@@ -1,0 +1,687 @@
+{
+ "meta": {
+  "seed": 1004,
+  "reps": 2,
+  "null_frac": 0.125,
+  "timing": {
+   "pre_s": 20.0,
+   "fault_s": 45.0,
+   "post_s": 20.0,
+   "gap_s": 15.0,
+   "interval_s": 2.0,
+   "during_check_s": 5.0,
+   "overhead_s": 6.0
+  },
+  "config": "ac3bd825ab48",
+  "n_runs": 6,
+  "eta_s": 1198.5,
+  "namespace": "rift-eval-riftv4",
+  "arms": true,
+  "smoke": true,
+  "fault_params": {
+   "latency": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "loss": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "cpu": {
+    "cpus": 0.05
+   },
+   "memory": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   }
+  },
+  "arms_timing": {
+   "pre_s": 30.0,
+   "fault_s": 30.0,
+   "post_s": 10.0,
+   "base_s": 8.0,
+   "on_s": 16.0,
+   "off_s": 6.0,
+   "k_probe": 3,
+   "probe_during_check_s": 2.0,
+   "online_compute_s": 15.0
+  },
+  "frozen_arms_config": "k10_topo1_wt1_wa0.3_wd0_C0.1",
+  "namespace_note": "smoke runs are excluded from confirmatory data",
+  "mode": "execute",
+  "cost_table": {
+   "path": "/root/testproj/wt/p5arms/artifacts/v4/costs/measured_costs.json",
+   "n_entries": 4
+  },
+  "host_qdisc_before": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_load_start": {
+   "load1": 0.5,
+   "load5": 0.34,
+   "load15": 0.45,
+   "ncpu": 16,
+   "cpu_busy": 0.004
+  },
+  "host_qdisc_after": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_qdisc_unchanged": true
+ },
+ "runs": [
+  {
+   "run_id": "smoke-r0027",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.0,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.5,
+    "load5": 0.34,
+    "load15": 0.45,
+    "ncpu": 16,
+    "cpu_busy": 0.016
+   },
+   "load_high": false,
+   "t_start": 1797217443.1065116,
+   "t_fault_on": 1797217473.3945315,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217512.1636388,
+     "mode": "fresh",
+     "t_off": 1797217528.2875197,
+     "rollback_s": 0.12311625480651855
+    },
+    {
+     "service": "cart",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217542.50998,
+     "mode": "fresh",
+     "t_off": 1797217558.69097,
+     "rollback_s": 0.18055367469787598
+    },
+    {
+     "service": "payment",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217572.7921991,
+     "mode": "fresh",
+     "t_off": 1797217588.9104922,
+     "rollback_s": 0.11762619018554688
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "checkout",
+     "cart"
+    ],
+    "answered": true,
+    "predicted": "checkout",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "cart",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {
+     "checkout": "recommendation",
+     "cart": "currency",
+     "payment": "currency"
+    },
+    "topk": [
+     "checkout",
+     "cart",
+     "payment"
+    ]
+   },
+   "t_fault_off": 1797217595.1373696,
+   "t_rollback_done": 1797217595.5064244,
+   "rollback_verified": true,
+   "t_end": 1797217605.5087142,
+   "host_load_after": {
+    "load1": 0.11,
+    "load5": 0.22,
+    "load15": 0.38,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0027.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0026",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 17.0,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.08,
+    "load5": 0.2,
+    "load15": 0.37,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "load_high": false,
+   "t_start": 1797217627.5229812,
+   "t_fault_on": 1797217657.6870492,
+   "probes": [
+    {
+     "service": "productcatalog",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217697.0675576,
+     "mode": "fresh",
+     "t_off": 1797217713.28141,
+     "rollback_s": 0.2118825912475586
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217727.405387,
+     "mode": "fresh",
+     "t_off": 1797217743.5175292,
+     "rollback_s": 0.11000490188598633
+    },
+    {
+     "service": "email",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217757.6583724,
+     "mode": "fresh",
+     "t_off": 1797217773.7854614,
+     "rollback_s": 0.12489485740661621
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "productcatalog",
+     "checkout",
+     "email"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "productcatalog": "currency",
+     "checkout": "recommendation",
+     "email": "currency"
+    },
+    "topk": [
+     "checkout",
+     "email",
+     "productcatalog"
+    ]
+   },
+   "t_fault_off": 1797217780.0211086,
+   "t_rollback_done": 1797217780.3906965,
+   "rollback_verified": true,
+   "t_end": 1797217790.393011,
+   "host_load_after": {
+    "load1": 0.44,
+    "load5": 0.26,
+    "load15": 0.37,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0026.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0032",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "cart",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.7,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.53,
+    "load5": 0.29,
+    "load15": 0.37,
+    "ncpu": 16,
+    "cpu_busy": 0.004
+   },
+   "load_high": false,
+   "t_start": 1797217809.4201303,
+   "t_fault_on": 1797217839.5887182,
+   "probes": [
+    {
+     "service": "cart",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217878.3392065,
+     "mode": "change",
+     "t_off": 1797217894.4189506,
+     "rollback_s": 0.07780241966247559
+    },
+    {
+     "service": "recommendation",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217908.5567474,
+     "mode": "fresh",
+     "t_off": 1797217924.6798933,
+     "rollback_s": 0.12096047401428223
+    },
+    {
+     "service": "shipping",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797217938.9104996,
+     "mode": "fresh",
+     "t_off": 1797217955.0944288,
+     "rollback_s": 0.18223977088928223
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "cart",
+     "recommendation",
+     "shipping"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {
+     "cart": "productcatalog",
+     "recommendation": "currency",
+     "shipping": "productcatalog"
+    },
+    "topk": [
+     "cart",
+     "recommendation",
+     "shipping"
+    ]
+   },
+   "t_fault_off": 1797217961.3270545,
+   "t_rollback_done": 1797217961.6352434,
+   "rollback_verified": true,
+   "t_end": 1797217971.6375365,
+   "host_load_after": {
+    "load1": 0.15,
+    "load5": 0.21,
+    "load15": 0.33,
+    "ncpu": 16,
+    "cpu_busy": 0.004
+   },
+   "metrics_csv": "runs/smoke-r0032.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0002",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 18.7,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.18,
+    "load5": 0.22,
+    "load15": 0.33,
+    "ncpu": 16,
+    "cpu_busy": 0.006
+   },
+   "load_high": false,
+   "t_start": 1797217993.3679845,
+   "t_fault_on": 1797218023.4723058,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218062.7135673,
+     "mode": "fresh",
+     "t_off": 1797218078.8798523,
+     "rollback_s": 0.16413044929504395
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218093.005601,
+     "mode": "fresh",
+     "t_off": 1797218109.1227236,
+     "rollback_s": 0.11493372917175293
+    },
+    {
+     "service": "recommendation",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218123.2643437,
+     "mode": "fresh",
+     "t_off": 1797218139.3929133,
+     "rollback_s": 0.12649297714233398
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "shipping"
+    ],
+    "answered": true,
+    "predicted": "shipping",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "checkout",
+     "recommendation"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {
+     "shipping": "email",
+     "checkout": "recommendation",
+     "recommendation": "email"
+    },
+    "topk": [
+     "shipping",
+     "checkout",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797218145.637581,
+   "t_rollback_done": 1797218145.9651363,
+   "rollback_verified": true,
+   "t_end": 1797218155.96753,
+   "host_load_after": {
+    "load1": 0.12,
+    "load5": 0.16,
+    "load15": 0.28,
+    "ncpu": 16,
+    "cpu_busy": 0.004
+   },
+   "metrics_csv": "runs/smoke-r0002.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0011",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "checkout",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 22.1,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.15,
+    "load5": 0.17,
+    "load15": 0.28,
+    "ncpu": 16,
+    "cpu_busy": 0.007
+   },
+   "load_high": false,
+   "t_start": 1797218176.6967478,
+   "t_fault_on": 1797218206.8839939,
+   "probes": [
+    {
+     "service": "productcatalog",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218246.275711,
+     "mode": "fresh",
+     "t_off": 1797218262.499254,
+     "rollback_s": 0.22163772583007812
+    },
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218276.6141143,
+     "mode": "fresh",
+     "t_off": 1797218292.7320666,
+     "rollback_s": 0.11586761474609375
+    },
+    {
+     "service": "email",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218306.8604548,
+     "mode": "fresh",
+     "t_off": 1797218322.9778724,
+     "rollback_s": 0.11524486541748047
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "recommendation",
+     "productcatalog"
+    ],
+    "answered": true,
+    "predicted": "recommendation",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "productcatalog",
+     "recommendation",
+     "email"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "productcatalog": "currency",
+     "recommendation": "checkout",
+     "email": "currency"
+    },
+    "topk": [
+     "recommendation",
+     "productcatalog",
+     "email"
+    ]
+   },
+   "t_fault_off": 1797218329.190751,
+   "t_rollback_done": 1797218329.5780594,
+   "rollback_verified": true,
+   "t_end": 1797218339.5803857,
+   "host_load_after": {
+    "load1": 0.21,
+    "load5": 0.17,
+    "load15": 0.26,
+    "ncpu": 16,
+    "cpu_busy": 0.002
+   },
+   "metrics_csv": "runs/smoke-r0011.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "smoke-r0012",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {},
+   "gap_s": 16.8,
+   "status": "done",
+   "smoke": true,
+   "fault_s": 120.0,
+   "host_load_before": {
+    "load1": 0.28,
+    "load5": 0.2,
+    "load15": 0.27,
+    "ncpu": 16,
+    "cpu_busy": 0.008
+   },
+   "load_high": false,
+   "t_start": 1797218363.7127335,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218432.4556468,
+     "mode": "fresh",
+     "t_off": 1797218448.5780084,
+     "rollback_s": 0.12019205093383789
+    },
+    {
+     "service": "payment",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218462.7063296,
+     "mode": "fresh",
+     "t_off": 1797218478.8376837,
+     "rollback_s": 0.1292264461517334
+    },
+    {
+     "service": "shipping",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797218493.0667076,
+     "mode": "fresh",
+     "t_off": 1797218509.2646751,
+     "rollback_s": 0.19582796096801758
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "checkout",
+     "payment"
+    ],
+    "answered": true,
+    "predicted": "checkout",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "payment",
+     "shipping"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "costs_unmeasured"
+    ],
+    "mode": "eig_only_fallback",
+    "controls": {
+     "checkout": "recommendation",
+     "payment": "productcatalog",
+     "shipping": "productcatalog"
+    },
+    "topk": [
+     "checkout",
+     "payment",
+     "shipping"
+    ]
+   },
+   "t_rollback_done": 1797218515.4960446,
+   "rollback_verified": true,
+   "t_end": 1797218525.4982946,
+   "host_load_after": {
+    "load1": 0.06,
+    "load5": 0.12,
+    "load15": 0.23,
+    "ncpu": 16,
+    "cpu_busy": 0.003
+   },
+   "metrics_csv": "runs/smoke-r0012.csv",
+   "aborted_early": false
+  }
+ ]
+}

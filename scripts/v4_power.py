@@ -166,7 +166,7 @@ def recommend(st: dict, delta: float = 0.20, psi: float = 0.35) -> dict:
             "note": ("N = largest whole number of (fault x target) reps that fits the budget. Detectable effect at 80 % power with this N: "
                      + ", ".join(f"delta={d}: {max((x['power'] for x in st['table'] if x['delta']==d and x['psi']==0.35 and x['N_treated']==N), default=None)}"
                                  for d in (0.15, 0.2, 0.25, 0.3))
-                     + " (psi=.35). The prior target N=192 (delta .15) does NOT fit the budget; H-C is powered only for delta >= ~0.25.")}
+                     + " (psi=.35). The prior target N=192 (delta .15) does NOT fit the budget; With N this size H-C reaches >= 80 % power only for delta >= 0.2 (psi .35).")}
 
 
 # ---------------------------------------------------------------------------- main

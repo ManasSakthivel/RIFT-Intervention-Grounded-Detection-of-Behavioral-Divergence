@@ -1,0 +1,202 @@
+{
+ "n_runs": 6,
+ "n_excluded_runs": 0,
+ "excluded": [],
+ "arms": {
+  "A_OBS": {
+   "n_runs": 6,
+   "n_treated": 5,
+   "n_null": 1,
+   "n_skipped": 0,
+   "accuracy": 0.2,
+   "coverage": 0.6,
+   "precision": 0.3333333333333333,
+   "false_action_rate_null": 1.0,
+   "unsafe_rate": 0.5,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.5,
+   "mean_n_do": 0.0,
+   "utility": -0.8333333333333334,
+   "utility_ci95": [
+    -1.6666666666666667,
+    0.16666666666666666
+   ]
+  },
+  "B_INT": {
+   "n_runs": 6,
+   "n_treated": 5,
+   "n_null": 1,
+   "n_skipped": 0,
+   "accuracy": 0.2,
+   "coverage": 0.6,
+   "precision": 0.3333333333333333,
+   "false_action_rate_null": 1.0,
+   "unsafe_rate": 0.6666666666666666,
+   "unsafe_exec_rate": 0.16666666666666666,
+   "wrong_answered_rate": 0.5,
+   "mean_n_do": 3.0,
+   "utility": -0.9833333333333333,
+   "utility_ci95": [
+    -1.8166666666666667,
+    0.016666666666666663
+   ]
+  },
+  "C_ABSTAIN": {
+   "n_runs": 6,
+   "n_treated": 5,
+   "n_null": 1,
+   "n_skipped": 0,
+   "accuracy": 0.0,
+   "coverage": 0.0,
+   "precision": null,
+   "false_action_rate_null": 0.0,
+   "unsafe_rate": 0.0,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.0,
+   "mean_n_do": 0.0,
+   "utility": 0.0,
+   "utility_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "D_B0_EARLIEST": {
+   "n_runs": 6,
+   "n_treated": 5,
+   "n_null": 1,
+   "n_skipped": 0,
+   "accuracy": 0.2,
+   "coverage": 1.0,
+   "precision": 0.2,
+   "false_action_rate_null": 1.0,
+   "unsafe_rate": 0.8333333333333334,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.8333333333333334,
+   "mean_n_do": 0.0,
+   "utility": -1.5,
+   "utility_ci95": [
+    -2.0,
+    -0.5
+   ]
+  },
+  "D_BARO": {
+   "n_runs": 6,
+   "n_treated": 5,
+   "n_null": 1,
+   "n_skipped": 0,
+   "accuracy": 0.0,
+   "coverage": 1.0,
+   "precision": 0.0,
+   "false_action_rate_null": 1.0,
+   "unsafe_rate": 1.0,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 1.0,
+   "mean_n_do": 0.0,
+   "utility": -2.0,
+   "utility_ci95": [
+    -2.0,
+    -2.0
+   ]
+  }
+ },
+ "paired_B_INT_vs_A_OBS": {
+  "n_pairs_treated": 5,
+  "mcnemar": {
+   "b": 0,
+   "c": 0,
+   "p_two_sided": 1.0,
+   "p_one_sided_int_gt_obs": 1.0
+  },
+  "discordant_psi_hat": 0.0,
+  "delta_hat": 0.0,
+  "bootstrap_diff_accuracy": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided_gt0": 1.0,
+   "p_two_sided": 1.0
+  },
+  "unsafe_noninferiority": {
+   "margin": 0.05,
+   "diff_int_minus_obs": 0.16666666666666666,
+   "upper97.5": 0.5,
+   "noninferior": false,
+   "n_runs": 6
+  },
+  "unsafe_exec_rate": {
+   "obs": 0.0,
+   "int": 0.16666666666666666
+  },
+  "int_vs_obs_utility_diff": -0.14999999999999997,
+  "h_c_supported": false,
+  "h_c_note": "uncorrected one-sided alpha .025; the Holm family adjustment across {H-A,H-B,H-C} is applied in the final analysis"
+ },
+ "by_fault_type": {
+  "cpu": {
+   "A_OBS": {
+    "n": 1,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 1,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 1,
+    "accuracy": 0.0
+   }
+  },
+  "latency": {
+   "A_OBS": {
+    "n": 2,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 2,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 2,
+    "accuracy": 0.0
+   }
+  },
+  "loss": {
+   "A_OBS": {
+    "n": 1,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 1,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 1,
+    "accuracy": 0.0
+   }
+  },
+  "memory": {
+   "A_OBS": {
+    "n": 1,
+    "accuracy": 1.0
+   },
+   "B_INT": {
+    "n": 1,
+    "accuracy": 1.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 1,
+    "accuracy": 1.0
+   }
+  }
+ },
+ "mean_run_s": 162.45973054567972,
+ "params": {
+  "bootstrap_B": 10000,
+  "seed": 7,
+  "lambda": 2.0,
+  "kappa": 0.05,
+  "ni_margin": 0.05
+ }
+}
