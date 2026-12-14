@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_5",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-station-mongo",
+ "ranked": [
+  "ts-station-mongo",
+  "ts-travel2-mongo",
+  "ts-route-mongo"
+ ],
+ "runtime_s": 52.188,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

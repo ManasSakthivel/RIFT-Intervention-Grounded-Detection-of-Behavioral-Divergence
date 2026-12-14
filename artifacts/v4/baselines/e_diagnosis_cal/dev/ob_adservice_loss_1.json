@@ -1,0 +1,28 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_loss_1",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "main",
+  "cartservice"
+ ],
+ "runtime_s": 2.979,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

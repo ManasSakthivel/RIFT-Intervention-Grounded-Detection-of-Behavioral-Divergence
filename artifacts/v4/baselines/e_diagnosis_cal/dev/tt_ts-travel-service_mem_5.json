@@ -1,0 +1,26 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_5",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-consign-price-mongo",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 36.663,
+ "scores": [
+  -0.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

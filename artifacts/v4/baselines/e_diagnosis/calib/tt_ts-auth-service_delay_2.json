@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_2",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-mongo",
+ "ranked": [
+  "ts-consign-price-mongo",
+  "ts-ticket-office-service"
+ ],
+ "runtime_s": 35.897,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_cartservice_disk_4",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranked": [
+  "adservice",
+  "shippingservice"
+ ],
+ "runtime_s": 2.644,
+ "scores": [
+  -0.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

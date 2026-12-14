@@ -1,0 +1,28 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_1",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-food-map-mongo",
+  "ts-consign-price-mongo",
+  "ts-ticket-office-mongo"
+ ],
+ "runtime_s": 35.907,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_5",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-contacts-mongo",
+ "ranked": [
+  "ts-contacts-mongo",
+  "ts-ticket-office-service"
+ ],
+ "runtime_s": 55.701,
+ "scores": [
+  -0.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

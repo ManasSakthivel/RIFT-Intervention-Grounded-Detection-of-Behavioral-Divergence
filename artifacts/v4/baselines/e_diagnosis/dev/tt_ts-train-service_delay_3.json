@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_3",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-consign-mongo",
+ "ranked": [
+  "ts-consign-mongo",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 38.006,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

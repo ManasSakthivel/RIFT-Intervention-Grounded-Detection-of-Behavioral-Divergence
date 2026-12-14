@@ -1,0 +1,26 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_3",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-route-mongo",
+ "ranked": [
+  "ts-route-mongo",
+  "ts-travel-mongo"
+ ],
+ "runtime_s": 36.203,
+ "scores": [
+  -0.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

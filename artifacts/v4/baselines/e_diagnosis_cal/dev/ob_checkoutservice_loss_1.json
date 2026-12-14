@@ -1,0 +1,28 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_checkoutservice_loss_1",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "main",
+  "adservice",
+  "shippingservice"
+ ],
+ "runtime_s": 2.282,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}
