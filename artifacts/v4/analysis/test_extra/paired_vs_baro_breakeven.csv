@@ -1,0 +1,3 @@
+baseline,n,dC_sum,dW_sum,dU_at_lambda0,break_even_lambda,ci_lo,ci_hi,frac_resamples_genuine_crossing,frac_resamples_dW_ge_0,frac_resamples_dU0_ge_0
+baro,270,-120.0,-78.0,-0.4444444444444444,1.5384615384615385,0.9607843137254902,2.5455681818181803,1.0,0.0,0.0
+baro_cal,270,20.0,-33.0,0.07407407407407407,nan,0.02058886054421769,0.6285624607658508,0.1458,0.0021,0.8542

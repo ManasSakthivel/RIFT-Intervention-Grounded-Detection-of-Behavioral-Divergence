@@ -1,0 +1,15 @@
+method,labels,n_completed_of_270,n_of_common,notes
+v4,v4,270,222,"frozen config k10_topo1_wt1_wa0.3_wd0_C0.1, observational on RE2 (no interventions)"
+V3-OBS,V3-OBS,270,222,"frozen V3 (tag v3-frozen), observational, first target = single answer"
+V3 strict,-,0,0,ABSENT: no separate V3-strict arm exists in artifacts/v4/test or the prereg
+BARO,baro+baro_cal,270/270,222/222,RCAEval implementation; raw (answers all) and _cal (abstains)
+CIRCA,circa+circa_cal,222/222,222/222,"RCAEval implementation; PARTIAL (compute limit, Fisher-z singular-matrix errors/timeouts), default config only; _cal degenerate (always abstains)"
+E-Diagnosis,e_diagnosis+e_diagnosis_cal,270/270,222/222,RCAEval implementation; _cal degenerate
+B0-EARLIEST,B0-EARLIEST,270,222,earliest-onset heuristic
+B0-EARLIEST-TOPO,B0-EARLIEST-TOPO,270,222,call-graph restricted variant (external knowledge)
+B0-EARLIEST-ABSTAIN,B0-EARLIEST-ABSTAIN,270,222,calibrated-abstain variant
+RCD,rcd+rcd_cal,270/270,222/222,"RCAEval implementation, default config only (compute limit)"
+MicroRCA,microrca+microrca_cal,270/270,222/222,"RE-IMPLEMENTATION (RCAEval ships none), scripts/v4_baseline_run.py"
+Sieve,-,0,0,"NOT OBTAINABLE (no runnable public code); not run, no re-implementation"
+ORACLE-ROOT,ORACLE-ROOT,270,222,"upper bound, never a comparator"
+ALWAYS-ABSTAIN,ALWAYS-ABSTAIN,270,222,"trivial, U = 0"
