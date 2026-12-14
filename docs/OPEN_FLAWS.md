@@ -54,3 +54,16 @@ unless stated. Update after the analysis; do not delete entries because a result
 37. **H-C p passed to Holm as 1.0 by hand.** The live matrix was too incomplete for a meaningful p; with 0 discordant pairs the one-sided exact McNemar p is 1.0 anyway (`confirmatory.json`: H-C `p_one_sided` 1.0, `p_holm_one_sided` 1.0). The value was supplied manually via `--hc-p`, not derived by the script. It does not affect the H-A or H-B decisions (H-B Holm p 0.0003).
 38. **VM password transcript exposure.** The VM password appeared in an agent transcript (see item 29). Rotate it and remove `pw`/`vm.sh` at the Final Gate (pending at this commit). No credential is in the repo or these docs.
 39. **No crash/retry ledger in the test artifacts.** `artifacts/v4/test` has no `crash_ledger.jsonl`/`retry_ledger.jsonl`. v4 recorded 8 `FCI ValueError` cases as method errors (abstention, `n_error` 0). The pytest result (1164 passed) predates the test and was not re-run.
+
+## v4.1 proposals (not tested; need new preregistration and fresh data)
+
+Derived from `artifacts/v4/analysis/test_extra/abstention_breakdown.md` (descriptive, RE2 test). None is a claim of improvement; RE2 is spent for tuning and every item needs a new preregistration and fresh data.
+
+- **Single effective gate.** All 198 abstentions are score < threshold (0.595); 8 of them also had an FCI ValueError. No case had an empty candidate set. Identifiability and corroboration are not gates in the v4 code, so any v4.1 gate of that kind would be new and unvalidated.
+- **Train Ticket.** 85 of 90 abstained (5 answered, all correct); would-be top-1 accuracy among the abstained is 0.47 vs 0.54 (ob) and 0.56 (ss). Candidate: system-specific or larger prefilter k / confidence features for the larger graph, calibrated with TT calibration cases.
+- **Single global threshold.** The threshold was fitted on a calibration mix; per-system coverage is 0.32 (ob), 0.42 (ss), 0.06 (tt). Candidate: per-system or conformal threshold, with a preregistered coverage floor.
+- **Delay faults.** 3 of 45 answered; 7 of the 8 FCI errors are delay cases; would-be top-1 accuracy 0.26. Candidate: FCI robustness for delay (e.g. fci_robust by default) and a delay-aware feature set.
+- **Loss faults.** 6 of 45 answered, 4 correct (the only fault type with answered errors); would-be top-1 0.28. Candidate: loss-specific divergence evidence.
+- **Socket fault.** 15 of 45 answered, all correct; would-be top-1 among the 30 abstained 0.70 (TT 2 of 15 answered). Candidate: check whether the confidence features under-score socket cases, on fresh data.
+- **Over-abstention on cpu/disk/mem.** Abstained would-be top-1 accuracy is 0.79 / 0.64 / 0.61, against a lambda = 2 cost model that needs precision above 2/3. Candidate: a threshold with a different lambda or a risk-controlled selective rule, tested only as a new preregistered arm.
+- **Record the gate.** Future per-case records should store which gate fired, the pre-threshold score, and candidate count, so this breakdown does not depend on inference.

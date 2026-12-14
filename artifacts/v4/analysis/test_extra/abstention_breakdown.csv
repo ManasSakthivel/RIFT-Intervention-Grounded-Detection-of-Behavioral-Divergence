@@ -1,0 +1,31 @@
+by,group,n,answered,abstained,gate:EBD/prefilter (no candidate),gate:identifiability,gate:corroboration,gate:FCI error,gate:score below threshold,gate:other,gate:not recorded,answered_top1_correct,abstained_top1_correct_if_answered,abstained_with_ranking
+system,ob,90,29,61,0,0,0,3,58,0,0,29,33,61
+system,ss,90,38,52,0,0,0,3,49,0,0,36,29,52
+system,tt,90,5,85,0,0,0,2,83,0,0,5,40,85
+system,ALL,270,72,198,0,0,0,8,190,0,0,70,102,198
+fault_type,cpu,45,17,28,0,0,0,0,28,0,0,17,22,28
+fault_type,delay,45,3,42,0,0,0,7,35,0,0,3,11,42
+fault_type,disk,45,17,28,0,0,0,0,28,0,0,17,18,28
+fault_type,loss,45,6,39,0,0,0,0,39,0,0,4,11,39
+fault_type,mem,45,14,31,0,0,0,1,30,0,0,14,19,31
+fault_type,socket,45,15,30,0,0,0,0,30,0,0,15,21,30
+fault_type,ALL,270,72,198,0,0,0,8,190,0,0,70,102,198
+system x fault,ob/cpu,15,8,7,0,0,0,0,7,0,0,8,5,7
+system x fault,ob/delay,15,0,15,0,0,0,2,13,0,0,0,8,15
+system x fault,ob/disk,15,7,8,0,0,0,0,8,0,0,7,4,8
+system x fault,ob/loss,15,2,13,0,0,0,0,13,0,0,2,4,13
+system x fault,ob/mem,15,6,9,0,0,0,1,8,0,0,6,4,9
+system x fault,ob/socket,15,6,9,0,0,0,0,9,0,0,6,8,9
+system x fault,ss/cpu,15,6,9,0,0,0,0,9,0,0,6,9,9
+system x fault,ss/delay,15,3,12,0,0,0,3,9,0,0,3,2,12
+system x fault,ss/disk,15,10,5,0,0,0,0,5,0,0,10,4,5
+system x fault,ss/loss,15,4,11,0,0,0,0,11,0,0,2,5,11
+system x fault,ss/mem,15,8,7,0,0,0,0,7,0,0,8,6,7
+system x fault,ss/socket,15,7,8,0,0,0,0,8,0,0,7,3,8
+system x fault,tt/cpu,15,3,12,0,0,0,0,12,0,0,3,8,12
+system x fault,tt/delay,15,0,15,0,0,0,2,13,0,0,0,1,15
+system x fault,tt/disk,15,0,15,0,0,0,0,15,0,0,0,10,15
+system x fault,tt/loss,15,0,15,0,0,0,0,15,0,0,0,2,15
+system x fault,tt/mem,15,0,15,0,0,0,0,15,0,0,0,9,15
+system x fault,tt/socket,15,2,13,0,0,0,0,13,0,0,2,10,13
+system x fault,ALL,270,72,198,0,0,0,8,190,0,0,70,102,198
