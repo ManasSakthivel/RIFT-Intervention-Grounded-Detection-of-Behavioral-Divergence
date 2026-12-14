@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_delay_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-assurance-service",
+ "ranked": [
+  "ts-assurance-service",
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-order-other-service",
+  "ts-preserve-service",
+  "ts-user-service",
+  "ts-train-service",
+  "ts-preserve-other-service",
+  "ts-notification-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.777,
+ "scores": [
+  0.12213933122323643,
+  0.026898081181122774,
+  0.01258910316234576,
+  0.006284738354635404,
+  0.0057079371338780854,
+  0.004925439042708043,
+  0.004799861402353406,
+  0.00468821931497341,
+  0.004113648417561959,
+  0.0039623987555010955
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

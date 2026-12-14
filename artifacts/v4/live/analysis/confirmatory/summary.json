@@ -1,0 +1,659 @@
+{
+ "n_runs": 30,
+ "n_excluded_runs": 114,
+ "excluded": [
+  {
+   "run_id": "r0030",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0031",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0032",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0033",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0034",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0035",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0036",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0037",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0038",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0039",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0040",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0041",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0042",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0043",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0044",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0045",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0046",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0047",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0048",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0049",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0050",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0051",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0052",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0053",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0054",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0055",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0056",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0057",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0058",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0059",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0060",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0061",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0062",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0063",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0064",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0065",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0066",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0067",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0068",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0069",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0070",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0071",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0072",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0073",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0074",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0075",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0076",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0077",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0078",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0079",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0080",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0081",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0082",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0083",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0084",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0085",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0086",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0087",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0088",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0089",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0090",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0091",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0092",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0093",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0094",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0095",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0096",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0097",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0098",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0099",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0100",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0101",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0102",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0103",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0104",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0105",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0106",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0107",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0108",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0109",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0110",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0111",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0112",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0113",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0114",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0115",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0116",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0117",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0118",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0119",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0120",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0121",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0122",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0123",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0124",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0125",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0126",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0127",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0128",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0129",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0130",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0131",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0132",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0133",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0134",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0135",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0136",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0137",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0138",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0139",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0140",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0141",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0142",
+   "excluded": "pending"
+  },
+  {
+   "run_id": "r0143",
+   "excluded": "pending"
+  }
+ ],
+ "arms": {
+  "A_OBS": {
+   "n_runs": 30,
+   "n_treated": 27,
+   "n_null": 3,
+   "n_skipped": 0,
+   "accuracy": 0.0,
+   "coverage": 0.037037037037037035,
+   "precision": 0.0,
+   "false_action_rate_null": 0.0,
+   "unsafe_rate": 0.03333333333333333,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.03333333333333333,
+   "mean_n_do": 0.0,
+   "utility": -0.06666666666666667,
+   "utility_ci95": [
+    -0.2,
+    0.0
+   ]
+  },
+  "B_INT": {
+   "n_runs": 30,
+   "n_treated": 27,
+   "n_null": 3,
+   "n_skipped": 0,
+   "accuracy": 0.0,
+   "coverage": 0.037037037037037035,
+   "precision": 0.0,
+   "false_action_rate_null": 0.0,
+   "unsafe_rate": 0.03333333333333333,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.03333333333333333,
+   "mean_n_do": 2.6333333333333333,
+   "utility": -0.19833333333333333,
+   "utility_ci95": [
+    -0.3366666666666667,
+    -0.125
+   ]
+  },
+  "C_ABSTAIN": {
+   "n_runs": 30,
+   "n_treated": 27,
+   "n_null": 3,
+   "n_skipped": 0,
+   "accuracy": 0.0,
+   "coverage": 0.0,
+   "precision": null,
+   "false_action_rate_null": 0.0,
+   "unsafe_rate": 0.0,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.0,
+   "mean_n_do": 0.0,
+   "utility": 0.0,
+   "utility_ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "D_B0_EARLIEST": {
+   "n_runs": 30,
+   "n_treated": 27,
+   "n_null": 3,
+   "n_skipped": 0,
+   "accuracy": 0.14814814814814814,
+   "coverage": 0.9629629629629629,
+   "precision": 0.15384615384615385,
+   "false_action_rate_null": 1.0,
+   "unsafe_rate": 0.8333333333333334,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.8333333333333334,
+   "mean_n_do": 0.0,
+   "utility": -1.5333333333333334,
+   "utility_ci95": [
+    -1.9,
+    -1.1333333333333333
+   ]
+  },
+  "D_BARO": {
+   "n_runs": 30,
+   "n_treated": 27,
+   "n_null": 3,
+   "n_skipped": 0,
+   "accuracy": 0.14814814814814814,
+   "coverage": 1.0,
+   "precision": 0.14814814814814814,
+   "false_action_rate_null": 1.0,
+   "unsafe_rate": 0.8666666666666667,
+   "unsafe_exec_rate": 0.0,
+   "wrong_answered_rate": 0.8666666666666667,
+   "mean_n_do": 0.0,
+   "utility": -1.6,
+   "utility_ci95": [
+    -1.9,
+    -1.2
+   ]
+  }
+ },
+ "paired_B_INT_vs_A_OBS": {
+  "n_pairs_treated": 27,
+  "mcnemar": {
+   "b": 0,
+   "c": 0,
+   "p_two_sided": 1.0,
+   "p_one_sided_int_gt_obs": 1.0
+  },
+  "discordant_psi_hat": 0.0,
+  "delta_hat": 0.0,
+  "bootstrap_diff_accuracy": {
+   "mean": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "p_one_sided_gt0": 1.0,
+   "p_two_sided": 1.0
+  },
+  "unsafe_noninferiority": {
+   "margin": 0.05,
+   "diff_int_minus_obs": 0.0,
+   "upper97.5": 0.0,
+   "noninferior": true,
+   "n_runs": 30
+  },
+  "unsafe_exec_rate": {
+   "obs": 0.0,
+   "int": 0.0
+  },
+  "int_vs_obs_utility_diff": -0.13166666666666668,
+  "h_c_supported": false,
+  "h_c_note": "uncorrected one-sided alpha .025; the Holm family adjustment across {H-A,H-B,H-C} is applied in the final analysis"
+ },
+ "by_fault_type": {
+  "cpu": {
+   "A_OBS": {
+    "n": 7,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 7,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 7,
+    "accuracy": 0.0
+   }
+  },
+  "latency": {
+   "A_OBS": {
+    "n": 8,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 8,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 8,
+    "accuracy": 0.125
+   }
+  },
+  "loss": {
+   "A_OBS": {
+    "n": 5,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 5,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 5,
+    "accuracy": 0.0
+   }
+  },
+  "memory": {
+   "A_OBS": {
+    "n": 7,
+    "accuracy": 0.0
+   },
+   "B_INT": {
+    "n": 7,
+    "accuracy": 0.0
+   },
+   "D_B0_EARLIEST": {
+    "n": 7,
+    "accuracy": 0.42857142857142855
+   }
+  }
+ },
+ "mean_run_s": 169.54352908134462,
+ "params": {
+  "bootstrap_B": 10000,
+  "seed": 7,
+  "lambda": 2.0,
+  "kappa": 0.05,
+  "ni_margin": 0.05
+ }
+}

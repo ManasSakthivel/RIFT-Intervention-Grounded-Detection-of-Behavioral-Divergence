@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-train-service_loss_2", "config_id": "rows300", "error": null, "fault_type": "loss", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-assurance-mongo", "ts-notification-mongo", "ts-user-mongo"], "runtime_s": 12.204, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-train-service"}

@@ -1,0 +1,24 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_socket_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-service",
+ "ranked": [
+  "ts-ticket-office-service"
+ ],
+ "runtime_s": 267.228,
+ "scores": [
+  -0.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

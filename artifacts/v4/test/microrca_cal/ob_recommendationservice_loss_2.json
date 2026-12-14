@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.3021373937300644,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_recommendationservice_loss_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "frontend",
+  "recommendationservice",
+  "adservice",
+  "productcatalogservice",
+  "checkoutservice",
+  "shippingservice",
+  "cartservice",
+  "paymentservice",
+  "currencyservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.174,
+ "scores": [
+  0.24187246146537864,
+  0.1347357806941721,
+  0.12417254813178052,
+  0.1079873825722505,
+  0.04063410681511543,
+  0.03203703870526609,
+  0.023643260551788284,
+  0.01867355313238335,
+  0.01349263700102441,
+  0.010332252146673982
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

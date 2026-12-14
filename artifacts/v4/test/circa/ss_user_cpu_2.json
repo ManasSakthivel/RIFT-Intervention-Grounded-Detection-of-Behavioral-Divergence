@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_cpu_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranked": [
+  "user",
+  "orders",
+  "shipping",
+  "queue-master",
+  "rabbitmq",
+  "orders-db",
+  "front-end",
+  "user-db",
+  "carts-db",
+  "carts"
+ ],
+ "runtime_s": 53.501,
+ "scores": [
+  1598.8186008031794,
+  1390.308933306848,
+  1184.3427057028662,
+  332.62159039271296,
+  80.29235968571616,
+  72.09624550317902,
+  23.95304293848104,
+  19.585540987151873,
+  17.17659983882437,
+  12.16300166142674
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

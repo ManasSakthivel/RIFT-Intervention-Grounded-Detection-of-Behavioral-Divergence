@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6375779160524867,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "redis",
+ "ranked": [
+  "redis",
+  "recommendationservice",
+  "frontend",
+  "productcatalogservice",
+  "shippingservice",
+  "paymentservice",
+  "emailservice",
+  "checkoutservice",
+  "adservice",
+  "currencyservice"
+ ],
+ "runtime_s": 0.113,
+ "scores": [
+  36467.947851279576,
+  10061.9976800709,
+  50.39666331126853,
+  36.37223920452544,
+  4.600000000000191,
+  4.39994777118043,
+  3.6036036036036045,
+  3.1371304885979017,
+  2.1724137931033742,
+  1.645283018867925
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

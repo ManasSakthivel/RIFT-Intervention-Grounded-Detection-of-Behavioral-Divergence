@@ -1,0 +1,1 @@
+{"case_id": "ob_currencyservice_loss_2", "config_id": "default", "error": null, "fault_type": "loss", "method": "rcd", "n_indicators": 5, "ranked": ["frontend", "emailservice", "productcatalogservice", "paymentservice"], "runtime_s": 25.493, "scores": [-0.0, -1.0, -2.0, -4.0], "split": "test", "system": "ob", "true_root": "currencyservice"}

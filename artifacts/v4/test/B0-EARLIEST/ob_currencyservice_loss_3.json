@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "checkoutservice",
+  "frontend",
+  "productcatalogservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.0247,
+ "score": 0.09090909090909091,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

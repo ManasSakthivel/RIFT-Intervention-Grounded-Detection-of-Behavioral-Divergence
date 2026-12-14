@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_socket_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "V3-OBS",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "recommendationservice",
+ "ranking": [
+  "recommendationservice"
+ ],
+ "runtime_s": 0.1998,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

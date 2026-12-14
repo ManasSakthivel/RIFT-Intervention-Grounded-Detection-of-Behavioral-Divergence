@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-config-service",
+ "ranked": [
+  "ts-config-service",
+  "ts-assurance-service",
+  "ts-news-service",
+  "ts-seat-service",
+  "ts-ui-dashboard",
+  "ts-price-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 376.698,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

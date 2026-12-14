@@ -1,0 +1,1 @@
+{"case_id": "ss_user_socket_2", "config_id": "default", "error": null, "fault_type": "socket", "method": "rcd", "n_indicators": 5, "ranked": ["orders", "carts", "user-db", "front-end"], "runtime_s": 70.43, "scores": [-0.0, -1.0, -2.0, -4.0], "split": "test", "system": "ss", "true_root": "user"}

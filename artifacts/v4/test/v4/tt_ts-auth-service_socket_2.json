@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-service",
+  "ts-price-service",
+  "ts-food-service",
+  "ts-station-service",
+  "ts-route-service",
+  "ts-consign-price-service",
+  "ts-security-service",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 1.779,
+ "score": 0.38319718173644807,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

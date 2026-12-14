@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.11580969672400546,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-food-map-service",
+  "ts-price-mongo",
+  "ts-travel-service",
+  "ts-auth-service",
+  "ts-food-map-mongo",
+  "ts-consign-mongo",
+  "ts-assurance-service",
+  "ts-basic-service",
+  "ts-order-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 549.701,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

@@ -1,0 +1,1 @@
+{"case_id": "ss_carts_cpu_2", "config_id": "default", "error": null, "fault_type": "cpu", "method": "rcd", "n_indicators": 8, "ranked": ["carts", "user", "carts-db", "catalogue-db", "orders", "front-end"], "runtime_s": 41.174, "scores": [-0.0, -1.0, -2.0, -3.0, -5.0, -7.0], "split": "test", "system": "ss", "true_root": "carts"}

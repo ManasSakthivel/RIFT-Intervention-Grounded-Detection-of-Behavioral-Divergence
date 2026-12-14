@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.15894589788615812,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-price-service",
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-user-service",
+  "ts-contacts-service",
+  "ts-preserve-service",
+  "ts-payment-service",
+  "ts-order-other-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.709,
+ "scores": [
+  0.08874798912866115,
+  0.04406063929410547,
+  0.043847250219940355,
+  0.03555647644565837,
+  0.03339758855555611,
+  0.03147435639483069,
+  0.027276750333189652,
+  0.020835331740872737,
+  0.01585166306036967,
+  0.01212776372289078
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

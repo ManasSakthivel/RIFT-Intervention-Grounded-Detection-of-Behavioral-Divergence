@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "payment",
+  "orders",
+  "orders-db",
+  "queue-master",
+  "carts-db",
+  "shipping",
+  "front-end",
+  "catalogue-db",
+  "user-db",
+  "catalogue"
+ ],
+ "runtime_s": 0.485,
+ "score": 0.43807823109607313,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

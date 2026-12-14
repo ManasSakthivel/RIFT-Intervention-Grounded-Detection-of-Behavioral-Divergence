@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 365,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-rebook-service",
+ "ranking": [
+  "ts-rebook-service",
+  "ts-station-service",
+  "ts-travel-service",
+  "ts-admin-route-service",
+  "ts-admin-user-service"
+ ],
+ "runtime_s": 0.1087,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

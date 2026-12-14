@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6375471036607092,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_mem_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "frontend",
+  "paymentservice",
+  "shippingservice",
+  "productcatalogservice",
+  "cartservice",
+  "currencyservice",
+  "adservice",
+  "emailservice",
+  "frontend-external"
+ ],
+ "runtime_s": 0.123,
+ "scores": [
+  20459.479698306906,
+  45.122292627302265,
+  31.610176708537008,
+  8.65222551126411,
+  4.51215050952929,
+  2.6342903212122097,
+  2.3767123287671192,
+  1.816666666666765,
+  1.0,
+  0.7390737116764502
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

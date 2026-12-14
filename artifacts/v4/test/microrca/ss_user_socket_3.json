@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_socket_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranked": [
+  "front-end",
+  "orders",
+  "user",
+  "catalogue",
+  "carts",
+  "user-db",
+  "catalogue-db",
+  "carts-db",
+  "orders-db",
+  "payment"
+ ],
+ "runtime_s": 0.182,
+ "scores": [
+  0.20289236819837544,
+  0.2003385994257045,
+  0.1709313660352195,
+  0.0757751800796364,
+  0.04673227465460121,
+  0.045075827826824,
+  0.02692287946614745,
+  0.025561234573927016,
+  0.0221499921074558,
+  0.020636785005099252
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

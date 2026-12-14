@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-order-service",
+ "ranked": [
+  "ts-order-service",
+  "ts-ticketinfo-service",
+  "ts-basic-service",
+  "ts-admin-travel-service",
+  "ts-config-service",
+  "ts-admin-basic-info-service",
+  "ts-price-mongo",
+  "ts-notification-mongo",
+  "ts-preserve-mongo",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 0.69,
+ "scores": [
+  520797.97999438044,
+  748.6111111111021,
+  581.4589167816673,
+  207.75000000015223,
+  146.99999999985428,
+  40.99617670790563,
+  39.99999999996184,
+  39.00000000009368,
+  34.999999999965304,
+  30.999999999972246
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

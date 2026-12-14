@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_loss_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-payment-mongo",
+ "ranked": [
+  "ts-payment-mongo",
+  "ts-train-service",
+  "ts-ticket-office-service",
+  "ts-station-mongo",
+  "ts-avatar-service",
+  "ts-verification-code-service",
+  "ts-travel2-service",
+  "ts-rebook-service",
+  "ts-food-map-mongo",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 570.695,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

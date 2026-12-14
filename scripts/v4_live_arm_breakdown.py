@@ -10,6 +10,7 @@ def cls(a):
     return "abstained" if not a["answered"] else ("correct" if a["correct"] else "wrong")
 
 def main():
+    OUTD = os.path.join(os.environ.get("V4_OUT") or os.path.join(ROOT, "artifacts/v4"), "live"); os.makedirs(OUTD, exist_ok=True)
     rows, excl = load([os.path.join(ROOT, "artifacts/v4/live/matrix")], False)
     tr = [r for r in rows if not r["null"]]; nl = [r for r in rows if r["null"]]
     recs = []
@@ -20,7 +21,7 @@ def main():
                      "obs": cls(A), "obs_pred": A['predicted'], "int": cls(B), "int_pred": B['predicted'],
                      "n_do": B['n_do'], "probes_ran": ran, "int_ev_top": B.get("ev_top"), "int_unsafe_events": B.get("unsafe_events"),
                      "outcomes_differ": cls(A) != cls(B) or A['predicted'] != B['predicted']})
-    fields = list(recs[0]); w = csv.DictWriter(open(os.path.join(ROOT, "artifacts/v4/live/arm_breakdown.csv"), "w"), fields); w.writeheader(); w.writerows(recs)
+    fields = list(recs[0]); w = csv.DictWriter(open(os.path.join(OUTD, "arm_breakdown.csv"), "w"), fields); w.writeheader(); w.writerows(recs)
     T = [x for x in recs if not x["null"]]; N = [x for x in recs if x["null"]]
     co, ci_ = Counter(x["obs"] for x in T), Counter(x["int"] for x in T)
     n_obs_ans = sum(x["obs"] != "abstained" for x in T)
@@ -53,6 +54,6 @@ def main():
           f"With 0 discordant pairs (b=0, c=0) the exact McNemar test has no information (p=1.0 by convention), so H-C is neither supported nor refuted at this sample size. "
           f"This is not classed as not tested because the interventional arm ran end to end on {len(tr)} treated runs, but the observational stage almost never supplied a diagnosis for the probes to improve on, "
           f"and the data cannot show that interventions help or do not help. Under the preregistered rule H-C is not supported."]
-    open(os.path.join(ROOT, "artifacts/v4/live/arm_breakdown.md"), "w").write("\n".join(L) + "\n")
+    open(os.path.join(OUTD, "arm_breakdown.md"), "w").write("\n".join(L) + "\n")
     print("\n".join(L[:12])); print(L[-1])
 main()

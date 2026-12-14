@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_socket_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "orders",
+  "payment",
+  "catalogue",
+  "front-end"
+ ],
+ "runtime_s": 0.0201,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

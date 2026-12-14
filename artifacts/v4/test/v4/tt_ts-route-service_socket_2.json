@@ -1,0 +1,30 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 361,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-route-service",
+  "ts-auth-service",
+  "ts-order-service",
+  "ts-verification-code-service",
+  "ts-notification-service",
+  "ts-admin-travel-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 1.406,
+ "score": 0.44615108221243127,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

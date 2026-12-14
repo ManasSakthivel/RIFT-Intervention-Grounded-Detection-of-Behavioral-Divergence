@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 360,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-service",
+  "ts-contacts-service",
+  "ts-ticket-office-service",
+  "ts-preserve-other-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 0.0879,
+ "score": 0.11086181211462003,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

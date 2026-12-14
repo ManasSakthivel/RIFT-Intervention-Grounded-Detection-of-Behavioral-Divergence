@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 77,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "user",
+  "front-end",
+  "orders",
+  "user-db",
+  "payment",
+  "catalogue",
+  "shipping",
+  "carts-db",
+  "orders-db",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.463,
+ "score": 0.5835321463822752,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

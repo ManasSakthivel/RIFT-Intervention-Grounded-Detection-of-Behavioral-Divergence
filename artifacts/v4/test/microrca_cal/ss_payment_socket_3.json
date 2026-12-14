@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.258848986081222,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_socket_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders",
+  "shipping",
+  "payment",
+  "front-end",
+  "carts",
+  "orders-db",
+  "carts-db",
+  "catalogue",
+  "user",
+  "user-db"
+ ],
+ "runtime_s": 0.164,
+ "scores": [
+  0.3221621713783632,
+  0.15757507229930187,
+  0.15219321578519465,
+  0.07835557781327948,
+  0.05037507083441788,
+  0.03545027682636789,
+  0.023325906454078303,
+  0.017169310822636355,
+  0.013509135678758073,
+  0.011851927834645127
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

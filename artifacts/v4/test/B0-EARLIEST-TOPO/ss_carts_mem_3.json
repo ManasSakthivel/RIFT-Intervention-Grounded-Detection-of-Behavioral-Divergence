@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "user",
+ "ranking": [
+  "user",
+  "carts",
+  "payment",
+  "front-end",
+  "orders"
+ ],
+ "runtime_s": 0.0337,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

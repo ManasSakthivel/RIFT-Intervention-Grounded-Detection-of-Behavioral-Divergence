@@ -1,0 +1,34 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_loss_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "carts-db",
+ "ranked": [
+  "carts-db",
+  "shipping",
+  "catalogue",
+  "orders",
+  "orders-db",
+  "front-end"
+ ],
+ "runtime_s": 61.103,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

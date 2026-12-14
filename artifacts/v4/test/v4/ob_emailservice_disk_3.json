@@ -1,0 +1,29 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_disk_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "emailservice",
+ "ranking": [
+  "emailservice",
+  "adservice",
+  "cartservice",
+  "frontend",
+  "recommendationservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 1.11,
+ "score": 0.6409211393927293,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-rebook-service",
+ "ranked": [
+  "ts-rebook-service",
+  "ts-payment-service",
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-cancel-service",
+  "ts-preserve-other-service",
+  "ts-seat-service",
+  "ts-order-other-service",
+  "ts-travel-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.535,
+ "scores": [
+  0.12620977337200742,
+  0.032088715635912056,
+  0.031697347736065085,
+  0.02395783831880311,
+  0.01251289692930432,
+  0.011303039209856945,
+  0.010802861506823936,
+  0.010487220663895094,
+  0.010483913516282726,
+  0.009728792058943253
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

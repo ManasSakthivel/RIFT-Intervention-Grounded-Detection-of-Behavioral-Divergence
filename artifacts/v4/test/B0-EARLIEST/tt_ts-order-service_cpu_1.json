@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_cols": 357,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-avatar-service",
+ "ranking": [
+  "ts-avatar-service",
+  "ts-food-map-mongo",
+  "ts-travel2-mongo",
+  "ts-food-mysql",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.0854,
+ "score": 0.09090909090909091,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

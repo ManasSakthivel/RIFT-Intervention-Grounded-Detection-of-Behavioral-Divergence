@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_mem_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "catalogue-db",
+  "session-db",
+  "shipping",
+  "front-end",
+  "payment",
+  "carts",
+  "orders-db",
+  "orders",
+  "carts-db"
+ ],
+ "runtime_s": 0.222,
+ "scores": [
+  76024.99999999815,
+  205.99999999979184,
+  15.50000000000046,
+  13.323188640057895,
+  7.1174543190453345,
+  6.428801527158834,
+  5.625000000004554,
+  5.055555555555808,
+  4.816093843297188,
+  3.538461538461604
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

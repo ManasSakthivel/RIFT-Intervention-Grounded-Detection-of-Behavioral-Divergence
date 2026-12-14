@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "front-end",
+  "payment",
+  "user",
+  "orders",
+  "shipping",
+  "carts",
+  "catalogue",
+  "carts-db",
+  "catalogue-db",
+  "user-db"
+ ],
+ "runtime_s": 0.603,
+ "score": 0.38452031974173506,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

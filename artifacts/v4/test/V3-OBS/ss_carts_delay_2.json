@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "V3-OBS",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "front-end",
+ "ranking": [
+  "front-end"
+ ],
+ "runtime_s": 0.3133,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

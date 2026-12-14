@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_socket_3",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranked": [
+  "checkoutservice",
+  "paymentservice",
+  "emailservice",
+  "frontend",
+  "productcatalogservice",
+  "currencyservice",
+  "cartservice",
+  "redis-cart",
+  "shippingservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.087,
+ "scores": [
+  0.5106567340633232,
+  0.08186536018675168,
+  0.06308667840868214,
+  0.026239220090711144,
+  0.017574872603422408,
+  0.014803746300383778,
+  0.014059017993193597,
+  0.010800756272762497,
+  0.006296314725733242,
+  0.0019357004285376202
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

@@ -1,0 +1,1 @@
+{"case_id": "ss_user_delay_3", "config_id": "default", "error": null, "fault_type": "delay", "method": "rcd", "n_indicators": 4, "ranked": ["payment", "orders", "user-db", "catalogue"], "runtime_s": 25.558, "scores": [-0.0, -1.0, -2.0, -3.0], "split": "test", "system": "ss", "true_root": "user"}

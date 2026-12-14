@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_recommendationservice_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "cartservice",
+  "recommendationservice",
+  "frontend",
+  "paymentservice",
+  "checkoutservice",
+  "emailservice",
+  "currencyservice",
+  "redis-cart",
+  "shippingservice",
+  "adservice"
+ ],
+ "runtime_s": 0.454,
+ "score": 0.4664859321778664,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

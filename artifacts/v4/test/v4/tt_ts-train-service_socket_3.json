@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 358,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-train-service",
+  "ts-order-service",
+  "ts-admin-basic-info-service",
+  "ts-admin-travel-service",
+  "ts-payment-service",
+  "ts-travel2-service",
+  "ts-food-service",
+  "ts-auth-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 1.787,
+ "score": 0.4679003569470703,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

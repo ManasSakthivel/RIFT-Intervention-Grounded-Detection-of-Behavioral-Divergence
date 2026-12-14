@@ -1,0 +1,31 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 375,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-consign-price-service",
+  "ts-notification-service",
+  "ts-admin-order-service",
+  "ts-route-service",
+  "ts-admin-route-service",
+  "ts-travel2-service",
+  "ts-consign-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.574,
+ "score": 0.3205447040904741,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

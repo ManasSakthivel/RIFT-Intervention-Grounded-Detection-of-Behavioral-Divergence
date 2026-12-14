@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "orders",
+  "payment",
+  "shipping",
+  "user"
+ ],
+ "runtime_s": 0.0181,
+ "score": 0.09090909090909091,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

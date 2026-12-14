@@ -1,0 +1,1 @@
+{"case_id": "ss_carts_mem_3", "config_id": "default", "error": null, "fault_type": "mem", "method": "rcd", "n_indicators": 5, "ranked": ["rabbitmq", "catalogue-db", "orders-db", "carts-db"], "runtime_s": 32.196, "scores": [-0.0, -1.0, -2.0, -3.0], "split": "test", "system": "ss", "true_root": "carts"}

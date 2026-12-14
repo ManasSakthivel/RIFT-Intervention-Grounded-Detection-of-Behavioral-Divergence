@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-auth-service_disk_3", "config_id": "default", "error": null, "fault_type": "disk", "method": "rcd", "n_indicators": 1, "ranked": ["ts-verification-code-service"], "runtime_s": 136.022, "scores": [-0.0], "split": "test", "system": "tt", "true_root": "ts-auth-service"}

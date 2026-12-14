@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.24108348926045892,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_loss_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "orders",
+  "queue-master",
+  "catalogue-db",
+  "orders-db",
+  "user",
+  "carts",
+  "front-end",
+  "user-db",
+  "carts-db"
+ ],
+ "runtime_s": 31.833,
+ "scores": [
+  16504.172359688455,
+  688.5415314565421,
+  110.077995831041,
+  53.0162269479474,
+  28.19690967654439,
+  20.36472807441312,
+  15.848428377739225,
+  11.29074640390268,
+  10.787078021828576,
+  5.045498931017616
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

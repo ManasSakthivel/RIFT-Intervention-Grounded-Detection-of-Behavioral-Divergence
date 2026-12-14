@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_socket_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 362,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-auth-service",
+ "ranking": [
+  "ts-auth-service",
+  "ts-route-service",
+  "ts-train-service",
+  "ts-travel-service",
+  "ts-admin-basic-info-service",
+  "ts-station-service",
+  "ts-consign-price-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 1.502,
+ "score": 0.7540845122532176,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 361,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-contacts-mongo",
+  "ts-security-service",
+  "ts-preserve-other-service",
+  "ts-train-mongo",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 0.094,
+ "score": 0.11719152295241862,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

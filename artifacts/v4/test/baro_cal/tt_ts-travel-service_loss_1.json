@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1208510706811272,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-mongo",
+  "ts-order-other-service",
+  "ts-order-service",
+  "ts-travel-service",
+  "ts-preserve-service",
+  "ts-admin-route-service",
+  "ts-food-service",
+  "ts-config-service",
+  "ts-station-service",
+  "ts-food-map-mongo"
+ ],
+ "runtime_s": 0.74,
+ "scores": [
+  166.99999999983348,
+  96.11636315255105,
+  83.8481482515659,
+  38.87499999996184,
+  36.166666666666686,
+  33.999999999965304,
+  32.658125090459976,
+  26.999999999972246,
+  22.499999999979185,
+  22.333333333337187
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

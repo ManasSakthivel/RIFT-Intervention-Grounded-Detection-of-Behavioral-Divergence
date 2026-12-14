@@ -1,0 +1,31 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 363,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-route-service",
+  "ts-consign-price-service",
+  "ts-admin-basic-info-service",
+  "ts-train-service",
+  "ts-admin-travel-service",
+  "ts-travel2-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.551,
+ "score": 0.21394497832353498,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

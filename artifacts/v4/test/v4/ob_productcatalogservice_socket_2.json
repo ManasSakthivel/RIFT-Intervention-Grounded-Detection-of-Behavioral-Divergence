@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 71,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "frontend",
+  "recommendationservice",
+  "productcatalogservice",
+  "cartservice",
+  "checkoutservice",
+  "currencyservice",
+  "emailservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.391,
+ "score": 0.40294957192511116,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

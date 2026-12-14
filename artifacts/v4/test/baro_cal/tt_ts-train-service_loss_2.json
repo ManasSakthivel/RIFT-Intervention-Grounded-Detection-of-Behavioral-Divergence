@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12085268987129408,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_loss_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-train-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-seat-service",
+  "ts-contacts-service",
+  "ts-consign-service",
+  "ts-train-mongo",
+  "ts-inside-payment-service",
+  "ts-ticketinfo-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 0.66,
+ "scores": [
+  1687.5487503692796,
+  642.9146020332464,
+  92.5634338125054,
+  80.78725020463423,
+  26.500000000018215,
+  25.500000000018215,
+  25.499999999996096,
+  12.223891642138286,
+  11.600000000003607,
+  10.900000000004718
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

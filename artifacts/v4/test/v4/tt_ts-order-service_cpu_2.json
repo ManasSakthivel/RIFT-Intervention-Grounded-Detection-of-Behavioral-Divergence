@@ -1,0 +1,30 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 367,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-order-service",
+ "ranking": [
+  "ts-order-service",
+  "ts-security-service",
+  "ts-contacts-service",
+  "ts-seat-service",
+  "ts-admin-travel-service",
+  "ts-assurance-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 1.74,
+ "score": 0.6299074774552962,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_disk_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "ranked": [
+  "ts-train-service",
+  "ts-admin-basic-info-service",
+  "ts-auth-service",
+  "ts-seat-service",
+  "ts-ticket-office-mongo",
+  "ts-consign-service",
+  "ts-travel-service",
+  "ts-cancel-service",
+  "ts-price-service",
+  "ts-notification-service"
+ ],
+ "runtime_s": 0.978,
+ "scores": [
+  573054.0183106741,
+  147.77389277388858,
+  53.59090909090618,
+  36.76675628851077,
+  34.999999999965304,
+  28.978723404256332,
+  26.225359958333392,
+  22.999999999972246,
+  22.386700543759808,
+  20.999999999979185
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

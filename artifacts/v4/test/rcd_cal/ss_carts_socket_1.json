@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.19163338485585962,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_socket_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts",
+  "catalogue-db",
+  "orders",
+  "carts-db",
+  "payment",
+  "shipping",
+  "user"
+ ],
+ "runtime_s": 78.243,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -13.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

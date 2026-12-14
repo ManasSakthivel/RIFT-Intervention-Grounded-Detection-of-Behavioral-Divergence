@@ -1,0 +1,16 @@
+{
+ "n_v4_cases": 270,
+ "n_abstain": 198,
+ "n_error": 0,
+ "fci_status": {
+  "OK": 262,
+  "ERR:ValueError": 8
+ },
+ "n_subgraph_too_large": 0,
+ "train_ticket_n": 90,
+ "train_ticket_answered": 5,
+ "socket_n": 45,
+ "socket_answered": 15,
+ "socket_correct": 15,
+ "socket_rank_top1_any": 36
+}

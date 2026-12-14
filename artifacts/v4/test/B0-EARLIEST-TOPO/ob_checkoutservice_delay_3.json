@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend",
+  "checkoutservice",
+  "paymentservice",
+  "shippingservice",
+  "cartservice"
+ ],
+ "runtime_s": 0.0202,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

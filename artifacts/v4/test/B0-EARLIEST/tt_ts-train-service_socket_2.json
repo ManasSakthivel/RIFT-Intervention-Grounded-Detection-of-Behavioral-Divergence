@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST",
+ "n_cols": 370,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-preserve-service",
+ "ranking": [
+  "ts-preserve-service",
+  "ts-train-service",
+  "ts-notification-mongo",
+  "ts-order-other-mongo",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.0985,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

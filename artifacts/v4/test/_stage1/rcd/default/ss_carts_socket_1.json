@@ -1,0 +1,1 @@
+{"case_id": "ss_carts_socket_1", "config_id": "default", "error": null, "fault_type": "socket", "method": "rcd", "n_indicators": 14, "ranked": ["carts", "catalogue-db", "orders", "carts-db", "payment", "shipping", "user"], "runtime_s": 78.243, "scores": [-0.0, -1.0, -2.0, -4.0, -5.0, -7.0, -13.0], "split": "test", "system": "ss", "true_root": "carts"}

@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 72,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "productcatalogservice",
+  "frontend",
+  "recommendationservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 0.0262,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

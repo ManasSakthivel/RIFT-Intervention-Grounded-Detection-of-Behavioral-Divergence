@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.2658020829781484,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_mem_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "carts",
+  "catalogue-db",
+  "front-end",
+  "queue-master",
+  "rabbitmq",
+  "orders",
+  "carts-db",
+  "orders-db",
+  "shipping"
+ ],
+ "runtime_s": 21.614,
+ "scores": [
+  74530.81344592923,
+  49260.73713440238,
+  1709.5203294646963,
+  1227.100328137433,
+  902.329681059793,
+  493.69584208473555,
+  419.32468795792266,
+  177.7265804794634,
+  12.738315640724942,
+  10.78428967364368
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

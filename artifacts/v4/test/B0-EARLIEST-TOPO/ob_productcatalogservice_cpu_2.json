@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 70,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "recommendationservice",
+ "ranking": [
+  "recommendationservice",
+  "productcatalogservice",
+  "adservice",
+  "frontend",
+  "currencyservice"
+ ],
+ "runtime_s": 0.0271,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

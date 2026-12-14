@@ -1,0 +1,1 @@
+{"case_id": "ss_user_cpu_2", "config_id": "default", "error": null, "fault_type": "cpu", "method": "rcd", "n_indicators": 8, "ranked": ["shipping", "payment", "user", "orders-db", "orders", "front-end"], "runtime_s": 18.781, "scores": [-0.0, -1.0, -3.0, -4.0, -6.0, -7.0], "split": "test", "system": "ss", "true_root": "user"}

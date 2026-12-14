@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "catalogue",
+  "front-end",
+  "orders",
+  "user"
+ ],
+ "runtime_s": 0.0221,
+ "score": 0.5151554435002875,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

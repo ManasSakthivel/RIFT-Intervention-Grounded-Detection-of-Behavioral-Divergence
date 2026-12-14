@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "payment",
+  "shipping",
+  "front-end",
+  "user"
+ ],
+ "runtime_s": 0.0213,
+ "score": 0.5307884458682648,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

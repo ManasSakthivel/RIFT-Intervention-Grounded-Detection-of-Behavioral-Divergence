@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_cols": 82,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "rabbitmq",
+ "ranking": [
+  "rabbitmq",
+  "shipping",
+  "front-end",
+  "user",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.0199,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

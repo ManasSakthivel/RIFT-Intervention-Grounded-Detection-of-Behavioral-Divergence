@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_socket_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "shipping",
+  "payment",
+  "front-end",
+  "user",
+  "orders-db",
+  "queue-master",
+  "rabbitmq",
+  "carts",
+  "user-db"
+ ],
+ "runtime_s": 0.148,
+ "scores": [
+  0.31296450298174,
+  0.15362541871516497,
+  0.1448701757041124,
+  0.0693422808256,
+  0.03507074099713978,
+  0.028525029477425624,
+  0.025505432147123464,
+  0.022418629806411204,
+  0.021553790054527004,
+  0.016745806198397457
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

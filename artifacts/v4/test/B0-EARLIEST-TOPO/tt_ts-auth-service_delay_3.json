@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-config-service",
+ "ranking": [
+  "ts-config-service",
+  "ts-contacts-service",
+  "ts-notification-service",
+  "ts-order-other-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 0.0971,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

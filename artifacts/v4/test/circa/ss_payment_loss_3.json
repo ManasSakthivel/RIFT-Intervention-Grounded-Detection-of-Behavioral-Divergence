@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_loss_3",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranked": [
+  "payment",
+  "orders",
+  "shipping",
+  "carts",
+  "catalogue",
+  "user-db",
+  "carts-db",
+  "queue-master",
+  "user",
+  "rabbitmq"
+ ],
+ "runtime_s": 26.724,
+ "scores": [
+  25591.38336217206,
+  996.9053407891889,
+  991.3285706371389,
+  38.503431034283224,
+  15.188301463654923,
+  14.34926074598954,
+  11.577097631378793,
+  9.899327762434433,
+  9.779674041572045,
+  7.036105106111825
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

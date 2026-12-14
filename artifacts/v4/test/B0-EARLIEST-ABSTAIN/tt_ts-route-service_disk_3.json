@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 358,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-rebook-service",
+  "ts-cancel-service",
+  "ts-preserve-mongo",
+  "ts-route-service",
+  "ts-travel2-mongo"
+ ],
+ "runtime_s": 0.1068,
+ "score": 0.13655070931153293,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

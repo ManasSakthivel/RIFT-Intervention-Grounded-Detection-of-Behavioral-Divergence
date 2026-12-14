@@ -1,0 +1,1 @@
+{"case_id": "ss_carts_disk_1", "config_id": "rows300", "error": null, "fault_type": "disk", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["user-db", "carts-db", "session-db"], "runtime_s": 2.435, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ss", "true_root": "carts"}

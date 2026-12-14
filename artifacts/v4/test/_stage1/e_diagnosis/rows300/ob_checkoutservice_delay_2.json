@@ -1,0 +1,1 @@
+{"case_id": "ob_checkoutservice_delay_2", "config_id": "rows300", "error": null, "fault_type": "delay", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["adservice", "redis", "checkoutservice"], "runtime_s": 3.449, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ob", "true_root": "checkoutservice"}

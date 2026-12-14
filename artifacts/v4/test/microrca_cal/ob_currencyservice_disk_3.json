@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.3372936696160873,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_currencyservice_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "frontend",
+  "checkoutservice",
+  "cartservice",
+  "currencyservice",
+  "recommendationservice",
+  "productcatalogservice",
+  "shippingservice",
+  "adservice",
+  "redis-cart",
+  "emailservice"
+ ],
+ "runtime_s": 0.126,
+ "scores": [
+  0.2086897949015039,
+  0.17968438629952288,
+  0.14901373992188427,
+  0.07835866172442002,
+  0.07748934048109682,
+  0.05150496008910984,
+  0.028001679286979574,
+  0.015114820092834103,
+  0.012564161727605256,
+  0.0069344624359858
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

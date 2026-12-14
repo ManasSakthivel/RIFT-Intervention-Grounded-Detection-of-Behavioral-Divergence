@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_socket_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "front-end",
+  "carts",
+  "user",
+  "shipping",
+  "user-db",
+  "orders-db",
+  "carts-db",
+  "orders",
+  "queue-master"
+ ],
+ "runtime_s": 0.17,
+ "scores": [
+  0.22813196188818505,
+  0.06152969188778589,
+  0.042737248546163106,
+  0.03459515937539239,
+  0.029050171188806248,
+  0.023035009110075617,
+  0.018508080054912907,
+  0.01497317069033356,
+  0.00965495589027416,
+  0.006318715008705489
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.20445016135876576,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_carts_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "front-end",
+  "catalogue",
+  "orders",
+  "user"
+ ],
+ "runtime_s": 41.079,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

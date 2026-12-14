@@ -1,0 +1,40 @@
+{
+ "abstain_score": 0.129116455307944,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-consign-price-mongo",
+  "ts-security-service",
+  "ts-auth-service",
+  "ts-assurance-mongo",
+  "ts-config-service",
+  "ts-order-service",
+  "ts-consign-price-service",
+  "ts-payment-service",
+  "ts-config-mongo"
+ ],
+ "runtime_s": 378.532,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

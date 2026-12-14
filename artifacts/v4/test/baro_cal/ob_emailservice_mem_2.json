@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6354380282386959,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_emailservice_mem_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "emailservice",
+  "redis",
+  "checkoutservice",
+  "adservice",
+  "recommendationservice",
+  "shippingservice",
+  "productcatalogservice",
+  "frontend",
+  "paymentservice",
+  "currencyservice"
+ ],
+ "runtime_s": 0.133,
+ "scores": [
+  54798.00000004026,
+  19927.99455093899,
+  128.16664154857096,
+  35.999999999965304,
+  33.30489391127804,
+  9.113263298652633,
+  7.674449988700958,
+  6.103540217256308,
+  3.223112330577974,
+  3.1739181141178605
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

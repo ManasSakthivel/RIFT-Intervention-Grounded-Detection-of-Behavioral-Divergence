@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 369,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-service",
+  "ts-config-mongo",
+  "ts-payment-service",
+  "ts-ticket-office-service",
+  "ts-admin-basic-info-service"
+ ],
+ "runtime_s": 0.0926,
+ "score": 0.11719152295241862,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

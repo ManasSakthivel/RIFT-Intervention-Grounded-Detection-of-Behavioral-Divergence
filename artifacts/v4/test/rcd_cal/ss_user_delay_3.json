@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.07052776265411946,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "orders",
+  "user-db",
+  "catalogue"
+ ],
+ "runtime_s": 25.558,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

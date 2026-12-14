@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-order-service",
+ "ranked": [
+  "ts-order-service",
+  "ts-security-service",
+  "ts-travel-mongo",
+  "ts-payment-mongo",
+  "ts-travel2-mongo",
+  "ts-food-map-mongo",
+  "ts-assurance-mongo",
+  "ts-inside-payment-service",
+  "ts-consign-service",
+  "ts-contacts-mongo"
+ ],
+ "runtime_s": 0.803,
+ "scores": [
+  75.14478421432251,
+  73.42857142857086,
+  37.99999999996184,
+  35.999999999965304,
+  34.999999999965304,
+  33.999999999965304,
+  20.500000000014744,
+  20.148148148146095,
+  18.352941176467407,
+  17.50000000001301
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

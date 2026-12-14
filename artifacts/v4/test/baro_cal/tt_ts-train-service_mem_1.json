@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12102147022491058,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_mem_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-ticketinfo-service",
+  "ts-basic-service",
+  "ts-payment-service",
+  "ts-seat-service",
+  "ts-route-service",
+  "ts-rebook-service",
+  "ts-contacts-service",
+  "ts-inside-payment-service"
+ ],
+ "runtime_s": 0.865,
+ "scores": [
+  3680.80373831694,
+  191.42857142837912,
+  106.10327682795258,
+  90.88283376411054,
+  89.75131885141747,
+  86.38586060992728,
+  80.28978193215202,
+  79.58752373967012,
+  79.12814816655091,
+  75.37132004815963
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

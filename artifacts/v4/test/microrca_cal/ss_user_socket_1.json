@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.20938376789912955,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_socket_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "user-db",
+  "session-db",
+  "carts",
+  "carts-db",
+  "catalogue",
+  "queue-master",
+  "orders-db",
+  "front-end",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.146,
+ "scores": [
+  0.29376508274008944,
+  0.12934706377198021,
+  0.026955739845791363,
+  0.024233187057402447,
+  0.02139649554378009,
+  0.01948992665799867,
+  0.018436476852645982,
+  0.018243484739932123,
+  0.013006898346320926,
+  0.011441987729434359
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_cpu_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "recommendationservice",
+ "ranking": [
+  "recommendationservice",
+  "shippingservice",
+  "frontend",
+  "currencyservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.0247,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

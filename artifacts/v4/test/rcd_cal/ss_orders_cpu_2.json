@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.08551105125292069,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_cpu_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders",
+  "orders-db",
+  "front-end",
+  "payment"
+ ],
+ "runtime_s": 18.755,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

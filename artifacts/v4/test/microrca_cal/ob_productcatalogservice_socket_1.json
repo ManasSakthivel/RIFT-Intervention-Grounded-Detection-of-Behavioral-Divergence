@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.13855402951640808,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_socket_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "cartservice",
+  "frontend",
+  "checkoutservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "redis-cart",
+  "adservice",
+  "currencyservice",
+  "paymentservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.142,
+ "scores": [
+  0.140194497202635,
+  0.03374001135521063,
+  0.026311265840202908,
+  0.02197982887222917,
+  0.01783602726821552,
+  0.008984688838499358,
+  0.007330602101720124,
+  0.005988471086732751,
+  0.0033834009843649922,
+  0.0026168745101389393
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

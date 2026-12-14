@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_socket_3",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "paymentservice",
+  "recommendationservice",
+  "adservice",
+  "checkoutservice",
+  "currencyservice",
+  "shippingservice",
+  "productcatalogservice",
+  "frontend",
+  "frontend-external"
+ ],
+ "runtime_s": 186.717,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -9.0,
+  -12.0,
+  -15.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 363,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-order-mongo",
+  "ts-price-mongo",
+  "ts-security-mongo",
+  "ts-train-mongo",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 0.087,
+ "score": 0.12843699779225765,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

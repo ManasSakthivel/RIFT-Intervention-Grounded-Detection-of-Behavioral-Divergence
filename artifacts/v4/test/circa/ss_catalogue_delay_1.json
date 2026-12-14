@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_delay_1",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "catalogue-db",
+  "front-end",
+  "queue-master",
+  "user-db",
+  "orders-db",
+  "user",
+  "carts",
+  "carts-db",
+  "session-db"
+ ],
+ "runtime_s": 28.393,
+ "scores": [
+  53766.26566371246,
+  8.16200703946922,
+  7.977849134224624,
+  6.3440072860886065,
+  6.026826597345639,
+  4.896019905883681,
+  4.577710695136847,
+  4.2364011510078825,
+  4.194978439118919,
+  4.0283321800672525
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

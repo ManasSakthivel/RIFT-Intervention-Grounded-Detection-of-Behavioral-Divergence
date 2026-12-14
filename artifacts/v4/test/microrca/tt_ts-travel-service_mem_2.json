@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-preserve-service",
+  "ts-train-service",
+  "ts-travel-service",
+  "ts-basic-service",
+  "ts-preserve-other-service",
+  "ts-food-service",
+  "ts-admin-travel-service",
+  "ts-travel2-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 0.785,
+ "scores": [
+  0.045483631598380606,
+  0.025972639943924115,
+  0.023267692744781174,
+  0.015588610421633892,
+  0.015094569225686161,
+  0.013631367731666831,
+  0.013342325223266534,
+  0.013149833689752394,
+  0.012743481931288197,
+  0.012584435809525887
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_socket_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-admin-basic-info-service",
+ "ranked": [
+  "ts-admin-basic-info-service",
+  "ts-payment-service",
+  "ts-user-service",
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-contacts-service",
+  "ts-travel2-service",
+  "ts-train-service",
+  "ts-admin-travel-service",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 0.531,
+ "scores": [
+  0.10648256034698385,
+  0.04732485414271901,
+  0.02105494811797566,
+  0.010827342239702959,
+  0.010236118640146175,
+  0.009474418960597987,
+  0.009004285152651401,
+  0.00868374573197571,
+  0.00845463169494042,
+  0.008118985049542124
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.22748298296355413,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_mem_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts-db",
+  "payment",
+  "user",
+  "orders-db",
+  "front-end",
+  "catalogue",
+  "queue-master"
+ ],
+ "runtime_s": 41.436,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

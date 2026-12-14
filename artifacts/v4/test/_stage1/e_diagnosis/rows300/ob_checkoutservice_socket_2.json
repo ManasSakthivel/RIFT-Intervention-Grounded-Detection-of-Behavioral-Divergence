@@ -1,0 +1,1 @@
+{"case_id": "ob_checkoutservice_socket_2", "config_id": "rows300", "error": null, "fault_type": "socket", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["redis", "productcatalogservice", "paymentservice"], "runtime_s": 3.462, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ob", "true_root": "checkoutservice"}

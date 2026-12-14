@@ -1,0 +1,22 @@
+{
+ "abstain_reason": "NOT_IDENTIFIABLE",
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "V3-OBS",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.3198,
+ "score": null,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

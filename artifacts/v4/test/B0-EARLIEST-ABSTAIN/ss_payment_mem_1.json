@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_mem_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 77,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "carts-db",
+  "payment",
+  "queue-master",
+  "orders",
+  "shipping"
+ ],
+ "runtime_s": 0.0191,
+ "score": 0.3012130604714276,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

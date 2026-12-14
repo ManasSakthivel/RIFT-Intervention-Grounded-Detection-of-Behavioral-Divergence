@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12432672646439942,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_socket_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-consign-price-service",
+  "ts-consign-service",
+  "ts-assurance-service",
+  "ts-food-map-mongo",
+  "ts-cancel-service",
+  "ts-food-map-service",
+  "ts-contacts-service",
+  "ts-station-mongo",
+  "ts-consign-price-mongo"
+ ],
+ "runtime_s": 0.589,
+ "scores": [
+  503.7499999999994,
+  291.99999999970856,
+  92.37500000006743,
+  39.99999999995837,
+  35.999999999965304,
+  31.00000000018041,
+  28.999999999972246,
+  19.50825056217522,
+  18.99999999998092,
+  18.499999999982652
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,1 @@
+{"case_id": "ss_catalogue_socket_1", "config_id": "default", "error": null, "fault_type": "socket", "method": "rcd", "n_indicators": 9, "ranked": ["orders-db", "user", "orders", "payment", "user-db", "shipping", "front-end", "queue-master"], "runtime_s": 81.808, "scores": [-0.0, -1.0, -2.0, -3.0, -4.0, -5.0, -6.0, -8.0], "split": "test", "system": "ss", "true_root": "catalogue"}

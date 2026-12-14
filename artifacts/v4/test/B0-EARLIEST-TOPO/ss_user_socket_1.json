@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_socket_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 82,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "carts-db",
+ "ranking": [
+  "carts-db",
+  "user",
+  "front-end",
+  "user-db",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.0202,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

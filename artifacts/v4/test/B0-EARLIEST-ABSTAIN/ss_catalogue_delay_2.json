@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "catalogue",
+  "catalogue-db",
+  "rabbitmq",
+  "front-end",
+  "shipping"
+ ],
+ "runtime_s": 0.0253,
+ "score": 0.2576215961507844,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

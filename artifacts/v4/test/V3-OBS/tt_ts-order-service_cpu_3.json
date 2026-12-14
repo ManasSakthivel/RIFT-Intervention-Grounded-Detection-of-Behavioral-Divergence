@@ -1,0 +1,22 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "V3-OBS",
+ "n_cols": 368,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0883,
+ "score": null,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

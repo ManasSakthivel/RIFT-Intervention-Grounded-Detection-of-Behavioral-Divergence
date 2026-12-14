@@ -1,0 +1,31 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_mem_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 356,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-seat-service",
+  "ts-basic-service",
+  "ts-admin-route-service",
+  "ts-route-service",
+  "ts-contacts-service",
+  "ts-consign-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 1.856,
+ "score": 0.34529230263965943,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

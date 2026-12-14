@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_socket_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST",
+ "n_cols": 372,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-inside-payment-mongo",
+ "ranking": [
+  "ts-inside-payment-mongo",
+  "ts-order-service",
+  "ts-auth-service",
+  "ts-basic-service",
+  "ts-preserve-service"
+ ],
+ "runtime_s": 0.0829,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

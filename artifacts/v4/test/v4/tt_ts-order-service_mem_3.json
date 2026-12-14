@@ -1,0 +1,32 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-train-service",
+  "ts-travel-service",
+  "ts-admin-basic-info-service",
+  "ts-order-service",
+  "ts-payment-service",
+  "ts-route-service",
+  "ts-execute-service",
+  "ts-route-plan-service",
+  "ts-user-service"
+ ],
+ "runtime_s": 1.968,
+ "score": 0.2928235907612194,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

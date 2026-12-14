@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_mem_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 367,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-assurance-mongo",
+  "ts-auth-service",
+  "ts-config-mongo",
+  "ts-food-map-mongo",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.1277,
+ "score": 0.112937751726181,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

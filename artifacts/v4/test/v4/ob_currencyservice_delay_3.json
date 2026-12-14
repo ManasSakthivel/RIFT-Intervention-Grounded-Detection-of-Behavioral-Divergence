@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "frontend",
+  "checkoutservice",
+  "currencyservice",
+  "recommendationservice",
+  "productcatalogservice",
+  "emailservice",
+  "cartservice",
+  "adservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.371,
+ "score": 0.5002345922048163,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

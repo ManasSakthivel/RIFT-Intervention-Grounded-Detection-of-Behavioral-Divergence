@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.531043391739222,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_recommendationservice_socket_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "redis",
+  "recommendationservice",
+  "currencyservice",
+  "adservice",
+  "shippingservice",
+  "emailservice",
+  "productcatalogservice",
+  "checkoutservice",
+  "paymentservice",
+  "frontend"
+ ],
+ "runtime_s": 22.317,
+ "scores": [
+  18567.963915773253,
+  296.4004807140819,
+  100.83570630078965,
+  10.102675678091423,
+  8.63352132296988,
+  8.367785455264434,
+  7.256178787242942,
+  4.92419350958772,
+  4.795337607743864,
+  3.311633808404774
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

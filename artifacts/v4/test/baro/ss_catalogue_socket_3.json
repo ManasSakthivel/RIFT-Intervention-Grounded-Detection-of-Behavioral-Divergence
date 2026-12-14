@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_socket_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "orders",
+  "shipping",
+  "carts",
+  "front-end",
+  "queue-master",
+  "user-db",
+  "user",
+  "payment",
+  "orders-db"
+ ],
+ "runtime_s": 0.187,
+ "scores": [
+  5048.469179164582,
+  124.33333333320843,
+  44.94904607688634,
+  13.999999999986123,
+  11.83828994508847,
+  8.826212642193243,
+  7.428571428571358,
+  6.99999999999974,
+  4.000000000000433,
+  2.6756756756756377
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

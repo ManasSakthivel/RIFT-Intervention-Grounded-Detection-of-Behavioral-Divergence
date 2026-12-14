@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_disk_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 69,
+ "n_do": 0,
+ "n_services": 11,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "adservice",
+  "shippingservice",
+  "paymentservice",
+  "productcatalogservice",
+  "frontend",
+  "redis-cart",
+  "emailservice"
+ ],
+ "runtime_s": 1.128,
+ "score": 0.7099371948167037,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

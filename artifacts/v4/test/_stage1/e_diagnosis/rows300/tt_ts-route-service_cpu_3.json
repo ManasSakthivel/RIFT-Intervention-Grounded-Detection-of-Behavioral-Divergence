@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-route-service_cpu_3", "config_id": "rows300", "error": null, "fault_type": "cpu", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-config-service", "ts-order-other-mongo", "ts-security-service"], "runtime_s": 12.029, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-route-service"}

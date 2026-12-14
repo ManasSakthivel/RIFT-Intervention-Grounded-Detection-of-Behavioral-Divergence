@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "front-end",
+  "user",
+  "orders",
+  "user-db",
+  "payment",
+  "catalogue",
+  "shipping",
+  "carts",
+  "rabbitmq",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.555,
+ "score": 0.4147760076917764,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

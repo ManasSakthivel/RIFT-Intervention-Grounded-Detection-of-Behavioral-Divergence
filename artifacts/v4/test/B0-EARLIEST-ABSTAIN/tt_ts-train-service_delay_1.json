@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 371,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-basic-info-service",
+  "ts-admin-travel-service",
+  "ts-consign-service",
+  "ts-food-map-mongo",
+  "ts-seat-service"
+ ],
+ "runtime_s": 0.0967,
+ "score": 0.28048225124154197,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

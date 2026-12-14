@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09635101405817295,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_delay_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "user",
+  "orders",
+  "shipping",
+  "carts",
+  "front-end",
+  "carts-db",
+  "orders-db",
+  "queue-master",
+  "user-db"
+ ],
+ "runtime_s": 0.166,
+ "scores": [
+  5152.3589743589455,
+  2458.2999083666778,
+  1357.225969914358,
+  528.7785953177246,
+  196.3952657336387,
+  23.515801618185165,
+  7.0000000000003775,
+  5.154559495903882,
+  3.778410148534214,
+  3.4691358024691583
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

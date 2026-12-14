@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 375,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-order-service",
+  "ts-admin-route-service",
+  "ts-consign-price-service",
+  "ts-food-map-service",
+  "ts-notification-mongo"
+ ],
+ "runtime_s": 0.0894,
+ "score": 0.11719152295241862,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

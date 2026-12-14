@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.49289894134076717,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_recommendationservice_cpu_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "recommendationservice",
+  "adservice",
+  "emailservice",
+  "cartservice",
+  "paymentservice",
+  "currencyservice",
+  "productcatalogservice",
+  "frontend",
+  "checkoutservice",
+  "redis"
+ ],
+ "runtime_s": 28.002,
+ "scores": [
+  1692.5330575986545,
+  342.279510778172,
+  10.981670518579621,
+  7.204793148453809,
+  6.269774208613688,
+  6.228563190975896,
+  6.114782420593048,
+  5.318036161922331,
+  3.3781997604264764,
+  3.130730969172943
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

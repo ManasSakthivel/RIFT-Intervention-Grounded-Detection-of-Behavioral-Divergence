@@ -1,0 +1,31 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 345,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-service",
+  "ts-travel-service",
+  "ts-admin-basic-info-service",
+  "ts-order-service",
+  "ts-consign-price-service",
+  "ts-inside-payment-service",
+  "ts-payment-service",
+  "ts-user-service"
+ ],
+ "runtime_s": 1.567,
+ "score": 0.2776342952600591,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

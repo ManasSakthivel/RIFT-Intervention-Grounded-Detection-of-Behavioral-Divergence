@@ -1,0 +1,22 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:ValueError",
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "V3-OBS",
+ "n_cols": 71,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.1047,
+ "score": null,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

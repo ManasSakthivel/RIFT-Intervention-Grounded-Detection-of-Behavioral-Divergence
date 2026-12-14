@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-route-service_mem_3", "config_id": "rows300", "error": null, "fault_type": "mem", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-ticket-office-service", "ts-security-mongo", "ts-user-mongo"], "runtime_s": 12.889, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-route-service"}

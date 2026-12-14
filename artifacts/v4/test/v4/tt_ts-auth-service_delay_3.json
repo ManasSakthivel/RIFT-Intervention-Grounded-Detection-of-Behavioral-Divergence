@@ -1,0 +1,30 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-order-other-service",
+  "ts-config-service",
+  "ts-auth-service",
+  "ts-food-service",
+  "ts-notification-service",
+  "ts-order-service",
+  "ts-admin-user-service"
+ ],
+ "runtime_s": 1.655,
+ "score": 0.08312599737024493,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

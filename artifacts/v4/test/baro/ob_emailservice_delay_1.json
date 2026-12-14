@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_emailservice_delay_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranked": [
+  "checkoutservice",
+  "paymentservice",
+  "productcatalogservice",
+  "adservice",
+  "emailservice",
+  "recommendationservice",
+  "currencyservice",
+  "cartservice",
+  "frontend-external",
+  "shippingservice"
+ ],
+ "runtime_s": 0.108,
+ "scores": [
+  17.763728970520123,
+  5.658333333333303,
+  2.9288111806693062,
+  2.776666666666669,
+  2.6649999999999987,
+  2.59251837859071,
+  2.543689320388334,
+  2.3995200959808014,
+  2.222500000000003,
+  2.1899524113201907
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": true
+}

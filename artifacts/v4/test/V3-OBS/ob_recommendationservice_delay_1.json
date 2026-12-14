@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_recommendationservice_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "V3-OBS",
+ "n_cols": 71,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend"
+ ],
+ "runtime_s": 0.3111,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

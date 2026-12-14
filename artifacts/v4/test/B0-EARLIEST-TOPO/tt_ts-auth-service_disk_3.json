@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 360,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-auth-service",
+ "ranking": [
+  "ts-auth-service",
+  "ts-config-service",
+  "ts-payment-service",
+  "ts-verification-code-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 0.0967,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

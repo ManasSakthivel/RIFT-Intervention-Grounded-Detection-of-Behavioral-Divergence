@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.13699743482051643,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_loss_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders-db",
+  "session-db",
+  "queue-master"
+ ],
+ "runtime_s": 15.685,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

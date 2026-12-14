@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_mem_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-order-service",
+ "ranked": [
+  "ts-order-service",
+  "ts-admin-basic-info-service",
+  "ts-preserve-service",
+  "ts-basic-service",
+  "ts-contacts-service",
+  "ts-notification-service",
+  "ts-price-service",
+  "ts-user-service",
+  "ts-assurance-service",
+  "ts-food-map-service"
+ ],
+ "runtime_s": 0.813,
+ "scores": [
+  1804.752293578015,
+  126.38888888888916,
+  97.7884615384628,
+  82.2427506549386,
+  76.54417593658138,
+  66.41094139252506,
+  49.00842734233779,
+  47.950743599557,
+  47.08661204748247,
+  44.15186434313359
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

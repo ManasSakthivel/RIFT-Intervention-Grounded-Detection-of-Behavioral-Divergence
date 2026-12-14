@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_loss_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "front-end",
+  "carts",
+  "rabbitmq",
+  "user",
+  "carts-db",
+  "queue-master",
+  "catalogue",
+  "orders-db",
+  "payment"
+ ],
+ "runtime_s": 0.159,
+ "scores": [
+  0.21508155293196876,
+  0.18999887725045392,
+  0.18234799907187274,
+  0.047545155976702086,
+  0.03745382933427929,
+  0.035027230552130084,
+  0.03425501782112241,
+  0.03406414686327598,
+  0.03126255980127953,
+  0.021743548734534678
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

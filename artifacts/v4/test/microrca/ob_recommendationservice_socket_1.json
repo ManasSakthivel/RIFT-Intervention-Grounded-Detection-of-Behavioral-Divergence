@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_socket_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranked": [
+  "frontend",
+  "recommendationservice",
+  "productcatalogservice",
+  "adservice",
+  "currencyservice",
+  "shippingservice",
+  "emailservice",
+  "paymentservice",
+  "checkoutservice",
+  "cartservice"
+ ],
+ "runtime_s": 0.143,
+ "scores": [
+  0.3254962654742402,
+  0.23267512256037715,
+  0.10320236921576914,
+  0.039057649186391874,
+  0.03276230126887312,
+  0.013282438485721741,
+  0.010764465240659734,
+  0.009243285277116419,
+  0.007919417671660238,
+  0.007057274173503536
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

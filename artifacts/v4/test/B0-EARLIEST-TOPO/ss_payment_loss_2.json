@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "orders-db",
+  "payment",
+  "catalogue",
+  "queue-master"
+ ],
+ "runtime_s": 0.0218,
+ "score": 0.024390243902439025,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

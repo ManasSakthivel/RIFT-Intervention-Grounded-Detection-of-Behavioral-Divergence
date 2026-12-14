@@ -1,0 +1,30 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 358,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-user-service",
+  "ts-consign-price-service",
+  "ts-admin-order-service",
+  "ts-price-service",
+  "ts-consign-service",
+  "ts-auth-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 1.472,
+ "score": 0.3577144975115185,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

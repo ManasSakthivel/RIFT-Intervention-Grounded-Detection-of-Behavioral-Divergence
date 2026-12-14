@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 360,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-admin-user-service",
+ "ranking": [
+  "ts-admin-user-service",
+  "ts-security-service",
+  "ts-auth-service",
+  "ts-route-plan-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 0.0909,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

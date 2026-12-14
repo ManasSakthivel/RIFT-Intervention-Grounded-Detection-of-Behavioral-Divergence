@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_socket_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-travel-service",
+ "ranked": [
+  "ts-travel-service",
+  "ts-consign-price-service",
+  "ts-config-service",
+  "ts-basic-service",
+  "ts-consign-mongo",
+  "ts-verification-code-service",
+  "ts-config-mongo",
+  "ts-food-service",
+  "ts-ticketinfo-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 0.877,
+ "scores": [
+  641.2499999993581,
+  62.999999999935234,
+  57.99999999994449,
+  35.499999999965304,
+  31.500000000021686,
+  25.000000000152657,
+  24.499999999996966,
+  20.313725490198596,
+  19.00000000002544,
+  17.999999999979185
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

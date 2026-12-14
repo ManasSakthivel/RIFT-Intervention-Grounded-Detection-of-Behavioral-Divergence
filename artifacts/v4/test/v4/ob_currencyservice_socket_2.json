@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "currencyservice",
+  "cartservice",
+  "frontend",
+  "recommendationservice",
+  "checkoutservice",
+  "productcatalogservice",
+  "emailservice",
+  "paymentservice",
+  "shippingservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.408,
+ "score": 0.5748175903944,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

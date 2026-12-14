@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST",
+ "n_cols": 366,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-ticket-office-service",
+ "ranking": [
+  "ts-ticket-office-service",
+  "ts-order-service",
+  "ts-preserve-other-mongo",
+  "ts-security-service",
+  "ts-ticket-office-mongo"
+ ],
+ "runtime_s": 0.0949,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

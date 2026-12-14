@@ -1,0 +1,31 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 369,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-payment-service",
+  "ts-train-service",
+  "ts-basic-service",
+  "ts-route-service",
+  "ts-route-plan-service",
+  "ts-admin-travel-service",
+  "ts-travel-service",
+  "ts-execute-service"
+ ],
+ "runtime_s": 1.406,
+ "score": 0.5503299497685314,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

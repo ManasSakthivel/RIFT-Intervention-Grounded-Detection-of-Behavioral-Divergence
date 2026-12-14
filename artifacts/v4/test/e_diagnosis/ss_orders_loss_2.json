@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_loss_2",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "carts-db",
+ "ranked": [
+  "carts-db",
+  "user-db",
+  "orders-db"
+ ],
+ "runtime_s": 2.529,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

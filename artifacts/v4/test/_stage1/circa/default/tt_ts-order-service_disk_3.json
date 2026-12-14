@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-order-service_disk_3", "config_id": "default", "error": "ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.", "fault_type": "disk", "method": "circa", "n_indicators": 0, "ranked": [], "runtime_s": 218.773, "scores": [], "split": "test", "system": "tt", "true_root": "ts-order-service"}

@@ -1,0 +1,15 @@
+{
+ "ac1_all": 0.0,
+ "ac1_rank": 0.0,
+ "ac3_rank": 0.0,
+ "coverage": 0.0,
+ "frozen": true,
+ "mean_runtime_s": 0.0,
+ "method": "ALWAYS-ABSTAIN",
+ "n": 270,
+ "n_errors": 0,
+ "precision": null,
+ "split": "test",
+ "unsafe_rate": 0.0,
+ "utility_lam2": 0.0
+}

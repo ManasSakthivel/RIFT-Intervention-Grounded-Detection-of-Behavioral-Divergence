@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 373,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-config-mongo",
+  "ts-preserve-service",
+  "ts-route-service",
+  "ts-station-service",
+  "ts-admin-basic-info-service"
+ ],
+ "runtime_s": 0.0922,
+ "score": 0.12158355149811567,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

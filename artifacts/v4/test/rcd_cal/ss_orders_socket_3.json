@@ -1,0 +1,26 @@
+{
+ "abstain_score": 0.04591484264898775,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_socket_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts",
+  "user"
+ ],
+ "runtime_s": 29.954,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

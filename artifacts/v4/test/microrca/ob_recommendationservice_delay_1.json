@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_delay_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranked": [
+  "frontend",
+  "recommendationservice",
+  "productcatalogservice",
+  "currencyservice",
+  "paymentservice",
+  "cartservice",
+  "checkoutservice",
+  "adservice",
+  "shippingservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.17,
+ "scores": [
+  0.25414025372729665,
+  0.18646131045818826,
+  0.15154630798873622,
+  0.04641669590421661,
+  0.0244750150254744,
+  0.02102489783991077,
+  0.016828616544068423,
+  0.011071037895364797,
+  0.003443274916231572,
+  0.0024378974313684606
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

@@ -1,0 +1,30 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 345,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-food-service",
+  "ts-consign-price-service",
+  "ts-train-service",
+  "ts-basic-service",
+  "ts-consign-service"
+ ],
+ "runtime_s": 1.957,
+ "score": 0.25772611446593874,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_disk_2",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "checkoutservice",
+  "productcatalogservice",
+  "shippingservice",
+  "cartservice",
+  "paymentservice",
+  "frontend",
+  "recommendationservice",
+  "redis-cart",
+  "currencyservice"
+ ],
+ "runtime_s": 0.124,
+ "scores": [
+  0.36021023868960683,
+  0.15967020009249971,
+  0.04710184697915751,
+  0.030609244483984326,
+  0.027248052549373816,
+  0.012833889364187152,
+  0.009494221050873088,
+  0.008214067176713578,
+  0.007229442837617955,
+  0.002692887039444389
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

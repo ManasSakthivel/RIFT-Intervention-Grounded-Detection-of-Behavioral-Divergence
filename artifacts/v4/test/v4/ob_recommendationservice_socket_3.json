@@ -1,0 +1,29 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_socket_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "recommendationservice",
+ "ranking": [
+  "recommendationservice",
+  "frontend",
+  "adservice",
+  "cartservice",
+  "productcatalogservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.368,
+ "score": 0.6300202777185515,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

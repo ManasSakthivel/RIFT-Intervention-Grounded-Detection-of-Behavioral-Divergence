@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_loss_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "redis-cart",
+  "emailservice",
+  "shippingservice",
+  "paymentservice",
+  "frontend",
+  "cartservice",
+  "adservice"
+ ],
+ "runtime_s": 0.41,
+ "score": 0.7687778572431939,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

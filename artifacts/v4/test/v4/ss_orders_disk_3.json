@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_disk_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "front-end",
+  "orders-db",
+  "catalogue",
+  "user-db",
+  "carts",
+  "user",
+  "carts-db"
+ ],
+ "runtime_s": 1.329,
+ "score": 0.9793836073892592,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

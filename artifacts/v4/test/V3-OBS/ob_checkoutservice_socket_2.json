@@ -1,0 +1,22 @@
+{
+ "abstain_reason": "NOT_IDENTIFIABLE",
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_checkoutservice_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "V3-OBS",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.2057,
+ "score": null,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

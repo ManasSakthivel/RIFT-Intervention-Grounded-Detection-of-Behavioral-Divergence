@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12396663094897181,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-auth-service",
+  "ts-config-service",
+  "ts-inside-payment-service",
+  "ts-assurance-service",
+  "ts-config-mongo",
+  "ts-train-mongo",
+  "ts-food-map-mongo",
+  "ts-route-service",
+  "ts-travel-plan-service"
+ ],
+ "runtime_s": 0.639,
+ "scores": [
+  2766.3509192385677,
+  106.99999999988898,
+  50.01904761904779,
+  49.472222222222136,
+  48.08385127085688,
+  38.99999999996184,
+  37.99999999996184,
+  32.99999999996877,
+  30.049345606064445,
+  16.165322834216198
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_mem_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranked": [
+  "payment",
+  "orders",
+  "shipping",
+  "carts",
+  "front-end",
+  "orders-db",
+  "carts-db",
+  "catalogue-db",
+  "catalogue",
+  "user-db"
+ ],
+ "runtime_s": 0.145,
+ "scores": [
+  8071.447390786872,
+  831.8333333333394,
+  32.99999999995837,
+  16.999999999982652,
+  4.0,
+  3.9999999999999423,
+  3.7568900909369933,
+  3.631565528360813,
+  3.5448906533124647,
+  2.9333333333333815
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

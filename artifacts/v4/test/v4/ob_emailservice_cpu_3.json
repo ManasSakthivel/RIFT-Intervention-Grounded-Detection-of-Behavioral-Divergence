@@ -1,0 +1,29 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_cpu_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "emailservice",
+ "ranking": [
+  "emailservice",
+  "frontend",
+  "checkoutservice",
+  "paymentservice",
+  "cartservice",
+  "adservice"
+ ],
+ "runtime_s": 0.385,
+ "score": 0.7599943824071662,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

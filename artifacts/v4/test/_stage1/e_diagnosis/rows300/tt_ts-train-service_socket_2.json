@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-train-service_socket_2", "config_id": "rows300", "error": null, "fault_type": "socket", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-ticket-office-mongo", "ts-user-service", "ts-rebook-service"], "runtime_s": 12.12, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-train-service"}

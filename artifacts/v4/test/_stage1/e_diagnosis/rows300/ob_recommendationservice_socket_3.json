@@ -1,0 +1,1 @@
+{"case_id": "ob_recommendationservice_socket_3", "config_id": "rows300", "error": null, "fault_type": "socket", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["redis", "recommendationservice", "frontend"], "runtime_s": 2.204, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ob", "true_root": "recommendationservice"}

@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_cols": 364,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-admin-user-service",
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-food-service",
+  "ts-train-service",
+  "ts-route-service",
+  "ts-order-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 1.516,
+ "score": 0.39953445507878826,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

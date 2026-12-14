@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "ORACLE-ROOT",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "currencyservice",
+ "ranking": [
+  "currencyservice"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.21223097425841436,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "orders",
+  "queue-master",
+  "catalogue-db",
+  "user-db",
+  "shipping",
+  "carts",
+  "user",
+  "front-end",
+  "rabbitmq-exporter"
+ ],
+ "runtime_s": 155.751,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -11.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 369,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-contacts-service",
+ "ranking": [
+  "ts-contacts-service",
+  "ts-preserve-service",
+  "ts-security-service",
+  "ts-user-service",
+  "ts-admin-order-service"
+ ],
+ "runtime_s": 0.1004,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

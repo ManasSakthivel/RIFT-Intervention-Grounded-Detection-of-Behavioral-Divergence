@@ -1,0 +1,1 @@
+{"case_id": "ss_catalogue_mem_3", "config_id": "default", "error": null, "fault_type": "mem", "method": "rcd", "n_indicators": 11, "ranked": ["user", "front-end", "carts-db", "carts", "rabbitmq-exporter", "rabbitmq", "payment", "catalogue"], "runtime_s": 39.748, "scores": [-0.0, -1.0, -2.0, -4.0, -5.0, -6.0, -8.0, -10.0], "split": "test", "system": "ss", "true_root": "catalogue"}

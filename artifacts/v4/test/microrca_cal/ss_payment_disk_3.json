@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.11213744584044152,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_payment_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts",
+  "orders",
+  "orders-db",
+  "payment",
+  "carts-db",
+  "catalogue",
+  "user-db",
+  "user",
+  "queue-master",
+  "front-end"
+ ],
+ "runtime_s": 0.151,
+ "scores": [
+  0.13853898513791058,
+  0.0990745639511533,
+  0.07838709194343799,
+  0.06205012972849968,
+  0.05571733572200172,
+  0.04465021253853763,
+  0.04256772885884473,
+  0.0391118410734863,
+  0.025122312323773592,
+  0.018867468352374187
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

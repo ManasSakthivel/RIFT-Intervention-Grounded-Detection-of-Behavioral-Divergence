@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.3214105044672625,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_delay_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "front-end",
+  "orders",
+  "user-db",
+  "shipping",
+  "queue-master",
+  "carts-db",
+  "orders-db",
+  "user",
+  "catalogue"
+ ],
+ "runtime_s": 21.562,
+ "scores": [
+  10149.509085517333,
+  3191.096991208712,
+  1700.6150451745825,
+  24.43354492746045,
+  11.192643833860043,
+  7.23911477851116,
+  5.777518597879879,
+  4.784207476622383,
+  4.6861276941929555,
+  3.59910864603223
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

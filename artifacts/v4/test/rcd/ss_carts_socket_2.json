@@ -1,0 +1,30 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_socket_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "user-db",
+  "catalogue",
+  "user"
+ ],
+ "runtime_s": 15.403,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

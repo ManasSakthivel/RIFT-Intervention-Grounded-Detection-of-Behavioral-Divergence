@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-service",
+ "ranked": [
+  "ts-consign-price-service",
+  "ts-consign-service",
+  "ts-route-service",
+  "ts-admin-user-service",
+  "ts-notification-service",
+  "ts-cancel-service",
+  "ts-route-plan-service",
+  "ts-preserve-other-service",
+  "ts-admin-order-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 0.447,
+ "scores": [
+  0.19285408976102297,
+  0.06949663559513042,
+  0.019260459494731187,
+  0.017742600668290306,
+  0.012399605759072882,
+  0.011660689326149378,
+  0.01075494984279322,
+  0.010732421990178475,
+  0.010537427331353436,
+  0.010282749443859788
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

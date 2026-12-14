@@ -1,0 +1,1 @@
+{"case_id": "ss_payment_loss_3", "config_id": "default", "error": null, "fault_type": "loss", "method": "rcd", "n_indicators": 7, "ranked": ["orders-db", "catalogue", "carts", "orders", "session-db", "user"], "runtime_s": 43.429, "scores": [-0.0, -1.0, -2.0, -3.0, -5.0, -6.0], "split": "test", "system": "ss", "true_root": "payment"}

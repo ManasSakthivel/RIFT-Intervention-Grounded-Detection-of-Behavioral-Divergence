@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "user",
+  "orders",
+  "front-end",
+  "queue-master",
+  "carts-db",
+  "carts",
+  "payment",
+  "user-db",
+  "catalogue-db",
+  "shipping"
+ ],
+ "runtime_s": 0.514,
+ "score": 0.4383027642454663,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

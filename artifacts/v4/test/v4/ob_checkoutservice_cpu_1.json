@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 72,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "cartservice",
+  "emailservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.306,
+ "score": 0.9870745890786387,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

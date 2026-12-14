@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_socket_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST",
+ "n_cols": 375,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-order-other-service",
+ "ranking": [
+  "ts-order-other-service",
+  "ts-preserve-other-mongo",
+  "ts-route-service",
+  "ts-travel-plan-service",
+  "ts-user-service"
+ ],
+ "runtime_s": 0.0973,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

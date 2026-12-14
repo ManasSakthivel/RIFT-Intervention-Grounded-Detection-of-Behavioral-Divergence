@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "ORACLE-ROOT",
+ "n_cols": 368,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-train-service",
+ "ranking": [
+  "ts-train-service"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

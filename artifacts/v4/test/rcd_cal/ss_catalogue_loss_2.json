@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.10037135983797688,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "shipping",
+  "rabbitmq",
+  "orders",
+  "carts-db"
+ ],
+ "runtime_s": 28.666,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

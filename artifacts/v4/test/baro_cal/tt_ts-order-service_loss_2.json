@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12378501132064673,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_loss_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-consign-price-service",
+  "ts-consign-service",
+  "ts-station-mongo",
+  "ts-food-mongo",
+  "ts-order-other-service",
+  "ts-food-map-service",
+  "ts-assurance-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 0.813,
+ "scores": [
+  1813.0179187252782,
+  241.11111111111174,
+  71.60000000002859,
+  38.33333333332511,
+  33.999999999965304,
+  32.999999999965304,
+  30.333333333333176,
+  28.33333333337111,
+  25.499999999975714,
+  17.999999999972246
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

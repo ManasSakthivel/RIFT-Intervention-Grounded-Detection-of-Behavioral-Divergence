@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.08551105125292069,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_carts_mem_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "rabbitmq",
+  "catalogue-db",
+  "orders-db",
+  "carts-db"
+ ],
+ "runtime_s": 32.196,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

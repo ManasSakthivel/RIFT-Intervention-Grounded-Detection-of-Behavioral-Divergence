@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 370,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-preserve-mongo",
+  "ts-train-service",
+  "ts-voucher-service",
+  "ts-admin-travel-service",
+  "ts-avatar-service"
+ ],
+ "runtime_s": 0.0916,
+ "score": 0.12611666693007617,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

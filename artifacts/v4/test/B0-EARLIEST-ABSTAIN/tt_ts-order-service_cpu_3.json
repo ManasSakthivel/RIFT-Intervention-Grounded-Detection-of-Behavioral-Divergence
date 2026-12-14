@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 368,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-config-mongo",
+  "ts-order-service",
+  "ts-seat-service",
+  "ts-security-service",
+  "ts-consign-price-mongo"
+ ],
+ "runtime_s": 0.0946,
+ "score": 0.112937751726181,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

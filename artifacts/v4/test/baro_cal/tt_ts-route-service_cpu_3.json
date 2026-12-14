@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12396349023915035,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-service",
+  "ts-order-service",
+  "ts-travel-service",
+  "ts-route-mongo",
+  "ts-inside-payment-mongo",
+  "ts-security-mongo",
+  "ts-basic-service",
+  "ts-order-mongo",
+  "ts-config-mongo",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 0.938,
+ "scores": [
+  384.6666666662827,
+  44.2424242424243,
+  41.55652283242786,
+  39.99999999995837,
+  37.00000000009368,
+  37.00000000009368,
+  36.00000000020817,
+  35.999999999965304,
+  35.500000000085,
+  34.999999999965304
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

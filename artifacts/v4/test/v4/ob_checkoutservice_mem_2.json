@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_mem_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "emailservice",
+  "paymentservice",
+  "currencyservice",
+  "cartservice",
+  "shippingservice",
+  "frontend",
+  "adservice",
+  "redis-cart",
+  "recommendationservice"
+ ],
+ "runtime_s": 1.116,
+ "score": 0.8308094521942748,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

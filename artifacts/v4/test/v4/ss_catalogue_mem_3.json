@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "catalogue",
+  "user",
+  "front-end",
+  "orders",
+  "catalogue-db",
+  "carts",
+  "carts-db",
+  "payment",
+  "orders-db",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.478,
+ "score": 0.4523330637700003,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

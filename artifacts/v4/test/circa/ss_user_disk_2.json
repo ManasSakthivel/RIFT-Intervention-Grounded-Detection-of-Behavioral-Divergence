@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_disk_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranked": [
+  "user",
+  "shipping",
+  "catalogue-db",
+  "user-db",
+  "queue-master",
+  "payment",
+  "orders",
+  "catalogue",
+  "carts-db",
+  "orders-db"
+ ],
+ "runtime_s": 30.106,
+ "scores": [
+  16912062227.265694,
+  81794.99350968802,
+  683.4091154150434,
+  209.52320654677362,
+  102.22621308529354,
+  28.95587893391552,
+  27.358402850791222,
+  25.069901098891098,
+  13.166924932152492,
+  5.8182131627354075
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

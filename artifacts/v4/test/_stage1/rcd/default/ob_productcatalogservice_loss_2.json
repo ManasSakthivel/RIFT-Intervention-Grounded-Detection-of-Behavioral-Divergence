@@ -1,0 +1,1 @@
+{"case_id": "ob_productcatalogservice_loss_2", "config_id": "default", "error": null, "fault_type": "loss", "method": "rcd", "n_indicators": 6, "ranked": ["adservice", "paymentservice", "checkoutservice", "currencyservice", "cartservice"], "runtime_s": 18.773, "scores": [-0.0, -1.0, -2.0, -3.0, -4.0], "split": "test", "system": "ob", "true_root": "productcatalogservice"}

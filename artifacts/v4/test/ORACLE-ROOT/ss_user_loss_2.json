@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_loss_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "ORACLE-ROOT",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "user",
+ "ranking": [
+  "user"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

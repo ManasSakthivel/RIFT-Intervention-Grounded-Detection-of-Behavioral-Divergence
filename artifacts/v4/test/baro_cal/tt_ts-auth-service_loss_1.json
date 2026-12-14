@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12068620575986767,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_loss_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-ticketinfo-service",
+  "ts-price-service",
+  "ts-consign-service",
+  "ts-payment-service",
+  "ts-auth-service",
+  "ts-basic-service",
+  "ts-payment-mongo",
+  "ts-food-map-service",
+  "ts-consign-price-mongo",
+  "ts-food-map-mongo"
+ ],
+ "runtime_s": 0.883,
+ "scores": [
+  509.6666666667461,
+  442.99999999955594,
+  292.99999999970856,
+  165.99999999999997,
+  93.00000000012028,
+  61.33333333333817,
+  48.99999999995143,
+  41.99999999995837,
+  39.000000000097145,
+  33.00000000008327
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

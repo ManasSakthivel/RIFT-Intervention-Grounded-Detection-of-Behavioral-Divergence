@@ -1,0 +1,1 @@
+{"case_id": "ss_catalogue_delay_3", "config_id": "default", "error": null, "fault_type": "delay", "method": "rcd", "n_indicators": 5, "ranked": ["carts-db", "queue-master", "shipping", "front-end", "payment"], "runtime_s": 32.061, "scores": [-0.0, -1.0, -2.0, -3.0, -4.0], "split": "test", "system": "ss", "true_root": "catalogue"}

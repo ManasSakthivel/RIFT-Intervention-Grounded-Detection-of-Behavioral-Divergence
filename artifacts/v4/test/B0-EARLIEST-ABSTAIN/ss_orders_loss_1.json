@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 77,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "rabbitmq",
+  "orders",
+  "front-end",
+  "payment",
+  "user"
+ ],
+ "runtime_s": 0.0224,
+ "score": 0.30562820087495207,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

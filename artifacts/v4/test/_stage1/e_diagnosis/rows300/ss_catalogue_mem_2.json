@@ -1,0 +1,1 @@
+{"case_id": "ss_catalogue_mem_2", "config_id": "rows300", "error": null, "fault_type": "mem", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["orders-db", "user-db", "carts-db"], "runtime_s": 2.503, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ss", "true_root": "catalogue"}

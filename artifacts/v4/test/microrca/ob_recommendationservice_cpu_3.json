@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_cpu_3",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "frontend",
+  "checkoutservice",
+  "emailservice",
+  "currencyservice",
+  "productcatalogservice",
+  "shippingservice",
+  "paymentservice",
+  "cartservice",
+  "adservice"
+ ],
+ "runtime_s": 0.139,
+ "scores": [
+  0.34923034915736817,
+  0.16670460722193278,
+  0.03790267212629128,
+  0.031907564279917505,
+  0.03125936959136789,
+  0.02815651089354531,
+  0.012942184183620633,
+  0.011553806095311139,
+  0.007321562080482817,
+  0.005449515658015301
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

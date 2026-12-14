@@ -1,0 +1,21 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "ALWAYS-ABSTAIN",
+ "n_cols": 365,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_disk_1",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "user",
+ "ranked": [
+  "user",
+  "user-db",
+  "queue-master",
+  "rabbitmq",
+  "orders",
+  "orders-db",
+  "carts-db",
+  "front-end",
+  "shipping",
+  "carts"
+ ],
+ "runtime_s": 0.187,
+ "scores": [
+  0.3241462595955269,
+  0.11040435628277762,
+  0.04490570138733866,
+  0.029526444061325995,
+  0.027989927562255046,
+  0.02732663814748757,
+  0.0272444216268821,
+  0.02638291445072614,
+  0.016122627408614244,
+  0.014422911804192983
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

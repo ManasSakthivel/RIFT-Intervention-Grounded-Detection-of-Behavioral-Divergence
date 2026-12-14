@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.4928989413444057,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_emailservice_delay_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "redis",
+  "recommendationservice",
+  "shippingservice",
+  "cartservice",
+  "adservice",
+  "frontend",
+  "productcatalogservice",
+  "paymentservice",
+  "emailservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 21.639,
+ "scores": [
+  68.21372613670451,
+  39.55241331842502,
+  37.593796778461275,
+  21.16007068049037,
+  14.953784873741661,
+  13.003747369691693,
+  11.623473986166204,
+  7.223446686282327,
+  7.077453612009823,
+  6.704143931645215
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": false
+}

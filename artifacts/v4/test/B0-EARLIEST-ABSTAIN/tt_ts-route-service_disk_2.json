@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 361,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-assurance-service",
+  "ts-route-service",
+  "ts-food-map-mongo",
+  "ts-order-other-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 0.0976,
+ "score": 0.11086181211462003,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

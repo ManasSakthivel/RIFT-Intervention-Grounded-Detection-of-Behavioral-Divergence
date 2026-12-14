@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-auth-service_loss_2", "config_id": "rows300", "error": null, "fault_type": "loss", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-ticket-office-service", "ts-consign-price-mongo", "ts-assurance-mongo"], "runtime_s": 14.637, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-auth-service"}

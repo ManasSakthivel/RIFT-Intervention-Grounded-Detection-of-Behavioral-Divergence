@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_cols": 366,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-route-service",
+ "ranking": [
+  "ts-route-service",
+  "ts-security-service",
+  "ts-travel-service",
+  "ts-user-service",
+  "ts-basic-service"
+ ],
+ "runtime_s": 0.0901,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

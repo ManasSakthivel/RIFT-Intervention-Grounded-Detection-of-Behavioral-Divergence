@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "currencyservice",
+ "ranking": [
+  "currencyservice",
+  "frontend",
+  "cartservice",
+  "checkoutservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.0284,
+ "score": 0.6453743678611361,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

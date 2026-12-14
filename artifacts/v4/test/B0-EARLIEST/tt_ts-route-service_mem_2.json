@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_cols": 363,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-auth-mongo",
+ "ranking": [
+  "ts-auth-mongo",
+  "ts-avatar-service",
+  "ts-execute-service",
+  "ts-route-service",
+  "ts-travel-mongo"
+ ],
+ "runtime_s": 0.0958,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

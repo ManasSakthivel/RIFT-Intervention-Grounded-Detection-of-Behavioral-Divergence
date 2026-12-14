@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "shipping",
+  "catalogue",
+  "catalogue-db",
+  "front-end",
+  "payment"
+ ],
+ "runtime_s": 0.0201,
+ "score": 0.296834435924375,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

@@ -1,0 +1,38 @@
+{
+ "abstain_score": 0.12631529422358964,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_cpu_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user-db",
+  "rabbitmq-exporter",
+  "user",
+  "session-db",
+  "orders",
+  "carts-db",
+  "catalogue",
+  "front-end"
+ ],
+ "runtime_s": 20.42,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

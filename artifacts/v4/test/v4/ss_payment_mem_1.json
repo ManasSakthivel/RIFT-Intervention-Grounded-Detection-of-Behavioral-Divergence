@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_mem_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 77,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "payment",
+ "ranking": [
+  "payment",
+  "orders",
+  "queue-master",
+  "shipping",
+  "catalogue",
+  "carts",
+  "user",
+  "orders-db",
+  "user-db"
+ ],
+ "runtime_s": 0.451,
+ "score": 0.7010348990700558,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

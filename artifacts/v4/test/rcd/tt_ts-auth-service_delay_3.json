@@ -1,0 +1,34 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-ticket-office-mongo",
+ "ranked": [
+  "ts-ticket-office-mongo",
+  "ts-payment-service",
+  "ts-admin-basic-info-service",
+  "ts-travel-mongo",
+  "ts-config-mongo",
+  "ts-voucher-mysql"
+ ],
+ "runtime_s": 304.674,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,30 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "frontend",
+ "ranked": [
+  "frontend",
+  "emailservice",
+  "productcatalogservice",
+  "paymentservice"
+ ],
+ "runtime_s": 25.493,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

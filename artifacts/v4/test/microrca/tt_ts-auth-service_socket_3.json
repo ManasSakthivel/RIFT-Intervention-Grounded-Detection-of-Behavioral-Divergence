@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_socket_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-payment-service",
+ "ranked": [
+  "ts-payment-service",
+  "ts-inside-payment-service",
+  "ts-preserve-other-service",
+  "ts-auth-service",
+  "ts-user-service",
+  "ts-contacts-service",
+  "ts-train-service",
+  "ts-order-other-service",
+  "ts-consign-service",
+  "ts-preserve-service"
+ ],
+ "runtime_s": 0.508,
+ "scores": [
+  0.17728855932344664,
+  0.018677211709588113,
+  0.018247788396632648,
+  0.015669913703844043,
+  0.010663501407661934,
+  0.010448495934758618,
+  0.008956480112408217,
+  0.008746603145402976,
+  0.008494922219563727,
+  0.008234119186098766
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

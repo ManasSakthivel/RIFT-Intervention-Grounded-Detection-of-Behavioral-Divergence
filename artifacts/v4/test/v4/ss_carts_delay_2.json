@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "front-end",
+  "orders",
+  "carts",
+  "carts-db",
+  "rabbitmq",
+  "user-db",
+  "payment",
+  "catalogue-db",
+  "catalogue",
+  "orders-db"
+ ],
+ "runtime_s": 0.422,
+ "score": 0.5020208582017343,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

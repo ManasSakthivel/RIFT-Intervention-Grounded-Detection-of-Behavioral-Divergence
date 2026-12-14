@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12641528329012708,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_socket_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-verification-code-service",
+  "ts-order-other-mongo",
+  "ts-food-service",
+  "ts-price-service",
+  "ts-config-mongo",
+  "ts-inside-payment-service",
+  "ts-seat-service",
+  "ts-voucher-service",
+  "ts-user-service",
+  "ts-consign-service"
+ ],
+ "runtime_s": 346.857,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

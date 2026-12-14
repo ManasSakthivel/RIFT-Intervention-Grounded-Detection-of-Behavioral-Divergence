@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_mem_3",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranked": [
+  "payment",
+  "orders",
+  "front-end",
+  "shipping",
+  "session-db",
+  "rabbitmq",
+  "carts-db",
+  "user",
+  "user-db",
+  "carts"
+ ],
+ "runtime_s": 23.631,
+ "scores": [
+  172324.46436154147,
+  910.2354179993488,
+  333.30531345324437,
+  206.00979766481262,
+  135.10753597154033,
+  15.830646029249932,
+  12.59183197244622,
+  10.927910590024037,
+  7.470301628451809,
+  5.014509865607911
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

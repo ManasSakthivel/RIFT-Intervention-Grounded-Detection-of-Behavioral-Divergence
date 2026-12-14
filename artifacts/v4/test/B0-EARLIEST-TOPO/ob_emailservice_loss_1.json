@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 72,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "emailservice",
+  "shippingservice",
+  "adservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.0276,
+ "score": 0.03225806451612903,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": true
+}

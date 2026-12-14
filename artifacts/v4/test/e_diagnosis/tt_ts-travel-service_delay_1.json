@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_delay_1",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-payment-service",
+ "ranked": [
+  "ts-payment-service",
+  "ts-config-mongo",
+  "ts-travel2-mongo"
+ ],
+ "runtime_s": 12.199,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

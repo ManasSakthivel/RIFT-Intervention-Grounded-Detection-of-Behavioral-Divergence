@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09635098041707772,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_disk_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "shipping",
+  "orders",
+  "catalogue-db",
+  "session-db",
+  "catalogue",
+  "orders-db",
+  "carts-db",
+  "queue-master",
+  "user-db"
+ ],
+ "runtime_s": 0.164,
+ "scores": [
+  3868.1828001917183,
+  34.249999999965304,
+  32.17926689576187,
+  31.999999999972246,
+  28.99999999999935,
+  13.999999999998048,
+  4.833333333333172,
+  4.5398041135603915,
+  2.7306649561791625,
+  2.547045951859973
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

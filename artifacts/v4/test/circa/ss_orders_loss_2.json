@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_loss_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "front-end",
+  "rabbitmq",
+  "queue-master",
+  "carts",
+  "shipping",
+  "payment",
+  "user",
+  "catalogue",
+  "carts-db"
+ ],
+ "runtime_s": 30.611,
+ "scores": [
+  17409.200070988125,
+  4429.6258179455,
+  793.5281595121797,
+  307.2125113870217,
+  225.26228740549948,
+  91.03533596629964,
+  49.4283227921521,
+  26.06068624369292,
+  20.344649715235192,
+  18.626332157654605
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

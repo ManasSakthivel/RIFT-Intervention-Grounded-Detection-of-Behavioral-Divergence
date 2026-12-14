@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12068717075338048,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-service",
+  "ts-travel2-service",
+  "ts-basic-service",
+  "ts-order-service",
+  "ts-ticketinfo-service",
+  "ts-preserve-service",
+  "ts-seat-service",
+  "ts-preserve-other-service",
+  "ts-admin-basic-info-service",
+  "ts-ui-dashboard"
+ ],
+ "runtime_s": 0.658,
+ "scores": [
+  1424.4630949369457,
+  783.8135040431251,
+  454.1804287517513,
+  396.19932565407134,
+  320.6829273456175,
+  231.00000000000082,
+  81.74526679472737,
+  76.16666666666677,
+  42.44444444444576,
+  27.649810183871764
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

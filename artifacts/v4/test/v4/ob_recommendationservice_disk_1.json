@@ -1,0 +1,28 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_disk_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 73,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "recommendationservice",
+ "ranking": [
+  "recommendationservice",
+  "adservice",
+  "productcatalogservice",
+  "paymentservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.393,
+ "score": 0.9757308658576338,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

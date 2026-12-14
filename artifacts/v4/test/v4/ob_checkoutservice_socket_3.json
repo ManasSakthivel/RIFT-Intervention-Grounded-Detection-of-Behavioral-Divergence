@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_socket_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "checkoutservice",
+ "ranking": [
+  "checkoutservice",
+  "emailservice",
+  "paymentservice",
+  "shippingservice",
+  "redis-cart",
+  "adservice",
+  "currencyservice",
+  "frontend"
+ ],
+ "runtime_s": 0.385,
+ "score": 0.8848462726985734,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

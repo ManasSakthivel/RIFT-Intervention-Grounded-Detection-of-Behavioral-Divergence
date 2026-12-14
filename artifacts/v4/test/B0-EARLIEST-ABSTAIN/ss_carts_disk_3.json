@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "carts-db",
+  "catalogue-db",
+  "orders",
+  "catalogue"
+ ],
+ "runtime_s": 0.0334,
+ "score": 0.5255826354050597,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09709056507961503,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_socket_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders",
+  "payment",
+  "shipping",
+  "front-end",
+  "user",
+  "carts",
+  "carts-db",
+  "user-db",
+  "queue-master",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.181,
+ "scores": [
+  1264.7142857142778,
+  121.68798866088437,
+  55.33333333327782,
+  16.38067746325832,
+  10.33535176998707,
+  9.250000000007372,
+  4.295640556744999,
+  3.9298245614035294,
+  2.4081632653056197,
+  2.2272775591866156
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

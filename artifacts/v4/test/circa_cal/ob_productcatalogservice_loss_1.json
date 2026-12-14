@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.4556180452743456,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_loss_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "productcatalogservice",
+  "frontend",
+  "recommendationservice",
+  "adservice",
+  "currencyservice",
+  "paymentservice",
+  "redis",
+  "emailservice",
+  "shippingservice",
+  "cartservice"
+ ],
+ "runtime_s": 37.942,
+ "scores": [
+  258824.6369428928,
+  219244.6270629354,
+  61817.87626170285,
+  1231.7683432899466,
+  703.1745598780392,
+  148.6290633576964,
+  116.3387625039929,
+  65.78864145148984,
+  33.83013659976185,
+  10.01770941281489
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_disk_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "carts",
+  "payment",
+  "queue-master",
+  "carts-db",
+  "orders-db",
+  "user-db",
+  "catalogue-db",
+  "front-end",
+  "session-db"
+ ],
+ "runtime_s": 0.187,
+ "scores": [
+  2986.5409836069675,
+  19.999999999979185,
+  8.580259026687617,
+  6.6325632723690235,
+  4.048780487804928,
+  3.8275862068966156,
+  3.234375000000018,
+  3.20060162065716,
+  3.0,
+  2.882968234587488
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

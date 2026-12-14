@@ -1,0 +1,1 @@
+{"case_id": "ss_catalogue_cpu_3", "config_id": "default", "error": null, "fault_type": "cpu", "method": "rcd", "n_indicators": 7, "ranked": ["carts", "front-end", "payment", "orders-db", "user-db"], "runtime_s": 30.854, "scores": [-0.0, -1.0, -2.0, -4.0, -5.0], "split": "test", "system": "ss", "true_root": "catalogue"}

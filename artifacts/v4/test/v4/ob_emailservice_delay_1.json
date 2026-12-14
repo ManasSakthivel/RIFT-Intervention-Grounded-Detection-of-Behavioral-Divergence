@@ -1,0 +1,28 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_emailservice_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "emailservice",
+  "checkoutservice",
+  "paymentservice",
+  "adservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.42,
+ "score": 0.537614981933177,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

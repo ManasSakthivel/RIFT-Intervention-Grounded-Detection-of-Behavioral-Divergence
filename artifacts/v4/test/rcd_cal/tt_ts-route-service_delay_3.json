@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.08975776765352558,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-payment-mongo",
+  "ts-consign-price-mongo",
+  "ts-security-service",
+  "ts-verification-code-service",
+  "ts-seat-service",
+  "ts-ticket-office-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 327.814,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

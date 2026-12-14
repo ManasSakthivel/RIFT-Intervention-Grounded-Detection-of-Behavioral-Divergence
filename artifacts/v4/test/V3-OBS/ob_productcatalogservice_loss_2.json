@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "V3-OBS",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice"
+ ],
+ "runtime_s": 0.3559,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

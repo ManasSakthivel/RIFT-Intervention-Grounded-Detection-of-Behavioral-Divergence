@@ -1,0 +1,15 @@
+{
+ "ac1_all": 0.37037037037037035,
+ "ac1_rank": 0.37037037037037035,
+ "ac3_rank": 0.7555555555555555,
+ "coverage": 1.0,
+ "frozen": true,
+ "mean_runtime_s": 0.047457407407407386,
+ "method": "B0-EARLIEST-TOPO",
+ "n": 270,
+ "n_errors": 0,
+ "precision": 0.37037037037037035,
+ "split": "test",
+ "unsafe_rate": 0.6296296296296297,
+ "utility_lam2": -0.8888888888888888
+}

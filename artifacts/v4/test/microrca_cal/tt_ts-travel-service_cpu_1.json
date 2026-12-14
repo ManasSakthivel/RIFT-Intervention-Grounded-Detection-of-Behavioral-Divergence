@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.17160135502607946,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-order-service",
+  "ts-verification-code-service",
+  "ts-auth-service",
+  "ts-order-other-service",
+  "ts-route-plan-service",
+  "ts-notification-service",
+  "ts-cancel-service",
+  "ts-travel-service",
+  "ts-admin-route-service",
+  "ts-preserve-service"
+ ],
+ "runtime_s": 0.602,
+ "scores": [
+  0.07456442916929143,
+  0.06690893508821741,
+  0.05106023993247308,
+  0.04717965790214206,
+  0.03857213006307872,
+  0.038323989334002856,
+  0.03773883274866493,
+  0.035442327163062746,
+  0.03455883418499587,
+  0.033256098704778324
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

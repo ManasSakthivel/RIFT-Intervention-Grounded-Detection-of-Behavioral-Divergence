@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-news-service",
+  "ts-admin-basic-info-service",
+  "ts-admin-travel-service",
+  "ts-basic-service",
+  "ts-consign-price-service"
+ ],
+ "runtime_s": 0.0858,
+ "score": 0.12699446578117174,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_cols": 71,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "productcatalogservice",
+  "frontend",
+  "recommendationservice",
+  "checkoutservice",
+  "cartservice",
+  "currencyservice",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.431,
+ "score": 0.4589333064303903,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_disk_3",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "productcatalogservice",
+ "ranked": [
+  "productcatalogservice",
+  "recommendationservice",
+  "frontend",
+  "checkoutservice",
+  "cartservice",
+  "currencyservice",
+  "shippingservice",
+  "redis-cart",
+  "adservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.173,
+ "scores": [
+  0.2502306666609239,
+  0.23206194425600177,
+  0.23127345855888587,
+  0.04819566047583261,
+  0.0412906582600662,
+  0.031823247650273966,
+  0.02379327175594759,
+  0.007579073734140792,
+  0.007036458479902156,
+  0.002113684326325648
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

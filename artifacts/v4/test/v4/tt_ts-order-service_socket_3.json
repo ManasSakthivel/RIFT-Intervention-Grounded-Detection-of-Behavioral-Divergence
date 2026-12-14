@@ -1,0 +1,29 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 366,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-security-service",
+  "ts-order-service",
+  "ts-preserve-other-service",
+  "ts-inside-payment-service",
+  "ts-train-service",
+  "ts-preserve-service"
+ ],
+ "runtime_s": 1.585,
+ "score": 0.3173597661398613,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

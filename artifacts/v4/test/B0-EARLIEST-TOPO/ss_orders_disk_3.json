@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue",
+  "orders",
+  "front-end",
+  "orders-db",
+  "carts"
+ ],
+ "runtime_s": 0.0219,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

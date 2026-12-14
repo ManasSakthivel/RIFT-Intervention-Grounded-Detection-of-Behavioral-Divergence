@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_recommendationservice_loss_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "V3-OBS",
+ "n_cols": 73,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "productcatalogservice",
+ "ranking": [
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.3319,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

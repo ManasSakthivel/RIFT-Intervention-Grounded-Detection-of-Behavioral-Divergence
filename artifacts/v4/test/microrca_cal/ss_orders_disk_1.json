@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09981033074038889,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_orders_disk_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders",
+  "front-end",
+  "rabbitmq",
+  "shipping",
+  "carts",
+  "carts-db",
+  "queue-master",
+  "orders-db",
+  "user-db",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.168,
+ "scores": [
+  0.13235691966875385,
+  0.08168162194586834,
+  0.06891124172564986,
+  0.06687440950031055,
+  0.061041969121914175,
+  0.06079079252511453,
+  0.05969841327508405,
+  0.05613650494318266,
+  0.052106892363323276,
+  0.04843404334928441
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

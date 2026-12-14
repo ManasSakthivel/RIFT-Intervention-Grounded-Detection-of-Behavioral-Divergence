@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_cpu_2",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "checkoutservice",
+  "shippingservice"
+ ],
+ "runtime_s": 2.696,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

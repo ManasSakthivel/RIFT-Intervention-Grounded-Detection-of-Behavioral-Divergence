@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 361,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-assurance-service",
+  "ts-contacts-service",
+  "ts-ticket-office-mongo",
+  "ts-food-map-service",
+  "ts-notification-service"
+ ],
+ "runtime_s": 0.1716,
+ "score": 0.10288913194036317,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

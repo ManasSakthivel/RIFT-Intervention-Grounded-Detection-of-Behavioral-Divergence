@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.10037135983797688,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "shipping",
+  "user",
+  "front-end",
+  "rabbitmq"
+ ],
+ "runtime_s": 20.315,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

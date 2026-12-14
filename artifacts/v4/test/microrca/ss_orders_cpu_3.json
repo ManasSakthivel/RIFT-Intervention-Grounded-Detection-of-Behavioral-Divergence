@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_cpu_3",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "front-end",
+  "shipping",
+  "catalogue",
+  "user",
+  "carts",
+  "orders-db",
+  "payment",
+  "queue-master",
+  "carts-db"
+ ],
+ "runtime_s": 0.197,
+ "scores": [
+  0.2469360087272993,
+  0.07461655447183098,
+  0.06694608004107164,
+  0.059641896047862006,
+  0.04068199993191454,
+  0.038260369894068634,
+  0.02280261138546584,
+  0.019110951792672325,
+  0.014881162308945421,
+  0.014345128992453238
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

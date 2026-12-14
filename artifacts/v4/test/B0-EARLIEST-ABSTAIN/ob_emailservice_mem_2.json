@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_emailservice_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "emailservice",
+  "frontend",
+  "checkoutservice",
+  "recommendationservice",
+  "redis"
+ ],
+ "runtime_s": 0.0181,
+ "score": 0.26163701477972556,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

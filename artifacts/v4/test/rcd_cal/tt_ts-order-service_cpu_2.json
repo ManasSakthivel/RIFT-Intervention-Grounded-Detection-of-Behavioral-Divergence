@@ -1,0 +1,40 @@
+{
+ "abstain_score": 0.10738984909784877,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-order-service_cpu_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-notification-mongo",
+  "ts-food-service",
+  "ts-order-service",
+  "ts-train-service",
+  "ts-ui-dashboard",
+  "ts-auth-mongo",
+  "ts-route-plan-service",
+  "ts-preserve-service",
+  "ts-notification-service"
+ ],
+ "runtime_s": 357.941,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

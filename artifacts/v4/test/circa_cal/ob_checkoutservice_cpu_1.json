@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.41956382388274277,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_checkoutservice_cpu_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "checkoutservice",
+  "emailservice",
+  "frontend",
+  "shippingservice",
+  "paymentservice",
+  "cartservice",
+  "currencyservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "redis"
+ ],
+ "runtime_s": 42.069,
+ "scores": [
+  446.06354465116544,
+  196.7040903533168,
+  147.67539178026752,
+  147.64186927736063,
+  4.601680690251153,
+  3.4837685073872335,
+  3.4073693868365043,
+  3.3897410905967518,
+  2.214931497005125,
+  1.5795752970840227
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

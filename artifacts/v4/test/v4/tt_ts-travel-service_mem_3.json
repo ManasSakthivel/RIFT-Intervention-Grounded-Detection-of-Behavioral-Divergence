@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-travel-service",
+  "ts-user-service",
+  "ts-route-service",
+  "ts-basic-service",
+  "ts-admin-travel-service",
+  "ts-food-service",
+  "ts-rebook-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 2.383,
+ "score": 0.2967640021882277,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

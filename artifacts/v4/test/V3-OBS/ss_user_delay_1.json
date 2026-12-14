@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "V3-OBS",
+ "n_cols": 82,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "shipping",
+ "ranking": [
+  "shipping"
+ ],
+ "runtime_s": 0.2446,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

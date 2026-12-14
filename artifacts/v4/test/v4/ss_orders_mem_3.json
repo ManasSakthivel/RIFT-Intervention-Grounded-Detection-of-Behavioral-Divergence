@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_mem_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders",
+  "user-db",
+  "front-end",
+  "carts-db",
+  "payment",
+  "shipping",
+  "carts",
+  "user",
+  "orders-db"
+ ],
+ "runtime_s": 0.474,
+ "score": 0.6730434276961167,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

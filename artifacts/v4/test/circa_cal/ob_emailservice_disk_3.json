@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.4928709990641669,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_emailservice_disk_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "emailservice",
+  "adservice",
+  "recommendationservice",
+  "cartservice",
+  "productcatalogservice",
+  "shippingservice",
+  "paymentservice",
+  "checkoutservice",
+  "redis",
+  "frontend"
+ ],
+ "runtime_s": 18.449,
+ "scores": [
+  10976236040.620369,
+  25850.606805379364,
+  1412.4180727786134,
+  46.720192080576496,
+  10.29255254540194,
+  8.495573665361654,
+  7.71662527192022,
+  6.282688970463846,
+  5.0878840300345685,
+  4.344101756565285
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

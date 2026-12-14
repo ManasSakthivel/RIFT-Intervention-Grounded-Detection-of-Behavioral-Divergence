@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_recommendationservice_cpu_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 72,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "recommendationservice",
+  "frontend",
+  "adservice",
+  "currencyservice",
+  "checkoutservice",
+  "productcatalogservice",
+  "emailservice",
+  "cartservice"
+ ],
+ "runtime_s": 0.305,
+ "score": 0.5770223216957316,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

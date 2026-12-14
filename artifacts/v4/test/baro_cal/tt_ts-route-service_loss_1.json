@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12118689713801337,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-service",
+  "ts-consign-service",
+  "ts-seat-service",
+  "ts-contacts-service",
+  "ts-consign-price-service",
+  "ts-travel2-service",
+  "ts-contacts-mongo",
+  "ts-price-mongo",
+  "ts-train-mongo",
+  "ts-ui-dashboard"
+ ],
+ "runtime_s": 0.864,
+ "scores": [
+  2932.0492803024417,
+  560.6666666686959,
+  330.71578700319253,
+  116.61538461538457,
+  108.00000000064531,
+  105.48858598721715,
+  19.50000000001301,
+  19.50000000001301,
+  18.000000000002313,
+  13.458417034953966
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

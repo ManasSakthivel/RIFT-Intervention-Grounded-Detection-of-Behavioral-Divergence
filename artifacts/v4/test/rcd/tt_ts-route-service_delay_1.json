@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-food-service",
+ "ranked": [
+  "ts-food-service",
+  "ts-food-map-mongo",
+  "ts-train-service",
+  "ts-price-service",
+  "ts-order-other-service",
+  "ts-ui-dashboard",
+  "ts-order-mongo",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-station-mongo"
+ ],
+ "runtime_s": 591.124,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

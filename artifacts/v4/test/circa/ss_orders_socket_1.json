@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_socket_1",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "carts",
+  "user",
+  "orders-db",
+  "payment",
+  "catalogue",
+  "user-db",
+  "rabbitmq",
+  "carts-db",
+  "front-end"
+ ],
+ "runtime_s": 30.917,
+ "scores": [
+  151.3406000893506,
+  109.70882295148083,
+  97.81490741048717,
+  85.10499362977058,
+  76.04368132009768,
+  71.42450109766969,
+  39.085963117912534,
+  21.21678835911885,
+  19.420958083295375,
+  6.316997174138891
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

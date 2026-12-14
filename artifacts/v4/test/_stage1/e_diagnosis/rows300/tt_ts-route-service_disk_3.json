@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-route-service_disk_3", "config_id": "rows300", "error": null, "fault_type": "disk", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-consign-price-mongo", "ts-admin-travel-service", "ts-security-service"], "runtime_s": 13.859, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-route-service"}

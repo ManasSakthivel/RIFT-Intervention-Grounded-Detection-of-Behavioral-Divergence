@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 374,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-inside-payment-service",
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-preserve-other-service",
+  "ts-order-other-service",
+  "ts-price-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.0917,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

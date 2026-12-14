@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "orders",
+  "payment",
+  "front-end",
+  "shipping",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.0249,
+ "score": 0.5255826354050597,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": false
+}

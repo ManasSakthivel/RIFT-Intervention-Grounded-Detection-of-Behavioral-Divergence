@@ -276,3 +276,10 @@ clean:
 	find . -name "*.pyc" -delete 2>/dev/null || true
 	find . -name ".coverage" -delete 2>/dev/null || true
 	@echo "==> Clean complete"
+
+# v4 reproduction: regenerate the RE2/live analysis tables and docs/RESULTS_FOR_PAPER.md from per-case artifacts only
+# and diff them against the committed outputs.  make reproduce-v4 [OUT=artifacts/v4/reproduced] [PY=path/to/python3.11]
+OUT ?= artifacts/v4/reproduced
+.PHONY: reproduce-v4
+reproduce-v4:
+	bash scripts/reproduce_v4.sh $(OUT)

@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 80,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "queue-master",
+  "payment",
+  "shipping",
+  "user",
+  "orders"
+ ],
+ "runtime_s": 0.0209,
+ "score": 0.3487158098578555,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

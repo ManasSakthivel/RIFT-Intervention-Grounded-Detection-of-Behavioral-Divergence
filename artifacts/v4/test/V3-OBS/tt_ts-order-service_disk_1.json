@@ -1,0 +1,22 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "V3-OBS",
+ "n_cols": 371,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.1315,
+ "score": null,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

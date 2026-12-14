@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_socket_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-consign-service",
+ "ranked": [
+  "ts-consign-service",
+  "ts-travel-mongo",
+  "ts-admin-basic-info-service",
+  "ts-seat-service",
+  "ts-admin-travel-service",
+  "ts-ui-dashboard",
+  "ts-consign-mongo",
+  "ts-execute-service",
+  "ts-auth-service",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 784.792,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -10.0,
+  -11.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_cols": 358,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-admin-order-service",
+ "ranking": [
+  "ts-admin-order-service",
+  "ts-consign-price-service",
+  "ts-food-map-mongo",
+  "ts-preserve-mongo",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 0.097,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

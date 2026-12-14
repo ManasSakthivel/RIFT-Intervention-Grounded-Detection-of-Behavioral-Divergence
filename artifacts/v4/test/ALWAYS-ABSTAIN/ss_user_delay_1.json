@@ -1,0 +1,21 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "ALWAYS-ABSTAIN",
+ "n_cols": 82,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

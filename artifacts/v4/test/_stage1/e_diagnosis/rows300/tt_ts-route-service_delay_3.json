@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-route-service_delay_3", "config_id": "rows300", "error": null, "fault_type": "delay", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-ticket-office-mongo", "ts-travel2-mongo", "ts-user-service"], "runtime_s": 12.861, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-route-service"}

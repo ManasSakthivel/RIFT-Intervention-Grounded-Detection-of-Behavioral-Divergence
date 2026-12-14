@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_loss_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 76,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts",
+  "orders",
+  "user-db",
+  "front-end",
+  "carts-db"
+ ],
+ "runtime_s": 0.025,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

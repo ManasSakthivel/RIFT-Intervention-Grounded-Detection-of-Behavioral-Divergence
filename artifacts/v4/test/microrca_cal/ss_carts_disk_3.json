@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1878963642256425,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders",
+  "front-end",
+  "carts",
+  "catalogue",
+  "catalogue-db",
+  "payment",
+  "carts-db",
+  "user",
+  "orders-db",
+  "shipping"
+ ],
+ "runtime_s": 0.146,
+ "scores": [
+  0.20579913837699637,
+  0.15790289515709463,
+  0.15237308427799764,
+  0.14729570506993392,
+  0.06788975515918563,
+  0.04572132778148383,
+  0.031254686760528894,
+  0.02718328280425684,
+  0.02514351140843541,
+  0.017603098096870547
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

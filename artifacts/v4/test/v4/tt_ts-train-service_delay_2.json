@@ -1,0 +1,30 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 358,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-order-other-service",
+  "ts-verification-code-service",
+  "ts-user-service",
+  "ts-payment-service",
+  "ts-security-service",
+  "ts-route-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 1.463,
+ "score": 0.33062857699079623,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

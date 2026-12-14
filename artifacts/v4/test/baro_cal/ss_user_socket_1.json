@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.09562386572443915,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_socket_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "session-db",
+  "carts",
+  "orders-db",
+  "user-db",
+  "carts-db",
+  "front-end",
+  "orders",
+  "catalogue",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.15,
+ "scores": [
+  348.1666666666709,
+  31.99999999999924,
+  5.890386158427297,
+  3.583333333331936,
+  3.311688311688649,
+  3.149253731343112,
+  2.808110218176733,
+  2.3590331186389606,
+  2.3333333333333335,
+  2.091627956738967
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

@@ -1,0 +1,1 @@
+{"case_id": "ss_payment_socket_3", "config_id": "default", "error": null, "fault_type": "socket", "method": "rcd", "n_indicators": 6, "ranked": ["orders", "shipping", "rabbitmq", "payment"], "runtime_s": 18.821, "scores": [-0.0, -1.0, -2.0, -3.0], "split": "test", "system": "ss", "true_root": "payment"}

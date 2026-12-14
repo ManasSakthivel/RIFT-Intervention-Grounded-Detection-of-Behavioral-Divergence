@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_cpu_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "carts-db",
+  "catalogue-db",
+  "catalogue",
+  "rabbitmq",
+  "front-end",
+  "payment",
+  "user-db",
+  "orders-db",
+  "orders"
+ ],
+ "runtime_s": 25.651,
+ "scores": [
+  2045.9979762086173,
+  221.57014883313164,
+  170.23144340499422,
+  28.687404684460326,
+  26.196736279834383,
+  14.587224788126468,
+  9.62519379509476,
+  7.355824004990399,
+  5.683759186950482,
+  5.174575564413944
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

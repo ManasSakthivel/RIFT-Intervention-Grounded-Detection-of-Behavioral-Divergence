@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 72,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "productcatalogservice",
+  "frontend",
+  "adservice",
+  "recommendationservice",
+  "checkoutservice",
+  "currencyservice",
+  "cartservice",
+  "emailservice",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 1.09,
+ "score": 0.4865737604596442,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

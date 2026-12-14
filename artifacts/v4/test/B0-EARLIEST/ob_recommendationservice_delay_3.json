@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "frontend",
+ "ranking": [
+  "frontend",
+  "recommendationservice",
+  "productcatalogservice",
+  "adservice",
+  "currencyservice"
+ ],
+ "runtime_s": 0.026,
+ "score": 0.09090909090909091,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

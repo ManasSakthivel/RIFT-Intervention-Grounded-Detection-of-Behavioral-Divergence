@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 363,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-route-service",
+  "ts-user-service",
+  "ts-auth-service",
+  "ts-travel-service",
+  "ts-food-service",
+  "ts-preserve-other-service",
+  "ts-contacts-service",
+  "ts-cancel-service"
+ ],
+ "runtime_s": 2.721,
+ "score": 0.32143393263198367,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

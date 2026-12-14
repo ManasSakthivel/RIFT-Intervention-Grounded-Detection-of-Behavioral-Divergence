@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_emailservice_loss_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "recommendationservice",
+  "checkoutservice",
+  "frontend",
+  "emailservice",
+  "productcatalogservice",
+  "adservice",
+  "currencyservice",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.157,
+ "scores": [
+  0.1717864251419335,
+  0.033731567970728224,
+  0.03277099551162746,
+  0.028589606086391883,
+  0.019346865257589985,
+  0.014551385964630216,
+  0.00633590094491176,
+  0.005815684287899945,
+  0.004011328709542359,
+  0.0037498560538369607
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": true
+}

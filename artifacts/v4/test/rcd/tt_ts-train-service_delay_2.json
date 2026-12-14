@@ -1,0 +1,40 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-user-service",
+ "ranked": [
+  "ts-user-service",
+  "ts-food-mongo",
+  "ts-food-map-service",
+  "ts-user-mongo",
+  "ts-inside-payment-service",
+  "ts-food-map-mongo",
+  "ts-inside-payment-mongo",
+  "ts-news-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 212.358,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

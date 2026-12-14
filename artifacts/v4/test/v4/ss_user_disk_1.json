@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_user_disk_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 82,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "user",
+ "ranking": [
+  "user",
+  "user-db",
+  "queue-master",
+  "catalogue",
+  "orders-db",
+  "carts-db",
+  "shipping",
+  "rabbitmq"
+ ],
+ "runtime_s": 1.19,
+ "score": 0.8913495913960933,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

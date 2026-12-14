@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 360,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-travel-service",
+  "ts-route-plan-service",
+  "ts-price-service",
+  "ts-payment-service",
+  "ts-security-service",
+  "ts-preserve-service",
+  "ts-train-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 1.344,
+ "score": 0.3007164399357876,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_socket_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-route-plan-service",
+ "ranked": [
+  "ts-route-plan-service",
+  "ts-execute-service",
+  "ts-preserve-service",
+  "ts-order-other-service",
+  "ts-notification-service",
+  "ts-admin-order-service",
+  "ts-security-service",
+  "ts-rebook-service",
+  "ts-verification-code-service",
+  "ts-travel-plan-service"
+ ],
+ "runtime_s": 0.816,
+ "scores": [
+  0.05143492418345583,
+  0.05091482790304175,
+  0.04883384786376564,
+  0.041602749809634264,
+  0.03965994856255282,
+  0.033971527260777935,
+  0.03196012502352145,
+  0.03099186951657694,
+  0.027974835097220138,
+  0.02433914021607474
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

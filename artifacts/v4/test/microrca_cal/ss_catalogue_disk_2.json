@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.08890257380796958,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_disk_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "orders",
+  "user",
+  "catalogue",
+  "carts",
+  "carts-db",
+  "user-db",
+  "orders-db",
+  "rabbitmq",
+  "payment",
+  "queue-master"
+ ],
+ "runtime_s": 0.165,
+ "scores": [
+  0.10346786344882049,
+  0.07765898299647746,
+  0.07266873310263786,
+  0.0723014258506065,
+  0.07130209745680534,
+  0.06738714863596856,
+  0.053571687789033574,
+  0.04589185422743021,
+  0.035897261420646684,
+  0.027174105061644895
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

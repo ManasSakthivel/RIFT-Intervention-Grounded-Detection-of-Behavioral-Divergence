@@ -2,7 +2,7 @@
 """c34 EXPLORATORY re-scoring of existing RE2 per-case artifacts (no method runs). Reuses scripts/v4_analyze.py definitions.
 (3) paired v4 vs BARO / BARO_cal utility, lambda sweep, break-even lambda of the difference; (4) common-case (CIRCA-completed) table + method inventory.
 Writes artifacts/v4/analysis/test_extra/.   python scripts/v4_extra_analysis.py"""
-import csv, sys
+import csv, os, sys
 from pathlib import Path
 import numpy as np
 REPO = Path(__file__).resolve().parents[1]
@@ -11,7 +11,7 @@ import v4_analyze as A
 from v4_common import ART
 
 B, SEED, KAP = 10000, 7, 0.05
-OUT = ART / "analysis" / "test_extra"
+OUT = (Path(os.environ["V4_OUT"]) if os.environ.get("V4_OUT") else ART) / "analysis" / "test_extra"  # V4_OUT: reproduce_v4.sh redirect
 OUT.mkdir(parents=True, exist_ok=True)
 dirs = A.method_dirs("test")
 data = A.load(dirs)

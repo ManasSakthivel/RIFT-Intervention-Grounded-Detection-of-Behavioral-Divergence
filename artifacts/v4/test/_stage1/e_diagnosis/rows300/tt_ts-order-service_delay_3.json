@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-order-service_delay_3", "config_id": "rows300", "error": null, "fault_type": "delay", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-notification-mongo", "ts-price-service", "ts-admin-travel-service"], "runtime_s": 12.618, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-order-service"}

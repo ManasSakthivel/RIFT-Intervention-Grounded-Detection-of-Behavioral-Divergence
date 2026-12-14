@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_socket_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "catalogue",
+  "orders",
+  "front-end",
+  "shipping",
+  "carts"
+ ],
+ "runtime_s": 0.0328,
+ "score": 0.5151554435002875,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

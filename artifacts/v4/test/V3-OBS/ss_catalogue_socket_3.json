@@ -1,0 +1,24 @@
+{
+ "abstain_reason": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_socket_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "V3-OBS",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue"
+ ],
+ "runtime_s": 30.5531,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

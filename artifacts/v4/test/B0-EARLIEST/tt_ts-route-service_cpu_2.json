@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST",
+ "n_cols": 345,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-execute-service",
+ "ranking": [
+  "ts-execute-service",
+  "ts-config-mongo",
+  "ts-config-service",
+  "ts-price-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.0826,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

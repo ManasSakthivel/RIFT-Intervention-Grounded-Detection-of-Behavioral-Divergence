@@ -1,0 +1,40 @@
+{
+ "abstain_score": 0.10738984909784877,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_socket_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-preserve-service",
+  "ts-contacts-mongo",
+  "ts-admin-user-service",
+  "ts-route-mongo",
+  "ts-inside-payment-service",
+  "ts-food-mongo",
+  "ts-news-service",
+  "ts-food-map-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 332.548,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

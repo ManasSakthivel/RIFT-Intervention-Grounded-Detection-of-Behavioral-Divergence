@@ -1,0 +1,28 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_emailservice_disk_3",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "redis",
+  "cartservice",
+  "adservice"
+ ],
+ "runtime_s": 2.387,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": false
+}

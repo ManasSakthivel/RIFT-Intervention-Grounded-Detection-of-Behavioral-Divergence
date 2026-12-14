@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-order-service_disk_2", "config_id": "rows300", "error": null, "fault_type": "disk", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-notification-mongo", "ts-ticket-office-service", "ts-assurance-service"], "runtime_s": 12.69, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-order-service"}

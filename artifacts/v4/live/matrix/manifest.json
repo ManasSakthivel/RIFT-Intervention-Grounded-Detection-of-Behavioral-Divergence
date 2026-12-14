@@ -1,0 +1,4530 @@
+{
+ "meta": {
+  "seed": 4,
+  "reps": 4,
+  "null_frac": 0.125,
+  "timing": {
+   "pre_s": 20.0,
+   "fault_s": 45.0,
+   "post_s": 20.0,
+   "gap_s": 15.0,
+   "interval_s": 2.0,
+   "during_check_s": 5.0,
+   "overhead_s": 6.0
+  },
+  "config": "1e850dd0078a",
+  "n_runs": 144,
+  "eta_s": 31932.0,
+  "namespace": "rift-eval-riftv4",
+  "arms": true,
+  "smoke": false,
+  "tag": null,
+  "fault_params": {
+   "latency": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "loss": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "cpu": {
+    "cpus": 0.05
+   },
+   "memory": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   }
+  },
+  "arms_timing": {
+   "pre_s": 26.0,
+   "fault_s": 28.0,
+   "post_s": 8.0,
+   "base_s": 6.0,
+   "on_s": 30.0,
+   "off_s": 4.0,
+   "k_probe": 3,
+   "probe_during_check_s": 2.0,
+   "online_compute_s": 15.0
+  },
+  "frozen_arms_config": "k10_topo1_wt1_wa0.3_wd0_C0.1",
+  "namespace_note": "smoke runs are excluded from confirmatory data",
+  "mode": "execute",
+  "cost_table": {
+   "path": "/root/testproj/rift/artifacts/v4/costs/measured_costs.json",
+   "n_entries": 11
+  },
+  "host_qdisc_before": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_load_start": {
+   "load1": 2.27,
+   "load5": 2.14,
+   "load15": 2.13,
+   "ncpu": 16,
+   "cpu_busy": 0.131
+  }
+ },
+ "runs": [
+  {
+   "run_id": "r0000",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "payment",
+   "control_service": "email",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 17.4,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.27,
+    "load5": 2.14,
+    "load15": 2.13,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "load_high": false,
+   "t_start": 1797251083.2978504,
+   "t_fault_on": 1797251109.4716802,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251144.334718,
+     "mode": "fresh",
+     "t_off": 1797251174.5285199,
+     "rollback_s": 0.19164443016052246
+    },
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251184.6594946,
+     "mode": "fresh",
+     "t_off": 1797251214.7840962,
+     "rollback_s": 0.12244844436645508
+    },
+    {
+     "service": "currency",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251224.9912446,
+     "mode": "fresh",
+     "t_off": 1797251255.1842718,
+     "rollback_s": 0.19164657592773438
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation",
+     "currency"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "payment",
+     "recommendation": "checkout",
+     "currency": "payment"
+    },
+    "topk": [
+     "currency",
+     "recommendation",
+     "shipping"
+    ]
+   },
+   "t_fault_off": 1797251259.4079664,
+   "t_rollback_done": 1797251259.763058,
+   "rollback_verified": true,
+   "t_end": 1797251267.7652552,
+   "host_load_after": {
+    "load1": 2.13,
+    "load5": 2.11,
+    "load15": 2.11,
+    "ncpu": 16,
+    "cpu_busy": 0.13
+   },
+   "metrics_csv": "runs/r0000.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0001",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {},
+   "gap_s": 20.6,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.17,
+    "load5": 2.12,
+    "load15": 2.12,
+    "ncpu": 16,
+    "cpu_busy": 0.134
+   },
+   "load_high": false,
+   "t_start": 1797251287.1986244,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251348.3927526,
+     "mode": "fresh",
+     "t_off": 1797251378.528895,
+     "rollback_s": 0.1340339183807373
+    },
+    {
+     "service": "currency",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251388.7576997,
+     "mode": "fresh",
+     "t_off": 1797251418.891957,
+     "rollback_s": 0.13225865364074707
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "productcatalog"
+    ],
+    "answered": true,
+    "predicted": "productcatalog",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "currency"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "checkout",
+     "currency": "payment"
+    },
+    "topk": [
+     "productcatalog",
+     "currency",
+     "recommendation"
+    ]
+   },
+   "t_rollback_done": 1797251423.1136806,
+   "rollback_verified": true,
+   "t_end": 1797251431.116063,
+   "host_load_after": {
+    "load1": 2.06,
+    "load5": 2.1,
+    "load15": 2.11,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "metrics_csv": "runs/r0001.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0002",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "cart",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.7,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.04,
+    "load5": 2.1,
+    "load15": 2.1,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "load_high": false,
+   "t_start": 1797251453.748675,
+   "t_fault_on": 1797251479.9404492,
+   "probes": [
+    {
+     "service": "email",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251515.1876974,
+     "mode": "fresh",
+     "t_off": 1797251545.3208432,
+     "rollback_s": 0.13119053840637207
+    },
+    {
+     "service": "shipping",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251555.5409884,
+     "mode": "fresh",
+     "t_off": 1797251585.7153127,
+     "rollback_s": 0.1723935604095459
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "shipping"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "cart",
+     "shipping": "cart"
+    },
+    "topk": [
+     "shipping",
+     "productcatalog",
+     "email"
+    ]
+   },
+   "t_fault_off": 1797251589.9604723,
+   "t_rollback_done": 1797251590.311289,
+   "rollback_verified": true,
+   "t_end": 1797251598.313694,
+   "host_load_after": {
+    "load1": 2.16,
+    "load5": 2.11,
+    "load15": 2.1,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "metrics_csv": "runs/r0002.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0003",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "productcatalog",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.4,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.1,
+    "load5": 2.1,
+    "load15": 2.09,
+    "ncpu": 16,
+    "cpu_busy": 0.13
+   },
+   "load_high": false,
+   "t_start": 1797251621.0464506,
+   "t_fault_on": 1797251647.2225344,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251682.0959356,
+     "mode": "fresh",
+     "t_off": 1797251712.268519,
+     "rollback_s": 0.170515775680542
+    },
+    {
+     "service": "cart",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251722.494512,
+     "mode": "fresh",
+     "t_off": 1797251752.682849,
+     "rollback_s": 0.186173677444458
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "cart",
+     "shipping",
+     "productcatalog"
+    ],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "cart"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "email",
+     "cart": "email"
+    },
+    "topk": [
+     "cart",
+     "shipping",
+     "productcatalog"
+    ]
+   },
+   "t_fault_off": 1797251756.9009514,
+   "t_rollback_done": 1797251757.2659433,
+   "rollback_verified": true,
+   "t_end": 1797251765.2681742,
+   "host_load_after": {
+    "load1": 2.28,
+    "load5": 2.15,
+    "load15": 2.11,
+    "ncpu": 16,
+    "cpu_busy": 0.139
+   },
+   "metrics_csv": "runs/r0003.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0004",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "email",
+   "control_service": "cart",
+   "params": {},
+   "gap_s": 16.6,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.3,
+    "load5": 2.16,
+    "load15": 2.11,
+    "ncpu": 16,
+    "cpu_busy": 0.142
+   },
+   "load_high": false,
+   "t_start": 1797251783.6994016,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251844.4705236,
+     "mode": "fresh",
+     "t_off": 1797251874.592149,
+     "rollback_s": 0.11933684349060059
+    },
+    {
+     "service": "cart",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251884.785713,
+     "mode": "fresh",
+     "t_off": 1797251914.9611259,
+     "rollback_s": 0.17330694198608398
+    },
+    {
+     "service": "payment",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797251925.0985954,
+     "mode": "fresh",
+     "t_off": 1797251955.2277808,
+     "rollback_s": 0.12703227996826172
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "cart",
+     "checkout",
+     "payment",
+     "shipping",
+     "email"
+    ],
+    "answered": true,
+    "predicted": "cart",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "cart",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "checkout": "recommendation",
+     "cart": "productcatalog",
+     "payment": "productcatalog"
+    },
+    "topk": [
+     "cart",
+     "checkout",
+     "payment"
+    ]
+   },
+   "t_rollback_done": 1797251959.4774978,
+   "rollback_verified": true,
+   "t_end": 1797251967.4797378,
+   "host_load_after": {
+    "load1": 2.84,
+    "load5": 2.34,
+    "load15": 2.17,
+    "ncpu": 16,
+    "cpu_busy": 0.134
+   },
+   "metrics_csv": "runs/r0004.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0005",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "shipping",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.7,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.6,
+    "load5": 2.32,
+    "load15": 2.17,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "load_high": false,
+   "t_start": 1797251986.1140158,
+   "t_fault_on": 1797252012.2827137,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252047.050669,
+     "mode": "fresh",
+     "t_off": 1797252077.1844935,
+     "rollback_s": 0.13160943984985352
+    },
+    {
+     "service": "payment",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252087.3012762,
+     "mode": "fresh",
+     "t_off": 1797252117.4374137,
+     "rollback_s": 0.1339731216430664
+    },
+    {
+     "service": "currency",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252127.6151013,
+     "mode": "fresh",
+     "t_off": 1797252157.7851763,
+     "rollback_s": 0.16854357719421387
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "checkout",
+     "currency",
+     "payment",
+     "productcatalog"
+    ],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "payment",
+     "currency"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "checkout": "recommendation",
+     "payment": "recommendation",
+     "currency": "recommendation"
+    },
+    "topk": [
+     "checkout",
+     "currency",
+     "payment"
+    ]
+   },
+   "t_fault_off": 1797252161.993845,
+   "t_rollback_done": 1797252162.3422976,
+   "rollback_verified": true,
+   "t_end": 1797252170.3448248,
+   "host_load_after": {
+    "load1": 2.79,
+    "load5": 2.51,
+    "load15": 2.27,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "metrics_csv": "runs/r0005.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0006",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.0,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.62,
+    "load5": 2.48,
+    "load15": 2.26,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "load_high": false,
+   "t_start": 1797252190.084985,
+   "t_fault_on": 1797252216.3895214,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252251.644712,
+     "mode": "fresh",
+     "t_off": 1797252281.8173547,
+     "rollback_s": 0.17197966575622559
+    },
+    {
+     "service": "recommendation",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252291.9481626,
+     "mode": "fresh",
+     "t_off": 1797252322.074233,
+     "rollback_s": 0.12552261352539062
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "shipping",
+     "productcatalog",
+     "recommendation"
+    ],
+    "answered": true,
+    "predicted": "shipping",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "currency",
+     "recommendation": "currency"
+    },
+    "topk": [
+     "shipping",
+     "productcatalog",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797252326.2915251,
+   "t_rollback_done": 1797252326.6586356,
+   "rollback_verified": true,
+   "t_end": 1797252334.6597033,
+   "host_load_after": {
+    "load1": 2.35,
+    "load5": 2.43,
+    "load15": 2.27,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "metrics_csv": "runs/r0006.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0007",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.9,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.23,
+    "load5": 2.39,
+    "load15": 2.26,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "load_high": false,
+   "t_start": 1797252358.6808507,
+   "t_fault_on": 1797252384.861533,
+   "probes": [
+    {
+     "service": "cart",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252419.7085104,
+     "mode": "fresh",
+     "t_off": 1797252449.8719523,
+     "rollback_s": 0.16129469871520996
+    },
+    {
+     "service": "currency",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252460.094358,
+     "mode": "fresh",
+     "t_off": 1797252490.2363617,
+     "rollback_s": 0.13996100425720215
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "cart",
+     "productcatalog"
+    ],
+    "answered": true,
+    "predicted": "cart",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "cart",
+     "currency"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "cart": "payment",
+     "currency": "payment"
+    },
+    "topk": [
+     "cart",
+     "productcatalog",
+     "currency"
+    ]
+   },
+   "t_fault_off": 1797252494.4438102,
+   "t_rollback_done": 1797252494.7496858,
+   "rollback_verified": true,
+   "t_end": 1797252502.7520514,
+   "host_load_after": {
+    "load1": 2.23,
+    "load5": 2.3,
+    "load15": 2.24,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "metrics_csv": "runs/r0007.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0008",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "recommendation",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.3,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.17,
+    "load5": 2.28,
+    "load15": 2.24,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "load_high": false,
+   "t_start": 1797252522.6685052,
+   "t_fault_on": 1797252548.769996,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252583.9977956,
+     "mode": "fresh",
+     "t_off": 1797252614.1571982,
+     "rollback_s": 0.15732812881469727
+    },
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252624.2075112,
+     "mode": "change",
+     "t_off": 1797252654.2611463,
+     "rollback_s": 0.05149698257446289
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "payment",
+     "recommendation": "checkout"
+    },
+    "topk": [
+     "productcatalog",
+     "shipping",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797252658.4913266,
+   "t_rollback_done": 1797252658.8014336,
+   "rollback_verified": true,
+   "t_end": 1797252666.8028777,
+   "host_load_after": {
+    "load1": 2.1,
+    "load5": 2.22,
+    "load15": 2.22,
+    "ncpu": 16,
+    "cpu_busy": 0.13
+   },
+   "metrics_csv": "runs/r0008.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0009",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "cart",
+   "control_service": "currency",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.4,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.13,
+    "load5": 2.22,
+    "load15": 2.22,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "load_high": false,
+   "t_start": 1797252689.1300678,
+   "t_fault_on": 1797252715.3005135,
+   "probes": [
+    {
+     "service": "email",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252750.2327416,
+     "mode": "fresh",
+     "t_off": 1797252780.3494582,
+     "rollback_s": 0.11452913284301758
+    },
+    {
+     "service": "recommendation",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252790.4831192,
+     "mode": "fresh",
+     "t_off": 1797252820.6107178,
+     "rollback_s": 0.1254584789276123
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252830.7449334,
+     "mode": "fresh",
+     "t_off": 1797252860.8706038,
+     "rollback_s": 0.12350630760192871
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "recommendation",
+     "checkout"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "currency",
+     "recommendation": "currency",
+     "checkout": "recommendation"
+    },
+    "topk": [
+     "recommendation",
+     "checkout",
+     "email"
+    ]
+   },
+   "t_fault_off": 1797252865.0893679,
+   "t_rollback_done": 1797252865.4574568,
+   "rollback_verified": true,
+   "t_end": 1797252873.4597883,
+   "host_load_after": {
+    "load1": 2.3,
+    "load5": 2.3,
+    "load15": 2.25,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "metrics_csv": "runs/r0009.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0010",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "shipping",
+   "control_service": "cart",
+   "params": {},
+   "gap_s": 16.4,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.22,
+    "load5": 2.28,
+    "load15": 2.25,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "load_high": false,
+   "t_start": 1797252891.8928025,
+   "probes": [
+    {
+     "service": "email",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252952.678678,
+     "mode": "fresh",
+     "t_off": 1797252982.805739,
+     "rollback_s": 0.12492251396179199
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797252992.9362164,
+     "mode": "fresh",
+     "t_off": 1797253023.0732095,
+     "rollback_s": 0.13485980033874512
+    },
+    {
+     "service": "payment",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253033.2081358,
+     "mode": "fresh",
+     "t_off": 1797253063.3450675,
+     "rollback_s": 0.13476848602294922
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "payment"
+    ],
+    "answered": true,
+    "predicted": "payment",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "checkout",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "recommendation",
+     "checkout": "recommendation",
+     "payment": "recommendation"
+    },
+    "topk": [
+     "payment",
+     "email",
+     "checkout"
+    ]
+   },
+   "t_rollback_done": 1797253067.554932,
+   "rollback_verified": true,
+   "t_end": 1797253075.557375,
+   "host_load_after": {
+    "load1": 2.72,
+    "load5": 2.41,
+    "load15": 2.3,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "metrics_csv": "runs/r0010.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0011",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.2,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.56,
+    "load5": 2.39,
+    "load15": 2.29,
+    "ncpu": 16,
+    "cpu_busy": 0.13
+   },
+   "load_high": false,
+   "t_start": 1797253093.9942682,
+   "t_fault_on": 1797253120.0999386,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "shipping",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253154.892608,
+     "mode": "fresh",
+     "t_off": 1797253184.991273,
+     "rollback_s": 0.09655380249023438
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253195.0494905,
+     "mode": "change",
+     "t_off": 1797253225.1023908,
+     "rollback_s": 0.05068683624267578
+    },
+    {
+     "service": "cart",
+     "control": "shipping",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253235.2886026,
+     "mode": "fresh",
+     "t_off": 1797253265.4615166,
+     "rollback_s": 0.17080950736999512
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "recommendation",
+     "checkout"
+    ],
+    "answered": true,
+    "predicted": "recommendation",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "checkout",
+     "cart"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "shipping",
+     "checkout": "recommendation",
+     "cart": "shipping"
+    },
+    "topk": [
+     "recommendation",
+     "checkout",
+     "cart"
+    ]
+   },
+   "t_fault_off": 1797253269.6460633,
+   "t_rollback_done": 1797253269.9040885,
+   "rollback_verified": true,
+   "t_end": 1797253277.9066594,
+   "host_load_after": {
+    "load1": 2.32,
+    "load5": 2.32,
+    "load15": 2.28,
+    "ncpu": 16,
+    "cpu_busy": 0.136
+   },
+   "metrics_csv": "runs/r0011.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0012",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "shipping",
+   "control_service": "productcatalog",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 16.4,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.25,
+    "load5": 2.31,
+    "load15": 2.27,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "load_high": false,
+   "t_start": 1797253295.1387072,
+   "t_fault_on": 1797253321.3118727,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253356.2133615,
+     "mode": "fresh",
+     "t_off": 1797253386.3966017,
+     "rollback_s": 0.18109393119812012
+    },
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253396.5233054,
+     "mode": "fresh",
+     "t_off": 1797253426.6380582,
+     "rollback_s": 0.11261653900146484
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "email",
+     "recommendation": "checkout"
+    },
+    "topk": [
+     "productcatalog",
+     "shipping",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797253430.8922577,
+   "t_rollback_done": 1797253431.264126,
+   "rollback_verified": true,
+   "t_end": 1797253439.2665892,
+   "host_load_after": {
+    "load1": 2.5,
+    "load5": 2.28,
+    "load15": 2.26,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "metrics_csv": "runs/r0012.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0013",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "email",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.5,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.36,
+    "load5": 2.26,
+    "load15": 2.26,
+    "ncpu": 16,
+    "cpu_busy": 0.148
+   },
+   "load_high": false,
+   "t_start": 1797253457.700014,
+   "t_fault_on": 1797253483.858333,
+   "probes": [
+    {
+     "service": "email",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253519.0450377,
+     "mode": "fresh",
+     "t_off": 1797253549.1887896,
+     "rollback_s": 0.14160871505737305
+    },
+    {
+     "service": "recommendation",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253559.3237424,
+     "mode": "fresh",
+     "t_off": 1797253589.451382,
+     "rollback_s": 0.12555670738220215
+    },
+    {
+     "service": "payment",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253599.5844958,
+     "mode": "fresh",
+     "t_off": 1797253629.718643,
+     "rollback_s": 0.13207316398620605
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "email",
+     "payment",
+     "recommendation"
+    ],
+    "answered": true,
+    "predicted": "email",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "recommendation",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "cart",
+     "recommendation": "cart",
+     "payment": "cart"
+    },
+    "topk": [
+     "email",
+     "payment",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797253633.9193175,
+   "t_rollback_done": 1797253634.2389774,
+   "rollback_verified": true,
+   "t_end": 1797253642.24135,
+   "host_load_after": {
+    "load1": 2.09,
+    "load5": 2.19,
+    "load15": 2.22,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "metrics_csv": "runs/r0013.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0014",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 22.1,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.07,
+    "load5": 2.17,
+    "load15": 2.22,
+    "ncpu": 16,
+    "cpu_busy": 0.135
+   },
+   "load_high": false,
+   "t_start": 1797253664.7820568,
+   "t_fault_on": 1797253690.89459,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253726.2326412,
+     "mode": "fresh",
+     "t_off": 1797253756.413478,
+     "rollback_s": 0.17868471145629883
+    },
+    {
+     "service": "cart",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253766.6183205,
+     "mode": "fresh",
+     "t_off": 1797253796.7927341,
+     "rollback_s": 0.17233920097351074
+    },
+    {
+     "service": "currency",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253806.9784386,
+     "mode": "fresh",
+     "t_off": 1797253837.1237473,
+     "rollback_s": 0.14381027221679688
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "cart",
+     "currency"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "email",
+     "cart": "email",
+     "currency": "email"
+    },
+    "topk": [
+     "cart",
+     "currency",
+     "shipping"
+    ]
+   },
+   "t_fault_off": 1797253841.3641531,
+   "t_rollback_done": 1797253841.6364303,
+   "rollback_verified": true,
+   "t_end": 1797253849.6387064,
+   "host_load_after": {
+    "load1": 2.06,
+    "load5": 2.12,
+    "load15": 2.18,
+    "ncpu": 16,
+    "cpu_busy": 0.135
+   },
+   "metrics_csv": "runs/r0014.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0015",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "shipping",
+   "control_service": "cart",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 21.0,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.11,
+    "load5": 2.13,
+    "load15": 2.18,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "load_high": false,
+   "t_start": 1797253873.7763195,
+   "t_fault_on": 1797253899.92466,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "payment",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253934.6883888,
+     "mode": "fresh",
+     "t_off": 1797253964.7993479,
+     "rollback_s": 0.10888123512268066
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797253974.9202793,
+     "mode": "fresh",
+     "t_off": 1797254005.0455287,
+     "rollback_s": 0.12309861183166504
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "checkout"
+    ],
+    "answered": true,
+    "predicted": "checkout",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "checkout"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "payment",
+     "checkout": "recommendation"
+    },
+    "topk": [
+     "checkout",
+     "recommendation",
+     "productcatalog"
+    ]
+   },
+   "t_fault_off": 1797254009.2548327,
+   "t_rollback_done": 1797254009.634522,
+   "rollback_verified": true,
+   "t_end": 1797254017.6370034,
+   "host_load_after": {
+    "load1": 2.34,
+    "load5": 2.19,
+    "load15": 2.19,
+    "ncpu": 16,
+    "cpu_busy": 0.137
+   },
+   "metrics_csv": "runs/r0015.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0016",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "productcatalog",
+   "control_service": "payment",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.2,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.32,
+    "load5": 2.19,
+    "load15": 2.19,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "load_high": false,
+   "t_start": 1797254040.6734076,
+   "t_fault_on": 1797254066.832103,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254101.654328,
+     "mode": "fresh",
+     "t_off": 1797254131.8314373,
+     "rollback_s": 0.17506670951843262
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254141.9276907,
+     "mode": "fresh",
+     "t_off": 1797254172.064265,
+     "rollback_s": 0.13399696350097656
+    },
+    {
+     "service": "payment",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254182.1866372,
+     "mode": "fresh",
+     "t_off": 1797254212.3025036,
+     "rollback_s": 0.11371231079101562
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "shipping",
+     "checkout",
+     "payment"
+    ],
+    "answered": true,
+    "predicted": "shipping",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "checkout",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "productcatalog",
+     "checkout": "recommendation",
+     "payment": "productcatalog"
+    },
+    "topk": [
+     "shipping",
+     "checkout",
+     "payment"
+    ]
+   },
+   "t_fault_off": 1797254216.5406034,
+   "t_rollback_done": 1797254216.8933206,
+   "rollback_verified": true,
+   "t_end": 1797254224.8960242,
+   "host_load_after": {
+    "load1": 2.28,
+    "load5": 2.27,
+    "load15": 2.22,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "metrics_csv": "runs/r0016.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0017",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "shipping",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 19.6,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.2,
+    "load5": 2.26,
+    "load15": 2.22,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "load_high": false,
+   "t_start": 1797254243.122302,
+   "t_fault_on": 1797254269.3021555,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254304.0675466,
+     "mode": "change",
+     "t_off": 1797254334.1493685,
+     "rollback_s": 0.07988810539245605
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254344.2613153,
+     "mode": "fresh",
+     "t_off": 1797254374.37185,
+     "rollback_s": 0.10839009284973145
+    },
+    {
+     "service": "cart",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254384.6052287,
+     "mode": "fresh",
+     "t_off": 1797254414.746024,
+     "rollback_s": 0.13874578475952148
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "cart",
+     "shipping",
+     "checkout"
+    ],
+    "answered": true,
+    "predicted": "cart",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "checkout",
+     "cart"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "currency",
+     "checkout": "recommendation",
+     "cart": "currency"
+    },
+    "topk": [
+     "cart",
+     "shipping",
+     "checkout"
+    ]
+   },
+   "t_fault_off": 1797254418.9514034,
+   "t_rollback_done": 1797254419.2494004,
+   "rollback_verified": true,
+   "t_end": 1797254427.2517495,
+   "host_load_after": {
+    "load1": 2.2,
+    "load5": 2.23,
+    "load15": 2.21,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "metrics_csv": "runs/r0017.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0018",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "email",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 17.7,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.21,
+    "load5": 2.24,
+    "load15": 2.21,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "load_high": false,
+   "t_start": 1797254448.8944933,
+   "t_fault_on": 1797254475.0091894,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254509.7460854,
+     "mode": "fresh",
+     "t_off": 1797254539.900174,
+     "rollback_s": 0.15186715126037598
+    },
+    {
+     "service": "payment",
+     "control": "shipping",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254550.020339,
+     "mode": "fresh",
+     "t_off": 1797254580.125667,
+     "rollback_s": 0.1031029224395752
+    },
+    {
+     "service": "cart",
+     "control": "shipping",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254590.321866,
+     "mode": "fresh",
+     "t_off": 1797254620.4964075,
+     "rollback_s": 0.17245888710021973
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "cart",
+     "payment",
+     "checkout"
+    ],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "payment",
+     "cart"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "checkout": "recommendation",
+     "payment": "shipping",
+     "cart": "shipping"
+    },
+    "topk": [
+     "cart",
+     "payment",
+     "checkout"
+    ]
+   },
+   "t_fault_off": 1797254624.7341464,
+   "t_rollback_done": 1797254625.048528,
+   "rollback_verified": true,
+   "t_end": 1797254633.0507557,
+   "host_load_after": {
+    "load1": 2.16,
+    "load5": 2.18,
+    "load15": 2.18,
+    "ncpu": 16,
+    "cpu_busy": 0.135
+   },
+   "metrics_csv": "runs/r0018.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0019",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.2,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.12,
+    "load5": 2.17,
+    "load15": 2.18,
+    "ncpu": 16,
+    "cpu_busy": 0.137
+   },
+   "load_high": false,
+   "t_start": 1797254652.7925582,
+   "t_fault_on": 1797254678.9549956,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254713.7123246,
+     "mode": "fresh",
+     "t_off": 1797254743.8413806,
+     "rollback_s": 0.12698769569396973
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254753.9603262,
+     "mode": "fresh",
+     "t_off": 1797254784.0733051,
+     "rollback_s": 0.11080408096313477
+    },
+    {
+     "service": "currency",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254794.3052845,
+     "mode": "fresh",
+     "t_off": 1797254824.4685185,
+     "rollback_s": 0.16268086433410645
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "recommendation",
+     "currency",
+     "checkout"
+    ],
+    "answered": true,
+    "predicted": "recommendation",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "checkout",
+     "currency"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "cart",
+     "checkout": "recommendation",
+     "currency": "cart"
+    },
+    "topk": [
+     "recommendation",
+     "currency",
+     "checkout"
+    ]
+   },
+   "t_fault_off": 1797254828.7169063,
+   "t_rollback_done": 1797254829.1312811,
+   "rollback_verified": true,
+   "t_end": 1797254837.1328118,
+   "host_load_after": {
+    "load1": 2.2,
+    "load5": 2.23,
+    "load15": 2.2,
+    "ncpu": 16,
+    "cpu_busy": 0.137
+   },
+   "metrics_csv": "runs/r0019.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0020",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.2,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.22,
+    "load5": 2.23,
+    "load15": 2.2,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "load_high": false,
+   "t_start": 1797254859.3589764,
+   "t_fault_on": 1797254885.5334733,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254920.8269663,
+     "mode": "fresh",
+     "t_off": 1797254951.0018473,
+     "rollback_s": 0.17326021194458008
+    },
+    {
+     "service": "recommendation",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797254961.1151626,
+     "mode": "fresh",
+     "t_off": 1797254991.2390504,
+     "rollback_s": 0.12291097640991211
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255002.3886015,
+     "mode": "fresh",
+     "t_off": 1797255033.2580543,
+     "rollback_s": 0.11074280738830566
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "recommendation",
+     "shipping",
+     "checkout",
+     "payment"
+    ],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation",
+     "checkout"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "cart",
+     "recommendation": "cart",
+     "checkout": "recommendation"
+    },
+    "topk": [
+     "recommendation",
+     "shipping",
+     "checkout"
+    ]
+   },
+   "t_fault_off": 1797255037.4694998,
+   "t_rollback_done": 1797255037.7708912,
+   "rollback_verified": true,
+   "t_end": 1797255045.7730985,
+   "host_load_after": {
+    "load1": 2.06,
+    "load5": 2.14,
+    "load15": 2.17,
+    "ncpu": 16,
+    "cpu_busy": 0.132
+   },
+   "metrics_csv": "runs/r0020.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0021",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.6,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.05,
+    "load5": 2.13,
+    "load15": 2.16,
+    "ncpu": 16,
+    "cpu_busy": 0.136
+   },
+   "load_high": false,
+   "t_start": 1797255063.0089707,
+   "t_fault_on": 1797255089.1762295,
+   "probes": [
+    {
+     "service": "email",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255123.9427488,
+     "mode": "fresh",
+     "t_off": 1797255154.0565042,
+     "rollback_s": 0.1116018295288086
+    },
+    {
+     "service": "cart",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255164.2547507,
+     "mode": "fresh",
+     "t_off": 1797255194.4070635,
+     "rollback_s": 0.15023589134216309
+    },
+    {
+     "service": "payment",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255204.541418,
+     "mode": "fresh",
+     "t_off": 1797255234.6647334,
+     "rollback_s": 0.12111568450927734
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "cart",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "productcatalog",
+     "cart": "productcatalog",
+     "payment": "productcatalog"
+    },
+    "topk": [
+     "cart",
+     "email",
+     "payment"
+    ]
+   },
+   "t_fault_off": 1797255238.8741252,
+   "t_rollback_done": 1797255239.2154381,
+   "rollback_verified": true,
+   "t_end": 1797255247.2178857,
+   "host_load_after": {
+    "load1": 2.01,
+    "load5": 2.08,
+    "load15": 2.13,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "metrics_csv": "runs/r0021.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0022",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "currency",
+   "control_service": "shipping",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.2,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.01,
+    "load5": 2.07,
+    "load15": 2.13,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "load_high": false,
+   "t_start": 1797255265.8579988,
+   "t_fault_on": 1797255291.9918442,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255326.764007,
+     "mode": "fresh",
+     "t_off": 1797255356.910958,
+     "rollback_s": 0.1449108123779297
+    },
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255367.0180335,
+     "mode": "fresh",
+     "t_off": 1797255397.1340826,
+     "rollback_s": 0.11380577087402344
+    },
+    {
+     "service": "currency",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255407.3131056,
+     "mode": "fresh",
+     "t_off": 1797255437.4801013,
+     "rollback_s": 0.1654529571533203
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "currency"
+    ],
+    "answered": true,
+    "predicted": "currency",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation",
+     "currency"
+    ],
+    "skipped_unsafe": [],
+    "flags": [
+     "partial_costs_unmeasured"
+    ],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "email",
+     "recommendation": "checkout",
+     "currency": "email"
+    },
+    "topk": [
+     "currency",
+     "shipping",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797255441.6910276,
+   "t_rollback_done": 1797255442.0288413,
+   "rollback_verified": true,
+   "t_end": 1797255450.0312245,
+   "host_load_after": {
+    "load1": 2.13,
+    "load5": 2.19,
+    "load15": 2.17,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "metrics_csv": "runs/r0022.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0023",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "payment",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 15.4,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.09,
+    "load5": 2.17,
+    "load15": 2.16,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "load_high": false,
+   "t_start": 1797255469.2763672,
+   "t_fault_on": 1797255495.4032984,
+   "probes": [
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255530.1856332,
+     "mode": "fresh",
+     "t_off": 1797255560.3110886,
+     "rollback_s": 0.12329244613647461
+    },
+    {
+     "service": "payment",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255570.4087164,
+     "mode": "fresh",
+     "t_off": 1797255600.5074391,
+     "rollback_s": 0.09656906127929688
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "checkout",
+     "payment"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "checkout": "recommendation",
+     "payment": "cart"
+    },
+    "topk": [
+     "payment",
+     "checkout",
+     "productcatalog"
+    ]
+   },
+   "t_fault_off": 1797255604.6840966,
+   "t_rollback_done": 1797255604.9793873,
+   "rollback_verified": true,
+   "t_end": 1797255612.9817336,
+   "host_load_after": {
+    "load1": 2.17,
+    "load5": 2.19,
+    "load15": 2.17,
+    "ncpu": 16,
+    "cpu_busy": 0.131
+   },
+   "metrics_csv": "runs/r0023.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0024",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "recommendation",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 18.6,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.29,
+    "load5": 2.22,
+    "load15": 2.18,
+    "ncpu": 16,
+    "cpu_busy": 0.139
+   },
+   "load_high": false,
+   "t_start": 1797255630.4172885,
+   "t_fault_on": 1797255656.5201714,
+   "probes": [
+    {
+     "service": "shipping",
+     "control": "productcatalog",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255691.8312411,
+     "mode": "fresh",
+     "t_off": 1797255721.974514,
+     "rollback_s": 0.1413586139678955
+    },
+    {
+     "service": "recommendation",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255732.0302002,
+     "mode": "change",
+     "t_off": 1797255762.0713131,
+     "rollback_s": 0.039170265197753906
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255772.1818988,
+     "mode": "fresh",
+     "t_off": 1797255802.287636,
+     "rollback_s": 0.10358142852783203
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "recommendation",
+     "shipping"
+    ],
+    "answered": true,
+    "predicted": "recommendation",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "shipping",
+     "recommendation",
+     "checkout"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "shipping": "productcatalog",
+     "recommendation": "cart",
+     "checkout": "recommendation"
+    },
+    "topk": [
+     "recommendation",
+     "shipping",
+     "checkout"
+    ]
+   },
+   "t_fault_off": 1797255806.4821036,
+   "t_rollback_done": 1797255806.7326567,
+   "rollback_verified": true,
+   "t_end": 1797255814.7348967,
+   "host_load_after": {
+    "load1": 2.11,
+    "load5": 2.19,
+    "load15": 2.18,
+    "ncpu": 16,
+    "cpu_busy": 0.138
+   },
+   "metrics_csv": "runs/r0024.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0025",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "email",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.0,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.08,
+    "load5": 2.18,
+    "load15": 2.17,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "load_high": false,
+   "t_start": 1797255835.3764262,
+   "t_fault_on": 1797255861.47306,
+   "probes": [
+    {
+     "service": "email",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255896.2401884,
+     "mode": "change",
+     "t_off": 1797255926.305123,
+     "rollback_s": 0.0561830997467041
+    },
+    {
+     "service": "shipping",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255936.490392,
+     "mode": "fresh",
+     "t_off": 1797255966.6783702,
+     "rollback_s": 0.1857304573059082
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797255976.8026805,
+     "mode": "fresh",
+     "t_off": 1797256006.9108772,
+     "rollback_s": 0.1060795783996582
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "shipping"
+    ],
+    "answered": true,
+    "predicted": "shipping",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "shipping",
+     "checkout"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "currency",
+     "shipping": "currency",
+     "checkout": "recommendation"
+    },
+    "topk": [
+     "shipping",
+     "checkout",
+     "email"
+    ]
+   },
+   "t_fault_off": 1797256011.0767481,
+   "t_rollback_done": 1797256011.325307,
+   "rollback_verified": true,
+   "t_end": 1797256019.3276167,
+   "host_load_after": {
+    "load1": 2.11,
+    "load5": 2.14,
+    "load15": 2.16,
+    "ncpu": 16,
+    "cpu_busy": 0.133
+   },
+   "metrics_csv": "runs/r0025.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0026",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "recommendation",
+   "control_service": "cart",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 21.3,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.08,
+    "load5": 2.13,
+    "load15": 2.15,
+    "ncpu": 16,
+    "cpu_busy": 0.134
+   },
+   "load_high": false,
+   "t_start": 1797256040.3651397,
+   "t_fault_on": 1797256066.5263085,
+   "probes": [
+    {
+     "service": "email",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256101.2443807,
+     "mode": "fresh",
+     "t_off": 1797256131.3595839,
+     "rollback_s": 0.11473536491394043
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256141.4647171,
+     "mode": "fresh",
+     "t_off": 1797256171.5798109,
+     "rollback_s": 0.11298894882202148
+    },
+    {
+     "service": "payment",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256181.704834,
+     "mode": "fresh",
+     "t_off": 1797256211.8173275,
+     "rollback_s": 0.11039423942565918
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "payment",
+     "checkout"
+    ],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "email",
+     "checkout",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "email": "currency",
+     "checkout": "recommendation",
+     "payment": "currency"
+    },
+    "topk": [
+     "payment",
+     "checkout",
+     "email"
+    ]
+   },
+   "t_fault_off": 1797256216.0018775,
+   "t_rollback_done": 1797256216.3200066,
+   "rollback_verified": true,
+   "t_end": 1797256224.3223238,
+   "host_load_after": {
+    "load1": 2.18,
+    "load5": 2.11,
+    "load15": 2.14,
+    "ncpu": 16,
+    "cpu_busy": 0.135
+   },
+   "metrics_csv": "runs/r0026.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0027",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "payment",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.5,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.11,
+    "load5": 2.1,
+    "load15": 2.13,
+    "ncpu": 16,
+    "cpu_busy": 0.13
+   },
+   "load_high": false,
+   "t_start": 1797256247.6688616,
+   "t_fault_on": 1797256273.7636786,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "currency",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256308.5104792,
+     "mode": "fresh",
+     "t_off": 1797256338.636628,
+     "rollback_s": 0.12405824661254883
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256348.7666848,
+     "mode": "fresh",
+     "t_off": 1797256378.8996503,
+     "rollback_s": 0.13076496124267578
+    }
+   ],
+   "arms_online": {
+    "ranking": [
+     "productcatalog"
+    ],
+    "answered": true,
+    "predicted": "productcatalog",
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "checkout"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "currency",
+     "checkout": "recommendation"
+    },
+    "topk": [
+     "productcatalog",
+     "recommendation",
+     "checkout"
+    ]
+   },
+   "t_fault_off": 1797256383.1058679,
+   "t_rollback_done": 1797256383.3605893,
+   "rollback_verified": true,
+   "t_end": 1797256391.3629463,
+   "host_load_after": {
+    "load1": 2.08,
+    "load5": 2.09,
+    "load15": 2.12,
+    "ncpu": 16,
+    "cpu_busy": 0.165
+   },
+   "metrics_csv": "runs/r0027.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0028",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 15.1,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.06,
+    "load5": 2.09,
+    "load15": 2.12,
+    "ncpu": 16,
+    "cpu_busy": 0.139
+   },
+   "load_high": false,
+   "t_start": 1797256412.9000027,
+   "t_fault_on": 1797256439.0640264,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "checkout",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256473.779395,
+     "mode": "fresh",
+     "t_off": 1797256503.891216,
+     "rollback_s": 0.10976338386535645
+    },
+    {
+     "service": "cart",
+     "control": "email",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256514.0666893,
+     "mode": "fresh",
+     "t_off": 1797256544.2154016,
+     "rollback_s": 0.14658045768737793
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "ERR:ValueError",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "cart"
+    ],
+    "skipped_unsafe": [
+     "productcatalog"
+    ],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "checkout",
+     "cart": "email"
+    },
+    "topk": [
+     "productcatalog",
+     "cart",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797256548.4474375,
+   "t_rollback_done": 1797256548.80706,
+   "rollback_verified": true,
+   "t_end": 1797256556.809365,
+   "host_load_after": {
+    "load1": 2.43,
+    "load5": 2.16,
+    "load15": 2.13,
+    "ncpu": 16,
+    "cpu_busy": 0.137
+   },
+   "metrics_csv": "runs/r0028.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0029",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.2,
+   "status": "done",
+   "fault_s": 148.0,
+   "host_load_before": {
+    "load1": 2.4,
+    "load5": 2.17,
+    "load15": 2.13,
+    "ncpu": 16,
+    "cpu_busy": 0.139
+   },
+   "load_high": false,
+   "t_start": 1797256573.9574823,
+   "t_fault_on": 1797256600.0687845,
+   "probes": [
+    {
+     "service": "recommendation",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256634.9395077,
+     "mode": "fresh",
+     "t_off": 1797256665.0417902,
+     "rollback_s": 0.1001894474029541
+    },
+    {
+     "service": "checkout",
+     "control": "recommendation",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256675.1661673,
+     "mode": "fresh",
+     "t_off": 1797256705.2898982,
+     "rollback_s": 0.12156081199645996
+    },
+    {
+     "service": "payment",
+     "control": "cart",
+     "ran": true,
+     "aborted": false,
+     "t_on": 1797256715.3411624,
+     "mode": "change",
+     "t_off": 1797256745.390241,
+     "rollback_s": 0.046979427337646484
+    }
+   ],
+   "arms_online": {
+    "ranking": [],
+    "answered": false,
+    "predicted": null,
+    "fci": "OK",
+    "error": null
+   },
+   "probe_plan": {
+    "order": [
+     "recommendation",
+     "checkout",
+     "payment"
+    ],
+    "skipped_unsafe": [],
+    "flags": [],
+    "mode": "eig_per_cost",
+    "controls": {
+     "recommendation": "cart",
+     "checkout": "recommendation",
+     "payment": "cart"
+    },
+    "topk": [
+     "payment",
+     "checkout",
+     "recommendation"
+    ]
+   },
+   "t_fault_off": 1797256749.5856252,
+   "t_rollback_done": 1797256749.8251605,
+   "rollback_verified": true,
+   "t_end": 1797256757.827458,
+   "host_load_after": {
+    "load1": 2.27,
+    "load5": 2.2,
+    "load15": 2.15,
+    "ncpu": 16,
+    "cpu_busy": 0.129
+   },
+   "metrics_csv": "runs/r0029.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0030",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "email",
+   "control_service": "shipping",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0031",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "cart",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 16.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0032",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "currency",
+   "control_service": "productcatalog",
+   "params": {},
+   "gap_s": 16.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0033",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "cart",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0034",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0035",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0036",
+   "rep": 1,
+   "arm": "null",
+   "fault": "none",
+   "target": "shipping",
+   "control_service": "payment",
+   "params": {},
+   "gap_s": 19.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0037",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "cart",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 18.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0038",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "currency",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 16.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0039",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0040",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "cart",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 19.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0041",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 15.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0042",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "email",
+   "control_service": "cart",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 22.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0043",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 21.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0044",
+   "rep": 1,
+   "arm": "null",
+   "fault": "none",
+   "target": "cart",
+   "control_service": "productcatalog",
+   "params": {},
+   "gap_s": 16.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0045",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0046",
+   "rep": 1,
+   "arm": "null",
+   "fault": "none",
+   "target": "payment",
+   "control_service": "productcatalog",
+   "params": {},
+   "gap_s": 17.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0047",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "currency",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 18.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0048",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "shipping",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0049",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "payment",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0050",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0051",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "payment",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 21.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0052",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "shipping",
+   "control_service": "productcatalog",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 19.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0053",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "productcatalog",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0054",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "recommendation",
+   "control_service": "payment",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 22.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0055",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 17.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0056",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "email",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 16.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0057",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "cart",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0058",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 18.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0059",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 22.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0060",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "shipping",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 15.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0061",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "email",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0062",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "shipping",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0063",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0064",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "cart",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 20.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0065",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "email",
+   "control_service": "payment",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 19.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0066",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "recommendation",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0067",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "productcatalog",
+   "control_service": "payment",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0068",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "shipping",
+   "control_service": "payment",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 21.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0069",
+   "rep": 1,
+   "arm": "null",
+   "fault": "none",
+   "target": "payment",
+   "control_service": "cart",
+   "params": {},
+   "gap_s": 18.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0070",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0071",
+   "rep": 1,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 21.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0072",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "cart",
+   "control_service": "currency",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 21.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0073",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "productcatalog",
+   "control_service": "cart",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 15.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0074",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "shipping",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 15.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0075",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "payment",
+   "control_service": "currency",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0076",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "cart",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 21.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0077",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "shipping",
+   "control_service": "currency",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 18.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0078",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 21.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0079",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "shipping",
+   "control_service": "cart",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 21.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0080",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "payment",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0081",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "cart",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 18.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0082",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0083",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "shipping",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0084",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "recommendation",
+   "control_service": "email",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 20.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0085",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0086",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 15.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0087",
+   "rep": 2,
+   "arm": "null",
+   "fault": "none",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {},
+   "gap_s": 21.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0088",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "email",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 21.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0089",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 21.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0090",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "recommendation",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0091",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "cart",
+   "control_service": "shipping",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 18.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0092",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "email",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 17.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0093",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 20.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0094",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "email",
+   "control_service": "productcatalog",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 19.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0095",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "currency",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0096",
+   "rep": 2,
+   "arm": "null",
+   "fault": "none",
+   "target": "recommendation",
+   "control_service": "payment",
+   "params": {},
+   "gap_s": 16.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0097",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "payment",
+   "control_service": "productcatalog",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 21.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0098",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0099",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "email",
+   "control_service": "currency",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0100",
+   "rep": 2,
+   "arm": "null",
+   "fault": "none",
+   "target": "productcatalog",
+   "control_service": "shipping",
+   "params": {},
+   "gap_s": 17.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0101",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "payment",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 15.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0102",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "currency",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 18.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0103",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "productcatalog",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 22.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0104",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 15.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0105",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "email",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0106",
+   "rep": 2,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "cart",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 19.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0107",
+   "rep": 2,
+   "arm": "null",
+   "fault": "none",
+   "target": "productcatalog",
+   "control_service": "payment",
+   "params": {},
+   "gap_s": 20.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0108",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "payment",
+   "control_service": "currency",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 20.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0109",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0110",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "email",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 21.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0111",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "shipping",
+   "control_service": "productcatalog",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 21.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0112",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 19.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0113",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "payment",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0114",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "cart",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0115",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0116",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "email",
+   "control_service": "cart",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 19.8,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0117",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 17.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0118",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "shipping",
+   "control_service": "payment",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 18.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0119",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 17.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0120",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "recommendation",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 18.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0121",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0122",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "productcatalog",
+   "control_service": "currency",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 21.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0123",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "payment",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 19.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0124",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "cart",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0125",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "payment",
+   "control_service": "cart",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 19.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0126",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "cart",
+   "control_service": "currency",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 19.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0127",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "shipping",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 15.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0128",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "currency",
+   "control_service": "email",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 21.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0129",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "productcatalog",
+   "control_service": "currency",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 16.9,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0130",
+   "rep": 3,
+   "arm": "null",
+   "fault": "none",
+   "target": "email",
+   "control_service": "payment",
+   "params": {},
+   "gap_s": 20.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0131",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "recommendation",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 15.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0132",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "productcatalog",
+   "control_service": "payment",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 17.1,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0133",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 21.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0134",
+   "rep": 3,
+   "arm": "null",
+   "fault": "none",
+   "target": "productcatalog",
+   "control_service": "cart",
+   "params": {},
+   "gap_s": 15.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0135",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "cart",
+   "control_service": "payment",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 20.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0136",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "recommendation",
+   "control_service": "currency",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 18.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0137",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "email",
+   "control_service": "shipping",
+   "params": {
+    "mem_factor": 0.92,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 19.7,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0138",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "currency",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 18.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0139",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "payment",
+   "control_service": "productcatalog",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0140",
+   "rep": 3,
+   "arm": "null",
+   "fault": "none",
+   "target": "email",
+   "control_service": "productcatalog",
+   "params": {},
+   "gap_s": 21.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0141",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "shipping",
+   "control_service": "email",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 19.0,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0142",
+   "rep": 3,
+   "arm": "null",
+   "fault": "none",
+   "target": "recommendation",
+   "control_service": "currency",
+   "params": {},
+   "gap_s": 20.3,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0143",
+   "rep": 3,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "email",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.0,
+   "status": "pending"
+  }
+ ]
+}

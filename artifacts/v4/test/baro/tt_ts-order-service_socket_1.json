@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_socket_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-user-service",
+  "ts-seat-service",
+  "ts-order-service",
+  "ts-inside-payment-service",
+  "ts-preserve-mongo",
+  "ts-travel-service",
+  "ts-ui-dashboard",
+  "ts-inside-payment-mongo",
+  "ts-ticketinfo-service"
+ ],
+ "runtime_s": 0.669,
+ "scores": [
+  514.9999999994842,
+  127.33333333350063,
+  118.35932580642427,
+  91.89285714285654,
+  75.33834586466159,
+  38.99999999996184,
+  35.74861215782816,
+  20.987122121575876,
+  17.50000000001301,
+  17.499999999979185
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

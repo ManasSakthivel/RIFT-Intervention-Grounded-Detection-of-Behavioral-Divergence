@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "currencyservice",
+  "checkoutservice",
+  "frontend",
+  "adservice",
+  "recommendationservice",
+  "productcatalogservice",
+  "shippingservice",
+  "paymentservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.402,
+ "score": 0.3688786676844039,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

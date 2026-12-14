@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.2658020830587814,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "user-db",
+  "orders",
+  "carts",
+  "shipping",
+  "queue-master",
+  "carts-db",
+  "orders-db",
+  "session-db",
+  "front-end"
+ ],
+ "runtime_s": 29.603,
+ "scores": [
+  2235.238447386565,
+  15.856730296145866,
+  9.30227166150939,
+  5.144906519263391,
+  4.151470523304371,
+  4.133016096442331,
+  4.112282797153782,
+  3.700198380971046,
+  3.610002135890127,
+  3.4883729469332074
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_socket_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue",
+  "shipping",
+  "orders",
+  "queue-master",
+  "front-end",
+  "carts",
+  "user-db",
+  "payment",
+  "orders-db",
+  "carts-db"
+ ],
+ "runtime_s": 1.226,
+ "score": 0.6759707598878907,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

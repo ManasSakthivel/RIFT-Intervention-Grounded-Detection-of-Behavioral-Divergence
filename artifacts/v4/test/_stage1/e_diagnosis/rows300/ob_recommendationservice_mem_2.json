@@ -1,0 +1,1 @@
+{"case_id": "ob_recommendationservice_mem_2", "config_id": "rows300", "error": null, "fault_type": "mem", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["redis", "paymentservice"], "runtime_s": 2.391, "scores": [-0.0, -2.0], "split": "test", "system": "ob", "true_root": "recommendationservice"}

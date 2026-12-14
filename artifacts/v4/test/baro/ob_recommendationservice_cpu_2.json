@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_cpu_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "redis",
+  "shippingservice",
+  "cartservice",
+  "paymentservice",
+  "checkoutservice",
+  "frontend-external",
+  "productcatalogservice",
+  "frontend",
+  "currencyservice"
+ ],
+ "runtime_s": 0.138,
+ "scores": [
+  2116.499377371219,
+  30.99999999999924,
+  23.999999999996966,
+  20.37343011238274,
+  16.068907156673138,
+  12.333333333333526,
+  5.499999999999994,
+  4.739653281686464,
+  3.4825369761450755,
+  3.2900620222126102
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

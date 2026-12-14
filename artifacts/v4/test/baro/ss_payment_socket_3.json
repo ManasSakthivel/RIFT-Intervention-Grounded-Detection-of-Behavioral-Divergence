@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_socket_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "session-db",
+ "ranked": [
+  "session-db",
+  "payment",
+  "orders",
+  "shipping",
+  "catalogue",
+  "front-end",
+  "orders-db",
+  "user",
+  "carts-db",
+  "carts"
+ ],
+ "runtime_s": 0.175,
+ "scores": [
+  28680.79544393614,
+  3360.712329849043,
+  344.7916871521988,
+  99.5293486590046,
+  5.99999999999935,
+  5.152205235927099,
+  4.199999999999844,
+  4.0,
+  3.962264150943553,
+  2.999999999993061
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

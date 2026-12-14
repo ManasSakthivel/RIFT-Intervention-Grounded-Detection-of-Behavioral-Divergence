@@ -15,7 +15,7 @@ CAL = os.path.join(ROOT, "artifacts/v4/calibration", json.load(open(os.path.join
                    if "config_id" in json.load(open(os.path.join(ROOT, "artifacts/v4/frozen_config.json"))) else "k10_topo1_wt1_wa0.3_wd0_C0.1", "calibration.json")
 THR = json.load(open(CAL))["abstainer"]["threshold"]
 GATES = ["EBD/prefilter (no candidate)", "identifiability", "corroboration", "FCI error", "score below threshold", "other", "not recorded"]
-out = os.path.join(ROOT, "artifacts/v4/analysis/test_extra"); os.makedirs(out, exist_ok=True)
+out = os.path.join(os.environ.get("V4_OUT") or os.path.join(ROOT, "artifacts/v4"), "analysis/test_extra"); os.makedirs(out, exist_ok=True)
 recs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(ROOT, "artifacts/v4/test/v4/*.json")))]
 
 

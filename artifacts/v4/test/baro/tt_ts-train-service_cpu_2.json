@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_2",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "ranked": [
+  "ts-train-service",
+  "ts-seat-service",
+  "ts-ticketinfo-service",
+  "ts-order-service",
+  "ts-auth-service",
+  "ts-basic-service",
+  "ts-travel-mongo",
+  "ts-security-service",
+  "ts-contacts-service",
+  "ts-assurance-mongo"
+ ],
+ "runtime_s": 0.857,
+ "scores": [
+  181.46847315873705,
+  155.32722668513432,
+  88.43430279092162,
+  57.13793103448002,
+  40.42857142857086,
+  39.31268358076287,
+  31.499999999968775,
+  28.480769230771077,
+  26.787878787878764,
+  19.000000000013877
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

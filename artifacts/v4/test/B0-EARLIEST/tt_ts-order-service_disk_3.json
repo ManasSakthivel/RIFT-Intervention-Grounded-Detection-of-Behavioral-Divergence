@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST",
+ "n_cols": 340,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-basic-service",
+ "ranking": [
+  "ts-basic-service",
+  "ts-order-service",
+  "ts-ticketinfo-service",
+  "ts-travel2-service",
+  "ts-order-mongo"
+ ],
+ "runtime_s": 0.1016,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-order-service_socket_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-config-service",
+ "ranked": [
+  "ts-config-service",
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-contacts-service",
+  "ts-preserve-service",
+  "ts-seat-service",
+  "ts-preserve-other-service",
+  "ts-user-service",
+  "ts-station-service",
+  "ts-order-other-service"
+ ],
+ "runtime_s": 1.047,
+ "scores": [
+  0.09145517835940191,
+  0.04533272496767927,
+  0.04027574435806954,
+  0.011162603770921905,
+  0.009722715024702594,
+  0.008282216967569752,
+  0.008206631933552871,
+  0.007753262171321157,
+  0.007614433099990222,
+  0.006902267194562998
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

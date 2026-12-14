@@ -135,3 +135,4 @@ id_ed25519*
 data/external/
 data/external
 artifacts/v4/baselines/*/_cfg/
+artifacts/v4/reproduced/

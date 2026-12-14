@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 358,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-consign-service",
+ "ranking": [
+  "ts-consign-service",
+  "ts-payment-service",
+  "ts-cancel-service",
+  "ts-travel-service",
+  "ts-contacts-service"
+ ],
+ "runtime_s": 0.1057,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

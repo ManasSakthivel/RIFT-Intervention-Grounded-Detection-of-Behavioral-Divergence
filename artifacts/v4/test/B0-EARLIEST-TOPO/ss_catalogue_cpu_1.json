@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_cpu_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 75,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue",
+  "rabbitmq",
+  "user-db",
+  "orders-db",
+  "carts-db"
+ ],
+ "runtime_s": 0.021,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

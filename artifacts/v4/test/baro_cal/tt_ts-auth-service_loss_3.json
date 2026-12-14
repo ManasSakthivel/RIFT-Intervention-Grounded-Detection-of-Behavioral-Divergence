@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12168822827076906,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_loss_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-notification-mongo",
+  "ts-admin-basic-info-service",
+  "ts-preserve-mongo",
+  "ts-ticketinfo-service",
+  "ts-price-mongo",
+  "ts-food-service",
+  "ts-price-service",
+  "ts-admin-travel-service",
+  "ts-contacts-service",
+  "ts-inside-payment-mongo"
+ ],
+ "runtime_s": 0.858,
+ "scores": [
+  39.00000000009368,
+  37.99999999996184,
+  37.99999999996184,
+  34.999999999965304,
+  32.99999999996877,
+  25.426283661839847,
+  24.743878814980768,
+  19.53247957067032,
+  19.500000000050306,
+  15.500000000002313
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

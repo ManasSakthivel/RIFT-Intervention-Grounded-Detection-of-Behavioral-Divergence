@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_socket_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-route-plan-service",
+ "ranked": [
+  "ts-route-plan-service",
+  "ts-travel-plan-service",
+  "ts-cancel-service",
+  "ts-user-service",
+  "ts-notification-service",
+  "ts-admin-user-service",
+  "ts-admin-order-service",
+  "ts-order-service",
+  "ts-execute-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 0.814,
+ "scores": [
+  0.06450001422273476,
+  0.053930919194131594,
+  0.05222425296142571,
+  0.047737099616894395,
+  0.04694633486730697,
+  0.043416590566513286,
+  0.03872250730881285,
+  0.03677349204876766,
+  0.03637544946182305,
+  0.035114632557034925
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

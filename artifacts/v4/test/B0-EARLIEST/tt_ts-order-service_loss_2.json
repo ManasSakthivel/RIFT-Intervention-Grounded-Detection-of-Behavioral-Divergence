@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "B0-EARLIEST",
+ "n_cols": 345,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-travel-mongo",
+ "ranking": [
+  "ts-travel-mongo",
+  "ts-admin-order-service",
+  "ts-auth-service",
+  "ts-cancel-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.0958,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

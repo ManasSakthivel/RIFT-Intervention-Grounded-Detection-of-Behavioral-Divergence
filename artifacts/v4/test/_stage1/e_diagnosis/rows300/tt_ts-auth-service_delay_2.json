@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-auth-service_delay_2", "config_id": "rows300", "error": null, "fault_type": "delay", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-consign-price-service", "ts-assurance-service", "ts-payment-service"], "runtime_s": 13.948, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-auth-service"}

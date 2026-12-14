@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_loss_1",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "front-end",
+  "catalogue-db",
+  "orders",
+  "payment",
+  "user",
+  "carts",
+  "carts-db",
+  "user-db",
+  "queue-master"
+ ],
+ "runtime_s": 0.16,
+ "scores": [
+  0.17997309328750435,
+  0.1241111308118279,
+  0.09770256504422047,
+  0.06054563559076867,
+  0.04352058122707488,
+  0.03705337842667758,
+  0.02691342953089761,
+  0.022198907788083526,
+  0.01907810432687654,
+  0.013700261787447142
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

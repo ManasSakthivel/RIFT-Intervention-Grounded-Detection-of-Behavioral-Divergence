@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1464301260163299,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_socket_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-plan-service",
+  "ts-admin-order-service",
+  "ts-rebook-service",
+  "ts-route-plan-service",
+  "ts-admin-route-service",
+  "ts-notification-service",
+  "ts-execute-service",
+  "ts-admin-user-service",
+  "ts-travel-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 0.96,
+ "scores": [
+  0.06282346853779157,
+  0.04332281450370773,
+  0.03952209451724646,
+  0.03891329185337063,
+  0.03565940302339227,
+  0.034380194415827334,
+  0.0341510638312375,
+  0.03396261048331758,
+  0.03292029175384412,
+  0.030331115738288228
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

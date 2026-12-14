@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_mem_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-verification-code-service",
+ "ranked": [
+  "ts-verification-code-service",
+  "ts-admin-order-service",
+  "ts-admin-user-service",
+  "ts-route-plan-service",
+  "ts-execute-service",
+  "ts-notification-service",
+  "ts-config-service",
+  "ts-consign-price-service",
+  "ts-auth-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 0.566,
+ "scores": [
+  0.060474857139140165,
+  0.06040756313631668,
+  0.05916258066794307,
+  0.0586874532469999,
+  0.05861220267005265,
+  0.05839351006280303,
+  0.057936651255628815,
+  0.04974178779970822,
+  0.04880340161806155,
+  0.04199713435741549
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

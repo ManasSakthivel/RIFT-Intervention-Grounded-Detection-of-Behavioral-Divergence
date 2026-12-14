@@ -10,7 +10,7 @@ from v4_live_analyze import load, exact_mcnemar
 
 def main():
     d = os.path.join(ROOT, "artifacts/v4/live/matrix")
-    out = os.path.join(ROOT, "artifacts/v4/live/analysis/confirmatory")
+    out = os.path.join(os.environ.get("V4_OUT") or os.path.join(ROOT, "artifacts/v4"), "live/analysis/confirmatory"); os.makedirs(out, exist_ok=True)
     rows, excl = load([d], False)
     tr = [r for r in rows if not r["null"]]
     b = sum(1 for r in tr if r["arms"]["A_OBS"]["correct"] and not r["arms"]["B_INT"]["correct"])

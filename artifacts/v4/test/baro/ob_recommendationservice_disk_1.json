@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_disk_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "redis",
+ "ranked": [
+  "redis",
+  "recommendationservice",
+  "adservice",
+  "currencyservice",
+  "checkoutservice",
+  "frontend",
+  "productcatalogservice",
+  "shippingservice",
+  "paymentservice",
+  "cartservice"
+ ],
+ "runtime_s": 0.151,
+ "scores": [
+  24405.1638530288,
+  3865.000000000108,
+  44.00000000003123,
+  14.38117891995687,
+  4.045454545454631,
+  3.5211267605633894,
+  3.388888888888886,
+  2.179487179487181,
+  1.7319587628865978,
+  1.463016599679049
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "recommendationservice",
+ "unsafe": true
+}

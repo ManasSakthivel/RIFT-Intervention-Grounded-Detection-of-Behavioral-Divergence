@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_cols": 71,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "productcatalogservice",
+  "frontend",
+  "recommendationservice",
+  "cartservice",
+  "checkoutservice",
+  "currencyservice",
+  "shippingservice",
+  "adservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.397,
+ "score": 0.45721990844163424,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

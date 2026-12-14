@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.3002560858012228,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_mem_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "frontend",
+  "checkoutservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "cartservice",
+  "adservice",
+  "currencyservice",
+  "shippingservice",
+  "emailservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.204,
+ "scores": [
+  0.21944786981651634,
+  0.1461122820132016,
+  0.11842107423515254,
+  0.08898187014932005,
+  0.0834034096934034,
+  0.08264984710405349,
+  0.044838569741375865,
+  0.03905629744127189,
+  0.025160812947790292,
+  0.011427901505838434
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12118351101265906,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_socket_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service",
+  "ts-preserve-service",
+  "ts-food-service",
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-seat-service",
+  "ts-basic-service",
+  "ts-rebook-service",
+  "ts-assurance-service",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 0.612,
+ "scores": [
+  97.73737373735838,
+  73.86666666666676,
+  50.46168515869657,
+  47.489361702136506,
+  46.15384615384952,
+  26.61148173360567,
+  26.538461538463714,
+  24.750000000016914,
+  16.833333333333275,
+  12.99999999998728
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

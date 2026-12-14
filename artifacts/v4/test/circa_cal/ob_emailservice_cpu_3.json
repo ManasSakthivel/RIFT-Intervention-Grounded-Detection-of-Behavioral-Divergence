@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.5696340146584723,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_emailservice_cpu_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "emailservice",
+  "paymentservice",
+  "checkoutservice",
+  "productcatalogservice",
+  "adservice",
+  "recommendationservice",
+  "shippingservice",
+  "frontend",
+  "currencyservice",
+  "cartservice"
+ ],
+ "runtime_s": 20.852,
+ "scores": [
+  6790.743973468935,
+  113.19325744746291,
+  80.23827543977463,
+  56.32628512441356,
+  6.365644785097398,
+  5.688110861390173,
+  4.410372901017154,
+  3.8584979508302504,
+  3.6963035871853522,
+  2.669838876690436
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

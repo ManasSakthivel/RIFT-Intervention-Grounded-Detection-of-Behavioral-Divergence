@@ -1,0 +1,1 @@
+{"case_id": "ss_catalogue_delay_2", "config_id": "default", "error": null, "fault_type": "delay", "method": "rcd", "n_indicators": 5, "ranked": ["catalogue", "payment", "carts-db", "rabbitmq"], "runtime_s": 24.762, "scores": [-0.0, -1.0, -2.0, -4.0], "split": "test", "system": "ss", "true_root": "catalogue"}

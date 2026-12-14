@@ -1,0 +1,1 @@
+{"case_id": "ss_carts_loss_2", "config_id": "default", "error": null, "fault_type": "loss", "method": "rcd", "n_indicators": 9, "ranked": ["front-end", "carts", "orders-db", "rabbitmq-exporter", "shipping"], "runtime_s": 37.896, "scores": [-0.0, -1.0, -3.0, -5.0, -7.0], "split": "test", "system": "ss", "true_root": "carts"}

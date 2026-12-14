@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 340,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-execute-service",
+ "ranking": [
+  "ts-execute-service",
+  "ts-notification-service",
+  "ts-preserve-other-service",
+  "ts-rebook-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 0.0991,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

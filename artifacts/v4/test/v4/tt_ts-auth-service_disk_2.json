@@ -1,0 +1,30 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 360,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-service",
+  "ts-preserve-other-service",
+  "ts-user-service",
+  "ts-assurance-service",
+  "ts-travel-plan-service",
+  "ts-train-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 2.009,
+ "score": 0.5670650612681511,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

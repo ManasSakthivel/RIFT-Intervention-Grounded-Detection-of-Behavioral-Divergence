@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.19803224051239937,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_socket_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel2-service",
+  "ts-route-service",
+  "ts-basic-service",
+  "ts-seat-service",
+  "ts-admin-travel-service",
+  "ts-travel-service",
+  "ts-order-other-service",
+  "ts-preserve-other-service",
+  "ts-order-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 0.74,
+ "scores": [
+  0.09304722799846608,
+  0.08457419770868652,
+  0.07707467622345417,
+  0.07507489218635707,
+  0.0746654770738468,
+  0.03979843700941623,
+  0.036867652414208474,
+  0.028531188062294193,
+  0.028394894879253004,
+  0.02546522238457713
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

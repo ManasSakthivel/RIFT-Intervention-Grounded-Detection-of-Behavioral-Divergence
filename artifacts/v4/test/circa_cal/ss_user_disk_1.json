@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.24105515145291642,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_disk_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user",
+  "payment",
+  "rabbitmq",
+  "user-db",
+  "queue-master",
+  "carts-db",
+  "carts",
+  "catalogue",
+  "orders",
+  "front-end"
+ ],
+ "runtime_s": 33.214,
+ "scores": [
+  15207784576.730656,
+  16788.11149556411,
+  56.78572394510162,
+  39.02024793473238,
+  13.212748878102355,
+  10.418142398406957,
+  7.0,
+  6.591321359077471,
+  5.509338903882118,
+  5.435510823580031
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "user",
+ "unsafe": false
+}

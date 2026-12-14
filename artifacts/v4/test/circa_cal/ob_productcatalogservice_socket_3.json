@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.17701417587774923,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_socket_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "emailservice",
+  "productcatalogservice",
+  "shippingservice",
+  "paymentservice",
+  "checkoutservice",
+  "frontend",
+  "cartservice",
+  "recommendationservice",
+  "frontend-external",
+  "adservice"
+ ],
+ "runtime_s": 16.021,
+ "scores": [
+  163088663495747.56,
+  54.60200891832826,
+  20.441745390475983,
+  6.9733469513577075,
+  6.912503557940987,
+  5.0115547202588795,
+  3.9237405828341165,
+  3.1830258520569825,
+  3.1126708411088018,
+  2.703240611957891
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

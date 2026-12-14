@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 74,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "payment",
+  "orders",
+  "catalogue-db",
+  "front-end",
+  "shipping",
+  "carts-db",
+  "user",
+  "rabbitmq",
+  "user-db",
+  "orders-db"
+ ],
+ "runtime_s": 0.483,
+ "score": 0.44052324567879736,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

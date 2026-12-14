@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12102214887732944,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_mem_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service",
+  "ts-food-service",
+  "ts-admin-route-service",
+  "ts-order-other-service",
+  "ts-preserve-service",
+  "ts-food-map-service",
+  "ts-notification-service",
+  "ts-execute-service",
+  "ts-route-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 0.958,
+ "scores": [
+  4295.2666666663445,
+  377.61951219512207,
+  95.9405737368632,
+  78.33185090285373,
+  75.2989597361132,
+  68.53661909009841,
+  57.97183062489213,
+  52.96714686891293,
+  49.610331378057616,
+  41.482690362145355
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

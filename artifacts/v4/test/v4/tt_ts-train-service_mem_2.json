@@ -1,0 +1,31 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 365,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-preserve-other-service",
+  "ts-admin-travel-service",
+  "ts-notification-service",
+  "ts-train-service",
+  "ts-auth-service",
+  "ts-admin-basic-info-service",
+  "ts-security-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 1.745,
+ "score": 0.315295560775326,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

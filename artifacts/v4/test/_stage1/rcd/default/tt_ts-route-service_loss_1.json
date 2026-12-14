@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-route-service_loss_1", "config_id": "default", "error": null, "fault_type": "loss", "method": "rcd", "n_indicators": 1, "ranked": ["ts-admin-order-service"], "runtime_s": 226.979, "scores": [-0.0], "split": "test", "system": "tt", "true_root": "ts-route-service"}

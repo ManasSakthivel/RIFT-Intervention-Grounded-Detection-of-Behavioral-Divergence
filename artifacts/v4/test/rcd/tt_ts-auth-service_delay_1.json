@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-travel-mongo",
+ "ranked": [
+  "ts-travel-mongo",
+  "ts-train-service",
+  "ts-food-map-service",
+  "ts-config-service",
+  "ts-route-service",
+  "ts-preserve-service",
+  "ts-ticketinfo-service",
+  "ts-order-service",
+  "ts-consign-mongo",
+  "ts-assurance-service"
+ ],
+ "runtime_s": 627.209,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

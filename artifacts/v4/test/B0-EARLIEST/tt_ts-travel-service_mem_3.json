@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "B0-EARLIEST",
+ "n_cols": 359,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-news-service",
+ "ranking": [
+  "ts-news-service",
+  "ts-route-mongo",
+  "ts-travel-service",
+  "ts-user-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 0.0856,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

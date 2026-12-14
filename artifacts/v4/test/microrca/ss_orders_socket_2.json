@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_socket_2",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "payment",
+  "front-end",
+  "shipping",
+  "rabbitmq",
+  "user",
+  "carts",
+  "orders-db",
+  "user-db",
+  "queue-master"
+ ],
+ "runtime_s": 0.175,
+ "scores": [
+  0.2969839203968673,
+  0.1445684213754131,
+  0.08908466093756318,
+  0.07312025265427548,
+  0.05879394414913266,
+  0.051799904404493564,
+  0.04242224042503482,
+  0.025065934571096106,
+  0.022131930511619432,
+  0.017284453659807145
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.19678129833039798,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-payment-service",
+  "ts-payment-mongo",
+  "ts-execute-service",
+  "ts-food-mongo",
+  "ts-config-service",
+  "ts-assurance-mongo",
+  "ts-verification-code-service",
+  "ts-travel2-service",
+  "ts-consign-price-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 546.27,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -11.0,
+  -12.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

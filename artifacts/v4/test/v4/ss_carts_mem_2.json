@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_mem_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 78,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "carts",
+  "user-db",
+  "front-end",
+  "payment",
+  "catalogue",
+  "shipping",
+  "orders",
+  "queue-master",
+  "orders-db",
+  "carts-db"
+ ],
+ "runtime_s": 0.553,
+ "score": 0.46925899665671833,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

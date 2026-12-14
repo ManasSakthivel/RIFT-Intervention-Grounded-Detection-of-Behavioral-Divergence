@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12168936467452278,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_socket_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-order-service",
+  "ts-food-map-service",
+  "ts-price-service",
+  "ts-cancel-service",
+  "ts-notification-service",
+  "ts-station-service",
+  "ts-consign-service",
+  "ts-admin-user-service",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 0.889,
+ "scores": [
+  1032.0000000006546,
+  288.2126671440617,
+  173.35650561927892,
+  152.99999999984595,
+  33.999999999965304,
+  21.84458467503578,
+  19.25925925925978,
+  18.9999999999974,
+  17.999999999979185,
+  16.99999999998381
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

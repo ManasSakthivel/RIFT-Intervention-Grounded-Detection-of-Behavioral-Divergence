@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.18941646239897952,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_1",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-preserve-service",
+  "ts-travel2-service",
+  "ts-route-service",
+  "ts-seat-service",
+  "ts-basic-service",
+  "ts-preserve-other-service",
+  "ts-admin-travel-service",
+  "ts-travel-service",
+  "ts-order-service",
+  "ts-food-service"
+ ],
+ "runtime_s": 0.654,
+ "scores": [
+  0.08451646276579741,
+  0.08058491837890615,
+  0.07864829016299353,
+  0.07639141621030135,
+  0.07385393399912475,
+  0.07273031257098715,
+  0.07015736586475897,
+  0.06545980278346224,
+  0.051680732952188294,
+  0.0329614061276812
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

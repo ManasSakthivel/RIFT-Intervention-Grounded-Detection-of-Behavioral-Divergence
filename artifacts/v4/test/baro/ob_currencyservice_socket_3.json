@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_socket_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "redis",
+ "ranked": [
+  "redis",
+  "cartservice",
+  "checkoutservice",
+  "frontend",
+  "recommendationservice",
+  "currencyservice",
+  "adservice",
+  "productcatalogservice",
+  "paymentservice",
+  "shippingservice"
+ ],
+ "runtime_s": 0.12,
+ "scores": [
+  19190.85435846979,
+  2756.247199632181,
+  145.35645472061697,
+  140.7745826118415,
+  83.23675987554682,
+  45.48874834754339,
+  10.4999999999987,
+  8.623525697254887,
+  7.429127667540219,
+  6.4999999999998375
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

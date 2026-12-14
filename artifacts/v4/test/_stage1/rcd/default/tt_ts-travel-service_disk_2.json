@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-travel-service_disk_2", "config_id": "default", "error": "timeout after 1500s", "fault_type": "disk", "method": "rcd", "n_indicators": 0, "ranked": [], "runtime_s": 1500.312, "scores": [], "split": "test", "system": "tt", "true_root": "ts-travel-service"}

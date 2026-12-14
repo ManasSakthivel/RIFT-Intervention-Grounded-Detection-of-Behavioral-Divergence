@@ -1,0 +1,40 @@
+{
+ "abstain_score": 0.15974376799472456,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_payment_cpu_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "user",
+  "carts-db",
+  "orders",
+  "queue-master",
+  "front-end",
+  "orders-db",
+  "catalogue",
+  "session-db"
+ ],
+ "runtime_s": 89.09,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -10.0
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

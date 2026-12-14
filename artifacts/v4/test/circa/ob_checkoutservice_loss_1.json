@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_checkoutservice_loss_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "checkoutservice",
+  "shippingservice",
+  "paymentservice",
+  "currencyservice",
+  "adservice",
+  "recommendationservice",
+  "redis",
+  "productcatalogservice",
+  "cartservice"
+ ],
+ "runtime_s": 30.75,
+ "scores": [
+  1069966928894944.4,
+  179.18427869926737,
+  93.81377644197488,
+  10.42383637906628,
+  8.711894519429459,
+  5.770425464849991,
+  4.036212193576702,
+  3.9315999848494156,
+  2.9198999790086133,
+  2.49993887490558
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "checkoutservice",
+ "unsafe": true
+}

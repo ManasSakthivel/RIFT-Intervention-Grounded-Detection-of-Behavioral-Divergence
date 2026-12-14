@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_catalogue_socket_1",
+ "config_id": "damp0.5",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "queue-master",
+  "front-end",
+  "orders",
+  "payment",
+  "orders-db",
+  "shipping",
+  "rabbitmq",
+  "user-db",
+  "carts"
+ ],
+ "runtime_s": 0.108,
+ "scores": [
+  0.1962752653204539,
+  0.04106372853775794,
+  0.039477261865240504,
+  0.035817514232135896,
+  0.03409163525962007,
+  0.030204826870436085,
+  0.02722292997801671,
+  0.025314334097286315,
+  0.022150900825145137,
+  0.021469575279279073
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "catalogue",
+ "unsafe": false
+}

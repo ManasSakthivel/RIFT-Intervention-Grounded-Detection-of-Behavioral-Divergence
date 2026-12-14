@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_loss_1",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "currencyservice",
+  "frontend",
+  "shippingservice",
+  "recommendationservice",
+  "paymentservice",
+  "productcatalogservice",
+  "cartservice",
+  "checkoutservice",
+  "adservice"
+ ],
+ "runtime_s": 25.826,
+ "scores": [
+  1.818497959567701e+18,
+  16.65659369015348,
+  14.615540121802066,
+  9.729763124572253,
+  5.503805231878675,
+  4.145735426028552,
+  3.4661739645323695,
+  3.403976049991964,
+  3.023682890540429,
+  2.859686632272158
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

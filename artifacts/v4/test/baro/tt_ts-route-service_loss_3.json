@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-route-service",
+ "ranked": [
+  "ts-route-service",
+  "ts-travel2-service",
+  "ts-preserve-service",
+  "ts-order-mongo",
+  "ts-travel-mongo",
+  "ts-travel-service",
+  "ts-preserve-other-service",
+  "ts-order-other-service",
+  "ts-user-service",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 0.838,
+ "scores": [
+  253.18223224714708,
+  98.81818181820809,
+  57.544137820134935,
+  46.99999999995143,
+  27.999999999995662,
+  22.409090909082337,
+  17.29451366963866,
+  15.730769230770278,
+  13.446911419417829,
+  12.333333333334876
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

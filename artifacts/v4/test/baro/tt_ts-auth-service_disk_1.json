@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-consign-service",
+  "ts-verification-code-service",
+  "ts-payment-mongo",
+  "ts-config-mongo",
+  "ts-ui-dashboard",
+  "ts-contacts-service",
+  "ts-assurance-service",
+  "ts-security-mongo",
+  "ts-route-service"
+ ],
+ "runtime_s": 0.738,
+ "scores": [
+  482329.4064226855,
+  125.99999999999925,
+  92.8195813251228,
+  35.666666666672064,
+  23.000000000015614,
+  21.000000000000252,
+  19.242424242424306,
+  17.19961685823758,
+  17.066666666665803,
+  17.000000000064762
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

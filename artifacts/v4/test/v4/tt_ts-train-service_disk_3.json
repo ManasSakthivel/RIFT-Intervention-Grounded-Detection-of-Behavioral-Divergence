@@ -1,0 +1,30 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_disk_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 366,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-food-service",
+  "ts-user-service",
+  "ts-train-service",
+  "ts-inside-payment-service",
+  "ts-security-service",
+  "ts-seat-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 1.634,
+ "score": 0.1798861905842392,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

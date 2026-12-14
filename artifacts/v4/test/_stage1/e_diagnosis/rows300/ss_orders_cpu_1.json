@@ -1,0 +1,1 @@
+{"case_id": "ss_orders_cpu_1", "config_id": "rows300", "error": null, "fault_type": "cpu", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["user-db", "orders-db", "session-db"], "runtime_s": 2.374, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ss", "true_root": "orders"}

@@ -1,0 +1,28 @@
+{
+ "abstain_score": 4.5397868702434395e-05,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_catalogue_disk_3",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user-db",
+  "carts-db",
+  "orders-db"
+ ],
+ "runtime_s": 2.556,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

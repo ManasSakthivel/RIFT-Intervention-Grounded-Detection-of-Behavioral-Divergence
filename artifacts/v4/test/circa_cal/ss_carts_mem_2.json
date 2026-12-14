@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.2925759186545502,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_carts_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "carts",
+  "catalogue",
+  "shipping",
+  "orders",
+  "session-db",
+  "front-end",
+  "carts-db",
+  "user",
+  "catalogue-db",
+  "payment"
+ ],
+ "runtime_s": 23.754,
+ "scores": [
+  199735.2832542614,
+  271.42198617659244,
+  91.34192331122213,
+  40.65383422700594,
+  27.818470982817566,
+  15.04911258799402,
+  11.533393304109683,
+  8.884970888602053,
+  6.673716844287261,
+  6.066466658609185
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

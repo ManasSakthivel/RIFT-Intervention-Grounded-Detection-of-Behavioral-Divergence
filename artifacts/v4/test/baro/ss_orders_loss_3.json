@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_loss_3",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "session-db",
+ "ranked": [
+  "session-db",
+  "orders",
+  "rabbitmq",
+  "carts",
+  "front-end",
+  "payment",
+  "queue-master",
+  "carts-db",
+  "orders-db",
+  "user-db"
+ ],
+ "runtime_s": 0.15,
+ "scores": [
+  38633.00531329581,
+  3602.768832312594,
+  200.99999999979877,
+  17.500000000043368,
+  15.995313635766335,
+  11.3027369576043,
+  6.999999999996669,
+  5.742857142857086,
+  3.8928571428570984,
+  2.3287671232876668
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

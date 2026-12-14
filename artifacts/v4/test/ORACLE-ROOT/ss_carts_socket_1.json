@@ -1,0 +1,23 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_socket_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "ORACLE-ROOT",
+ "n_cols": 79,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": "carts",
+ "ranking": [
+  "carts"
+ ],
+ "runtime_s": 0.0,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_socket_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "checkoutservice",
+ "ranked": [
+  "checkoutservice",
+  "cartservice",
+  "recommendationservice",
+  "adservice",
+  "frontend",
+  "currencyservice",
+  "productcatalogservice",
+  "shippingservice",
+  "emailservice",
+  "frontend-external"
+ ],
+ "runtime_s": 22.234,
+ "scores": [
+  224.1464777610542,
+  104.45247374052447,
+  73.60044202532724,
+  33.07188098416418,
+  28.30666113871712,
+  23.213386630100445,
+  19.34620416557937,
+  4.932459976099507,
+  3.723563824093131,
+  3.1853186267302886
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

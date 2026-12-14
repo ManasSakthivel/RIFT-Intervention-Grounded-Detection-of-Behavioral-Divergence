@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.6397130656950151,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_socket_1",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "redis",
+  "checkoutservice",
+  "cartservice",
+  "shippingservice",
+  "paymentservice",
+  "currencyservice",
+  "recommendationservice",
+  "adservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.148,
+ "scores": [
+  1488.9999999998022,
+  18.857142857142716,
+  13.692254174397213,
+  9.733029630959653,
+  6.569349549617409,
+  6.480824544583032,
+  3.265833333333336,
+  2.0180345569995572,
+  1.9611638998493655,
+  1.5648682290257299
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

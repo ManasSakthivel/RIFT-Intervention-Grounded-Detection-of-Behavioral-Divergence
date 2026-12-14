@@ -1,0 +1,1 @@
+{"case_id": "ob_productcatalogservice_delay_1", "config_id": "default", "error": "ValueError: Data correlation matrix is singular. Cannot run fisherz test. Please check your data.", "fault_type": "delay", "method": "circa", "n_indicators": 0, "ranked": [], "runtime_s": 0.305, "scores": [], "split": "test", "system": "ob", "true_root": "productcatalogservice"}

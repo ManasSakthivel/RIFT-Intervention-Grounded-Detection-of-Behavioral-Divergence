@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 82,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [
+  "front-end",
+  "user",
+  "shipping",
+  "orders",
+  "user-db",
+  "orders-db",
+  "carts-db",
+  "queue-master",
+  "carts",
+  "payment"
+ ],
+ "runtime_s": 0.504,
+ "score": 0.5187075083474214,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

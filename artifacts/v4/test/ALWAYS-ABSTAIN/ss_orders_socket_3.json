@@ -1,0 +1,21 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "ALWAYS-ABSTAIN",
+ "n_cols": 77,
+ "n_do": 0,
+ "n_services": 15,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "suite": "RE2",
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

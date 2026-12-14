@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1144538953083794,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-admin-route-service",
+  "ts-route-plan-service",
+  "ts-admin-order-service",
+  "ts-verification-code-service",
+  "ts-travel-plan-service",
+  "ts-cancel-service",
+  "ts-preserve-other-service",
+  "ts-rebook-service",
+  "ts-execute-service",
+  "ts-notification-service"
+ ],
+ "runtime_s": 0.668,
+ "scores": [
+  0.033306664529600294,
+  0.014695227149303325,
+  0.013496335161330471,
+  0.012423624065859411,
+  0.012357848530672419,
+  0.012231069237961086,
+  0.011626060662327046,
+  0.011612796668182063,
+  0.010107636512126096,
+  0.009238584855199738
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

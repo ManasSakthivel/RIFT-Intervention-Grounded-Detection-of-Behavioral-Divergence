@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_socket_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-payment-service",
+  "ts-payment-mongo",
+  "ts-contacts-mongo",
+  "ts-contacts-service",
+  "ts-preserve-other-service",
+  "ts-rebook-service",
+  "ts-order-other-service",
+  "ts-consign-price-service",
+  "ts-user-mongo"
+ ],
+ "runtime_s": 0.823,
+ "scores": [
+  351.33333333338805,
+  53.666666666666416,
+  44.999999999954895,
+  35.999999999965304,
+  35.20541546793115,
+  34.27777777777791,
+  31.999999999965304,
+  31.499999999968775,
+  24.303571428571402,
+  18.500000000014744
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

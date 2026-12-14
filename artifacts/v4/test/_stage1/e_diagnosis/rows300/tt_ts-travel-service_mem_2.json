@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-travel-service_mem_2", "config_id": "rows300", "error": null, "fault_type": "mem", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["ts-ticket-office-service", "ts-consign-mongo", "ts-assurance-mongo"], "runtime_s": 12.424, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-travel-service"}

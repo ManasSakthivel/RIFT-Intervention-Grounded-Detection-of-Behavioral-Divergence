@@ -1,0 +1,1 @@
+{"case_id": "ob_currencyservice_mem_3", "config_id": "rows300", "error": null, "fault_type": "mem", "method": "e_diagnosis", "n_indicators": 3, "ranked": ["redis", "frontend", "cartservice"], "runtime_s": 3.396, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ob", "true_root": "currencyservice"}

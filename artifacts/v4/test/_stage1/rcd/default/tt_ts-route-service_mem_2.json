@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-route-service_mem_2", "config_id": "default", "error": null, "fault_type": "mem", "method": "rcd", "n_indicators": 5, "ranked": ["ts-auth-mongo", "ts-price-service", "ts-avatar-service", "ts-travel2-mongo", "ts-train-service"], "runtime_s": 168.227, "scores": [-0.0, -1.0, -2.0, -3.0, -4.0], "split": "test", "system": "tt", "true_root": "ts-route-service"}

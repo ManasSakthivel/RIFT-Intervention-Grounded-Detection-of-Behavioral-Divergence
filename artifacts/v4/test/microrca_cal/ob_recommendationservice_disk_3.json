@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.4395437294018232,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_recommendationservice_disk_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "recommendationservice",
+  "frontend",
+  "currencyservice",
+  "cartservice",
+  "productcatalogservice",
+  "paymentservice",
+  "checkoutservice",
+  "shippingservice",
+  "adservice",
+  "redis-cart"
+ ],
+ "runtime_s": 0.161,
+ "scores": [
+  0.30434120635365913,
+  0.1944978359746115,
+  0.04194799791712512,
+  0.035274112464537585,
+  0.02825666028046284,
+  0.011595555689041956,
+  0.009654125114712654,
+  0.008770651902728003,
+  0.003632701350429436,
+  0.0025300942887716595
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

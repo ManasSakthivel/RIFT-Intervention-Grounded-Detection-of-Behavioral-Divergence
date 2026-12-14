@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_socket_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 71,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice",
+  "currencyservice",
+  "frontend",
+  "recommendationservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 0.0263,
+ "score": 0.7936004844694751,
+ "suite": "RE2",
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

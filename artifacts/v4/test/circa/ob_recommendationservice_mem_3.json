@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_recommendationservice_mem_3",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "frontend",
+  "adservice",
+  "cartservice",
+  "currencyservice",
+  "paymentservice",
+  "shippingservice",
+  "emailservice",
+  "checkoutservice",
+  "frontend-external"
+ ],
+ "runtime_s": 28.318,
+ "scores": [
+  46356.763651433364,
+  19361.344462588466,
+  3041.14432629644,
+  28.063582736614844,
+  19.88433054509832,
+  14.199895839010772,
+  11.313564210844945,
+  10.4080099824431,
+  6.313165808210981,
+  4.953738702776396
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "recommendationservice",
+ "unsafe": false
+}

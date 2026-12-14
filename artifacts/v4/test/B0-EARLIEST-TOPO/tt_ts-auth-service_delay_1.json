@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-TOPO",
+ "n_cols": 371,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-admin-route-service",
+ "ranking": [
+  "ts-admin-route-service",
+  "ts-route-service",
+  "ts-station-service",
+  "ts-travel2-service",
+  "ts-auth-service"
+ ],
+ "runtime_s": 0.0865,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

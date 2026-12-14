@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-auth-service_cpu_2", "config_id": "default", "error": "timeout after 1500s", "fault_type": "cpu", "method": "rcd", "n_indicators": 0, "ranked": [], "runtime_s": 1500.171, "scores": [], "split": "test", "system": "tt", "true_root": "ts-auth-service"}

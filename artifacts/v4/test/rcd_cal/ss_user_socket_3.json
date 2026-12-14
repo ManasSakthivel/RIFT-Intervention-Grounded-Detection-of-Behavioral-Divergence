@@ -1,0 +1,34 @@
+{
+ "abstain_score": 0.29151836031402706,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_socket_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user-db",
+  "shipping",
+  "queue-master",
+  "carts",
+  "payment",
+  "orders"
+ ],
+ "runtime_s": 29.863,
+ "scores": [
+  -0.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -9.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

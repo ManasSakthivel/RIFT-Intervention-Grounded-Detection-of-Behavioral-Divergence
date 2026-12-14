@@ -1,0 +1,28 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_loss_1",
+ "config_id": "rows300",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-mongo",
+ "ranked": [
+  "ts-consign-price-mongo",
+  "ts-security-mongo",
+  "ts-preserve-other-mongo"
+ ],
+ "runtime_s": 12.932,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

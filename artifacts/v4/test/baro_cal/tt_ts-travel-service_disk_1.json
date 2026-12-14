@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.12134332413433854,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-assurance-service",
+  "ts-route-mongo",
+  "ts-travel2-mongo",
+  "ts-security-mongo",
+  "ts-train-service",
+  "ts-preserve-service",
+  "ts-assurance-mongo",
+  "ts-ui-dashboard"
+ ],
+ "runtime_s": 0.831,
+ "scores": [
+  502129.9428458833,
+  59.22222222222209,
+  52.00000000012837,
+  38.49999999996184,
+  38.00000000009368,
+  34.000000000086736,
+  25.74999999997398,
+  22.48,
+  21.000000000015614,
+  18.490144800777472
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

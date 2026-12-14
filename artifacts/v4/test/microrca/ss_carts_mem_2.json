@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_mem_2",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "queue-master",
+ "ranked": [
+  "queue-master",
+  "carts",
+  "orders",
+  "front-end",
+  "shipping",
+  "carts-db",
+  "user",
+  "orders-db",
+  "user-db",
+  "rabbitmq"
+ ],
+ "runtime_s": 0.166,
+ "scores": [
+  0.19269777482156983,
+  0.12516569870536887,
+  0.10737181246504819,
+  0.06362060803559134,
+  0.048014734431258574,
+  0.039273316978677114,
+  0.0353162338792355,
+  0.024602176777586218,
+  0.02232093702112804,
+  0.022223143910011862
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

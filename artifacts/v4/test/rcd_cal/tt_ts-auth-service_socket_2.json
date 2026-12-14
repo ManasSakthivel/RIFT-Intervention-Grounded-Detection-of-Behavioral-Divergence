@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.08344581883770322,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_socket_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-admin-basic-info-service",
+  "ts-train-service",
+  "ts-price-service",
+  "ts-travel-mongo"
+ ],
+ "runtime_s": 325.423,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

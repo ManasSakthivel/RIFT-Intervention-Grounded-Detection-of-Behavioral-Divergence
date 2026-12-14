@@ -1,0 +1,27 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_socket_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "B0-EARLIEST",
+ "n_cols": 367,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": "ts-config-mongo",
+ "ranking": [
+  "ts-config-mongo",
+  "ts-auth-service",
+  "ts-consign-mongo",
+  "ts-ui-dashboard",
+  "ts-config-service"
+ ],
+ "runtime_s": 0.0895,
+ "score": 1.0,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

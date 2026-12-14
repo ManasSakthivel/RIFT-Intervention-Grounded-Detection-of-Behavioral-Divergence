@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.1211836165254914,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_socket_2",
+ "config_id": "rows150",
+ "correct": false,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-service",
+  "ts-basic-service",
+  "ts-travel2-service",
+  "ts-route-mongo",
+  "ts-seat-service",
+  "ts-ticketinfo-service",
+  "ts-contacts-service",
+  "ts-consign-mongo",
+  "ts-station-mongo",
+  "ts-auth-service"
+ ],
+ "runtime_s": 0.853,
+ "scores": [
+  217.00000000003354,
+  148.90884921629427,
+  61.92649712879249,
+  28.666666666664508,
+  24.33333333330789,
+  12.583307834230288,
+  10.810000000000086,
+  10.0,
+  9.400000000004024,
+  9.05933896011857
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

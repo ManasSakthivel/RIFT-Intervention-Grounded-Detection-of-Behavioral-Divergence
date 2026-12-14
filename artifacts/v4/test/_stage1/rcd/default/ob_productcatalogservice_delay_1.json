@@ -1,0 +1,1 @@
+{"case_id": "ob_productcatalogservice_delay_1", "config_id": "default", "error": null, "fault_type": "delay", "method": "rcd", "n_indicators": 3, "ranked": ["emailservice", "cartservice", "currencyservice"], "runtime_s": 16.919, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "ob", "true_root": "productcatalogservice"}

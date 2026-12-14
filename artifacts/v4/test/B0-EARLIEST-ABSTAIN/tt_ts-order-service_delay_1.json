@@ -1,0 +1,27 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "B0-EARLIEST-ABSTAIN",
+ "n_cols": 374,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-inside-payment-service",
+  "ts-preserve-other-mongo",
+  "ts-voucher-mysql",
+  "ts-order-other-mongo",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 0.0953,
+ "score": 0.12158355149811567,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

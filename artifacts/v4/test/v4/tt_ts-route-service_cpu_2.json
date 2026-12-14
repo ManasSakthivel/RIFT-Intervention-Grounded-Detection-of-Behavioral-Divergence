@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_cpu_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 345,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-execute-service",
+  "ts-price-service",
+  "ts-route-service",
+  "ts-config-service",
+  "ts-train-service",
+  "ts-travel-service",
+  "ts-payment-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 1.862,
+ "score": 0.41136234569511126,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

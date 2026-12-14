@@ -1,0 +1,1 @@
+{"case_id": "tt_ts-train-service_loss_2", "config_id": "default", "error": null, "fault_type": "loss", "method": "rcd", "n_indicators": 3, "ranked": ["ts-train-mongo", "ts-order-other-service", "ts-seat-service"], "runtime_s": 486.796, "scores": [-0.0, -1.0, -2.0], "split": "test", "system": "tt", "true_root": "ts-train-service"}

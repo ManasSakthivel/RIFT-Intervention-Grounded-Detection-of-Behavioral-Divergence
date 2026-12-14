@@ -1,0 +1,32 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 356,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-consign-service",
+  "ts-rebook-service",
+  "ts-verification-code-service",
+  "ts-travel-plan-service",
+  "ts-cancel-service",
+  "ts-notification-service",
+  "ts-train-service",
+  "ts-route-service",
+  "ts-seat-service"
+ ],
+ "runtime_s": 1.605,
+ "score": 0.15825920236946867,
+ "suite": "RE2",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

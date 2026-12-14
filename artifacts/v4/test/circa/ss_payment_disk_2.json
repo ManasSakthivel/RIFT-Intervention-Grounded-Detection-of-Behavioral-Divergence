@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_payment_disk_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "payment",
+ "ranked": [
+  "payment",
+  "shipping",
+  "orders-db",
+  "rabbitmq",
+  "carts",
+  "catalogue",
+  "front-end",
+  "orders",
+  "user",
+  "user-db"
+ ],
+ "runtime_s": 30.557,
+ "scores": [
+  18039443332.040897,
+  188.15365440204258,
+  16.27573568251808,
+  14.2856285036575,
+  14.00023648319241,
+  9.704306334167875,
+  9.19282478890084,
+  8.661923816391509,
+  8.367397172671106,
+  6.657075593948977
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "payment",
+ "unsafe": false
+}

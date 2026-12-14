@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_loss_3",
+ "config_id": "damp0.5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "microrca",
+ "n_do": 0,
+ "predicted_root": "ts-seat-service",
+ "ranked": [
+  "ts-seat-service",
+  "ts-travel-plan-service",
+  "ts-route-service",
+  "ts-travel-service",
+  "ts-basic-service",
+  "ts-preserve-service",
+  "ts-order-other-service",
+  "ts-station-service",
+  "ts-config-service",
+  "ts-travel2-service"
+ ],
+ "runtime_s": 0.546,
+ "scores": [
+  0.1665399645040264,
+  0.032230389906998794,
+  0.029344666415023847,
+  0.028404052670083595,
+  0.027996769754337715,
+  0.026590158062171666,
+  0.02631663974534562,
+  0.01971926209822431,
+  0.019606113771483052,
+  0.019547954619659882
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

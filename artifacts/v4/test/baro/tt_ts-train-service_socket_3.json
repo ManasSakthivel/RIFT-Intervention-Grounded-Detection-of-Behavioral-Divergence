@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-train-service_socket_3",
+ "config_id": "rows150",
+ "correct": true,
+ "error": null,
+ "fault_type": "socket",
+ "method": "baro",
+ "n_do": 0,
+ "predicted_root": "ts-train-service",
+ "ranked": [
+  "ts-train-service",
+  "ts-travel2-service",
+  "ts-consign-price-service",
+  "ts-route-mongo",
+  "ts-station-mongo",
+  "ts-preserve-mongo",
+  "ts-admin-travel-service",
+  "ts-inside-payment-service",
+  "ts-basic-service",
+  "ts-payment-service"
+ ],
+ "runtime_s": 0.829,
+ "scores": [
+  440.3053754880977,
+  135.94202898553533,
+  45.26296408343918,
+  42.99999999995837,
+  37.71428571432281,
+  33.00000000008327,
+  26.57061558629396,
+  26.555555555555475,
+  24.5649214681029,
+  23.800970873785843
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}
