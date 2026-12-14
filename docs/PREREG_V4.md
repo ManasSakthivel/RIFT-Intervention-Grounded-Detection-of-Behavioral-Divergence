@@ -2,7 +2,7 @@
 
 Status: DRAFT written before the preregistration tag. After the tag no code, configuration, threshold, split or analysis rule may change
 (`scripts/v4_freeze.py` hashes the test path; every test runner refuses to start unless `RIFT_V4_TEST_UNLOCK=1` and all hashes match).
-Placeholders in `<<...>>` are filled by the lead before tagging.
+All placeholders were filled before tagging.
 
 ## 1. Objects under test
 
@@ -62,11 +62,11 @@ Placeholders in `<<...>>` are filled by the lead before tagging.
   H-A fails if any of (i)-(iii) fails.
 * **H-B (value over doing nothing).** U(v4) - U(ALWAYS-ABSTAIN) at lambda = 2, kappa = 0.05 on RE2: lower bound of the paired 95% cluster-bootstrap CI > 0
   (ALWAYS-ABSTAIN has U = 0 on every case, so this is U(v4) > 0); Holm-adjusted p < 0.025.
-* **H-C (live, OB testbed; interventional vs observational).** On the live Online Boutique study (N = `<<LIVE_N from artifacts/v4/live/power.json>>` paired runs,
-  target design: delta = 0.15, psi = 0.35 per the power file, `<<final N>>`), the same incident windows are scored by v4 with interventions + concurrent control service and by v4 observational-only.
+* **H-C (live, OB testbed; interventional vs observational).** On the live Online Boutique study (N = `128 treated incidents (4 reps x 32 service-by-fault cells) + 16 null windows, seed 4, matrix artifacts/v4/live/matrix/matrix.json` paired runs,
+  target design: delta = 0.15, psi = 0.35 per the power file, `N = 128 treated pairs; power 0.87 at delta 0.20, 0.61 at delta 0.15 (so a true 15-point effect is likely missed)`), the same incident windows are scored by v4 with interventions + concurrent control service and by v4 observational-only.
   Primary: the correct-root accuracy of interventional v4 exceeds observational v4, exact two-sided McNemar test on discordant pairs (paired bootstrap as sensitivity),
   one-sided in the direction interventional > observational for the Holm family. Safety co-primary: unsafe rate of interventional v4 is non-inferior to observational v4 with margin
-  `<<NI margin, proposed 0.05 absolute>>` (one-sided 97.5% upper bound of the paired difference below the margin). H-C is supported only if both parts hold.
+  `0.05 absolute` (one-sided 97.5% upper bound of the paired difference below the margin). H-C is supported only if both parts hold.
   Null windows (12.5%) are excluded from the accuracy comparison and used for the false-action rate.
 
 ## 6. Decision tree (fixed in advance)
@@ -118,3 +118,6 @@ v4 abstains on all Train Ticket cases in dev; the topology prior was neutral. H-
 
 `artifacts/v4/test/<method>/<case>.json` (one record per case), `run_manifest.jsonl`, `crash_ledger.jsonl`, `retry_ledger.jsonl`; analysis in `artifacts/v4/analysis/test/`
 (`scripts/v4_analyze.py --split test [--hc-p P]`). Freeze: `scripts/v4_freeze.py --config artifacts/v4/frozen_config.json` -> `artifacts/v4/freeze_hashes.json`.
+
+## Live dev result (known before tagging)
+On 20 live-dev incidents (seed 2004; 16 treated, 4 null; artifacts/v4/live/live_dev, config_log.jsonl with 10 configs) interventional v4 gave NO gain over observational v4 (zero discordant pairs; accuracy 2/16 for both; B pays ~2.65 probes/run). H-C is expected to fail; it is tested anyway. Pilot/smoke data predate the egress priomap fix and are not evidence.

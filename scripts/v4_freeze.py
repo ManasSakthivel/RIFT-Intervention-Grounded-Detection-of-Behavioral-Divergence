@@ -32,6 +32,8 @@ def tracked_files(config: Path) -> list:
     # every script that touches the test split, the shared guard, the analyzer, the frozen V3 path and the baseline frozen configs
     files += [REPO / "scripts" / f for f in ("v4_run_split.py", "v4_freeze.py", "v4_common.py", "v4_baseline_run.py", "v4_baseline_run_b.py",
                                               "v4_test_all.py", "v4_analyze.py")]
+    files += sorted((REPO / "scripts").glob("v4_live_*.py")) + [REPO / "src/rift/intervention/backends/linux_tc_netem.py"]
+    files += [ART / "live" / f for f in ("frozen_live_config.json", "live_abstainer.json", "seeds.json", "matrix/matrix.json")]
     files += [REPO / "src/rift/external/rcaeval_adapter.py", REPO / "src/rift/external/methods.py"]
     files += sorted((REPO / "src/rift/attribution_v3").glob("*.py")) + sorted((REPO / "src/rift/fci").glob("*.py"))
     files += [ART / "baselines_frozen_config.json", ART / "baselines" / "B0-EARLIEST-ABSTAIN" / "calibration.json"]
