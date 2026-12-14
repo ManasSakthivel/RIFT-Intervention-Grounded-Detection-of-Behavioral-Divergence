@@ -347,7 +347,85 @@ PREREG_V4 (`docs/PREREG_V4.md`, tag `prereg-v4`) and the frozen files in `artifa
 8. **Sieve** was not obtainable (`docs/V4_SIEVE.md`); excluded from all tables. RCD and CIRCA ran a single default config (compute limit).
 9. **Credential exposure** (VM password in an agent transcript) is a process issue recorded in `docs/OPEN_FLAWS.md` items 29 and 38; it does not touch results.
 
-## 10. Provenance and reproducibility
+## 10. (j) EXPLORATORY: selective-prediction quality at matched coverage (existing per-case results; no method run, no retuning)
+
+**Label: EXPLORATORY, post hoc** (`scripts/v4_selective_prediction.py`, not in `freeze_hashes.json`, written after the RE2 results were seen). Not in the preregistration; no multiplicity adjustment. Methods with complete 270/270 per-case results and a usable confidence score are ordered by that score; error = the method's top-1 is not the true root. Matched coverage = v4's coverage, 72/270 = 0.267 (the k = round(0.267 n) most confident cases in every bootstrap resample). AURC = mean over k = 1..n of the error rate among the k most confident cases (lower is better); AURC up to 0.267 averages k only up to the matched coverage. 95% percentile CIs, cluster bootstrap (system x fault_type, 18 clusters), B = 10000, seed 7, same resamples for paired differences. Ties in scores are broken by a fixed seeded per-case key.
+
+Scores used: v4 = its own calibrated abstain score; BARO, RCD, MicroRCA = `abstain_score` of the `_cal` arm applied to the raw method's ranking (rankings identical, checked); B0-EARLIEST = score of B0-EARLIEST-ABSTAIN on its ranking; BARO raw = BARO's own uncalibrated top-1 service score. RCD has no ranking for 9 cases (placed last). **Single operating point only** (no usable score): V3-OBS (score is the constant 1.0 whenever it answers), B0-EARLIEST-TOPO (5-level heuristic, no abstainer), E-Diagnosis (calibrated score constant, never answers), ALWAYS-ABSTAIN. CIRCA is excluded (222 of 270 cases; `_cal` always abstains). ORACLE-ROOT is an upper bound, not a comparator.
+
+Selective accuracy (precision of the top-1 answer) at matched coverage 0.267, and AURC, per method:
+
+| method | n scored | selective accuracy at coverage 0.267 | AURC (lower better) | AURC up to coverage 0.267 |
+|---|---|---|---|---|
+| v4 | 270 | 0.972 [0.833, 1.000] | 0.157 [0.079, 0.268] | 0.006 [0.000, 0.056] |
+| BARO (cal. score) | 270 | 0.681 [0.514, 0.833] | 0.278 [0.199, 0.349] | 0.199 [0.142, 0.323] |
+| BARO (raw top-1 score) | 270 | 0.653 [0.361, 0.972] | 0.280 [0.159, 0.437] | 0.147 [0.003, 0.496] |
+| RCD (cal. score) | 261 | 0.750 [0.361, 0.889] | 0.410 [0.264, 0.613] | 0.191 [0.073, 0.424] |
+| MicroRCA (cal. score) | 270 | 0.458 [0.236, 0.625] | 0.634 [0.500, 0.748] | 0.583 [0.311, 0.769] |
+| B0-EARLIEST (cal. score) | 270 | 0.639 [0.528, 0.819] | 0.444 [0.328, 0.570] | 0.322 [0.129, 0.487] |
+
+Paired difference v4 minus method (same resamples). For selective accuracy positive favours v4; for AURC negative favours v4. CI excluding 0 is marked in the last column.
+
+| v4 minus | sel. acc. at 0.267 | AURC | AURC up to 0.267 | CI excludes 0 (acc / AURC / AURC<=0.267) |
+|---|---|---|---|---|
+| BARO (cal. score) | 0.292 [0.097, 0.444] | -0.121 [-0.219, 0.018] | -0.193 [-0.310, -0.127] | yes / NO / yes |
+| BARO (raw top-1 score) | 0.319 [-0.000, 0.611] | -0.123 [-0.293, 0.037] | -0.141 [-0.476, -0.001] | NO / NO / yes |
+| RCD (cal. score) | 0.222 [0.083, 0.583] | -0.253 [-0.427, -0.128] | -0.185 [-0.408, -0.063] | yes / yes / yes |
+| MicroRCA (cal. score) | 0.514 [0.347, 0.722] | -0.477 [-0.588, -0.346] | -0.577 [-0.752, -0.306] | yes / yes / yes |
+| B0-EARLIEST (cal. score) | 0.333 [0.153, 0.431] | -0.287 [-0.365, -0.204] | -0.316 [-0.467, -0.129] | yes / yes / yes |
+| BEST-OF-OTHERS per resample (conservative) | 0.222 [-0.014, 0.319] | -0.121 [-0.201, 0.043] | -0.141 [-0.222, -0.001] | NO / NO / yes |
+
+The last row compares v4 with the best of the other scored methods taken inside each resample (max accuracy / min AURC); it is conservative (the max of noisy estimates is biased upward for the baselines) but it is the comparison that does not pick the best baseline after seeing the data. The baseline with the highest matched-coverage accuracy by point estimate is RCD (cal. score) (accuracy 0.750, CI [0.361, 0.889], a noisy estimate); the lowest AURC is BARO (cal. score) (0.278).
+
+Own operating points (single points, `single_operating_points.csv`): v4 answers 72 cases with precision 0.972 [0.900, 1.000]; BARO_cal answers 85 with precision 0.588 [0.460, 0.700]; V3-OBS answers 159 (coverage 0.589) with precision 0.717 [0.591, 0.832]; B0-EARLIEST-ABSTAIN 61 cases, precision 0.705. A score-less method cannot be thinned to a lower coverage except at random, which leaves its precision unchanged in expectation (V3-OBS 0.717), so v4 at 0.267 is above V3-OBS's single point by construction of the comparison, not because V3-OBS was matched.
+
+Figures (PNG+SVG, from `scripts/v4_make_figs.py`, EXPLORATORY): `artifacts/v4/report/figs/risk_coverage.{png,svg}` (risk-coverage curves, bands for v4 and BARO_cal), `artifacts/v4/report/figs/utility_vs_lambda.{png,svg}` (U(lambda): v4, BARO raw, BARO_cal, V3-OBS, ALWAYS-ABSTAIN; `analysis/test_selective/util_vs_lambda.csv`).
+
+### 10.1 Verdict on claim (5), 'selective-prediction quality'
+
+**v4 does NOT hold up under the conservative comparison; claim (5) 'selective-prediction quality' is REMOVED from the allowed claims.** v4 is ahead by point estimate of every baseline on all three measures, and at matched coverage 0.267 its selective accuracy exceeds that of each single baseline with a CI that excludes 0 (vs BARO (cal. score): 0.292 [0.097, 0.444]; vs RCD (cal. score): 0.222 [0.083, 0.583]). But: (i) against the best of the other methods inside each resample the matched-coverage difference is 0.222 [-0.014, 0.319], which includes 0; (ii) over the whole risk-coverage curve, AURC v4 minus BARO (cal. score) is -0.121 [-0.219, 0.018] (includes 0) and vs the per-resample best -0.121 [-0.201, 0.043] (includes 0); (iii) the risk-coverage curve (`risk_coverage_curves.csv`) shows the v4 advantage is confined to lower coverage: at coverage 1.0 v4's top-1 accuracy is 0.637 against 0.704 for BARO, and BARO's calibrated-score curve is at or above v4's from coverage 0.8 on; the matched point 0.267 is v4's own operating point; (iv) 18 clusters make every CI wide, tuning budgets were unequal and favour v4 (section 11), and the analysis is post hoc. What remains is descriptive (claim 1): when v4 answers it is almost always right (0.972 [0.900, 1.000] at coverage 0.267).
+
+### 10.2 How the 'calibrated BARO' arm (`baro_cal`) was built
+
+`baro_cal` is BARO's unchanged ranking (RCAEval implementation, config `rows150`: {'rows': 150, 'scaler': 'robust'}) plus an abstainer, built by the same procedure as v4's abstainer (scripts/v4_baseline_run.py::fit_abstainer -> src/rift/attribution_v4/abstain.py::calibrate (same code as v4)). Features (label-free, from BARO's own output): s1 (top-1 BARO service score), margin s1-s2, log1p(#services ranked), log1p(#indicators), is_online_boutique, is_sock_shop. An L2 logistic regression (C = 1.0) predicts 'top-1 correct'; the answer threshold 0.637493 maximises mean utility (lambda = 2, kappa = 0.05) on the calibration split (calib utility 0.042).
+
+* **Data that fitted the calibration:** the calibration split only, 120 cases of suite RE1 (labelled, group-level seeded subset of RE1, disjoint from dev). The abstainer's coefficients and threshold were fitted there.
+* **Config selection:** among 5 BARO configs, the one with maximum calibrated-abstention utility on the dev split (255 labelled RE1 cases; dev utility 0.106, coverage 0.224, precision 0.825) was chosen (`max dev utility of the calibrated-abstention variant (tie: dev AC@1, then default)`).
+* **Test labels used: no.** On RE2 the frozen abstainer is applied unchanged (scripts/v4_baseline_run.py --finalize in FLAT/test mode loads the frozen chosen_config.json abstainer (Abstainer.from_json) and never refits; chosen-config sha256 `f060205e240aac4561f335fada68d75450d564cedb3b4e9acbd4468e7dd29284`, listed in `artifacts/v4/baselines_frozen_config.json`). The RE2 test labels enter only the scoring.
+* **Caveats:** calibration and dev are RE1, applied to RE2 (distribution shift, same for v4); BARO's raw scores are very heavy-tailed, the standardised features carry that into the logistic score; the abstainer's objective is utility at lambda = 2, so it abstains on most cases (RE2 coverage 0.315). `baro_cal` is therefore a fair 'same abstention machinery' comparator, not a tuned-for-precision one. Its tuning budget was 5 configs (section 11).
+
+## 11. Tuning-budget asymmetry (distinct configurations tried per method)
+
+Counted from the append-only logs by `scripts/v4_config_counts.py` (rows identical after dropping timestamp and commit are one record; a distinct config is a distinct `config_id`), no run repeated. **The tuning budgets were unequal and favour v4**: v4 had many dev/calibration configurations and ablation variants, the baselines few or only the default, and v4 additionally tuned its abstention (C, weights, topology, prefilter). Comparisons against baselines therefore overstate v4's advantage to an unknown extent.
+
+| method | log rows | distinct records | distinct configs | source | note |
+|---|---|---|---|---|---|
+| v4 (dev/calib grid + ablation variants) | 109 | 70 | 66 | config_log.jsonl | records include ablation variants (topology, prefilter, drift, robust FCI, abstain mode, weights, C, k) |
+| baro | 5 | 5 | 5 | baseline_config_log.jsonl | each config also got its own calib-fitted abstainer (C fixed at 1) |
+| microrca | 5 | 5 | 5 | baseline_config_log.jsonl | each config also got its own calib-fitted abstainer (C fixed at 1) |
+| e_diagnosis | 18 | 6 | 6 | baseline_config_log.jsonl | each config also got its own calib-fitted abstainer (C fixed at 1) |
+| rcd | 1 | 1 | 1 | baseline_config_log.jsonl | each config also got its own calib-fitted abstainer (C fixed at 1) |
+| circa | 1 | 1 | 1 | baseline_config_log.jsonl | each config also got its own calib-fitted abstainer (C fixed at 1) |
+| B0-EARLIEST-ABSTAIN | 0 | 3 | 3 | baselines_frozen_config.json | C grid {3 values} for the abstainer on calib; not in the jsonl |
+| B0-EARLIEST | 0 | 0 | 0 | baselines_frozen_config.json | no tuned parameter (theta fixed) |
+| B0-EARLIEST-TOPO | 0 | 0 | 0 | baselines_frozen_config.json | no tuned parameter |
+| V3-OBS | 0 | 0 | 0 | baselines_frozen_config.json | frozen V3 (tag v3-frozen), run at its defaults; V3 design history is outside this log |
+| v4 live-dev tuning (separate, live-dev only) | 10 | 10 | 10 | live/config_log.jsonl | tuned on 20 live-dev runs; not RE1/RE2 |
+
+v4: 66 distinct config ids (70 distinct records after dedupe of 109 rows); logged baseline configs (BARO, MicroRCA, E-Diagnosis, RCD, CIRCA): 18 in total, at most 6 for any one baseline.
+
+### 11.1 Claim map additions (sections 10 and 11)
+
+| claim | value | script | artifact (under artifacts/v4/) |
+|---|---|---|---|
+| Selective accuracy at matched coverage, v4 minus BARO_cal (EXPLORATORY) | 0.292 [0.097, 0.444] | `scripts/v4_selective_prediction.py` | `analysis/test_selective/paired_v4_minus.csv` |
+| AURC v4 minus BARO_cal (EXPLORATORY) | -0.121 [-0.219, 0.018] | same | same |
+| Selective-prediction quality (claim 5) | REMOVED (CI includes 0 vs best-of-others / over full curve) | same | same |
+| Calibrated-BARO construction | calib n=120 RE1, test labels used: no | `scripts/v4_selective_prediction.py` | `analysis/test_selective/calibrated_baro_construction.json` |
+| Distinct configs per method | v4 66; BARO 5, MicroRCA 5, E-Diagnosis 6, RCD 1, CIRCA 1 | `scripts/v4_config_counts.py` | `analysis/test_extra/config_counts.csv` |
+| Figures | risk-coverage; utility vs lambda | `scripts/v4_make_figs.py` | `report/figs/*.png`, `*.svg` |
+
+## 12. Provenance and reproducibility
 
 * Dataset hashes: `sha256(data/SHA256SUMS)` = `806ab69f4347954f5b75cc10bda3db3f1b6814b0e80fceca53950799520b3a12` (1190 lines; the file lives outside the repo, next to the datasets).
 * Per-case artifact tree hash, `artifacts/v4/test/` (5803 files): `9d935a7341243f5392319196260d39a9a9eb044c8bbe2a0bccd7e8000fc61d21` (sha256 over sorted `relpath<TAB>sha256` lines).

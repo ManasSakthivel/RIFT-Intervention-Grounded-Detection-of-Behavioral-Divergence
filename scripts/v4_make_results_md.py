@@ -6,7 +6,8 @@ Reads only existing artifacts; runs no method.  Two artifact roots:
              live/arm_breakdown.csv   (default artifacts/v4; scripts/reproduce_v4.sh points it at the reproduced tree)
   --art DIR  root holding the per-case artifacts and static logs: test/, live/matrix, dev analysis, report/, config logs,
              environment.json, freeze_hashes.json   (default artifacts/v4)
-Usage: python scripts/v4_make_results_md.py [--gen DIR] [--art DIR] [--out FILE] [--data-sums FILE]
+Usage: python scripts/v4_make_results_md.py [--gen DIR] [--art DIR] [--out FILE] [--claims-out FILE] [--data-sums FILE]
+Also writes docs/CLAIMS.md (--claims-out).
 """
 import argparse, csv, hashlib, json, math, os, sys
 from collections import Counter, OrderedDict
@@ -17,6 +18,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--gen", default=str(REPO / "artifacts/v4"))
 ap.add_argument("--art", default=str(REPO / "artifacts/v4"))
 ap.add_argument("--out", default=str(REPO / "docs/RESULTS_FOR_PAPER.md"))
+ap.add_argument("--claims-out", default=str(REPO / "docs/CLAIMS.md"))
 ap.add_argument("--data-sums", default=os.environ.get("V4_DATA_SUMS", "/root/testproj/data/SHA256SUMS"))
 a = ap.parse_args()
 GEN, ART = Path(a.gen), Path(a.art)
@@ -440,7 +442,168 @@ w("9. **Credential exposure** (VM password in an agent transcript) is a process 
 w("")
 
 # ================================================================== provenance
-w("## 10. Provenance and reproducibility")
+# ================================================================== (j) selective prediction (EXPLORATORY)
+SEL = GEN / "analysis" / "test_selective"
+sel_tab = OrderedDict((r["method"], r) for r in rcsv(SEL / "selective_table.csv"))
+sel_pair = OrderedDict((r["baseline"], r) for r in rcsv(SEL / "paired_v4_minus.csv"))
+sel_sing = OrderedDict((r["labels"], r) for r in rcsv(SEL / "single_operating_points.csv"))
+cbaro = rj(SEL / "calibrated_baro_construction.json")
+cfgc = rcsv(X / "config_counts.csv")
+
+
+def ci3(r, k):
+    return fci(r[k], r[k + "_lo"], r[k + "_hi"])
+
+
+def pci(r, k):
+    return f"{f(r[k + '_diff'])} [{f(r[k + '_lo'])}, {f(r[k + '_hi'])}]"
+
+
+def excl0(r, k):          # CI excludes 0 (diff sign agnostic)
+    return (float(r[k + "_lo"]) > 0) or (float(r[k + "_hi"]) < 0)
+
+
+CONS = "BEST-OF-OTHERS per resample (conservative)"
+BAROC = "BARO (cal. score)"
+acc_best = max((m for m in sel_pair if m != CONS), key=lambda m: float(sel_pair[m]["sel_acc_matched_diff"]) * -1)   # baseline with the highest matched accuracy = smallest v4 diff
+aurc_best = max((m for m in sel_pair if m != CONS), key=lambda m: float(sel_pair[m]["AURC_diff"]))                  # lowest baseline AURC = largest (least negative) v4 diff
+# claim 5 survives only if v4 beats every individual baseline AND the conservative best-of-others on matched accuracy, and AURC (full range) is better with CI excluding 0 vs the best baseline
+c5_ok = (all(float(r["sel_acc_matched_lo"]) > 0 for r in sel_pair.values())
+         and float(sel_pair[aurc_best]["AURC_hi"]) < 0 and float(sel_pair[CONS]["AURC_hi"]) < 0)
+sc_v4 = sel_tab["v4"]
+curves = rcsv(SEL / "risk_coverage_curves.csv")
+
+
+def curve_at(m, cv):
+    return next(float(r["sel_acc"]) for r in curves if r["method"] == m and abs(float(r["coverage"]) - cv) < 1e-9)
+
+
+_cgrid = sorted({float(r["coverage"]) for r in curves})
+cross_cov = next((cv for cv in _cgrid if cv > 72 / 270 + 1e-9 and curve_at(BAROC, cv) >= curve_at("v4", cv)), None)
+w("## 10. (j) EXPLORATORY: selective-prediction quality at matched coverage (existing per-case results; no method run, no retuning)")
+w("")
+w("**Label: EXPLORATORY, post hoc** (`scripts/v4_selective_prediction.py`, not in `freeze_hashes.json`, written after the RE2 results were seen). Not in the preregistration; no multiplicity adjustment. "
+  "Methods with complete 270/270 per-case results and a usable confidence score are ordered by that score; error = the method's top-1 is not the true root. "
+  "Matched coverage = v4's coverage, 72/270 = 0.267 (the k = round(0.267 n) most confident cases in every bootstrap resample). AURC = mean over k = 1..n of the error rate among the k most confident cases (lower is better); "
+  "AURC up to 0.267 averages k only up to the matched coverage. 95% percentile CIs, cluster bootstrap (system x fault_type, 18 clusters), B = 10000, seed 7, same resamples for paired differences. Ties in scores are broken by a fixed seeded per-case key.")
+w("")
+w("Scores used: v4 = its own calibrated abstain score; BARO, RCD, MicroRCA = `abstain_score` of the `_cal` arm applied to the raw method's ranking (rankings identical, checked); B0-EARLIEST = score of B0-EARLIEST-ABSTAIN on its ranking; "
+  "BARO raw = BARO's own uncalibrated top-1 service score. RCD has no ranking for 9 cases (placed last). "
+  f"**Single operating point only** (no usable score): V3-OBS (score is the constant 1.0 whenever it answers), B0-EARLIEST-TOPO (5-level heuristic, no abstainer), E-Diagnosis (calibrated score constant, never answers), ALWAYS-ABSTAIN. "
+  f"CIRCA is excluded (222 of 270 cases; `_cal` always abstains). ORACLE-ROOT is an upper bound, not a comparator.")
+w("")
+w("Selective accuracy (precision of the top-1 answer) at matched coverage 0.267, and AURC, per method:")
+w("")
+o += table(["method", "n scored", "selective accuracy at coverage 0.267", "AURC (lower better)", "AURC up to coverage 0.267"],
+           [[m, r["n_scored"], ci3(r, "sel_acc_matched"), ci3(r, "AURC"), ci3(r, "AURC_cov_le_matched")] for m, r in sel_tab.items()])
+w("")
+w("Paired difference v4 minus method (same resamples). For selective accuracy positive favours v4; for AURC negative favours v4. CI excluding 0 is marked in the last column.")
+w("")
+o += table(["v4 minus", "sel. acc. at 0.267", "AURC", "AURC up to 0.267", "CI excludes 0 (acc / AURC / AURC<=0.267)"],
+           [[m, pci(r, "sel_acc_matched"), pci(r, "AURC"), pci(r, "AURC_cov_le_matched"),
+             " / ".join("yes" if excl0(r, k) else "NO" for k in ("sel_acc_matched", "AURC", "AURC_cov_le_matched"))] for m, r in sel_pair.items()])
+w("")
+w(f"The last row compares v4 with the best of the other scored methods taken inside each resample (max accuracy / min AURC); it is conservative (the max of noisy estimates is biased upward for the baselines) but it is the comparison that does not pick the best baseline after seeing the data. "
+  f"The baseline with the highest matched-coverage accuracy by point estimate is {acc_best} (accuracy {f(sel_tab[acc_best]['sel_acc_matched'])}, CI [{f(sel_tab[acc_best]['sel_acc_matched_lo'])}, {f(sel_tab[acc_best]['sel_acc_matched_hi'])}], a noisy estimate); the lowest AURC is {aurc_best} ({f(sel_tab[aurc_best]['AURC'])}).")
+w("")
+v4s, bs = sel_sing["v4"], sel_sing["baro_cal"]
+w(f"Own operating points (single points, `single_operating_points.csv`): v4 answers {v4s['n_answered']} cases with precision {fci(v4s['precision'], v4s['precision_lo'], v4s['precision_hi'])}; "
+  f"BARO_cal answers {bs['n_answered']} with precision {fci(bs['precision'], bs['precision_lo'], bs['precision_hi'])}; "
+  f"V3-OBS answers {sel_sing['V3-OBS']['n_answered']} (coverage {f(sel_sing['V3-OBS']['coverage'])}) with precision {fci(sel_sing['V3-OBS']['precision'], sel_sing['V3-OBS']['precision_lo'], sel_sing['V3-OBS']['precision_hi'])}; "
+  f"B0-EARLIEST-ABSTAIN {sel_sing['B0-EARLIEST-ABSTAIN']['n_answered']} cases, precision {f(sel_sing['B0-EARLIEST-ABSTAIN']['precision'])}. "
+  f"A score-less method cannot be thinned to a lower coverage except at random, which leaves its precision unchanged in expectation (V3-OBS {f(sel_sing['V3-OBS']['precision'])}), so v4 at 0.267 is above V3-OBS's single point by construction of the comparison, not because V3-OBS was matched.")
+w("")
+w("Figures (PNG+SVG, from `scripts/v4_make_figs.py`, EXPLORATORY): `artifacts/v4/report/figs/risk_coverage.{png,svg}` (risk-coverage curves, bands for v4 and BARO_cal), `artifacts/v4/report/figs/utility_vs_lambda.{png,svg}` (U(lambda): v4, BARO raw, BARO_cal, V3-OBS, ALWAYS-ABSTAIN; `analysis/test_selective/util_vs_lambda.csv`).")
+w("")
+w("### 10.1 Verdict on claim (5), 'selective-prediction quality'")
+w("")
+if c5_ok:
+    w("**Claim (5) holds in the exploratory sense:** v4 beats every individual baseline and the per-resample best-of-others at matched coverage, and over the full risk-coverage curve, with CIs excluding 0.")
+else:
+    w(f"**v4 does NOT hold up under the conservative comparison; claim (5) 'selective-prediction quality' is REMOVED from the allowed claims.** "
+      f"v4 is ahead by point estimate of every baseline on all three measures, and at matched coverage 0.267 its selective accuracy exceeds that of each single baseline with a CI that excludes 0 "
+      f"(vs {BAROC}: {pci(sel_pair[BAROC], 'sel_acc_matched')}; vs {acc_best}: {pci(sel_pair[acc_best], 'sel_acc_matched')}). But: "
+      f"(i) against the best of the other methods inside each resample the matched-coverage difference is {pci(sel_pair[CONS], 'sel_acc_matched')}, which {'excludes' if excl0(sel_pair[CONS], 'sel_acc_matched') else 'includes'} 0; "
+      f"(ii) over the whole risk-coverage curve, AURC v4 minus {BAROC} is {pci(sel_pair[BAROC], 'AURC')} ({'excludes' if excl0(sel_pair[BAROC], 'AURC') else 'includes'} 0) and vs the per-resample best {pci(sel_pair[CONS], 'AURC')} ({'excludes' if excl0(sel_pair[CONS], 'AURC') else 'includes'} 0); "
+      f"(iii) the risk-coverage curve (`risk_coverage_curves.csv`) shows the v4 advantage is confined to lower coverage: at coverage 1.0 v4's top-1 accuracy is {f(curve_at('v4', 1.0))} against {f(curve_at('BARO (raw top-1 score)', 1.0))} for BARO, "
+      f"and BARO's calibrated-score curve is at or above v4's from coverage {cross_cov if cross_cov is not None else 'n/a'} on; the matched point 0.267 is v4's own operating point; "
+      f"(iv) 18 clusters make every CI wide, tuning budgets were unequal and favour v4 (section 11), and the analysis is post hoc. "
+      f"What remains is descriptive (claim 1): when v4 answers it is almost always right ({fci(v4s['precision'], v4s['precision_lo'], v4s['precision_hi'])} at coverage {f(v4s['coverage'])}).")
+w("")
+w("### 10.2 How the 'calibrated BARO' arm (`baro_cal`) was built")
+w("")
+w(f"`baro_cal` is BARO's unchanged ranking (RCAEval implementation, config `{cbaro['config_id']}`: {cbaro['params']}) plus an abstainer, built by the same procedure as v4's abstainer "
+  f"({cbaro['calibrator']}). Features (label-free, from BARO's own output): {', '.join(cbaro['features'])}. An L2 logistic regression (C = {f(cbaro['abstainer_C'], 1)}) predicts 'top-1 correct'; the answer threshold {f(cbaro['abstainer_threshold'], 6)} maximises mean utility "
+  f"(lambda = 2, kappa = 0.05) on the calibration split (calib utility {f(cbaro['calib_utility'])}).")
+w("")
+w(f"* **Data that fitted the calibration:** the calibration split only, {cbaro['n_calib']} cases of suite {'/'.join(cbaro['split_suites']['calib'])} (labelled, group-level seeded subset of RE1, disjoint from dev). The abstainer's coefficients and threshold were fitted there.")
+w(f"* **Config selection:** among {cbaro['n_configs_tried']} BARO configs, the one with maximum calibrated-abstention utility on the dev split ({cbaro['n_dev']} labelled {'/'.join(cbaro['split_suites']['dev'])} cases; dev utility {f(cbaro['dev_cal']['mean_U'])}, coverage {f(cbaro['dev_cal']['coverage'])}, precision {f(cbaro['dev_cal']['precision_on_answered'])}) was chosen (`{cbaro['selection_rule']}`).")
+w(f"* **Test labels used: {'yes' if cbaro['test_labels_used'] else 'no'}.** On RE2 the frozen abstainer is applied unchanged ({cbaro['test_application']}; chosen-config sha256 `{cbaro['frozen_config_sha256']}`, listed in `artifacts/v4/baselines_frozen_config.json`). The RE2 test labels enter only the scoring.")
+w("* **Caveats:** calibration and dev are RE1, applied to RE2 (distribution shift, same for v4); BARO's raw scores are very heavy-tailed, the standardised features carry that into the logistic score; the abstainer's objective is utility at lambda = 2, so it abstains on most cases (RE2 coverage "
+  f"{f(sel_sing['baro_cal']['coverage'])}). `baro_cal` is therefore a fair 'same abstention machinery' comparator, not a tuned-for-precision one. Its tuning budget was {cbaro['n_configs_tried']} configs (section 11).")
+w("")
+# ================================================================== (k) config counts
+w("## 11. Tuning-budget asymmetry (distinct configurations tried per method)")
+w("")
+w("Counted from the append-only logs by `scripts/v4_config_counts.py` (rows identical after dropping timestamp and commit are one record; a distinct config is a distinct `config_id`), no run repeated. "
+  "**The tuning budgets were unequal and favour v4**: v4 had many dev/calibration configurations and ablation variants, the baselines few or only the default, and v4 additionally tuned its abstention (C, weights, topology, prefilter). Comparisons against baselines therefore overstate v4's advantage to an unknown extent.")
+w("")
+o += table(["method", "log rows", "distinct records", "distinct configs", "source", "note"], [[r["method"], r["log_rows"], r["distinct_records"], r["distinct_configs"], r["source"], r["note"]] for r in cfgc])
+w("")
+bl_sum = sum(int(r["distinct_configs"]) for r in cfgc if r["source"] == "baseline_config_log.jsonl")
+w(f"v4: {cfgc[0]['distinct_configs']} distinct config ids ({cfgc[0]['distinct_records']} distinct records after dedupe of {cfgc[0]['log_rows']} rows); logged baseline configs (BARO, MicroRCA, E-Diagnosis, RCD, CIRCA): {bl_sum} in total, at most {max(int(r['distinct_configs']) for r in cfgc if r['source'] == 'baseline_config_log.jsonl')} for any one baseline.")
+w("")
+
+w("### 11.1 Claim map additions (sections 10 and 11)")
+w("")
+o += table(["claim", "value", "script", "artifact (under artifacts/v4/)"], [
+    ["Selective accuracy at matched coverage, v4 minus BARO_cal (EXPLORATORY)", pci(sel_pair[BAROC], "sel_acc_matched"), "`scripts/v4_selective_prediction.py`", "`analysis/test_selective/paired_v4_minus.csv`"],
+    ["AURC v4 minus BARO_cal (EXPLORATORY)", pci(sel_pair[BAROC], "AURC"), "same", "same"],
+    ["Selective-prediction quality (claim 5)", "holds" if c5_ok else "REMOVED (CI includes 0 vs best-of-others / over full curve)", "same", "same"],
+    ["Calibrated-BARO construction", f"calib n={cbaro['n_calib']} RE1, test labels used: {'yes' if cbaro['test_labels_used'] else 'no'}", "`scripts/v4_selective_prediction.py`", "`analysis/test_selective/calibrated_baro_construction.json`"],
+    ["Distinct configs per method", f"v4 {cfgc[0]['distinct_configs']}; BARO {cfgc[1]['distinct_configs']}, MicroRCA {cfgc[2]['distinct_configs']}, E-Diagnosis {cfgc[3]['distinct_configs']}, RCD {cfgc[4]['distinct_configs']}, CIRCA {cfgc[5]['distinct_configs']}", "`scripts/v4_config_counts.py`", "`analysis/test_extra/config_counts.csv`"],
+    ["Figures", "risk-coverage; utility vs lambda", "`scripts/v4_make_figs.py`", "`report/figs/*.png`, `*.svg`"]])
+w("")
+
+# ================================================================== CLAIMS.md (generated)
+sw = [r for r in sweep if r["baseline"] == "baro"]
+first_sig = next((r for r in sw if float(r["ci_lo"]) > 0), None)
+cu_baro = next(r for r in common_u if r["baseline"] == "baro")
+v4p = v4
+C = []
+cw = C.append
+cw("# RIFT v4: claims register (generated; do not hand-edit)")
+cw("")
+cw("Generated by `scripts/v4_make_results_md.py` from the artifacts (`make reproduce-v4` regenerates and checks it). Scope labels: **preregistered** (confirmatory family in `docs/PREREG_V4.md`), **exploratory** (post hoc, no multiplicity control), **descriptive** (counts/rates, no hypothesis test). "
+   "All CIs are 95% cluster-bootstrap (system x fault_type, 18 clusters, B = 10000, seed 7). Full numbers and caveats: `docs/RESULTS_FOR_PAPER.md`.")
+cw("")
+cw("## Allowed claims")
+cw("")
+cw("| # | claim | scope | numbers | script | artifact (under `artifacts/v4/`) |")
+cw("|---|---|---|---|---|---|")
+cw(f"| 1 | When v4 answers it is almost always right (few wrong answers); it answers only a minority of cases | descriptive | precision {fci(v4p['precision'], v4p['precision_ci_lo'], v4p['precision_ci_hi'])} at coverage {fci(v4p['coverage'], v4p['coverage_ci_lo'], v4p['coverage_ci_hi'])}; wrong-answer rate {f(v4p['wrong_rate'])} of all cases | `scripts/v4_analyze.py` | `analysis/test/main_table.csv` |")
+cw(f"| 2 | v4 has higher utility than always-abstaining at lambda = 2, kappa = 0.05 (H-B). The benefit comes from abstention (answering rarely and correctly), not from better ranking | preregistered (H-B) | U diff {f(HB['U_diff']['diff'])}, Holm one-sided p {f(HB['p_holm_one_sided'], 4)} (v4 U {f(v4p['U'])} vs 0) | `scripts/v4_analyze.py --split test` | `analysis/test/confirmatory.json`, `main_table.csv` |")
+cw(f"| 3 | v4 never abstains because of SubgraphTooLargeError (V3-OBS does on 90 cases) | descriptive | v4 {conf['subgraph_too_large']['counts']['v4']} vs V3-OBS {conf['subgraph_too_large']['counts']['V3-OBS']}; v4 still abstains on {fail['n_abstain']} of {fail['n_v4_cases']} cases | `scripts/v4_report.py` | `report/failure_summary.json`, `analysis/test/confirmatory.json` |")
+sig_txt = (f"the paired utility difference's CI first excludes 0 at lambda = {f(first_sig['lambda'], 2)}" if first_sig else "the paired utility difference's CI includes 0 at every lambda on the grid 0..5")
+cw(f"| 4 | v4 has higher mean utility than (raw) BARO at lambda above the paired break-even lambda, and on the common-222 case set. **Point estimates; not significant at lambda = 2 on all 270 cases** | EXPLORATORY | break-even lambda {f(be['baro']['break_even_lambda'], 2)} [{f(be['baro']['ci_lo'], 2)}, {f(be['baro']['ci_hi'], 2)}]; at lambda = 2 on 270: dU {f(paired['baro']['U_diff'])} [{paired['baro']['U_ci'].replace('..', ', ')}] (includes 0); {sig_txt}; common-222 (CIRCA-completed cases), lambda = 2: dU {f(cu_baro['dU_lam2'])} [{f(cu_baro['ci_lo'])}, {f(cu_baro['ci_hi'])}] | `scripts/v4_extra_analysis.py` | `analysis/test_extra/paired_vs_baro_breakeven.csv`, `paired_vs_baro_sweep.csv`, `common_circa_paired_U.csv` |")
+if c5_ok:
+    cw(f"| 5 | v4 has better selective-prediction quality (risk-coverage) than the baselines | EXPLORATORY | selective accuracy at coverage 0.267, v4 minus BARO_cal {pci(sel_pair[BAROC], 'sel_acc_matched')}; AURC {pci(sel_pair[BAROC], 'AURC')} | `scripts/v4_selective_prediction.py` | `analysis/test_selective/paired_v4_minus.csv` |")
+else:
+    cw(f"| 5 | ~~v4 has better selective-prediction quality than the baselines~~ **REMOVED**: B did not confirm it (EXPLORATORY analysis). v4 minus per-resample best-of-others at matched coverage 0.267: {pci(sel_pair[CONS], 'sel_acc_matched')}; AURC v4 minus BARO_cal {pci(sel_pair[BAROC], 'AURC')}, vs best-of-others {pci(sel_pair[CONS], 'AURC')}; CIs include 0 | withdrawn | see `docs/RESULTS_FOR_PAPER.md` section 10.1 | `scripts/v4_selective_prediction.py` | `analysis/test_selective/paired_v4_minus.csv`, `selective_table.csv`, `report/figs/risk_coverage.png` |")
+cw("")
+cw("## NOT claimed")
+cw("")
+cw(f"* **Better accuracy or coverage than BARO or V3-OBS.** v4 AC@1 {f(v4p['ac1'])} vs BARO {f(baro['ac1'])} and V3-OBS {f(v3['ac1'])}; coverage {f(v4p['coverage'])} vs BARO {f(baro['coverage'])} and V3-OBS {f(v3['coverage'])} (H-A coverage diff {f(HA['coverage_diff']['diff'])}, AC@1 diff {f(HA['ac1_diff']['diff'])} vs V3-OBS).")
+cw("* **An unqualified 'better method'.** v4's utility advantage over always-abstain is abstention-driven, its advantage over BARO is exploratory, lambda-dependent and not significant at lambda = 2 on all 270 cases, and its tuning budget was larger than any baseline's (`docs/RESULTS_FOR_PAPER.md` section 11).")
+cw(f"* **H-A.** FAILED (coverage and AC@1 both lower than V3-OBS; zero SubgraphTooLargeError holds but is the only part).")
+cw(f"* **H-C (interventions help).** INCONCLUSIVE: {runs_done} of {runs_planned} live runs, {hc['n_discordant']} discordant pairs, p = {f(hc['p_one_sided_int_gt_obs'])}; neither supported nor refuted.")
+cw("* **Selective-prediction quality (claim 5)**: " + ("not applicable (holds)." if c5_ok else "withdrawn, see row 5."))
+cw("* **Anything about RE3 or other datasets, or live-testbed superiority.**")
+cw("")
+Path(a.claims_out).parent.mkdir(parents=True, exist_ok=True)
+Path(a.claims_out).write_text("\n".join(C) + "\n")
+
+w("## 12. Provenance and reproducibility")
 w("")
 w(f"* Dataset hashes: {data_sums_info}.")
 w(f"* Per-case artifact tree hash, `artifacts/v4/test/` ({n_test_files} files): `{tests_hash}` (sha256 over sorted `relpath<TAB>sha256` lines).")
