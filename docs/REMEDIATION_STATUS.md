@@ -13,15 +13,15 @@
 
 This remediation tracks the end-to-end transformation of the RIFT repository from its pre-release state into an experimentally validated, reproducible research project with publication-quality artifacts, live Linux cluster validation on IBM QA VM testbeds, and an IEEE software engineering paper manuscript.
 
-All unit and integration tests (655/655) pass cleanly. Independent validation harnesses for Wasserstein-1 Causal Intervention Divergence (CID) and Earliest Behavioral Divergence (EBD) have completed and passed all gate criteria. Live Linux cluster validation (Sprint 4.1 through 4.2.1) has successfully deployed the 14-container Google Online Boutique microservice benchmark stack with OpenTelemetry Collector and Prometheus on RHEL 9.6 (`9.30.57.225`), collected real-time metrics across all 10 microservices, and executed the authorized live `tc netem` network intervention ($50\text{ms} \pm 5\text{ms}$ delay on `rift-cartservice`) with verified $100\%$ Top-1 root cause attribution and deterministic NetNS rollback (`docs/SPRINT4_2_1_STAGE4_INTERVENTION_EXECUTION_REPORT.md`).
+All unit and integration tests (655/655) pass cleanly. Independent validation harnesses for Wasserstein-1 Causal Intervention Divergence (CID) and Earliest Behavioral Divergence (EBD) have completed and passed all gate criteria. Live Linux cluster validation (Sprint 4.1 through 4.2.1) has successfully deployed the 14-container Google Online Boutique microservice benchmark stack with OpenTelemetry Collector and Prometheus on RHEL 9.6 (`<ip omitted>`), collected real-time metrics across all 10 microservices, and executed the authorized live `tc netem` network intervention ($50\text{ms} \pm 5\text{ms}$ delay on `rift-cartservice`) with verified $100\%$ Top-1 root cause attribution and deterministic NetNS rollback (`docs/SPRINT4_2_1_STAGE4_INTERVENTION_EXECUTION_REPORT.md`).
 
 ---
 
 ## 2. Current Environment & Repository Baseline
 
-- **Repository Root:** `/Users/manassakthivel/Desktop/RIFT FINAL`
+- **Repository Root:** `/home/user/Desktop/RIFT FINAL`
 - **Unit & Integration Tests:** 655 passed / 0 failed (Mac/local test suite)
-- **Live Linux Testbed Host:** `9.30.57.225` (RHEL 9.6 x86_64, Podman 5.2.2 rootless bridge `rift-net`)
+- **Live Linux Testbed Host:** `<ip omitted>` (RHEL 9.6 x86_64, Podman 5.2.2 rootless bridge `rift-net`)
 - **Live Intervention Status:** `PASS — SINGLE EXPERIMENT COMPLETED WITH VERIFIED ROLLBACK` (Sprint 4.2.1)
 - **Datasets Registered:**
   - Development Split: 50 scenarios (`datasets/rift_faults/development.json`)

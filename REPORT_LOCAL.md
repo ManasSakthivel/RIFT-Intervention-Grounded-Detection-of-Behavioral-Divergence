@@ -1,7 +1,7 @@
 # RIFT Local Repository Verification Report
 
 **Date of Verification:** 2026-11-09  
-**Target Repository:** `/Users/manassakthivel/Desktop/RIFT FINAL`  
+**Target Repository:** `/home/user/Desktop/RIFT FINAL`  
 **Execution Environment:** macOS Darwin 25.6.0 (arm64), Python 3.11.15  
 
 ---

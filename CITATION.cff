@@ -2,16 +2,16 @@ cff-version: 1.2.0
 message: "If you use RIFT in your research, please cite it as below."
 type: software
 title: "RIFT: Intervention-Grounded Detection of Behavioral Divergence"
-version: "0.1.0-phase4"
-date-released: "2026-08-17"
+version: "v4"
+date-released: "2026-12-14"
 abstract: >
-  RIFT is a research prototype for causal attribution of behavioral divergence
-  in distributed microservice systems. It combines causal discovery (FCI/PAG),
-  explicit do-calculus intervention semantics, Wasserstein-based divergence
-  analysis (CID), earliest behavioral divergence detection (EBD), and
-  closed-loop Bayesian graph updates into one experimental pipeline.
-  Designed for empirical evaluation on the Online Boutique microservice testbed
-  with real tc/netem fault injection.
+  RIFT is a research prototype for root-cause attribution of behavioral
+  divergence in microservice systems. Version 4 combines an earliest-divergence
+  prefilter, topology-constrained causal discovery (FCI), identifiability gates
+  and a calibrated abstainer. A preregistered one-shot evaluation on RCAEval RE2
+  (270 cases) is a negative-results study: the coverage/accuracy hypothesis (H-A)
+  failed, the utility hypothesis versus always-abstain (H-B) held but is driven
+  by abstention, and the live-intervention hypothesis (H-C) is inconclusive.
 authors:
   - family-names: Sakthivel
     given-names: Manas

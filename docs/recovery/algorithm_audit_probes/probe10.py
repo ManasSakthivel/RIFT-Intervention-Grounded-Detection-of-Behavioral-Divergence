@@ -16,5 +16,5 @@ import subprocess
 class Rec(NetworkInterventionEngine):
     def _run_cmd(s,cmd): s.l.append(" ".join(cmd)); return subprocess.CompletedProcess(cmd,0,b"",b"")
 e=Rec(dry_run=True); e.l=[]
-e.apply(NetworkInterventionRecord("r","s","s","10.0.0.1","eth0",100,5,0,"1:","1:"))
+e.apply(NetworkInterventionRecord("r","s","s","<ip omitted>","eth0",100,5,0,"1:","1:"))
 print("PROBE19 band-1 cmds:"); [print("   ",c) for c in e.l[:2]]

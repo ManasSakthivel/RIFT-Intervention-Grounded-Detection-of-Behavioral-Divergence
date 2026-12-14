@@ -9,10 +9,10 @@
 4. All work is pre-generation planning and verification against readable pilot/development/validation data.
 
 **Governing Documents:**
-- [`docs/SPRINT4_5_0_PREREGISTRATION.md`](docs/SPRINT4_5_0_PREREGISTRATION.md) (PRE)
-- [`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](docs/SPRINT4_5_0_DATASET_PROTOCOL.md) (DP)
-- [`docs/SPRINT4_5_0_STATISTICAL_ANALYSIS_PLAN.md`](docs/SPRINT4_5_0_STATISTICAL_ANALYSIS_PLAN.md) (SAP)
-- [`docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md`](docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md) (CID)
+- [`docs/SPRINT4_5_0_PREREGISTRATION.md`](../../docs/SPRINT4_5_0_PREREGISTRATION.md) (PRE)
+- [`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](../../docs/SPRINT4_5_0_DATASET_PROTOCOL.md) (DP)
+- [`docs/SPRINT4_5_0_STATISTICAL_ANALYSIS_PLAN.md`](../../docs/SPRINT4_5_0_STATISTICAL_ANALYSIS_PLAN.md) (SAP)
+- [`docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md`](../../docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md) (CID)
 
 ---
 
@@ -20,16 +20,16 @@
 
 | Component | Status on Disk | Reusable Foundation | Exact Technical Gap to Complete |
 |---|---|---|---|
-| **1. Independent Confirmatory Generator** | **PARTIAL** | Prototype implementation in [`scripts/sprint451_dataset_protocol_checks.py`](scripts/sprint451_dataset_protocol_checks.py:52-110) (`MOTIFS`, `_proto_topology`); simulator in [`src/rift/scenarios/simulator.py`](src/rift/scenarios/simulator.py:1-80); labeling logic in [`src/rift/scenarios/generator_v2.py`](src/rift/scenarios/generator_v2.py:193-250) (`compute_ground_truth`). | Standalone production module `src/rift/scenarios/generator_confirm.py` does not exist. Must implement Route A with clean public interface, node-order randomization, generator tag `rift-confirm-gen/1.0.0`, shallow-copy labeling wrapper for S13/S14, and acceptance sampler (`R-CAP1`, `R-OWN`, `R-NOVEL`, `R-DUP`, template/cell quotas). Note: calling frozen `generator_v2.build_scenario("confirm", ...)` raises `KeyError: 'confirm'` because `_SIZE_BAND`, `SPLIT_PREFIX`, and `SPLIT_SEED` lack `"confirm"` ([`src/rift/scenarios/generator_v2.py`](src/rift/scenarios/generator_v2.py:65-68,197)). |
-| **2. Hashed Confirmatory Runner** | **MISSING** | Benchmark harness in [`src/rift/evaluation/benchmark_v2.py`](src/rift/evaluation/benchmark_v2.py:124-150) (`_timed`, `METHOD_ERROR`, `TIMEOUT_S=60.0`, `_out_to_rec`); dev/val runner in [`scripts/sprint440_run_v3.py`](scripts/sprint440_run_v3.py:33-49). | `scripts/sprint450_run_confirm.py` does not exist. Must enforce D21 error semantics (strict 60s timeout per scenario, unhandled exception trap -> `error_flag=1`, charged $n_{\text{do}}$ penalty), strip label keys prior to method dispatch, execute all 12 comparators under identical observation seeds, and enforce $\ge 95\%$ record completeness integrity stop. |
-| **3. Preregistered Analysis Script** | **PARTIAL** | Monte Carlo & sensitivity scripts: [`scripts/sprint451_power_mc_verify.py`](scripts/sprint451_power_mc_verify.py), [`scripts/sprint451_stratified_power.py`](scripts/sprint451_stratified_power.py), [`scripts/sprint451_family_block_power.py`](scripts/sprint451_family_block_power.py), [`scripts/sprint451_doc_consistency_check.py`](scripts/sprint451_doc_consistency_check.py). | `scripts/sprint450_analyze.py` does not exist. Must assemble stratified ratio estimator, CR1 cluster variance, studentized bootstrap-$t$ (seed 4505), family-block sensitivity (seed 4506), Holm step-down over H2–H4, interpretation function (5 discrete states), and break-even $(\lambda^*, \pi^*)$ solvers into a unified executable script. |
-| **4. Dataset Manifest & Integrity Verification** | **EXISTS** | Extended manifest generator [`scripts/sprint451_extended_manifest.py`](scripts/sprint451_extended_manifest.py:1-60) (69 tracked files); freeze closure validator [`scripts/sprint451_freeze_closure.py`](scripts/sprint451_freeze_closure.py); [`scripts/verify_heldout_sealed.py`](scripts/verify_heldout_sealed.py). | Need confirmatory run integrity script `scripts/verify_confirm_integrity.py` to verify pre-run freeze hashes, dataset SHA-256, label-stripped SHA-256, and post-run result record hashes against `artifacts/sprint4_5_0/confirm/provenance.json`. |
-| **5. Result Records Schema** | **PARTIAL** | V2 benchmark record in [`src/rift/evaluation/benchmark_v2.py`](src/rift/evaluation/benchmark_v2.py:130-139) and V3 dev/val JSON schema in [`scripts/sprint440_run_v3.py`](scripts/sprint440_run_v3.py:55-59). | Confirmatory schema must formalize row-level columns (SAP §1), template/stratum level aggregations, separate raw method outputs from scored evaluations, and record runtime, memory, $n_{\text{do}}$, and error flags. |
+| **1. Independent Confirmatory Generator** | **PARTIAL** | Prototype implementation in [`scripts/sprint451_dataset_protocol_checks.py`](../../scripts/sprint451_dataset_protocol_checks.py:52-110) (`MOTIFS`, `_proto_topology`); simulator in [`src/rift/scenarios/simulator.py`](../../src/rift/scenarios/simulator.py:1-80); labeling logic in [`src/rift/scenarios/generator_v2.py`](../../src/rift/scenarios/generator_v2.py:193-250) (`compute_ground_truth`). | Standalone production module `src/rift/scenarios/generator_confirm.py` does not exist. Must implement Route A with clean public interface, node-order randomization, generator tag `rift-confirm-gen/1.0.0`, shallow-copy labeling wrapper for S13/S14, and acceptance sampler (`R-CAP1`, `R-OWN`, `R-NOVEL`, `R-DUP`, template/cell quotas). Note: calling frozen `generator_v2.build_scenario("confirm", ...)` raises `KeyError: 'confirm'` because `_SIZE_BAND`, `SPLIT_PREFIX`, and `SPLIT_SEED` lack `"confirm"` ([`src/rift/scenarios/generator_v2.py`](src/rift/scenarios/generator_v2.py:65-68,197)). |
+| **2. Hashed Confirmatory Runner** | **MISSING** | Benchmark harness in [`src/rift/evaluation/benchmark_v2.py`](../../src/rift/evaluation/benchmark_v2.py:124-150) (`_timed`, `METHOD_ERROR`, `TIMEOUT_S=60.0`, `_out_to_rec`); dev/val runner in [`scripts/sprint440_run_v3.py`](../../scripts/sprint440_run_v3.py:33-49). | `scripts/sprint450_run_confirm.py` does not exist. Must enforce D21 error semantics (strict 60s timeout per scenario, unhandled exception trap -> `error_flag=1`, charged $n_{\text{do}}$ penalty), strip label keys prior to method dispatch, execute all 12 comparators under identical observation seeds, and enforce $\ge 95\%$ record completeness integrity stop. |
+| **3. Preregistered Analysis Script** | **PARTIAL** | Monte Carlo & sensitivity scripts: [`scripts/sprint451_power_mc_verify.py`](../../scripts/sprint451_power_mc_verify.py), [`scripts/sprint451_stratified_power.py`](../../scripts/sprint451_stratified_power.py), [`scripts/sprint451_family_block_power.py`](../../scripts/sprint451_family_block_power.py), [`scripts/sprint451_doc_consistency_check.py`](../../scripts/sprint451_doc_consistency_check.py). | `scripts/sprint450_analyze.py` does not exist. Must assemble stratified ratio estimator, CR1 cluster variance, studentized bootstrap-$t$ (seed 4505), family-block sensitivity (seed 4506), Holm step-down over H2–H4, interpretation function (5 discrete states), and break-even $(\lambda^*, \pi^*)$ solvers into a unified executable script. |
+| **4. Dataset Manifest & Integrity Verification** | **EXISTS** | Extended manifest generator [`scripts/sprint451_extended_manifest.py`](../../scripts/sprint451_extended_manifest.py:1-60) (69 tracked files); freeze closure validator [`scripts/sprint451_freeze_closure.py`](../../scripts/sprint451_freeze_closure.py); [`scripts/verify_heldout_sealed.py`](../../scripts/verify_heldout_sealed.py). | Need confirmatory run integrity script `scripts/verify_confirm_integrity.py` to verify pre-run freeze hashes, dataset SHA-256, label-stripped SHA-256, and post-run result record hashes against `artifacts/sprint4_5_0/confirm/provenance.json`. |
+| **5. Result Records Schema** | **PARTIAL** | V2 benchmark record in [`src/rift/evaluation/benchmark_v2.py`](../../src/rift/evaluation/benchmark_v2.py:130-139) and V3 dev/val JSON schema in [`scripts/sprint440_run_v3.py`](../../scripts/sprint440_run_v3.py:55-59). | Confirmatory schema must formalize row-level columns (SAP §1), template/stratum level aggregations, separate raw method outputs from scored evaluations, and record runtime, memory, $n_{\text{do}}$, and error flags. |
 | **6. Statistical Analysis & Confidence Intervals** | **EXISTS (prototyped)** | Prototyped and verified in Sprint 4.5.1 Monte Carlo verification scripts (`sprint451_stratified_power.py:35-85`, `sprint451_family_block_power.py:40-90`). | Needs integration into public library functions with test coverage against synthetic known-truth tables. |
-| **7. Baseline Comparison** | **EXISTS** | Method registry in [`src/rift/evaluation/benchmark_v2.py`](src/rift/evaluation/benchmark_v2.py:73-89) (12 methods: B0-E, B0-H, B1, B3, B5, B6, B7, RIFT-FULL-LEGACY, RIFT-FULL-V2, RIFT-FULL-V2G, ORACLE-PAG, ORACLE-GRAPH, ORACLE-UB). | Confirmatory runner integration to dispatch all registered methods on identical observation windows and intervention random states in a single execution pass. |
-| **8. CID Estimator Comparison (Phase A)** | **MISSING** | Bounding envelope proof ($W_1$ triangle inequality) and estimator specs E0–E7 in [`docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md`](docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md:27-120). | Standalone module `src/rift/cid_reliability/` not implemented. Needs synthetic series generator, estimators E0–E7, and V0 gate evaluation harness. |
-| **9. Error & Abstention Accounting** | **EXISTS** | Implemented in [`src/rift/evaluation/benchmark_v2.py`](src/rift/evaluation/benchmark_v2.py:141-150) (`_timed`). | Must be faithfully mirrored in confirmatory runner with explicit logging of timeout/exception types and $n_{\text{do}}$ cost charging. |
-| **10. Reproducibility Metadata** | **EXISTS** | [`scripts/sprint442_capture_environment.py`](scripts/sprint442_capture_environment.py:1-120) captures OS, CPU, Python, pip freeze, Git commit, dirty state, and hardware details. | Must explicitly capture `causal-learn` version via `importlib.metadata.version('causal-learn')` (since `causallearn` does not expose `__version__` at module root). |
+| **7. Baseline Comparison** | **EXISTS** | Method registry in [`src/rift/evaluation/benchmark_v2.py`](../../src/rift/evaluation/benchmark_v2.py:73-89) (12 methods: B0-E, B0-H, B1, B3, B5, B6, B7, RIFT-FULL-LEGACY, RIFT-FULL-V2, RIFT-FULL-V2G, ORACLE-PAG, ORACLE-GRAPH, ORACLE-UB). | Confirmatory runner integration to dispatch all registered methods on identical observation windows and intervention random states in a single execution pass. |
+| **8. CID Estimator Comparison (Phase A)** | **MISSING** | Bounding envelope proof ($W_1$ triangle inequality) and estimator specs E0–E7 in [`docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md`](../../docs/SPRINT4_5_0_CID_EXPERIMENT_DESIGN.md:27-120). | Standalone module `src/rift/cid_reliability/` not implemented. Needs synthetic series generator, estimators E0–E7, and V0 gate evaluation harness. |
+| **9. Error & Abstention Accounting** | **EXISTS** | Implemented in [`src/rift/evaluation/benchmark_v2.py`](../../src/rift/evaluation/benchmark_v2.py:141-150) (`_timed`). | Must be faithfully mirrored in confirmatory runner with explicit logging of timeout/exception types and $n_{\text{do}}$ cost charging. |
+| **10. Reproducibility Metadata** | **EXISTS** | [`scripts/sprint442_capture_environment.py`](../../scripts/sprint442_capture_environment.py:1-120) captures OS, CPU, Python, pip freeze, Git commit, dirty state, and hardware details. | Must explicitly capture `causal-learn` version via `importlib.metadata.version('causal-learn')` (since `causallearn` does not expose `__version__` at module root). |
 
 ---
 
@@ -71,7 +71,7 @@ flowchart TD
 ### 2.1 Module: `src/rift/scenarios/generator_confirm.py`
 
 #### Independence by Construction
-- **Novel Graph Motifs:** Implements 16 structural motifs `S01`–`S16` ([`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](docs/SPRINT4_5_0_DATASET_PROTOCOL.md:64-81)):
+- **Novel Graph Motifs:** Implements 16 structural motifs `S01`–`S16` ([`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](../../docs/SPRINT4_5_0_DATASET_PROTOCOL.md:64-81)):
   - `S01_spine_with_leaves`: $r \to a \to b \to c$, with leaves off $a$ and $b$.
   - `S02_two_level_fanout`: $r \to \{a,b,c\}$, each branching to a grandchild node.
   - `S03_ladder`: Parallel chains $r \to a \to b$ and $p \to c \to d$ with rungs $a \to c, b \to d$.
@@ -88,7 +88,7 @@ flowchart TD
   - `S14_mutual_pair_fanout`: Cyclic pair $a \rightleftarrows b, b \to \{c, d\}$.
   - `S15_sink_with_two_chains`: Converging paths $r \to a \to s, p \to q \to s$.
   - `S16_pendant_cluster`: Dense sub-cluster $r \to a \to b, a \to c, b \to c, c \to d$.
-- **Imports:** Imports simulator physics from [`src/rift/scenarios/simulator.py`](src/rift/scenarios/simulator.py) and ground-truth calculator from [`src/rift/scenarios/generator_v2.py`](src/rift/scenarios/generator_v2.py:12-14). Never imports or reads `datasets/rift_v2/heldout_candidate.json` or any sealed file.
+- **Imports:** Imports simulator physics from [`src/rift/scenarios/simulator.py`](../../src/rift/scenarios/simulator.py) and ground-truth calculator from [`src/rift/scenarios/generator_v2.py`](../../src/rift/scenarios/generator_v2.py:12-14). Never imports or reads `datasets/rift_v2/heldout_candidate.json` or any sealed file.
 - **R-NOVEL Verification:** Dynamically checks generated graph skeletons against the frozen 11-structure design space across all periphery sizes (extra $\in \{0, \dots, 4\}$). Any isomorphic graph is discarded.
 
 #### Public Interface & Signatures
@@ -117,13 +117,13 @@ def generate_confirmatory_dataset(
 ```
 
 #### Seed Formula, Identifiers & Node-Order Randomization
-- **Seed Derivation:** `seed = int(hashlib.sha256(f"{tag}|{split}|{idx}".encode()).hexdigest()[:8], 16) & 0x7FFFFFFF` ([`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](docs/SPRINT4_5_0_DATASET_PROTOCOL.md:100)).
+- **Seed Derivation:** `seed = int(hashlib.sha256(f"{tag}|{split}|{idx}".encode()).hexdigest()[:8], 16) & 0x7FFFFFFF` ([`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](../../docs/SPRINT4_5_0_DATASET_PROTOCOL.md:100)).
 - **Scenario ID:** `f"V3C-{idx:05d}"` (opaque running integer; strictly contains no structure or label token; DP §4).
 - **Node-Order Permutation:** Node ordering in `graph["nodes"]`, `graph["edges"]`, and telemetry observation dictionaries is shuffled using a seed-derived permutation independent of causal role (`rng_order = np.random.default_rng(seed ^ 0x5A5A5A5A)`), eliminating the root-first generation artifact (DP §3.5).
 
 #### Labeling Wrapper for S13/S14
 - In `compute_ground_truth()`, symmetric mutual dependencies are triggered when `dimensions["structure"] == "ambiguous"`.
-- The generator passes a shallow copy of the scenario dictionary with `dimensions["structure"] = "ambiguous"` specifically for S13 and S14. The scenario is assigned label `SYMMETRIC_MUTUAL_DEPENDENCY` while preserving its true structure name in stored metadata ([`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](docs/SPRINT4_5_0_DATASET_PROTOCOL.md:88-90)).
+- The generator passes a shallow copy of the scenario dictionary with `dimensions["structure"] = "ambiguous"` specifically for S13 and S14. The scenario is assigned label `SYMMETRIC_MUTUAL_DEPENDENCY` while preserving its true structure name in stored metadata ([`docs/SPRINT4_5_0_DATASET_PROTOCOL.md`](../../docs/SPRINT4_5_0_DATASET_PROTOCOL.md:88-90)).
 
 #### Scenario Record Fields & Schema Separation
 - **Stored Scenario Object (`confirm.json`):**
@@ -133,7 +133,7 @@ def generate_confirmatory_dataset(
   - Design Stratification (`design`): `drift_stat` (max $|d(y)|/\sigma_y$ over non-ancestor $y$), `stratum` (`none`, `mild`, `substantial`), and if D23 is approved: `snr_noise_free`, `l_struct`, `expected_do_effect`.
   - Ground Truth (`ground_truth`): `expected_outcome` (`ATTRIBUTE` or `ABSTAIN_REQUIRED`), `identifiability`, `roots`, `abstain_reason`.
 - **Method-Facing View (`confirm_stripped.json`):**
-  - Strictly strips `ground_truth` and `design` keys ([`src/rift/scenarios/validators.py`](src/rift/scenarios/validators.py:140-144)). Methods receive only `observe(sc)` outputs and intervention callables.
+  - Strictly strips `ground_truth` and `design` keys ([`src/rift/scenarios/validators.py`](../../src/rift/scenarios/validators.py:140-144)). Methods receive only `observe(sc)` outputs and intervention callables.
 
 #### Acceptance Rules & Quotas
 - **Sampling Rules (DP §6.2):**
@@ -216,9 +216,9 @@ def evaluate_confirmatory_results(
 ---
 
 ### 2.4 Manifest and Integrity Verification
-- **Extended Freeze Manifest:** Maintained by [`scripts/sprint451_extended_manifest.py`](scripts/sprint451_extended_manifest.py:1-60) (69 files covering V3, V2, evaluation framework, baselines, generators, test suites, locks, and protocols).
+- **Extended Freeze Manifest:** Maintained by [`scripts/sprint451_extended_manifest.py`](../../scripts/sprint451_extended_manifest.py:1-60) (69 files covering V3, V2, evaluation framework, baselines, generators, test suites, locks, and protocols).
 - **Run Verification Script:** `scripts/verify_confirm_integrity.py` computes SHA-256 hashes of `confirm.json`, `confirm_stripped.json`, runner scripts, analysis scripts, and result records, writing `artifacts/sprint4_5_0/confirm/provenance.json`.
-- **Environment Capture:** Reuses [`scripts/sprint442_capture_environment.py`](scripts/sprint442_capture_environment.py:1-120), explicitly capturing `causal-learn` distribution version via `importlib.metadata.version('causal-learn')`.
+- **Environment Capture:** Reuses [`scripts/sprint442_capture_environment.py`](../../scripts/sprint442_capture_environment.py:1-120), explicitly capturing `causal-learn` distribution version via `importlib.metadata.version('causal-learn')`.
 
 ---
 
@@ -228,7 +228,7 @@ def evaluate_confirmatory_results(
 |---|---|---|---|---|
 | **T1** | `tests/unit/test_confirm_generator.py::test_replication` | Replicate dev/val specs in legacy registry mode (DP §7). | $100\%$ byte-identical `content_hash` and labels for 100 dev + 50 val scenarios. | **CI Clean** (uses readable `dev.json`/`val.json`). |
 | **T2** | `tests/unit/test_confirm_generator.py::test_label_wrapper` | Label routing for S13/S14 and S11/S12 (DP §7). | S13/S14 -> `SYMMETRIC_MUTUAL_DEPENDENCY`; S11/S12 -> `ROOT_UNOBSERVED`. | **CI Clean**. |
-| **T3** | `tests/unit/test_confirm_generator.py::test_schema` | Emitted dictionary schema against required keys ([`src/rift/scenarios/validators.py`](src/rift/scenarios/validators.py:16-24)). | All required keys present; dimensions within domain. | **CI Clean**. |
+| **T3** | `tests/unit/test_confirm_generator.py::test_schema` | Emitted dictionary schema against required keys ([`src/rift/scenarios/validators.py`](../../src/rift/scenarios/validators.py:16-24)). | All required keys present; dimensions within domain. | **CI Clean**. |
 | **T4** | `tests/unit/test_confirm_generator.py::test_determinism` | Seed determinism under `rift-confirm-gen/1.0.0` (DP §7). | 200 pilot scenarios generated twice are byte-identical. | **CI Clean**. |
 | **T5** | `tests/unit/test_confirm_generator.py::test_non_isomorphism` | Non-isomorphism of S01–S16 cores vs frozen 11 structures (DP §7). | Zero isomorphic motif cores against frozen design space. | **CI Clean**. |
 | **T6** | `tests/unit/test_confirm_generator.py::test_quota_feasibility` | Acceptance rules & quota matrix reachability (DP §7). | All 256 cells feasible; group sizes 5–9 (max $\le 14$). | **CI Clean**. |
@@ -240,8 +240,8 @@ def evaluate_confirmatory_results(
 | **T12** | `tests/unit/test_confirm_analyze.py::test_bootstrap_size_under_h0` | Bootstrap-$t$ size and Holm arithmetic on synthetic tables (SAP §12.5). | Size $\le 0.030$ under $H_0$ ($\alpha=0.025$); exact Holm arithmetic matches manual. | **CI Clean**. |
 | **T13** | `tests/unit/test_confirm_analyze.py::test_interpretation_function` | Exhaustiveness & mutual exclusivity of interpretation labels (PRE §10). | $100\%$ coverage of $[lo, hi, \hat{\theta}]$ parameter space; zero overlap. | **CI Clean**. |
 | **T14** | `tests/unit/test_confirm_runner.py::test_error_semantics` | D21 exception & timeout trapping in confirmatory runner (PRE §9). | Injected exceptions/timeouts produce `error_flag=1`, charged $n_{\text{do}}$, no crash. | **CI Clean**. |
-| **T15** | `tests/unit/test_confirm_integrity.py::test_manifest_tamper_detection` | Extended manifest & checksum tamper verification ([`scripts/sprint451_extended_manifest.py`](scripts/sprint451_extended_manifest.py:1-25)). | Single-byte alteration in any tracked file raises integrity violation. | **CI Clean**. |
-| **T16** | `tests/unit/test_sprint440_attribution_v3.py::test_dev_val_pins_and_freeze_intact` | Full tree freeze integrity ([`src/rift/evaluation/dataset_registry_v2.py`](src/rift/evaluation/dataset_registry_v2.py:28-36)). | Verifies hash integrity of all frozen files. | **PROTECTED-AWARE** (Passes in CI via skip/unavailable handler; passes on full tree). |
+| **T15** | `tests/unit/test_confirm_integrity.py::test_manifest_tamper_detection` | Extended manifest & checksum tamper verification ([`scripts/sprint451_extended_manifest.py`](../../scripts/sprint451_extended_manifest.py:1-25)). | Single-byte alteration in any tracked file raises integrity violation. | **CI Clean**. |
+| **T16** | `tests/unit/test_sprint440_attribution_v3.py::test_dev_val_pins_and_freeze_intact` | Full tree freeze integrity ([`src/rift/evaluation/dataset_registry_v2.py`](../../src/rift/evaluation/dataset_registry_v2.py:28-36)). | Verifies hash integrity of all frozen files. | **PROTECTED-AWARE** (Passes in CI via skip/unavailable handler; passes on full tree). |
 
 *CI Compatibility Rule:* All new test modules (T1–T8, T10–T15) must execute strictly on readable development/validation datasets or synthetic in-memory objects, ensuring complete passing execution in the clean GitHub Actions CI environment.
 
@@ -266,8 +266,8 @@ graph TD
   - *Hard Blocker D7:* Independent human code review of generator/analysis scripts must be signed off.
   - *Hard Blocker D12:* Repository owner must run full-tree protected test and record output.
 - **Gate G1 (Pre-Flight Freeze & Seal Verification):**
-  - Verify 69 files in `extended_manifest.json` via [`scripts/sprint451_freeze_closure.py`](scripts/sprint451_freeze_closure.py).
-  - Verify sealed held-out status untouched via [`scripts/verify_heldout_sealed.py`](scripts/verify_heldout_sealed.py).
+  - Verify 69 files in `extended_manifest.json` via [`scripts/sprint451_freeze_closure.py`](../../scripts/sprint451_freeze_closure.py).
+  - Verify sealed held-out status untouched via [`scripts/verify_heldout_sealed.py`](../../scripts/verify_heldout_sealed.py).
 - **Gate G2 (Implementation & Pilot Verification):**
   - Implement `generator_confirm.py`, `sprint450_run_confirm.py`, `sprint450_analyze.py`.
   - Execute full unit test suite T1–T15 on pilot and dev/val data.
@@ -322,11 +322,11 @@ During pre-implementation interface verification against existing code, the foll
    - *Code Fact:* `causallearn` does not reliably expose `__version__` at package root in the pinned environment.
    - *Resolution:* Environment capture script must use `importlib.metadata.version('causal-learn')` rather than `causallearn.__version__`.
 3. **Timeout & Error Handling Encapsulation:**
-   - *Code Fact:* In [`src/rift/evaluation/benchmark_v2.py`](src/rift/evaluation/benchmark_v2.py:141-150), `_timed` catches exceptions as `METHOD_ERROR:<type>` and tracks execution time, but [`scripts/sprint440_run_v3.py`](scripts/sprint440_run_v3.py:40-42) calls `bm._out_to_rec` without an external thread-level timeout wrapper.
+   - *Code Fact:* In [`src/rift/evaluation/benchmark_v2.py`](../../src/rift/evaluation/benchmark_v2.py:141-150), `_timed` catches exceptions as `METHOD_ERROR:<type>` and tracks execution time, but [`scripts/sprint440_run_v3.py`](../../scripts/sprint440_run_v3.py:40-42) calls `bm._out_to_rec` without an external thread-level timeout wrapper.
    - *Resolution:* `scripts/sprint450_run_confirm.py` must explicitly implement a process/worker timeout wrapper enforcing `TIMEOUT_S = 60.0` to guarantee D21 compliance.
 4. **Schema Validator Domain Check:**
    - *Code Fact:* [`src/rift/scenarios/validators.py`](src/rift/scenarios/validators.py:21-22,31-32) validates `structure` against `STRUCTURES` (the 11 frozen structures), rejecting `S01`–`S16`.
    - *Resolution:* Structural validation of confirmatory scenarios must evaluate a *validation view* (mapping novel motifs to compatible base graphs for schema check) while preserving true names in `confirm.json`.
 5. **Group Geometry Collapse under Natural Generation:**
-   - *Code Fact:* In [`src/rift/scenarios/splitter.py`](src/rift/scenarios/splitter.py:1-40), unconstrained topology generation over 6,000 prototype candidates collapsed into 7 massive union-find groups (max size 2,505).
+   - *Code Fact:* In [`src/rift/scenarios/splitter.py`](../../src/rift/scenarios/splitter.py:1-40), unconstrained topology generation over 6,000 prototype candidates collapsed into 7 massive union-find groups (max size 2,505).
    - *Resolution:* Operational acceptance rules `R-OWN` and `R-CAP1` are essential to enforce $K=256$ groups and maximum group size $\le 14$.

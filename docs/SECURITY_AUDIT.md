@@ -88,7 +88,7 @@ legitimate public test configuration:
 
 - `rift-eval-*` namespace names: Not secrets; public test namespace convention
 - `localhost:9090`: Prometheus default port; public
-- `172.30.0.0/16`: Docker bridge subnet; public
+- `<ip omitted>/16`: Docker bridge subnet; public
 
 ---
 

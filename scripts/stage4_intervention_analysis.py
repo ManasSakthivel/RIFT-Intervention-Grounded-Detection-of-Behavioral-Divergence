@@ -84,7 +84,7 @@ def main():
     record = {
         "experiment_id": "RIFT-STAGE4-LIVE-001",
         "target_service": "rift-cartservice",
-        "target_host": "9.30.57.225 (wca4z-understand-dp1.fyre.ibm.com)",
+        "target_host": "<ip omitted> (the experiment machine)",
         "kernel": "Linux 5.14.0-503.21.1.el9_5.x86_64",
         "container_runtime": "Podman 5.2.2 (rootless bridge rift-net)",
         "target_container_pid": 1109138,

@@ -4,6 +4,8 @@
 
 Branch: `v4` line (frozen V3 = git tag `v3-frozen`, untouched). Last updated: Phase 0 of RIFT v4.
 
+> **v4 close-out note (2026-12).** The v4 outcome is: H-A FAILED, H-B HOLDS (abstention-driven), H-C INCONCLUSIVE; a negative-results / evaluation-methodology study. The only allowed v4 claims are in [`CLAIMS.md`](CLAIMS.md); numbers in [`RESULTS_FOR_PAPER.md`](RESULTS_FOR_PAPER.md). The V3-era statements below (e.g. about V3-OBS vs always-abstain on RE1) remain accurate for V3 and are kept for provenance. Historical reports are in [`archive/`](archive/README.md).
+
 ## 1. One-paragraph summary
 
 RIFT is a research prototype. There is **no positive, valid, confirmatory result** for it. On the one external, one-shot evaluation (RCAEval RE1, frozen V3), V3 does not beat the always-abstain baseline. All earlier favourable numbers (0% FAR, "H2/H4 confirmed", ">50% cost reduction", n=15 held-out) come from small synthetic or contaminated evidence and are withdrawn or qualified below.

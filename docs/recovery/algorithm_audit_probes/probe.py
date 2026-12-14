@@ -71,10 +71,10 @@ class FakeLive(NetworkInterventionEngine):
         return subprocess.CompletedProcess(cmd,0,b"",b"")
 e=FakeLive()
 for i in (1,2):
-    rec=NetworkInterventionRecord(f"r{i}","s","s","10.0.0.1","eth0",100,5,0,f"{i}:","1:")
+    rec=NetworkInterventionRecord(f"r{i}","s","s","<ip omitted>","eth0",100,5,0,f"{i}:","1:")
     rec=e.apply(rec); print("PROBE5 apply",i,rec.status.value)
 print("PROBE5 active records after failure:",list(e._active_records))
-rec=NetworkInterventionRecord("r9","s","s","10.0.0.1","eth0",100,5,0,"1:","1:")
+rec=NetworkInterventionRecord("r9","s","s","<ip omitted>","eth0",100,5,0,"1:","1:")
 class FailRollback(FakeLive):
     def _run_cmd(s,cmd): return subprocess.CompletedProcess(cmd,1,b"",b"boom")
 f=FailRollback(); out=f.rollback(rec); print("PROBE5 rollback with all-cmd failure ->",out.status.value)

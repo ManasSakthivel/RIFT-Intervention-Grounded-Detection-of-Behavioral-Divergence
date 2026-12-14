@@ -51,7 +51,7 @@ nsenter -t $PID -n tc qdisc del dev eth0 root           # rc=0 ; back to noqueue
 ## Blockers for H-C
 None hard. Open items: (1) pull prometheus (registry slowness); (2) validate u32/prio tree on a container pair;
 (3) compose file uses `deploy.resources.limits`, supported by podman-compose 1.6 but verify limits actually land in cpu.max/memory.max;
-(4) compose network rift-net subnet 10.89.100.0/24 and host ports 18080/19090/18888/14317 must be free (not checked as nothing was started);
+(4) compose network rift-net subnet <ip omitted>/24 and host ports 18080/19090/18888/14317 must be free (not checked as nothing was started);
 (5) the experiment network should be named riftv4-* / labelled rift-v4=1 per ledger rules, so compose names need overriding.
 
 ## Ledger

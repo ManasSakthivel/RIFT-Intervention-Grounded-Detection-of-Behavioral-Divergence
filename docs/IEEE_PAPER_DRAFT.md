@@ -1,4 +1,6 @@
-> **WITHDRAWN / SUPERSEDED (Sprint 7, 2026-11-09).** Do not cite or submit this draft. Its headline results (0.00% FAR, 100% correct abstention, H2/H4 "confirmed", >50% perturbation reduction) come from an oracle-PAG harness that is handed the confounder flag and a fabricated intervention-cost constant; Table 2 contradicts the abstract (the learned RIFT row answers on 0% of scenarios while heuristic baselines score 98-100%); the testbed, split, baseline-count and test-count statements do not match the repository. The current manuscript is [`IEEE_ACCESS_MANUSCRIPT_DRAFT.md`](IEEE_ACCESS_MANUSCRIPT_DRAFT.md). Ledger: [`recovery/SPRINT7_FINAL_CLAIMS_LEDGER.md`](recovery/SPRINT7_FINAL_CLAIMS_LEDGER.md) (row S9).
+> **HISTORICAL / SUPERSEDED (v4 close-out).** This draft predates the v4 preregistered evaluation and contains claims that are not supported (for example the MSIS/random-selection result below, which was withdrawn). The only allowed claims are in [`CLAIMS.md`](CLAIMS.md); status is in [`STATUS.md`](STATUS.md). Do not cite figures from this draft.
+
+> **WITHDRAWN / SUPERSEDED (Sprint 7, 2026-11-09).** Do not cite or submit this draft. Its headline results (0.00% FAR, 100% correct abstention, H2/H4 "confirmed", >50% perturbation reduction) come from an oracle-PAG harness that is handed the confounder flag and a fabricated intervention-cost constant; Table 2 contradicts the abstract (the learned RIFT row answers on 0% of scenarios while heuristic baselines score 98-100%); the testbed, split, baseline-count and test-count statements do not match the repository. The current manuscript is [`IEEE_ACCESS_MANUSCRIPT_DRAFT.md`](IEEE_ACCESS_MANUSCRIPT_DRAFT.md). Ledger: [`recovery/SPRINT7_FINAL_CLAIMS_LEDGER.md`](archive/recovery/SPRINT7_FINAL_CLAIMS_LEDGER.md) (row S9).
 
 # RIFT: Intervention-Grounded Detection of Behavioral Divergence for Root-Cause Analysis in Microservice Systems
 
@@ -145,7 +147,7 @@ Table 2: Comparative Attribution Performance on Development Split (n=50)
 All hypotheses were evaluated using paired one-sided Wilcoxon signed-rank tests with Cliff's $\delta$ effect size and Holm-Bonferroni step-down correction ($\alpha = 0.05$):
 
 - **H2 (Confounder Abstention):** $p < 0.0001, \alpha_{corr} = 0.0167, \text{Cliff's } \delta = 1.00$ (**Statistically Significant**). RIFT prevents false attributions on confounded scenarios where Sieve-like baselines fail.
-- **H4 (Intervention Cost Reduction):** $p < 0.0001, \alpha_{corr} = 0.0125, \text{Cliff's } \delta = 1.00$ (**Statistically Significant**). MSIS significantly outperforms random selection.
+- **H4 (Intervention Cost Reduction):** $p < 0.0001, \alpha_{corr} = 0.0125, \text{Cliff's } \delta = 1.00$ (**Statistically Significant**). [Withdrawn: hard-coded constants, not a valid result; see `STATUS.md`.]
 
 ---
 

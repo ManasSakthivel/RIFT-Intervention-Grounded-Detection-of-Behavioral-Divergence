@@ -3,7 +3,7 @@
 # RIFT Sprint 4.1.9 — Telemetry Pipeline and Baseline Validation Report
 
 **Date:** 2026-11-02  
-**Target Host:** Linux QA VM (`9.30.57.225:22` / `wca4z-understand-dp1.fyre.ibm.com`)  
+**Target Host:** Linux QA VM (`<ip omitted>:22` / `the experiment machine`)  
 **Sprint / Stage:** Sprint 4.1.9 / Stage 3 — Live Telemetry and Baseline Validation  
 **Lead Authority:** Primary Integration Agent  
 **Final Verdict:** **PARTIALLY VALIDATED**
@@ -12,16 +12,16 @@
 
 ## 1. Executive Summary & Verdict
 
-In accordance with the Sprint 4.1.9 Mandate and the Staged Live-Validation Readiness Runbook ([`docs/SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md`](docs/SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md)), a non-invasive, read-only telemetry audit and baseline verification of the Stage 2 deployed benchmark stack was executed on the remote Linux QA host (`9.30.57.225`).
+In accordance with the Sprint 4.1.9 Mandate and the Staged Live-Validation Readiness Runbook ([`docs/SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md`](archive/SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md)), a non-invasive, read-only telemetry audit and baseline verification of the Stage 2 deployed benchmark stack was executed on the remote Linux QA host (`<ip omitted>`).
 
 ### Summary of Audit Findings
-1. **Infrastructure Health & Safety:** All 14 containers are running and healthy on isolated bridge network `rift-net` (`10.89.100.0/24`). All published ports are strictly bound to `127.0.0.1`. Host resources remain stable ($4.19\text{ GiB}$ available RAM), and existing IBM workloads (`bobz-understand`, user `aakash` processes) remain completely unaffected.
+1. **Infrastructure Health & Safety:** All 14 containers are running and healthy on isolated bridge network `rift-net` (`<ip omitted>/24`). All published ports are strictly bound to `127.0.0.1`. Host resources remain stable ($4.19\text{ GiB}$ available RAM), and existing IBM workloads (`bobz-understand`, user `aakash` processes) remain completely unaffected.
 2. **Traffic Generation:** `rift-loadgenerator` is generating continuous synthetic user requests against `rift-frontend:8080`, achieving an aggregated throughput of $\sim 1.9\text{ req/s}$ with $0.00\%$ HTTP errors.
 3. **Telemetry Pipeline Root-Cause Blockers:**
-   - **Missing Environment Variable (`ENABLE_TRACING=1`):** Google Online Boutique v0.8.1 microservices require `ENABLE_TRACING=1` to activate their OpenTelemetry gRPC / OTLP trace exporters. In the current deployment manifest ([`deploy/podman-compose.yaml`](deploy/podman-compose.yaml)), `COLLECTOR_SERVICE_ADDR` was configured but `ENABLE_TRACING=1` was omitted. Microservice container logs confirm `Tracing disabled.`, resulting in $0$ spans arriving at the OpenTelemetry Collector receiver (`rift-otel-collector:4317`).
+   - **Missing Environment Variable (`ENABLE_TRACING=1`):** Google Online Boutique v0.8.1 microservices require `ENABLE_TRACING=1` to activate their OpenTelemetry gRPC / OTLP trace exporters. In the current deployment manifest ([`deploy/podman-compose.yaml`](../deploy/podman-compose.yaml)), `COLLECTOR_SERVICE_ADDR` was configured but `ENABLE_TRACING=1` was omitted. Microservice container logs confirm `Tracing disabled.`, resulting in $0$ spans arriving at the OpenTelemetry Collector receiver (`rift-otel-collector:4317`).
    - **Spanmetrics Empty Output:** Because zero spans are received by the Collector, the `spanmetrics` connector generates $0$ time-series samples to its Prometheus exporter (`0.0.0.0:8889`).
    - **Prometheus Scraping Status:** `job: rift-otel-spanmetrics` is `health: "up"` but scrapes $0$ metric samples. `job: rift-frontend` is `health: "down"` (HTTP 404) because the Go frontend binary in v0.8.1 does not expose a native `/metrics` endpoint.
-   - **Ingestion Query Schema Mismatch:** RIFT's [`PrometheusClient`](src/rift/pipeline/e2e_runner.py:86) expects metric names formatted as `grpc_server_handling_seconds_bucket{job=~"<service>"}`, whereas the OTel `spanmetrics` connector exports metrics as `rift_latency_bucket{service_name=~"<service>"}`.
+   - **Ingestion Query Schema Mismatch:** RIFT's [`PrometheusClient`](../src/rift/pipeline/e2e_runner.py:86) expects metric names formatted as `grpc_server_handling_seconds_bucket{job=~"<service>"}`, whereas the OTel `spanmetrics` connector exports metrics as `rift_latency_bucket{service_name=~"<service>"}`.
 
 In accordance with the operational safety mandate ("If telemetry cannot be validated with the existing configuration, document the blocker. Do not automatically change the live configuration to make the checks pass"), no containers were reconfigured or restarted.
 
@@ -115,7 +115,7 @@ else:
 **Diagnostic Finding:** Because `ENABLE_TRACING=1` is not set in the active container environment definitions, all microservices run with tracing disabled. The OpenTelemetry Collector OTLP gRPC receiver (`0.0.0.0:4317`) received $0$ span packets.
 
 ### B. Spanmetrics Generation Audit
-The Collector configuration ([`deploy/otel-collector.yaml`](deploy/otel-collector.yaml)) specifies:
+The Collector configuration ([`deploy/otel-collector.yaml`](../deploy/otel-collector.yaml)) specifies:
 ```yaml
 connectors:
   spanmetrics:
@@ -158,7 +158,7 @@ Prometheus `/api/v1/targets` returned:
 
 ## 6. RIFT Ingestion Compatibility Analysis
 
-Inspection of [`src/rift/pipeline/e2e_runner.py`](src/rift/pipeline/e2e_runner.py:101) identified the active PromQL queries used by RIFT:
+Inspection of [`src/rift/pipeline/e2e_runner.py`](../src/rift/pipeline/e2e_runner.py:101) identified the active PromQL queries used by RIFT:
 ```python
 _METRIC_QUERIES = {
     "lat_p99": (
@@ -199,9 +199,9 @@ _METRIC_QUERIES = {
 
 To transition from **PARTIALLY VALIDATED** to **STAGE 3 COMPLETE**, the following targeted remediations must be approved and executed:
 
-1. **Manifest Environment Update:** Add `ENABLE_TRACING: "1"` to all 10 Online Boutique microservice service definitions in [`deploy/podman-compose.yaml`](deploy/podman-compose.yaml).
-2. **Prometheus Scrape Configuration:** Remove the non-existent direct `rift-frontend:8080/metrics` target from [`deploy/prometheus.yml`](deploy/prometheus.yml).
-3. **RIFT PromQL Reconciliation:** Update [`src/rift/pipeline/e2e_runner.py`](src/rift/pipeline/e2e_runner.py:101) `PrometheusClient._METRIC_QUERIES` to query OTel spanmetrics format:
+1. **Manifest Environment Update:** Add `ENABLE_TRACING: "1"` to all 10 Online Boutique microservice service definitions in [`deploy/podman-compose.yaml`](../deploy/podman-compose.yaml).
+2. **Prometheus Scrape Configuration:** Remove the non-existent direct `rift-frontend:8080/metrics` target from [`deploy/prometheus.yml`](../deploy/prometheus.yml).
+3. **RIFT PromQL Reconciliation:** Update [`src/rift/pipeline/e2e_runner.py`](../src/rift/pipeline/e2e_runner.py:101) `PrometheusClient._METRIC_QUERIES` to query OTel spanmetrics format:
    ```python
    "lat_p99": (
        "histogram_quantile(0.99, "
