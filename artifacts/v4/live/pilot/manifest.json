@@ -1,0 +1,135 @@
+{
+ "meta": {
+  "seed": 4,
+  "reps": 4,
+  "null_frac": 0.125,
+  "timing": {
+   "pre_s": 20.0,
+   "fault_s": 45.0,
+   "post_s": 20.0,
+   "gap_s": 15.0,
+   "interval_s": 2.0,
+   "during_check_s": 5.0,
+   "overhead_s": 6.0
+  },
+  "config": "d166cc27d507",
+  "n_runs": 6,
+  "eta_s": 658.5,
+  "namespace": "rift-eval-riftv4",
+  "mode": "pilot",
+  "host_qdisc_before": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_load_start": {
+   "load1": 1.6,
+   "load5": 1.99,
+   "load15": 5.31,
+   "ncpu": 16,
+   "cpu_busy": 0.066
+  },
+  "host_qdisc_after": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_qdisc_unchanged": true
+ },
+ "runs": [
+  {
+   "run_id": "r0006",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.0,
+   "status": "killed",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.55,
+    "load5": 1.98,
+    "load15": 5.29,
+    "ncpu": 16,
+    "cpu_busy": 0.065
+   },
+   "load_high": false,
+   "t_start": 1797213729.0964468,
+   "t_fault_on": 1797213749.1839554,
+   "notes": "RollbackError('backend rollback reported failure')",
+   "t_fault_off": 1797213749.183967,
+   "t_end": 1797213749.349649,
+   "cleanup_clean": true
+  },
+  {
+   "run_id": "r0034",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.5,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0003",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "productcatalog",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.4,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0019",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "mem_factor": 0.85,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.2,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0001",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {},
+   "gap_s": 20.6,
+   "status": "pending"
+  },
+  {
+   "run_id": "r0004",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "email",
+   "control_service": "cart",
+   "params": {},
+   "gap_s": 16.6,
+   "status": "pending"
+  }
+ ]
+}
