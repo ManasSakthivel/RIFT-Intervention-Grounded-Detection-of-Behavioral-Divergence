@@ -10,7 +10,7 @@ Outcome (PREREG_V4 section 6, decision-tree branch 3): **H-A fails, H-B holds, H
 | H-A (ii) | AC@1 v4 > V3-OBS | FAILS: 0.259 vs 0.422, diff -0.163 CI [-0.237,-0.081] |
 | H-A (iii) | zero `SubgraphTooLargeError` | holds: v4 0, V3-OBS 90 (columns 69-376), but v4 abstains on 198/270 |
 | H-B | U(v4) > 0 at lambda = 2 | HOLDS: U 0.244 CI [0.133,0.352] vs ALWAYS-ABSTAIN; Holm p 0.0003; break-even lambda 35 [7.2,47] |
-| H-C | interventional > observational (live) | FAILS/inconclusive: 30 of 144 runs (27 treated, 3 null); 0 discordant pairs; both accuracy 0.000; McNemar one-sided p 1.0; underpowered |
+| H-C | interventional > observational (live) | inconclusive (not tested to power; breakdown in live/arm_breakdown.md): 30 of 144 runs (27 treated, 3 null); 0 discordant pairs; both accuracy 0.000; McNemar one-sided p 1.0; underpowered |
 
 ## Key facts
 * H-B's benefit comes from abstention (72 of 270 answered, precision 0.972, wrong rate 0.007); not from better ranking.
@@ -18,7 +18,7 @@ Outcome (PREREG_V4 section 6, decision-tree branch 3): **H-A fails, H-B holds, H
 * V3-OBS: AC@1 0.422, coverage 0.589, U 0.089; v4 minus V3-OBS U +0.156 CI [0.019,0.304], Holm two-sided p 0.077 (secondary).
 * Train Ticket: v4 answered 5 of 90. Unseen `socket` fault: 15 of 45 answered, 15 correct.
 * CIRCA scored on 222 of 270 (killed for time); live matrix stopped at 30 of 144 by user decision; the matrix overlapped the CIRCA tail.
-* H-C p passed to Holm as 1.0 by hand; VM password was exposed in a transcript (rotate).
+* H-C p (1.0) now computed by `scripts/v4_hc_mcnemar.py` (hc_mcnemar.json), passed via `--hc-p`; VM password was exposed in a transcript (rotate).
 
 ## Freeze and provenance
 * Tag `prereg-v4` -> commit a575ab932554b0cd067e13321394235de50483be

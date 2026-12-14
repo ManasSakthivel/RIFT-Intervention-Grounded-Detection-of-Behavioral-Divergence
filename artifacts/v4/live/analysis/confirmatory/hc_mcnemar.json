@@ -1,0 +1,15 @@
+{
+ "n_treated_pairs": 27,
+ "n_runs_total_planned": 144,
+ "n_excluded_pending": 114,
+ "b_obs_only_correct": 0,
+ "c_int_only_correct": 0,
+ "both_correct": 0,
+ "neither_correct": 27,
+ "n_discordant": 0,
+ "p_two_sided": 1.0,
+ "p_one_sided_int_gt_obs": 1.0,
+ "method": "exact binomial McNemar on discordant pairs; p=1.0 by convention when b+c=0",
+ "source": "artifacts/v4/live/matrix/arms_scored.jsonl",
+ "script": "scripts/v4_hc_mcnemar.py"
+}
