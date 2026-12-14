@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.14723951369181287,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-order-service_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-notification-service",
+  "ts-preserve-other-service",
+  "ts-station-service",
+  "ts-station-mongo",
+  "ts-admin-basic-info-service",
+  "ts-train-mongo",
+  "ts-cancel-service",
+  "ts-travel2-service",
+  "ts-travel2-mongo",
+  "ts-contacts-mongo"
+ ],
+ "runtime_s": 744.582,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": false
+}

@@ -1,0 +1,40 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-order-service_disk_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-notification-service",
+ "ranked": [
+  "ts-notification-service",
+  "ts-price-service",
+  "ts-order-other-mongo",
+  "ts-contacts-service",
+  "ts-station-service",
+  "10-192-15-219-9100",
+  "ts-train-service",
+  "ts-config-service",
+  "ts-order-mongo"
+ ],
+ "runtime_s": 1449.091,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-order-service",
+ "unsafe": true
+}

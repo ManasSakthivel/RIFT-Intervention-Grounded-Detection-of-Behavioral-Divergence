@@ -1,0 +1,24 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_mem_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-mongo",
+ "ranked": [
+  "ts-consign-price-mongo"
+ ],
+ "runtime_s": 315.347,
+ "scores": [
+  -0.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

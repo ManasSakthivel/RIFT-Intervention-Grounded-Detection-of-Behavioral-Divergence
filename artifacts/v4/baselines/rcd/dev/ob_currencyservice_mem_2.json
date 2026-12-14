@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_currencyservice_mem_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "main",
+ "ranked": [
+  "main",
+  "frontend",
+  "paymentservice",
+  "cartservice",
+  "emailservice",
+  "currencyservice",
+  "redis"
+ ],
+ "runtime_s": 12.276,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "currencyservice",
+ "unsafe": true
+}

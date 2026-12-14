@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_delay_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "shipping",
+ "ranked": [
+  "shipping",
+  "user",
+  "carts-db",
+  "orders-db",
+  "user-db",
+  "192-168-76-116-9100",
+  "carts",
+  "192-168-27-60-9100",
+  "192-168-37-154-9100",
+  "192-168-33-0-9100"
+ ],
+ "runtime_s": 205.11,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -10.0,
+  -13.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

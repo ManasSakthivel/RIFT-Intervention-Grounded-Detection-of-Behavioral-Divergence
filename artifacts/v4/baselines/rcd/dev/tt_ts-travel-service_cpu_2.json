@@ -1,0 +1,40 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_cpu_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-execute-service",
+ "ranked": [
+  "ts-execute-service",
+  "ts-auth-mongo",
+  "ts-travel-service",
+  "192-168-93-129-9100",
+  "ts-payment-mongo",
+  "ts-station-service",
+  "ts-config-mongo",
+  "ts-user-mongo",
+  "ts-station-mongo"
+ ],
+ "runtime_s": 888.524,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

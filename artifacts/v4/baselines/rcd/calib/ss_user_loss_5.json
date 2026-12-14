@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_loss_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "carts-db",
+ "ranked": [
+  "carts-db",
+  "payment",
+  "front-end",
+  "carts",
+  "192-168-2-165-9100",
+  "queue",
+  "192-168-85-112-9100",
+  "orders-db",
+  "orders",
+  "session-db"
+ ],
+ "runtime_s": 273.674,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -13.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

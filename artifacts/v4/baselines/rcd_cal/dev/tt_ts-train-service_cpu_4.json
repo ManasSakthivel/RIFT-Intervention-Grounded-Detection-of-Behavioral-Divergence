@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.08975776765352558,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_cpu_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-assurance-mongo",
+  "ts-price-service",
+  "ts-ticket-office-mongo",
+  "ts-ui-dashboard",
+  "ts-config-mongo",
+  "ts-admin-basic-info-service",
+  "ts-route-service"
+ ],
+ "runtime_s": 896.447,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_delay_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-config-service",
+ "ranked": [
+  "ts-config-service",
+  "ts-food-service",
+  "192-168-29-237-9100",
+  "ts-auth-mongo",
+  "ts-order-mongo",
+  "ts-user-mongo",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 659.274,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

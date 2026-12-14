@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.5696340146744161,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_currencyservice_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "currencyservice",
+  "cartservice",
+  "recommendationservice",
+  "adservice",
+  "main",
+  "frontend",
+  "checkoutservice",
+  "redis",
+  "productcatalogservice",
+  "emailservice"
+ ],
+ "runtime_s": 7.802,
+ "scores": [
+  476.4588812546768,
+  223.7851959320106,
+  117.11571128954077,
+  102.01547027748194,
+  88.9679690052868,
+  48.06822205305526,
+  35.11694417956663,
+  26.98848819763265,
+  15.821272285393537,
+  9.289135435038064
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

@@ -1,0 +1,30 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_cartservice_disk_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "redis",
+  "currencyservice",
+  "frontend"
+ ],
+ "runtime_s": 14.343,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

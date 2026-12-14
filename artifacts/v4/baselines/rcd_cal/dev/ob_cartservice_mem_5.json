@@ -1,0 +1,30 @@
+{
+ "abstain_score": 0.22119072364042713,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_cartservice_mem_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "cartservice",
+  "paymentservice",
+  "checkoutservice",
+  "currencyservice"
+ ],
+ "runtime_s": 29.395,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

@@ -1,0 +1,32 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_cpu_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-payment-service",
+ "ranked": [
+  "ts-payment-service",
+  "ts-config-service",
+  "ts-auth-mongo",
+  "192-168-76-138-9100",
+  "ts-ticket-office-service"
+ ],
+ "runtime_s": 389.97,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

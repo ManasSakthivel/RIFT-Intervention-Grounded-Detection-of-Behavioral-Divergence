@@ -1,0 +1,30 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_disk_2",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-admin-travel-service",
+  "ts-config-service",
+  "ts-ticketinfo-service"
+ ],
+ "runtime_s": 702.432,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

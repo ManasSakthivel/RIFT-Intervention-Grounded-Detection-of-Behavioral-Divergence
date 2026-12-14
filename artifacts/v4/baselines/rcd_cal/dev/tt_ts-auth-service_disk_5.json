@@ -1,0 +1,24 @@
+{
+ "abstain_score": 0.027858861315707587,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_disk_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-price-service"
+ ],
+ "runtime_s": 452.357,
+ "scores": [
+  -0.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,24 @@
+{
+ "abstain_score": 0.027858861315707587,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-travel-service"
+ ],
+ "runtime_s": 533.873,
+ "scores": [
+  -0.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

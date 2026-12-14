@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_productcatalogservice_mem_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "checkoutservice",
+  "frontend",
+  "paymentservice",
+  "shippingservice",
+  "adservice",
+  "main",
+  "cartservice"
+ ],
+ "runtime_s": 18.292,
+ "scores": [
+  415629406157950.06,
+  14291.356624925864,
+  6034.214151433451,
+  2806.370017382094,
+  1881.7853892776775,
+  1442.7133142412104,
+  1070.9388284934332,
+  359.3146049357075,
+  206.72484648978488,
+  138.66718327434887
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": true
+}

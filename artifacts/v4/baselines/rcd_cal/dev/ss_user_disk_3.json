@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.058550976762763586,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_user_disk_3",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "user-db",
+  "catalogue",
+  "rabbitmq"
+ ],
+ "runtime_s": 119.54,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

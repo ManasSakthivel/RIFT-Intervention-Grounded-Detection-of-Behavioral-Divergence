@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.24010239920221285,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_delay_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "adservice",
+  "shippingservice",
+  "checkoutservice",
+  "paymentservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 27.521,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -6.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

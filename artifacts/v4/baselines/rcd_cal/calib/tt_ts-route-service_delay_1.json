@@ -1,0 +1,38 @@
+{
+ "abstain_score": 0.09871332348969777,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-news-service",
+  "ts-route-service",
+  "ts-admin-travel-service",
+  "ts-basic-service",
+  "ts-notification-service",
+  "192-168-51-251-9100",
+  "ts-auth-service",
+  "192-168-29-237-9100"
+ ],
+ "runtime_s": 808.697,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

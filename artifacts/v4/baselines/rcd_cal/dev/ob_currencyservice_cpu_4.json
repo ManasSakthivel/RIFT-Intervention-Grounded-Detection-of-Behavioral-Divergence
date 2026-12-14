@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.5030958463666773,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_currencyservice_cpu_4",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "cpu",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "currencyservice",
+ "ranked": [
+  "currencyservice",
+  "emailservice",
+  "checkoutservice",
+  "shippingservice",
+  "redis",
+  "adservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 34.945,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -11.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "currencyservice",
+ "unsafe": false
+}

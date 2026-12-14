@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.09626137615962516,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_carts_loss_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "shipping",
+  "carts-db",
+  "payment",
+  "rabbitmq",
+  "orders-db"
+ ],
+ "runtime_s": 172.555,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

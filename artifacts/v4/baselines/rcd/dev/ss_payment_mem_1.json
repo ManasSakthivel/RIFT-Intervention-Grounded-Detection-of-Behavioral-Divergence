@@ -1,0 +1,32 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_mem_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "192-168-10-83-9100",
+  "front-end",
+  "192-168-90-135-9100",
+  "user"
+ ],
+ "runtime_s": 94.967,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -7.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

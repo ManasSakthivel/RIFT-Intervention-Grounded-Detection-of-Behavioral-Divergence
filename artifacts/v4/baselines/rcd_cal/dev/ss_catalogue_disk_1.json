@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.07433979461455004,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_catalogue_disk_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "shipping",
+  "catalogue",
+  "10-192-15-196-9100"
+ ],
+ "runtime_s": 54.297,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "catalogue",
+ "unsafe": false
+}

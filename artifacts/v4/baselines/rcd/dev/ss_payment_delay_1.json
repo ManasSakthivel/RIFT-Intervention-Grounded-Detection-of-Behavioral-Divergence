@@ -1,0 +1,36 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_payment_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "queue-master",
+ "ranked": [
+  "queue-master",
+  "rabbitmq",
+  "user",
+  "payment",
+  "orders-db",
+  "192-168-33-39-9100",
+  "front-end"
+ ],
+ "runtime_s": 226.485,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -9.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "payment",
+ "unsafe": true
+}

@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_loss_1",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranked": [
+  "adservice",
+  "recommendationservice",
+  "cartservice",
+  "productcatalogservice",
+  "checkoutservice",
+  "paymentservice",
+  "main",
+  "frontend",
+  "emailservice",
+  "redis"
+ ],
+ "runtime_s": 7.688,
+ "scores": [
+  8845.22895791768,
+  1303.8471397142168,
+  560.9692898914064,
+  466.94449968608365,
+  428.999504581082,
+  72.74422012472073,
+  67.7772689660274,
+  31.327013400375918,
+  15.725481059581666,
+  4.81744633571578
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.24010239920221285,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_cartservice_delay_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "main",
+  "checkoutservice",
+  "currencyservice",
+  "productcatalogservice",
+  "frontend"
+ ],
+ "runtime_s": 17.555,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": false
+}

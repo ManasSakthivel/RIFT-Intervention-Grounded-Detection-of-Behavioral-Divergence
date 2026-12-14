@@ -1,0 +1,20 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_mem_5",
+ "config_id": "default",
+ "correct": false,
+ "error": "timeout after 1500s",
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 1500.062,
+ "scores": [],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

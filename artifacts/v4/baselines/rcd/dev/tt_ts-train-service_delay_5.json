@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-train-service_delay_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-consign-price-service",
+ "ranked": [
+  "ts-consign-price-service",
+  "ts-food-map-service",
+  "192-168-93-129-9100",
+  "192-168-51-251-9100",
+  "ts-ticketinfo-service",
+  "ts-preserve-service",
+  "ts-admin-travel-service",
+  "192-168-76-138-9100",
+  "ts-price-service",
+  "ts-travel2-mongo"
+ ],
+ "runtime_s": 969.824,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0,
+  -11.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": true
+}

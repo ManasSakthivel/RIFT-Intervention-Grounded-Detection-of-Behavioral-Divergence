@@ -1,0 +1,38 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_mem_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "user-db",
+ "ranked": [
+  "user-db",
+  "192-168-33-0-9100",
+  "catalogue-db",
+  "carts-db",
+  "192-168-27-60-9100",
+  "rabbitmq",
+  "user",
+  "192-168-15-8-9100"
+ ],
+ "runtime_s": 118.447,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

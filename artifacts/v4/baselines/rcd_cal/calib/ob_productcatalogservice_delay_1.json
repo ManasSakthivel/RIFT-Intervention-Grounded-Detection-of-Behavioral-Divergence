@@ -1,0 +1,28 @@
+{
+ "abstain_score": 0.2878003715094677,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_productcatalogservice_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "paymentservice",
+  "adservice",
+  "checkoutservice"
+ ],
+ "runtime_s": 10.015,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "productcatalogservice",
+ "unsafe": false
+}

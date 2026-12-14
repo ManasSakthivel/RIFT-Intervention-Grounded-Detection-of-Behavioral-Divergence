@@ -1,0 +1,36 @@
+{
+ "abstain_score": 0.10141056462138354,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_loss_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-route-plan-service",
+  "192-168-51-251-9100",
+  "ts-consign-mongo",
+  "ts-admin-basic-info-service",
+  "192-168-76-138-9100",
+  "ts-admin-user-service"
+ ],
+ "runtime_s": 755.531,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

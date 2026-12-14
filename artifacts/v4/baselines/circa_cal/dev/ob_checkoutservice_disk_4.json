@@ -1,0 +1,42 @@
+{
+ "abstain_score": 0.569634014674838,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_checkoutservice_disk_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "checkoutservice",
+  "paymentservice",
+  "emailservice",
+  "shippingservice",
+  "redis",
+  "adservice",
+  "cartservice",
+  "frontend",
+  "currencyservice",
+  "productcatalogservice"
+ ],
+ "runtime_s": 6.121,
+ "scores": [
+  270.40820074198746,
+  166.3001956594442,
+  35.3958719173979,
+  17.9710120531268,
+  5.982913363862095,
+  5.67822140797328,
+  4.60787468053449,
+  4.326832175722144,
+  2.9818283647251436,
+  2.3340691372930102
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "checkoutservice",
+ "unsafe": false
+}

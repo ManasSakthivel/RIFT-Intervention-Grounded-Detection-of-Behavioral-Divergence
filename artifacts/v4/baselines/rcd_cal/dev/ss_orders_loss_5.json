@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.12438604856293087,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_loss_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "rabbitmq",
+  "192-168-2-165-9100",
+  "192-168-61-95-9100",
+  "queue",
+  "192-168-64-231-9100"
+ ],
+ "runtime_s": 101.03,
+ "scores": [
+  -0.0,
+  -1.0,
+  -4.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

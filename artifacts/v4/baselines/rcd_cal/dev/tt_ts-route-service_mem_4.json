@@ -1,0 +1,26 @@
+{
+ "abstain_score": 0.05409962675938763,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_mem_4",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-price-mongo",
+  "ts-auth-service"
+ ],
+ "runtime_s": 359.32,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

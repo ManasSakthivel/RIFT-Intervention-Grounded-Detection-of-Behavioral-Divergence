@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_mem_4",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "mem",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "emailservice",
+  "main",
+  "paymentservice",
+  "adservice",
+  "checkoutservice",
+  "recommendationservice",
+  "productcatalogservice",
+  "frontend-external",
+  "shippingservice"
+ ],
+ "runtime_s": 15.748,
+ "scores": [
+  11672.67770316086,
+  1540.5279432993161,
+  234.93738055022044,
+  100.07211228559495,
+  95.73142682531905,
+  27.783980913801894,
+  21.94083707383253,
+  17.800546337911783,
+  3.873228281820097,
+  3.3004442416132926
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

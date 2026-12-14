@@ -1,0 +1,42 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_loss_5",
+ "config_id": "default",
+ "correct": true,
+ "error": null,
+ "fault_type": "loss",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "shippingservice",
+  "frontend",
+  "main",
+  "recommendationservice",
+  "adservice",
+  "emailservice",
+  "currencyservice",
+  "paymentservice",
+  "redis"
+ ],
+ "runtime_s": 5.912,
+ "scores": [
+  5184.496126048632,
+  2356.5859773939906,
+  255.47409180551242,
+  42.64426436035051,
+  35.98576343407674,
+  29.89699700104233,
+  23.333158850244217,
+  13.348525068552803,
+  8.771581948478602,
+  3.690351698403071
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

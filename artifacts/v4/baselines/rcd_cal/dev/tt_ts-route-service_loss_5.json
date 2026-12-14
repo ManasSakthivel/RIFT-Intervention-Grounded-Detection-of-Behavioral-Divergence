@@ -1,0 +1,32 @@
+{
+ "abstain_score": 0.10827476970062284,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_loss_5",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-payment-mongo",
+  "ts-ticketinfo-service",
+  "ts-price-service",
+  "ts-notification-service",
+  "ts-admin-route-service"
+ ],
+ "runtime_s": 413.819,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

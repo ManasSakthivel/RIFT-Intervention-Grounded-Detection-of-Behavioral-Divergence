@@ -1,0 +1,34 @@
+{
+ "abstain_score": 0.0925712373441933,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_1",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranked": [
+  "ts-preserve-service",
+  "ts-verification-code-service",
+  "ts-consign-price-service",
+  "ts-ticket-office-service",
+  "ts-user-mongo",
+  "ts-order-other-mongo"
+ ],
+ "runtime_s": 709.929,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

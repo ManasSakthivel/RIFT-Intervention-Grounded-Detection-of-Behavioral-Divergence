@@ -1,0 +1,32 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_delay_2",
+ "config_id": "default",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "method": "rcd",
+ "n_do": 0,
+ "predicted_root": "ts-food-mongo",
+ "ranked": [
+  "ts-food-mongo",
+  "ts-basic-service",
+  "ts-assurance-service",
+  "ts-route-service",
+  "ts-security-service"
+ ],
+ "runtime_s": 415.004,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}
