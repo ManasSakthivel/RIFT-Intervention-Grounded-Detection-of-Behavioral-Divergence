@@ -121,3 +121,6 @@ v4 abstains on all Train Ticket cases in dev; the topology prior was neutral. H-
 
 ## Live dev result (known before tagging)
 On 20 live-dev incidents (seed 2004; 16 treated, 4 null; artifacts/v4/live/live_dev, config_log.jsonl with 10 configs) interventional v4 gave NO gain over observational v4 (zero discordant pairs; accuracy 2/16 for both; B pays ~2.65 probes/run). H-C is expected to fail; it is tested anyway. Pilot/smoke data predate the egress priomap fix and are not evidence.
+
+## Freeze
+artifacts/v4/freeze_hashes.json SHA-256: e231b274ed680335c02aa48a69c53ba8518c92e42f714ed97a8904440d2b1521 (48 files). Split manifest SHA-256: 2921efe8b43710e84d3b0924a378aa83b365a81955ac8a715208226bdb18cbd8. Test (RE2) untouched at tag time.
