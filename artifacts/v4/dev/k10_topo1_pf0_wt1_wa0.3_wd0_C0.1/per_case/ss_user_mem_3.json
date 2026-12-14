@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_user_mem_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "orders",
+  "user",
+  "front-end",
+  "payment",
+  "catalogue"
+ ],
+ "runtime_s": 0.76,
+ "score": 0.18278942417335747,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": false
+}

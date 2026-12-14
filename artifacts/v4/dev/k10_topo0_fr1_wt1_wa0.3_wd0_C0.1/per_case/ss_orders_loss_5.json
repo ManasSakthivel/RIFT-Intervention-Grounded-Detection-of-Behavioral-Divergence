@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_loss_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "queue-master",
+  "rabbitmq",
+  "carts",
+  "user",
+  "shipping"
+ ],
+ "runtime_s": 0.54,
+ "score": 0.4611143171305293,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

@@ -1,0 +1,1 @@
+{"config_id":"k10_topo1_wt1_wa0.3_wd0_C0.1","k":10,"topology":true,"prefilter":true,"drift":false,"fci_robust":false,"weights":[1,0.3,0],"C":0.1,"abstain_mode":"calibrated"}

@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_user_mem_5",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "rabbitmq",
+ "ranking": [
+  "rabbitmq",
+  "user-db",
+  "carts-db",
+  "catalogue",
+  "front-end"
+ ],
+ "runtime_s": 0.47,
+ "score": 0.3343989301119764,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "user",
+ "unsafe": true
+}

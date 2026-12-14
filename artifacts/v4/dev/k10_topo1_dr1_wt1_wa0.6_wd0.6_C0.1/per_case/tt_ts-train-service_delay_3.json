@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-train-service_delay_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "delay",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-train-service",
+  "ts-user-service",
+  "ts-admin-travel-service",
+  "ts-consign-price-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 1.43,
+ "score": 0.23010984671707996,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-train-service",
+ "unsafe": false
+}

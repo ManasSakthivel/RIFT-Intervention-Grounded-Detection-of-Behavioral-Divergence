@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_mem_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "mem",
+ "fci": "ERR:ValueError",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "ts-travel2-service",
+ "ranking": [
+  "ts-travel2-service",
+  "ts-food-service",
+  "ts-station-service",
+  "ts-rebook-service",
+  "ts-consign-service"
+ ],
+ "runtime_s": 1.15,
+ "score": 0.29685605561645106,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

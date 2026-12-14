@@ -1,0 +1,25 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_cpu_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "cpu",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-travel-service",
+  "ts-order-service",
+  "ts-config-service",
+  "ts-food-service",
+  "ts-rebook-service"
+ ],
+ "runtime_s": 1.25,
+ "score": 0.3187497563767739,
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}

@@ -13,7 +13,7 @@ answer so its AC@3 is reported as top-1-only (= AC@1).
 """
 from __future__ import annotations
 
-import argparse, datetime as dt, importlib.util, json, os, pickle, signal, subprocess, sys, time, warnings
+import argparse, itertools, datetime as dt, importlib.util, json, os, pickle, signal, subprocess, sys, time, warnings
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -73,11 +73,11 @@ def _alarm(*_):
 
 
 def feat_worker(a):
-    cid, k, topo = a
+    cid, kw = a
     for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ[v] = "1"
     from src.rift.attribution_v4.pipeline import V4Config, extract_features
-    cfg = V4Config(k=k, topology=bool(topo))
+    cfg = V4Config(**kw)
     f = FEAT_CACHE / cfg.feat_id / f"{cid}.json"
     if f.exists():
         return cid
@@ -198,12 +198,23 @@ def md(summary, cid, ns):
     return "\n".join(L) + "\n"
 
 
+def cfg_kwargs(a):
+    import itertools
+    return [dict(k=k, topology=bool(t), prefilter=bool(pf), drift=bool(dr), fci_robust=bool(fr))
+            for k, t, pf, dr, fr in itertools.product(a.ks, a.topology, a.prefilter, a.drift, a.fci_robust)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ks", type=int, nargs="+", default=[15])
     ap.add_argument("--topology", type=int, nargs="+", default=[0])
     ap.add_argument("--weights", nargs="+", default=["1,0,0"], help="w_t,w_a,w_d triples")
     ap.add_argument("--C", type=float, nargs="+", default=[1.0], help="abstainer L2 strength grid")
+    ap.add_argument("--prefilter", type=int, nargs="+", default=[1], help="ablation: 0 = V3-style cap instead of EBD top-k")
+    ap.add_argument("--drift", type=int, nargs="+", default=[0], help="ablation: 1 = drift_fn hook (drift_correct) on")
+    ap.add_argument("--fci-robust", type=int, nargs="+", default=[0], help="1 = prune constant/duplicate columns before FCI")
+    ap.add_argument("--abstain", nargs="+", default=["calibrated"], choices=["calibrated", "fixed", "all"],
+                    help="calibrated = threshold chosen on calib; fixed = 0.5 on the calibrated-LR score; all = never abstain")
     ap.add_argument("--jobs", type=int, default=14)
     ap.add_argument("--skip-v3", action="store_true")
     a = ap.parse_args()
@@ -218,11 +229,10 @@ def main():
         pool.map(load_obs, allids, chunksize=4)
         if not a.skip_v3:
             pool.map(v3_worker, ids["dev"], chunksize=2)
-        for k in a.ks:
-            for topo in a.topology:
-                t0 = time.time()
-                pool.map(feat_worker, [(c, k, topo) for c in allids], chunksize=2)
-                print(f"features k={k} topo={topo} done in {time.time()-t0:.0f}s", flush=True)
+        for kw in cfg_kwargs(a):
+            t0 = time.time()
+            pool.map(feat_worker, [(c, kw) for c in allids], chunksize=2)
+            print(f"features {kw} done in {time.time()-t0:.0f}s", flush=True)
     meta = {c: load_obs(c) for c in allids}
 
     class Case:
@@ -231,21 +241,24 @@ def main():
             s.case_id = cid
     cases_dev = [{"case_id": c, "system": meta[c][2], "fault_type": meta[c][3]} for c in ids["dev"]]
     v3 = {c: json.load(open(V3_CACHE / (c + ".json"))) for c in ids["dev"]} if (V3_CACHE / (ids["dev"][0] + ".json")).exists() else {}
-    for k in a.ks:
-        for topo in a.topology:
-            cfg = V4Config(k=k, topology=bool(topo))
+    for kw in cfg_kwargs(a):
+        if True:
+            cfg = V4Config(**kw)
+            k, topo = cfg.k, int(cfg.topology)
             feats = {c: json.load(open(FEAT_CACHE / cfg.feat_id / f"{c}.json")) for c in allids}
-            for wstr in a.weights:
+            for wstr, Cc, abm in itertools.product(a.weights, a.C, a.abstain):
                 wt, wa, wd = (float(x) for x in wstr.split(","))
                 w = RankWeights(wt, wa, wd)
-                for Cc in a.C:
-                    config_id = f"{cfg.feat_id}_{w.wid}_C{Cc:g}"
+                if True:
+                    config_id = f"{cfg.feat_id}_{w.wid}_C{Cc:g}" + ("" if abm == "calibrated" else f"_ab{abm}")
                     rk = {c: rank(feats[c], w) for c in allids}
                     # ---- calibrate on CALIB only
                     cal_ids = ids["calib"]
                     confs = [rk[c]["conf"] for c in cal_ids]
                     corr = [bool(rk[c]["ranking"]) and rk[c]["ranking"][0] == meta[c][1] for c in cal_ids]
                     ab, curve, best_u = calibrate(confs, corr, C=Cc)
+                    if abm != "calibrated":                      # ablation: threshold NOT calibrated
+                        ab.threshold, ab.degenerate = (0.5 if abm == "fixed" else 0.0), None
                     cdir = ART / "calibration" / config_id
                     cdir.mkdir(parents=True, exist_ok=True)
                     (cdir / "calibration.json").write_text(json.dumps(
@@ -276,11 +289,14 @@ def main():
                     for c, r in v4rows.items():
                         (ddir / "per_case" / f"{c}.json").write_text(json.dumps(r, indent=1, sort_keys=True))
                     summ["config"] = {"config_id": config_id, "k": k, "topology": bool(topo), "weights": [wt, wa, wd], "C": Cc,
+                                      "prefilter": cfg.prefilter, "drift": cfg.drift, "fci_robust": cfg.fci_robust, "abstain_mode": abm,
                                       "abstain_threshold": ab.threshold, "abstain_degenerate": ab.degenerate}
                     (ddir / "summary.json").write_text(json.dumps(summ, indent=1, sort_keys=True))
                     (ddir / "summary.md").write_text(md(summ, config_id, len(cases_dev)))
                     ov = summ["overall"]["V4"]
                     log_config({"config_id": config_id, "k": k, "topology": bool(topo), "weights": [wt, wa, wd], "C": Cc,
+                                "prefilter": cfg.prefilter, "drift": cfg.drift, "fci_robust": cfg.fci_robust, "abstain_mode": abm,
+                                "tt_dev": {x: summ["per_system"]["V4"]["tt"][x] for x in ("coverage", "precision_on_answered", "ac1_all", "ac3_all")},
                                 "n_dev": len(cases_dev), "n_calib": len(cal_ids), "calib_utility": best_u,
                                 "threshold": ab.threshold, "degenerate": ab.degenerate,
                                 "dev": {x: ov[x] for x in ("coverage", "precision_on_answered", "ac1_all", "ac3_all", "mean_U_point_lam2_kap0.05")}})

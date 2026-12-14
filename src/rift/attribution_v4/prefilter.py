@@ -56,3 +56,21 @@ def restrict(obs: Mapping[str, Any], keep: Sequence[str]) -> Dict[str, Any]:
     out["baseline_stats"] = {s: v for s, v in obs["baseline_stats"].items() if s in ks}
     out["services"] = sorted(ks)
     return out
+
+
+def v3_cap_topk(obs: Mapping[str, Any], k: int, system: str) -> List[str]:
+    """Prefilter OFF arm: V3-style cap (Amendment 1.2: top-k by max post-window z, ties by name), plus the KPI nodes."""
+    sc = []
+    for s, df in obs["metrics"].items():
+        st = obs["baseline_stats"].get(s)
+        post = df[df["time"] >= obs["incident_window"][0]]
+        sc.append((float("inf") if st is None or post.empty else -float(((post["value"] - st["mean"]) / st["std"]).max()), s))
+    sc.sort()
+    kpis = [s for s in KPI_NODES.get(system, ()) if s in obs["metrics"]]
+    keep = list(kpis)
+    for _, s in sc:
+        if len(keep) >= max(k, len(kpis)):
+            break
+        if s not in keep:
+            keep.append(s)
+    return sorted(keep)

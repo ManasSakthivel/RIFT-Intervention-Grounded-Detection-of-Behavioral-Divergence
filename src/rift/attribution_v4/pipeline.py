@@ -41,10 +41,14 @@ class V4Config:
     alpha: float = ALPHA
     seed: int = SEED
     fci_timeout_s: int = 240    # FCI wall-clock cap; on timeout candidates are ranked without PAG evidence
+    prefilter: bool = True      # False = V3-style cap (top-k by max post-window z) instead of the EBD R1 top-k
+    drift: bool = False         # drift_fn hook: remove the pre-window trend (drift.drift_correct) before everything else
+    fci_robust: bool = False    # drop constant / near-duplicate columns before FCI (avoids singular-matrix failures)
 
     @property
     def feat_id(self) -> str:
-        return f"k{self.k}_topo{int(self.topology)}"
+        return (f"k{self.k}_topo{int(self.topology)}" + ("" if self.prefilter else "_pf0") + ("_dr1" if self.drift else "")
+                + ("_fr1" if self.fci_robust else ""))
 
 
 @dataclass(frozen=True)
@@ -58,16 +62,57 @@ class RankWeights:
         return f"wt{self.w_t:g}_wa{self.w_a:g}_wd{self.w_d:g}"
 
 
+def drift_obs(obs: Mapping[str, Any], method: str = "robust") -> Mapping[str, Any]:
+    """Drift hook backed by drift.drift_correct: per node, remove the linear/Theil-Sen trend of the pre-incident window
+    (anchored at the incident start), then recompute baseline_stats on the corrected pre window.  Label-free."""
+    import pandas as pd
+    from src.rift.attribution_v4.drift import drift_correct
+    t0 = float(obs["incident_window"][0])
+    eps = 1e-9                                           # rcaeval_adapter.STD_EPS
+    metrics, stats = {}, {}
+    for s, df in obs["metrics"].items():
+        try:
+            ser = pd.Series(df["value"].to_numpy(float), index=df["time"].to_numpy(float))
+            new = df.copy()
+            new["value"] = np.asarray(drift_correct(ser, t0, method), float)
+        except ValueError:                               # < 3 pre samples: leave untouched
+            new = df
+        metrics[s] = new
+        ref = new.loc[new["time"] < t0, "value"]
+        if s in obs["baseline_stats"] and len(ref) >= 2:
+            stats[s] = {"mean": float(ref.mean()), "std": float(ref.std(ddof=1) + eps)}
+        elif s in obs["baseline_stats"]:
+            stats[s] = obs["baseline_stats"][s]
+    out = dict(obs)
+    out["metrics"], out["baseline_stats"] = metrics, stats
+    return out
+
+
+def _prune_wide(wide):
+    """Drop zero-variance columns and columns with |corr| > 0.999 to an already kept column."""
+    cols = [c for c in wide.columns if float(wide[c].std()) > 1e-12]
+    corr = wide[cols].corr().abs()
+    kept: List[str] = []
+    for c in cols:
+        if all(corr.loc[c, k] <= 0.999 for k in kept):
+            kept.append(c)
+    return wide[kept] if len(kept) >= 2 else None
+
+
 def extract_features(obs: Mapping[str, Any], system: str, cfg: V4Config,
                      drift_fn: Callable[[Mapping[str, Any]], Mapping[str, Any]] = identity_drift) -> Dict[str, Any]:
+    if cfg.drift:
+        obs = drift_obs(obs)
     obs = drift_fn(obs)
     tab = PF.r1_table(obs)
-    keep = PF.ebd_topk(obs, cfg.k, system)
+    keep = PF.ebd_topk(obs, cfg.k, system) if cfg.prefilter else PF.v3_cap_topk(obs, cfg.k, system)
     sub = PF.restrict(obs, keep)
     out: Dict[str, Any] = {"system": system, "cfg": dataclasses.asdict(cfg), "n_nodes": len(obs["metrics"]), "kept": keep,
                            "fci": "SKIPPED", "n_forbidden": 0, "n_edges": 0, "cands": []}
     marked = None
     wide = _wide_for_fci(sub["metrics"])
+    if wide is not None and cfg.fci_robust:
+        wide = _prune_wide(wide)
     if wide is None:
         out["fci"] = "INSUFFICIENT_SAMPLES"
     else:

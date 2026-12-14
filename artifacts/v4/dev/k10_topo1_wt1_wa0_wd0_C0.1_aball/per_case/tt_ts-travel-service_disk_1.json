@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-travel-service_disk_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "disk",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": "ts-basic-service",
+ "ranking": [
+  "ts-basic-service",
+  "ts-preserve-other-service",
+  "ts-user-service",
+  "ts-notification-service",
+  "ts-price-service"
+ ],
+ "runtime_s": 2.07,
+ "score": 0.4203548686844176,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": true
+}

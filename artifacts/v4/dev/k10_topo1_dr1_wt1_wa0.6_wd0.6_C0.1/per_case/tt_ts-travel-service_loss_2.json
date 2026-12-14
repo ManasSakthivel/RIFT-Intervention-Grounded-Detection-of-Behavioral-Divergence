@@ -1,0 +1,25 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-travel-service_loss_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "loss",
+ "fci": "OK",
+ "method": "V4",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [
+  "ts-contacts-service",
+  "ts-config-service",
+  "ts-verification-code-service",
+  "ts-route-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 1.37,
+ "score": 0.31148290629816117,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-travel-service",
+ "unsafe": false
+}
