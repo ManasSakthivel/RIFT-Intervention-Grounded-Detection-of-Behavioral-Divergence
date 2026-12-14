@@ -1,0 +1,254 @@
+{
+ "meta": {
+  "seed": 4,
+  "reps": 4,
+  "null_frac": 0.125,
+  "timing": {
+   "pre_s": 20.0,
+   "fault_s": 45.0,
+   "post_s": 20.0,
+   "gap_s": 15.0,
+   "interval_s": 2.0,
+   "during_check_s": 5.0,
+   "overhead_s": 6.0
+  },
+  "config": "d166cc27d507",
+  "n_runs": 6,
+  "eta_s": 658.5,
+  "namespace": "rift-eval-riftv4",
+  "mode": "pilot",
+  "host_qdisc_before": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_load_start": {
+   "load1": 1.7,
+   "load5": 1.72,
+   "load15": 3.22,
+   "ncpu": 16,
+   "cpu_busy": 0.108
+  },
+  "host_qdisc_after": [
+   "qdisc fq_codel 0: dev eth0 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc fq_codel 0: dev eth1 root limit 10240p flows 1024 quantum 1514 target 5ms interval 100ms memory_limit 32Mb ecn drop_batch 64",
+   "qdisc noqueue 0: dev lo root"
+  ],
+  "host_qdisc_unchanged": true
+ },
+ "runs": [
+  {
+   "run_id": "r0006",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "latency",
+   "target": "productcatalog",
+   "control_service": "cart",
+   "params": {
+    "latency_ms": 200.0,
+    "jitter_ms": 20.0,
+    "loss_pct": 0.0
+   },
+   "gap_s": 22.0,
+   "status": "done",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.7,
+    "load5": 1.72,
+    "load15": 3.22,
+    "ncpu": 16,
+    "cpu_busy": 0.07
+   },
+   "load_high": false,
+   "t_start": 1797214565.0154698,
+   "t_fault_on": 1797214585.192881,
+   "t_fault_off": 1797214631.1938307,
+   "rollback_verified": true,
+   "t_end": 1797214651.3965914,
+   "host_load_after": {
+    "load1": 1.23,
+    "load5": 1.57,
+    "load15": 3.03,
+    "ncpu": 16,
+    "cpu_busy": 0.064
+   },
+   "metrics_csv": "runs/r0006.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0034",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "loss",
+   "target": "currency",
+   "control_service": "payment",
+   "params": {
+    "latency_ms": 1.0,
+    "jitter_ms": 0.5,
+    "loss_pct": 20.0
+   },
+   "gap_s": 20.5,
+   "status": "done",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.27,
+    "load5": 1.55,
+    "load15": 2.99,
+    "ncpu": 16,
+    "cpu_busy": 0.071
+   },
+   "load_high": false,
+   "t_start": 1797214675.427132,
+   "t_fault_on": 1797214695.542394,
+   "t_fault_off": 1797214741.5442593,
+   "rollback_verified": true,
+   "t_end": 1797214761.740563,
+   "host_load_after": {
+    "load1": 1.56,
+    "load5": 1.58,
+    "load15": 2.87,
+    "ncpu": 16,
+    "cpu_busy": 0.065
+   },
+   "metrics_csv": "runs/r0034.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0003",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "cpu",
+   "target": "currency",
+   "control_service": "productcatalog",
+   "params": {
+    "cpus": 0.05
+   },
+   "gap_s": 16.4,
+   "status": "done",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.37,
+    "load5": 1.53,
+    "load15": 2.81,
+    "ncpu": 16,
+    "cpu_busy": 0.068
+   },
+   "load_high": false,
+   "t_start": 1797214784.2694223,
+   "t_fault_on": 1797214804.4304109,
+   "t_fault_off": 1797214850.4324405,
+   "rollback_verified": true,
+   "t_end": 1797214870.746397,
+   "host_load_after": {
+    "load1": 1.15,
+    "load5": 1.41,
+    "load15": 2.66,
+    "ncpu": 16,
+    "cpu_busy": 0.067
+   },
+   "metrics_csv": "runs/r0003.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0019",
+   "rep": 0,
+   "arm": "treated",
+   "fault": "memory",
+   "target": "recommendation",
+   "control_service": "shipping",
+   "params": {
+    "mem_factor": 0.85,
+    "floor_bytes": 41943040
+   },
+   "gap_s": 20.2,
+   "status": "safety_aborted",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.24,
+    "load5": 1.42,
+    "load15": 2.63,
+    "ncpu": 16,
+    "cpu_busy": 0.067
+   },
+   "load_high": false,
+   "t_start": 1797214889.1710374,
+   "t_fault_on": 1797214909.350086,
+   "t_fault_off": 1797214960.5839744,
+   "rollback_verified": true,
+   "t_end": 1797214980.884362,
+   "host_load_after": {
+    "load1": 1.37,
+    "load5": 1.38,
+    "load15": 2.5,
+    "ncpu": 16,
+    "cpu_busy": 0.066
+   },
+   "metrics_csv": "runs/r0019.csv",
+   "aborted_early": true
+  },
+  {
+   "run_id": "r0001",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "checkout",
+   "control_service": "recommendation",
+   "params": {},
+   "gap_s": 20.6,
+   "status": "done",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.26,
+    "load5": 1.36,
+    "load15": 2.47,
+    "ncpu": 16,
+    "cpu_busy": 0.066
+   },
+   "load_high": false,
+   "t_start": 1797215003.113093,
+   "rollback_verified": true,
+   "t_end": 1797215089.1190145,
+   "host_load_after": {
+    "load1": 1.1,
+    "load5": 1.28,
+    "load15": 2.34,
+    "ncpu": 16,
+    "cpu_busy": 0.065
+   },
+   "metrics_csv": "runs/r0001.csv",
+   "aborted_early": false
+  },
+  {
+   "run_id": "r0004",
+   "rep": 0,
+   "arm": "null",
+   "fault": "none",
+   "target": "email",
+   "control_service": "cart",
+   "params": {},
+   "gap_s": 16.6,
+   "status": "done",
+   "fault_s": 45.0,
+   "host_load_before": {
+    "load1": 1.07,
+    "load5": 1.26,
+    "load15": 2.31,
+    "ncpu": 16,
+    "cpu_busy": 0.064
+   },
+   "load_high": false,
+   "t_start": 1797215111.7317457,
+   "rollback_verified": true,
+   "t_end": 1797215197.7375152,
+   "host_load_after": {
+    "load1": 1.04,
+    "load5": 1.2,
+    "load15": 2.19,
+    "ncpu": 16,
+    "cpu_busy": 0.068
+   },
+   "metrics_csv": "runs/r0004.csv",
+   "aborted_early": false
+  }
+ ]
+}

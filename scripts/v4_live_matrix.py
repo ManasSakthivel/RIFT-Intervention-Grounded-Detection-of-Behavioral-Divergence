@@ -136,8 +136,9 @@ def config_hash(seed, reps, null_frac, timing) -> str:
 
 
 def pilot_runs(matrix: List[dict]) -> List[dict]:
-    """<=6 runs: latency@productcatalog x2, cpu@currency x2, null x2 (first matching in matrix order)."""
-    want = [("latency", "productcatalog")] * 2 + [("cpu", "currency")] * 2 + [("none", None)] * 2
+    """<=6 runs: latency@productcatalog, loss@currency, cpu@currency, memory@recommendation, null x2 (first matching in matrix order)."""
+    want = [("latency", "productcatalog"), ("loss", "currency"), ("cpu", "currency"),
+            ("memory", "recommendation"), ("none", None), ("none", None)]
     pool, picked = list(matrix), []
     for f, s in want:
         for r in pool:
@@ -336,8 +337,10 @@ class FaultInjector:
                 post = self.safety.assess_post_rollback(
                     rec.status == NetworkInterventionStatus.ROLLED_BACK, rec,
                     list(getattr(be, "_active", {}).values()))
+                state.setdefault("rollback_notes", []).append(rec.notes)
                 if post.decision == SafetyDecision.SAFE_ABORT:
                     ok = False
+                    self.last_rollback_notes = rec.notes
             # partial-apply leftovers (e.g. root prio installed but later command failed)
             self.runner(["nsenter", "-t", str(self.info[svc]["pid"]), "-n", "tc", "qdisc", "del",
                          "dev", "eth0", "root"]) if not self.tc_clean(svc) else None
@@ -347,7 +350,8 @@ class FaultInjector:
         bad = self.verify_all_clean()
         if bad or not ok:
             self.safety.activate_kill_switch()
-            raise RollbackError("; ".join(bad) or "backend rollback reported failure")
+            raise RollbackError("; ".join(bad) or "backend rollback reported failure: "
+                                + " | ".join(n for n in state.get("rollback_notes", []) if n))
 
 
 # ----------------------------------------------------------------------------- executor
@@ -523,7 +527,7 @@ class DryRunEnv:
                 if not st["root"]:
                     return ok("qdisc noqueue 0: root refcnt 2\n")
                 return ok("qdisc prio 1: root refcnt 2 bands 3\n" + "".join(
-                    f"qdisc netem {b}: parent 1:{b} limit 1000\n" for b in st["bands"]))
+                    f"qdisc netem {b + 10}: parent 1:{b} limit 1000\n" for b in st["bands"]))
             if tc[:2] == ["qdisc", "add"]:
                 if "prio" in tc:
                     if st["root"]:

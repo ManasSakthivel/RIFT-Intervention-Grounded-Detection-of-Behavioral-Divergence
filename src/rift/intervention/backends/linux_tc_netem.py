@@ -69,12 +69,12 @@ class LinuxTcNetemBackend:
     Command sequence:
     APPLY:
       1. tc qdisc add dev {iface} root handle 1: prio priomap 0 0 ...
-      2. tc qdisc add dev {iface} parent 1:{handle} handle {handle}: netem delay {lat}ms
+      2. tc qdisc add dev {iface} parent 1:{handle} handle {handle+10}: netem delay {lat}ms
       3. tc filter add dev {iface} parent 1: protocol ip u32 match ip dst {ip}/32 flowid 1:{handle}
 
     ROLLBACK:
       1. tc filter del dev {iface} parent 1: protocol ip u32 match ip dst {ip}/32 flowid 1:{handle}
-      2. tc qdisc del dev {iface} parent 1:{handle} handle {handle}:
+      2. tc qdisc del dev {iface} parent 1:{handle} handle {handle+10}:
     """
 
     name: str = "LINUX_TC_NETEM"
@@ -140,6 +140,8 @@ class LinuxTcNetemBackend:
     def apply(self, record: NetworkInterventionRecord) -> NetworkInterventionRecord:
         """Apply per-destination netem. Requires Linux+CAP_NET_ADMIN."""
         iface = record.interface
+        # netem child handle is band+10: a child with the SAME major as the root prio ("1:")
+        # makes tc fail with "Exclusivity flag on" (found in the live pilot).
         handle = record.tc_handle.rstrip(":")
         dest_ip = record.destination_ip
         lat = record.latency_ms
@@ -150,12 +152,12 @@ class LinuxTcNetemBackend:
             ["tc", "qdisc", "add", "dev", iface, "root", "handle", "1:", "prio",
              "priomap"] + ["0"] * 16,
             ["tc", "qdisc", "add", "dev", iface, "parent", f"1:{handle}",
-             "handle", f"{handle}:", "netem",
+             "handle", f"{int(handle) + 10}:", "netem",
              "delay", f"{lat:.1f}ms", f"{jitter:.1f}ms",
              "distribution", "normal",
              "loss", f"{loss:.2f}%"],
             ["tc", "filter", "add", "dev", iface, "parent", "1:",
-             "protocol", "ip", "u32",
+             "protocol", "ip", "prio", handle, "u32",
              "match", "ip", "dst", f"{dest_ip}/32",
              "flowid", f"1:{handle}"],
         ]
@@ -165,7 +167,8 @@ class LinuxTcNetemBackend:
             if (
                 idx == 0
                 and result.returncode != 0
-                and b"exist" in (result.stderr or b"").lower()
+                and any(m in (result.stderr or b"").lower()
+                        for m in (b"exist", b"exclusivity flag"))
             ):
                 # Shared root prio qdisc already installed by a sibling band.
                 continue
@@ -205,7 +208,7 @@ class LinuxTcNetemBackend:
             # Independent verification via tc show
             result = self._runner(self._wrap_ns(["tc", "qdisc", "show", "dev", record.interface]))
             handle_str = record.tc_handle.rstrip(":")
-            found = handle_str in result.stdout.decode(errors="replace")
+            found = f"netem {int(handle_str) + 10}:" in result.stdout.decode(errors="replace")
             record.precision_check_pass = found
             record.precision_achieved = 1.0 if found else 0.0
 
@@ -228,12 +231,13 @@ class LinuxTcNetemBackend:
         dest_ip = record.destination_ip
 
         rollback_cmds = [
+            # tc cannot delete a u32 filter by match spec ("Cannot flush filters with
+            # protocol, handle or kind set"); the filter is installed with an explicit
+            # per-band prio and removed by that prio (live pilot finding).
             ["tc", "filter", "del", "dev", iface, "parent", "1:",
-             "protocol", "ip", "u32",
-             "match", "ip", "dst", f"{dest_ip}/32",
-             "flowid", f"1:{handle}"],
+             "protocol", "ip", "prio", handle],
             ["tc", "qdisc", "del", "dev", iface, "parent", f"1:{handle}",
-             "handle", f"{handle}:"],
+             "handle", f"{int(handle) + 10}:"],
         ]
         # S-5: the root prio qdisc is shared by all bands on this interface.
         # Only delete it when no sibling record is still active on it.
