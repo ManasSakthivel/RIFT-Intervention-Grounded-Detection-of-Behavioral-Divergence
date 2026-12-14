@@ -16,8 +16,8 @@ for d in "$A/test/v4" "$A/live/matrix/arms_scored.jsonl" "$A/analysis/test" "$A/
   [ -e "$d" ] || { echo "missing $d: the per-case artifact tree is required (see header)" >&2; exit 2; }
 done
 mkdir -p "$OUT"; OUT=$(cd "$OUT" && pwd); export V4_OUT=$OUT
-rm -rf "$OUT/analysis" "$OUT/live" "$OUT/RESULTS_FOR_PAPER.md" "$OUT/PROVENANCE.txt"
-mkdir -p "$OUT/analysis/test" "$OUT/analysis/test_extra" "$OUT/live/analysis/confirmatory"
+rm -rf "$OUT/analysis" "$OUT/live" "$OUT/report" "$OUT/RESULTS_FOR_PAPER.md" "$OUT/CLAIMS.md" "$OUT/PROVENANCE.txt"
+mkdir -p "$OUT/analysis/test" "$OUT/analysis/test_extra" "$OUT/analysis/test_selective" "$OUT/report/figs" "$OUT/live/analysis/confirmatory"
 
 echo "== live analysis (scripts/v4_live_analyze.py, v4_hc_mcnemar.py, v4_live_arm_breakdown.py)"
 "$PY" scripts/v4_live_analyze.py "$A/live/matrix" --out "$OUT/live/analysis/confirmatory" >/dev/null
@@ -32,9 +32,13 @@ echo "== main RE2 table (scripts/v4_analyze.py --split test --hc-p $HCP)"
 echo "== extra analyses (v4_extra_analysis.py, v4_abstention_breakdown.py)"
 "$PY" scripts/v4_extra_analysis.py >/dev/null
 "$PY" scripts/v4_abstention_breakdown.py >/dev/null
+echo "== EXPLORATORY selective-prediction analysis, config counts, figures (v4_selective_prediction.py, v4_config_counts.py, v4_make_figs.py)"
+"$PY" scripts/v4_selective_prediction.py >/dev/null
+"$PY" scripts/v4_config_counts.py >/dev/null
+"$PY" scripts/v4_make_figs.py >/dev/null
 
 echo "== docs/RESULTS_FOR_PAPER.md (scripts/v4_make_results_md.py)"
-"$PY" scripts/v4_make_results_md.py --gen "$OUT" --art "$A" --out "$OUT/RESULTS_FOR_PAPER.md"
+"$PY" scripts/v4_make_results_md.py --gen "$OUT" --art "$A" --out "$OUT/RESULTS_FOR_PAPER.md" --claims-out "$OUT/CLAIMS.md"
 
 echo "== provenance"
 {
@@ -54,9 +58,13 @@ fail=0
 cmp_f() { if [ -f "$2" ] && diff -q "$1" "$2" >/dev/null; then echo "  OK    $2"; else echo "  DIFF  $2"; fail=1; fi; }
 for f in main_table.csv paired.csv per_system.csv per_fault.csv curves.csv confirmatory.json results.json report.md; do cmp_f "$A/analysis/test/$f" "$OUT/analysis/test/$f"; done
 for f in common_circa_table.csv common_circa_paired_U.csv paired_vs_baro_sweep.csv paired_vs_baro_breakeven.csv paired_vs_baro_per_case.csv method_inventory.csv abstention_breakdown.csv abstention_breakdown.md report.md; do cmp_f "$A/analysis/test_extra/$f" "$OUT/analysis/test_extra/$f"; done
+cmp_f "$A/analysis/test_extra/config_counts.csv" "$OUT/analysis/test_extra/config_counts.csv"
+for f in selective_table.csv risk_coverage_curves.csv paired_v4_minus.csv single_operating_points.csv util_vs_lambda.csv calibrated_baro_construction.json report.md; do cmp_f "$A/analysis/test_selective/$f" "$OUT/analysis/test_selective/$f"; done
 for f in summary.json hc_mcnemar.json hc_mcnemar.md; do cmp_f "$A/live/analysis/confirmatory/$f" "$OUT/live/analysis/confirmatory/$f"; done
 for f in arm_breakdown.csv arm_breakdown.md; do cmp_f "$A/live/$f" "$OUT/live/$f"; done
 cmp_f docs/RESULTS_FOR_PAPER.md "$OUT/RESULTS_FOR_PAPER.md"
+cmp_f docs/CLAIMS.md "$OUT/CLAIMS.md"
+# figures (report/figs) are regenerated into $OUT/report/figs but not byte-compared (matplotlib output is not guaranteed byte-stable)
 # live summary.md: informational only
 if [ $fail -ne 0 ]; then echo "MISMATCH: reproduced outputs differ from the committed ones" >&2; exit 1; fi
 echo "ALL KEY OUTPUTS MATCH the committed ones"

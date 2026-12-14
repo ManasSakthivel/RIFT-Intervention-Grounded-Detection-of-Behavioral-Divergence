@@ -1,0 +1,44 @@
+{
+ "abstainer_C": 1.0,
+ "abstainer_degenerate": null,
+ "abstainer_threshold": 0.637493,
+ "calib_utility": 0.041666666666666664,
+ "calibrator": "scripts/v4_baseline_run.py::fit_abstainer -> src/rift/attribution_v4/abstain.py::calibrate (same code as v4)",
+ "config_id": "rows150",
+ "dev_cal": {
+  "ac1_all": 0.1843137254901961,
+  "coverage": 0.2235294117647059,
+  "mean_U": 0.10588235294117647,
+  "precision_on_answered": 0.8245614035087719
+ },
+ "features": [
+  "s1 (top-1 BARO service score)",
+  "margin s1-s2",
+  "log1p(#services ranked)",
+  "log1p(#indicators)",
+  "is_online_boutique",
+  "is_sock_shop"
+ ],
+ "frozen_config_sha256": "f060205e240aac4561f335fada68d75450d564cedb3b4e9acbd4468e7dd29284",
+ "n_calib": 120,
+ "n_configs_tried": 5,
+ "n_dev": 255,
+ "params": {
+  "rows": 150,
+  "scaler": "robust"
+ },
+ "selection_rule": "max dev utility of the calibrated-abstention variant (tie: dev AC@1, then default)",
+ "split_suites": {
+  "calib": [
+   "RE1"
+  ],
+  "dev": [
+   "RE1"
+  ],
+  "test": [
+   "RE2"
+  ]
+ },
+ "test_application": "scripts/v4_baseline_run.py --finalize in FLAT/test mode loads the frozen chosen_config.json abstainer (Abstainer.from_json) and never refits",
+ "test_labels_used": false
+}
