@@ -36,3 +36,6 @@ RESUME START 2026-12-15T03:48:51Z hard limit 06:18Z
 | 2d fresh run | NOT DONE | time limit reached; no method was run on RE3 |
 | 3a, 3b, 3c, 4a, 4b | NOT DONE (scripts for 3a/3b/4a written and tested on RE2 stand-in only) | README reframing, HANDOVER_CHECKLIST, RESULTS_FRESH not produced |
 To continue: run the one-shot on RE3 (guarded by scripts/v4fresh_common.py::guard_fresh, env RIFT_V4_FRESH_UNLOCK=1) using scripts/v4_1_run.py --fresh and scripts/v4_1_baseline_run.py --fresh, then scripts/v4fresh_analyze.py.
+FINAL STRETCH START 2026-12-15T06:41:46Z limit +75min
+CUTOFF 2026-12-15T07:22:15Z: RCD/CIRCA killed, missing cases filled as NOT_COMPLETED_TIME_LIMIT
+FINAL STRETCH 2026-12-15T07:29:17Z: fresh RE3 run done (v4, v4.1, V3-OBS, ALWAYS-ABSTAIN, BARO, MicroRCA, E-Diagnosis complete; RCD 83/90, CIRCA 59/90 completed, rest abstentions at time cutoff). P1/P2 FAILED, P3 supported. Tests 1211 passed/17 skipped/1 xfailed. Docs: RESULTS_FRESH, LAMBDA_NOTE, HANDOVER_CHECKLIST, README, CLAIMS addendum.
