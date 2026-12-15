@@ -1,0 +1,28 @@
+{
+ "config_hash": "1f871018043d",
+ "cv": {
+  "cv_ac1_all": 0.061224489795918366,
+  "cv_coverage": 0.07142857142857142,
+  "cv_precision": 0.8571428571428571,
+  "cv_utility": 0.04081632653061224,
+  "n_clusters": 18
+ },
+ "feature_note": "v4 features",
+ "grid_size": 60,
+ "label": "MicroRCA (re-implementation)",
+ "method": "microrca",
+ "n_cases_of_645": 98,
+ "n_configs_tried": 40,
+ "params": {
+  "damp": 0.5,
+  "rows": 300,
+  "thr": 2.0
+ },
+ "raw_arm_dev": {
+  "ac1": 0.2653061224489796,
+  "n_cases": 98,
+  "n_errors": 0,
+  "utility": -1.183673469387755
+ },
+ "rule": "max LOCO-CV (clusters = system x fault_type) mean utility lambda=2 kappa=0.05 of the calibrated arm over pooled dev data (RE1+RE2, 645 cases); tie: raw AC@1, then default"
+}

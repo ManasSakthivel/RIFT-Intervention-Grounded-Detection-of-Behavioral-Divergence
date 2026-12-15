@@ -1,0 +1,24 @@
+{
+ "files": {
+  "artifacts/v4_1/baselines/baro/calibration.json": "6172b29ab5d3f1fb879f09e4bf1df1c9caa689e1adf18c22e65579f9abc361cd",
+  "artifacts/v4_1/baselines/baro/chosen_config.json": "0f88e51dd3f8d7d927f8c44682e9b96cc39502ba365c0a0700e7728e8318d641",
+  "artifacts/v4_1/baselines/circa/calibration.json": "1809b5f17c771c0b25e2ad2475afb889a720916dfd8dfe2745a86486e9179628",
+  "artifacts/v4_1/baselines/circa/chosen_config.json": "9a4513909d0f708f72edcb1ba17d9e892d7db4eb396d2bc4557e96728cc9f0e3",
+  "artifacts/v4_1/baselines/e_diagnosis/calibration.json": "e4458b3d2ebebada3a245bc1166d8e01f1b3c4c5f44aa5d40ad6ab7234b47933",
+  "artifacts/v4_1/baselines/e_diagnosis/chosen_config.json": "49535c1e981ee6dc7abb4b1609f28d4c1cf53de76342a3cf566d0fa119cedc6b",
+  "artifacts/v4_1/baselines/microrca/calibration.json": "3f7d7cabac4dfc8166f6e049016747dddcf1c923fe2fe679d9c0ec65724e8da7",
+  "artifacts/v4_1/baselines/microrca/chosen_config.json": "520f3744696d9bb680751c1a204f1b07ba6eab6438722f42ed220a605adfac63",
+  "artifacts/v4_1/baselines/rcd/calibration.json": "745685a23ccd12ed34886008435dedc01fb75057966693eb9f092f3430db1556",
+  "artifacts/v4_1/baselines/rcd/chosen_config.json": "81539e5447bb14e8c390aeb9632997bd4a691aca3300497fae7b6bb2d15547b6",
+  "artifacts/v4_1/calibration.json": "f572c4671f099596cfd070b4f6e5b88e5c56f9381f8a851350a52383e4cb80fe",
+  "artifacts/v4_1/frozen_config.json": "6b013db01b7470f884aae1a6171d8bfd7165f0be2f5f145912011d77f6ce3df4",
+  "scripts/v4_1_extract_features.py": "3463652161acd6d3e90fe26f21832393466e860fb5c497d9ef727b76fbb3671e",
+  "scripts/v4_1_run.py": "6e0fb0de0dbd958267a083165f563c66cb8d608e003ca5884c7bddfae6dcdf41",
+  "scripts/v4_1_select.py": "068a5d340b22e04a8d1d40e656017686a0258af804d18c7c523f4ebe2c0c380f",
+  "src/rift/attribution_v4_1/__init__.py": "6848bed152127238e0120ce30aae20f14f62af3c2a2500266b759e470af1ca13",
+  "src/rift/attribution_v4_1/cv.py": "adae7db3b06917f445c1cad0f82f2a3b5d8085d4e3e1d99d40ca161c5a8907f5",
+  "src/rift/attribution_v4_1/features.py": "3c56c29e0facaa74ef367cb5cfa68e8a84e073d518710f5058433972a920a336",
+  "src/rift/attribution_v4_1/rule.py": "0aad2e8b31e0e8131f7afad1f519e31f2f6c79cf9b3eedbe41389d33df1141b5"
+ },
+ "version": "v4.1"
+}

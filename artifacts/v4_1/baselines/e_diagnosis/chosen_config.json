@@ -1,0 +1,27 @@
+{
+ "config_hash": "9cad74fed21e",
+ "cv": {
+  "cv_ac1_all": 0.0,
+  "cv_coverage": 0.0,
+  "cv_precision": null,
+  "cv_utility": 0.0,
+  "n_clusters": 13
+ },
+ "feature_note": "v4 features",
+ "grid_size": 40,
+ "label": "e_diagnosis",
+ "method": "e_diagnosis",
+ "n_cases_of_645": 27,
+ "n_configs_tried": 40,
+ "params": {
+  "alpha": 0.01,
+  "rows": 600
+ },
+ "raw_arm_dev": {
+  "ac1": 0.037037037037037035,
+  "n_cases": 27,
+  "n_errors": 0,
+  "utility": -1.8888888888888888
+ },
+ "rule": "max LOCO-CV (clusters = system x fault_type) mean utility lambda=2 kappa=0.05 of the calibrated arm over pooled dev data (RE1+RE2, 645 cases); tie: raw AC@1, then default"
+}

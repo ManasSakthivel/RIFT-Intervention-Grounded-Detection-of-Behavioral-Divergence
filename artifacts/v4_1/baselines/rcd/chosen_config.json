@@ -1,0 +1,29 @@
+{
+ "config_hash": "a73b745beebd",
+ "cv": {
+  "cv_ac1_all": 0.06201550387596899,
+  "cv_coverage": 0.10232558139534884,
+  "cv_precision": 0.6060606060606061,
+  "cv_utility": -0.018604651162790697,
+  "n_clusters": 18
+ },
+ "feature_note": "n_indicators feature = len(ranked) (v4 stage-1 n_indicators not retained)",
+ "grid_size": 1,
+ "label": "rcd",
+ "method": "rcd",
+ "n_configs_tried": 1,
+ "n_not_completed": 0,
+ "params": {
+  "bins": 5,
+  "gamma": 5,
+  "rows": 600
+ },
+ "raw_arm_dev": {
+  "ac1": 0.3178294573643411,
+  "n_cases": 645,
+  "n_errors": 13,
+  "utility": -1.006201550387597
+ },
+ "reused_v4_outputs": true,
+ "rule": "single default config, not tuned (compute limit; unequal budget)"
+}

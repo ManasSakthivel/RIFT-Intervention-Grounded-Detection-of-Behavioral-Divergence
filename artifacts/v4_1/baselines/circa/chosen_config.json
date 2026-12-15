@@ -1,0 +1,28 @@
+{
+ "config_hash": "78829e0ab94d",
+ "cv": {
+  "cv_ac1_all": 0.18294573643410852,
+  "cv_coverage": 0.26666666666666666,
+  "cv_precision": 0.686046511627907,
+  "cv_utility": 0.015503875968992248,
+  "n_clusters": 18
+ },
+ "feature_note": "n_indicators feature = len(ranked) (v4 stage-1 n_indicators not retained)",
+ "grid_size": 1,
+ "label": "circa",
+ "method": "circa",
+ "n_configs_tried": 1,
+ "n_not_completed": 48,
+ "params": {
+  "decorr": 0.0,
+  "rows": 600
+ },
+ "raw_arm_dev": {
+  "ac1": 0.31317829457364343,
+  "n_cases": 645,
+  "n_errors": 345,
+  "utility": 0.009302325581395349
+ },
+ "reused_v4_outputs": true,
+ "rule": "single default config, not tuned (compute limit; unequal budget)"
+}

@@ -1,0 +1,4442 @@
+{
+ "best": "3ebe106bbf17",
+ "candidates": {
+  "092483064ff8": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.75
+   },
+   "config_id": "v41_base_C1_bayes_sys_p0.75",
+   "coverage": 0.24806201550387597,
+   "n": 645,
+   "n_answered": 160,
+   "n_correct": 145,
+   "n_wrong": 15,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.725,
+     "cov": 0.725,
+     "n": 40,
+     "nanswered": 29,
+     "ncorrect": 29
+    },
+    "ob|delay": {
+     "U": 0.1,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 4
+    },
+    "ob|disk": {
+     "U": 0.425,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 17
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.5,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 20
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.25,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 12
+    },
+    "ss|delay": {
+     "U": -0.075,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 5
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 15
+    },
+    "ss|loss": {
+     "U": -0.075,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 3
+    },
+    "ss|mem": {
+     "U": 0.2,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "ss|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.2,
+     "n": 15,
+     "nanswered": 3,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.90625,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.17829457364341086,
+   "utility_cluster_avg": 0.2013888888888889
+  },
+  "0f34e9040d5a": {
+   "config": {
+    "C": 0.1,
+    "features": "base",
+    "gate": {
+     "min_margin": 0.0,
+     "min_tgap": 1.0,
+     "require_fci": false
+    },
+    "mode": "thr_oof",
+    "p_star": null
+   },
+   "config_id": "v41_base_C0.1_thr_oof_g0-1-0",
+   "coverage": 0.3767441860465116,
+   "n": 645,
+   "n_answered": 243,
+   "n_correct": 209,
+   "n_wrong": 34,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.9,
+     "n": 40,
+     "nanswered": 36,
+     "ncorrect": 35
+    },
+    "ob|delay": {
+     "U": 0.0,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 8
+    },
+    "ob|disk": {
+     "U": 0.4,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 20
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 12
+    },
+    "ob|mem": {
+     "U": 0.575,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 23
+    },
+    "ob|socket": {
+     "U": 0.7333333333333333,
+     "cov": 0.7333333333333333,
+     "n": 15,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|cpu": {
+     "U": 0.35,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 20
+    },
+    "ss|delay": {
+     "U": 0.0,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 10
+    },
+    "ss|disk": {
+     "U": 0.45,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 22
+    },
+    "ss|loss": {
+     "U": -0.025,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 9
+    },
+    "ss|mem": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ss|socket": {
+     "U": 0.6666666666666666,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "tt|cpu": {
+     "U": 0.05,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 4
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 2
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8600823045267489,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.2186046511627907,
+   "utility_cluster_avg": 0.2537037037037037
+  },
+  "0f8eaf8e4e6c": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "bayes",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_base_C1_bayes_p0.6667",
+   "coverage": 0.3023255813953488,
+   "n": 645,
+   "n_answered": 195,
+   "n_correct": 174,
+   "n_wrong": 21,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.15,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 6
+    },
+    "ob|disk": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.325,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 15
+    },
+    "ss|delay": {
+     "U": -0.1,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 8
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.3,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 12
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8923076923076924,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.20465116279069767,
+   "utility_cluster_avg": 0.23425925925925928
+  },
+  "217a2e505d5b": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "thr_oof_sys",
+    "p_star": null
+   },
+   "config_id": "v41_base_C1_thr_oof_sys",
+   "coverage": 0.29767441860465116,
+   "n": 645,
+   "n_answered": 192,
+   "n_correct": 170,
+   "n_wrong": 22,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "ob|disk": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.325,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 15
+    },
+    "ss|delay": {
+     "U": -0.025,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 5
+    },
+    "ss|disk": {
+     "U": 0.4,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 18
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 8
+    },
+    "ss|mem": {
+     "U": 0.3,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 12
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.13333333333333333,
+     "cov": 0.13333333333333333,
+     "n": 15,
+     "nanswered": 2,
+     "ncorrect": 2
+    }
+   },
+   "precision": 0.8854166666666666,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.19534883720930232,
+   "utility_cluster_avg": 0.22129629629629627
+  },
+  "234c81e69174": {
+   "config": {
+    "C": 0.1,
+    "features": "base",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_base_C0.1_bayes_sys_p0.6667",
+   "coverage": 0.32558139534883723,
+   "n": 645,
+   "n_answered": 210,
+   "n_correct": 174,
+   "n_wrong": 36,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.0,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 6
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": -0.2,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.3,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 14
+    },
+    "ss|delay": {
+     "U": -0.25,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 8
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.275,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 13
+    },
+    "ss|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8285714285714286,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.15813953488372093,
+   "utility_cluster_avg": 0.1902777777777778
+  },
+  "23861e6bc878": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_base_C1_bayes_sys_p0.6667",
+   "coverage": 0.3085271317829457,
+   "n": 645,
+   "n_answered": 199,
+   "n_correct": 177,
+   "n_wrong": 22,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.1,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 6
+    },
+    "ob|disk": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.325,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 15
+    },
+    "ss|delay": {
+     "U": -0.075,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 9
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|loss": {
+     "U": -0.075,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 7
+    },
+    "ss|mem": {
+     "U": 0.325,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 13
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8894472361809045,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.2062015503875969,
+   "utility_cluster_avg": 0.23564814814814816
+  },
+  "238a1a551352": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.6667",
+   "coverage": 0.3364341085271318,
+   "n": 645,
+   "n_answered": 217,
+   "n_correct": 189,
+   "n_wrong": 28,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.85,
+     "cov": 0.85,
+     "n": 40,
+     "nanswered": 34,
+     "ncorrect": 34
+    },
+    "ob|delay": {
+     "U": 0.225,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 11
+    },
+    "ob|disk": {
+     "U": 0.275,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 19
+    },
+    "ob|loss": {
+     "U": -0.15,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.45,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 20
+    },
+    "ss|delay": {
+     "U": -0.125,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.8709677419354839,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.2062015503875969,
+   "utility_cluster_avg": 0.22407407407407406
+  },
+  "25043f61c54a": {
+   "config": {
+    "C": 0.1,
+    "features": "ext",
+    "gate": null,
+    "mode": "thr_oof_sys",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C0.1_thr_oof_sys",
+   "coverage": 0.29457364341085274,
+   "n": 645,
+   "n_answered": 190,
+   "n_correct": 165,
+   "n_wrong": 25,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.075,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 5
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": 0.0,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 8
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6666666666666666,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|cpu": {
+     "U": 0.425,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 19
+    },
+    "ss|delay": {
+     "U": -0.075,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 15
+    },
+    "ss|loss": {
+     "U": -0.1,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.175,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 5
+    },
+    "tt|cpu": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.4,
+     "n": 15,
+     "nanswered": 6,
+     "ncorrect": 5
+    }
+   },
+   "precision": 0.868421052631579,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.17829457364341086,
+   "utility_cluster_avg": 0.19212962962962965
+  },
+  "253859891001": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.6
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.6",
+   "coverage": 0.4,
+   "n": 645,
+   "n_answered": 258,
+   "n_correct": 212,
+   "n_wrong": 46,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.925,
+     "cov": 0.925,
+     "n": 40,
+     "nanswered": 37,
+     "ncorrect": 37
+    },
+    "ob|delay": {
+     "U": 0.125,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 11
+    },
+    "ob|disk": {
+     "U": 0.35,
+     "cov": 0.65,
+     "n": 40,
+     "nanswered": 26,
+     "ncorrect": 22
+    },
+    "ob|loss": {
+     "U": -0.2,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.625,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 25
+    },
+    "ob|socket": {
+     "U": 0.7333333333333333,
+     "cov": 0.7333333333333333,
+     "n": 15,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|cpu": {
+     "U": 0.475,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 21
+    },
+    "ss|delay": {
+     "U": -0.225,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 9
+    },
+    "ss|disk": {
+     "U": 0.425,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 10
+    },
+    "ss|mem": {
+     "U": 0.325,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 13
+    },
+    "ss|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.8666666666666667,
+     "n": 15,
+     "nanswered": 13,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.4,
+     "n": 15,
+     "nanswered": 6,
+     "ncorrect": 5
+    }
+   },
+   "precision": 0.8217054263565892,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.18604651162790697,
+   "utility_cluster_avg": 0.20138888888888892
+  },
+  "2b75453d42b0": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": {
+     "min_margin": 0.0,
+     "min_tgap": 0.0,
+     "require_fci": true
+    },
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.6667_g0-0-1",
+   "coverage": 0.32868217054263565,
+   "n": 645,
+   "n_answered": 212,
+   "n_correct": 184,
+   "n_wrong": 28,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.825,
+     "n": 40,
+     "nanswered": 33,
+     "ncorrect": 33
+    },
+    "ob|delay": {
+     "U": 0.225,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 11
+    },
+    "ob|disk": {
+     "U": 0.275,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 19
+    },
+    "ob|loss": {
+     "U": -0.15,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.575,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 23
+    },
+    "ob|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "ss|cpu": {
+     "U": 0.4,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 18
+    },
+    "ss|delay": {
+     "U": -0.125,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.8679245283018868,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.19844961240310077,
+   "utility_cluster_avg": 0.21481481481481485
+  },
+  "38cde1f44819": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": {
+     "min_margin": 0.0,
+     "min_tgap": 1.0,
+     "require_fci": false
+    },
+    "mode": "thr_oof",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C1_thr_oof_g0-1-0",
+   "coverage": 0.3333333333333333,
+   "n": 645,
+   "n_answered": 215,
+   "n_correct": 190,
+   "n_wrong": 25,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.875,
+     "cov": 0.875,
+     "n": 40,
+     "nanswered": 35,
+     "ncorrect": 35
+    },
+    "ob|delay": {
+     "U": 0.05,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 8
+    },
+    "ob|disk": {
+     "U": 0.35,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 18
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ob|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "ss|cpu": {
+     "U": 0.35,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 18
+    },
+    "ss|delay": {
+     "U": 0.075,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.475,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.025,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 11
+    },
+    "ss|mem": {
+     "U": 0.325,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 13
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.1,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 4
+    },
+    "tt|delay": {
+     "U": 0.05,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 2
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8837209302325582,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.21705426356589147,
+   "utility_cluster_avg": 0.24305555555555555
+  },
+  "3a7cf0a3b298": {
+   "config": {
+    "C": 0.1,
+    "features": "base",
+    "gate": null,
+    "mode": "bayes",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_base_C0.1_bayes_p0.6667",
+   "coverage": 0.3178294573643411,
+   "n": 645,
+   "n_answered": 205,
+   "n_correct": 171,
+   "n_wrong": 34,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.775,
+     "cov": 0.775,
+     "n": 40,
+     "nanswered": 31,
+     "ncorrect": 31
+    },
+    "ob|delay": {
+     "U": 0.025,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 5
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": -0.2,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.3,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 14
+    },
+    "ss|delay": {
+     "U": -0.2,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 8
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.275,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 13
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8341463414634146,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.15968992248062017,
+   "utility_cluster_avg": 0.18935185185185185
+  },
+  "3ebe106bbf17": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": {
+     "min_margin": 0.03,
+     "min_tgap": 0.0,
+     "require_fci": false
+    },
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.6667_g0.03-0-0",
+   "coverage": 0.3023255813953488,
+   "n": 645,
+   "n_answered": 195,
+   "n_correct": 178,
+   "n_wrong": 17,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.825,
+     "n": 40,
+     "nanswered": 33,
+     "ncorrect": 33
+    },
+    "ob|delay": {
+     "U": 0.2,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 10
+    },
+    "ob|disk": {
+     "U": 0.425,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 19
+    },
+    "ob|loss": {
+     "U": 0.05,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.55,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 22
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.4,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 18
+    },
+    "ss|delay": {
+     "U": 0.075,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.5,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.075,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 5
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.4,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 8
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.9128205128205128,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.22325581395348837,
+   "utility_cluster_avg": 0.23240740740740742
+  },
+  "480fa3c780a4": {
+   "config": {
+    "C": 0.1,
+    "features": "ext",
+    "gate": null,
+    "mode": "thr_in",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C0.1_thr_in",
+   "coverage": 0.32558139534883723,
+   "n": 645,
+   "n_answered": 210,
+   "n_correct": 184,
+   "n_wrong": 26,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.15,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 10
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": -0.075,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 9
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.475,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 21
+    },
+    "ss|delay": {
+     "U": -0.025,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.45,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.275,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 5
+    },
+    "tt|cpu": {
+     "U": 0.15,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 6
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.05,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 2
+    },
+    "tt|loss": {
+     "U": -0.025,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 1
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.13333333333333333,
+     "cov": 0.3333333333333333,
+     "n": 15,
+     "nanswered": 5,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8761904761904762,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.20465116279069767,
+   "utility_cluster_avg": 0.20648148148148152
+  },
+  "64fa05a036f8": {
+   "config": {
+    "C": 0.1,
+    "features": "base",
+    "gate": null,
+    "mode": "thr_oof",
+    "p_star": null
+   },
+   "config_id": "v41_base_C0.1_thr_oof",
+   "coverage": 0.2589147286821705,
+   "n": 645,
+   "n_answered": 167,
+   "n_correct": 144,
+   "n_wrong": 23,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.1,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 4
+    },
+    "ob|disk": {
+     "U": 0.425,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 17
+    },
+    "ob|loss": {
+     "U": -0.225,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 11
+    },
+    "ob|mem": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.3,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 14
+    },
+    "ss|delay": {
+     "U": 0.0,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 6
+    },
+    "ss|disk": {
+     "U": 0.35,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 14
+    },
+    "ss|loss": {
+     "U": -0.125,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 3
+    },
+    "ss|mem": {
+     "U": 0.125,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 7
+    },
+    "ss|socket": {
+     "U": 0.2,
+     "cov": 0.2,
+     "n": 15,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8622754491017964,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.15193798449612403,
+   "utility_cluster_avg": 0.1685185185185185
+  },
+  "7afe8e2b6719": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "bayes",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C1_bayes_p0.6667",
+   "coverage": 0.32868217054263565,
+   "n": 645,
+   "n_answered": 212,
+   "n_correct": 185,
+   "n_wrong": 27,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.825,
+     "n": 40,
+     "nanswered": 33,
+     "ncorrect": 33
+    },
+    "ob|delay": {
+     "U": 0.2,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 10
+    },
+    "ob|disk": {
+     "U": 0.275,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 19
+    },
+    "ob|loss": {
+     "U": -0.15,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": -0.075,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.5,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": 0.0,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.4,
+     "n": 15,
+     "nanswered": 6,
+     "ncorrect": 5
+    }
+   },
+   "precision": 0.8726415094339622,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.20310077519379846,
+   "utility_cluster_avg": 0.22592592592592592
+  },
+  "8431bd823e58": {
+   "config": {
+    "C": 0.1,
+    "features": "ext",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C0.1_bayes_sys_p0.6667",
+   "coverage": 0.3333333333333333,
+   "n": 645,
+   "n_answered": 215,
+   "n_correct": 186,
+   "n_wrong": 29,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.85,
+     "cov": 0.85,
+     "n": 40,
+     "nanswered": 34,
+     "ncorrect": 34
+    },
+    "ob|delay": {
+     "U": 0.15,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 10
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": -0.075,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 9
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "ss|cpu": {
+     "U": 0.475,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 21
+    },
+    "ss|delay": {
+     "U": -0.125,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.5,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.275,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|socket": {
+     "U": 0.0,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 6
+    },
+    "tt|cpu": {
+     "U": 0.15,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 6
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.025,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 1
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.2,
+     "n": 15,
+     "nanswered": 3,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.8651162790697674,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.19844961240310077,
+   "utility_cluster_avg": 0.20324074074074078
+  },
+  "90165842111e": {
+   "config": {
+    "C": 0.1,
+    "features": "base",
+    "gate": null,
+    "mode": "thr_oof_sys",
+    "p_star": null
+   },
+   "config_id": "v41_base_C0.1_thr_oof_sys",
+   "coverage": 0.31317829457364343,
+   "n": 645,
+   "n_answered": 202,
+   "n_correct": 174,
+   "n_wrong": 28,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.1,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 4
+    },
+    "ob|disk": {
+     "U": 0.425,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": 0.0,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 8
+    },
+    "ob|mem": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": -0.2,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 8
+    },
+    "ss|disk": {
+     "U": 0.475,
+     "cov": 0.55,
+     "n": 40,
+     "nanswered": 22,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 14
+    },
+    "ss|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": 0.0,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 2
+    },
+    "tt|socket": {
+     "U": 0.13333333333333333,
+     "cov": 0.13333333333333333,
+     "n": 15,
+     "nanswered": 2,
+     "ncorrect": 2
+    }
+   },
+   "precision": 0.8613861386138614,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.18294573643410852,
+   "utility_cluster_avg": 0.20324074074074075
+  },
+  "9e9134a9840f": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": {
+     "min_margin": 0.0,
+     "min_tgap": 1.0,
+     "require_fci": false
+    },
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.6667_g0-1-0",
+   "coverage": 0.2961240310077519,
+   "n": 645,
+   "n_answered": 191,
+   "n_correct": 174,
+   "n_wrong": 17,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.825,
+     "n": 40,
+     "nanswered": 33,
+     "ncorrect": 33
+    },
+    "ob|delay": {
+     "U": 0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 8
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 17
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ob|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": 0.1,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 6
+    },
+    "ss|disk": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.1,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 4
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.2,
+     "n": 15,
+     "nanswered": 3,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.9109947643979057,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.21705426356589147,
+   "utility_cluster_avg": 0.24074074074074078
+  },
+  "aebd78bc9df8": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "thr_oof",
+    "p_star": null
+   },
+   "config_id": "v41_base_C1_thr_oof",
+   "coverage": 0.30387596899224806,
+   "n": 645,
+   "n_answered": 196,
+   "n_correct": 174,
+   "n_wrong": 22,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.1,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 6
+    },
+    "ob|disk": {
+     "U": 0.45,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 18
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.325,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": -0.025,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 5
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|loss": {
+     "U": -0.075,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 7
+    },
+    "ss|mem": {
+     "U": 0.3,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 12
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8877551020408163,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.20155038759689922,
+   "utility_cluster_avg": 0.2314814814814815
+  },
+  "ba190ae58924": {
+   "config": {
+    "C": 0.1,
+    "features": "ext",
+    "gate": null,
+    "mode": "bayes",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C0.1_bayes_p0.6667",
+   "coverage": 0.33798449612403103,
+   "n": 645,
+   "n_answered": 218,
+   "n_correct": 188,
+   "n_wrong": 30,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.85,
+     "cov": 0.85,
+     "n": 40,
+     "nanswered": 34,
+     "ncorrect": 34
+    },
+    "ob|delay": {
+     "U": 0.15,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 10
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": -0.15,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.45,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 20
+    },
+    "ss|delay": {
+     "U": -0.075,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.5,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.275,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|socket": {
+     "U": 0.0,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 6
+    },
+    "tt|cpu": {
+     "U": 0.15,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 6
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.025,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 1
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8623853211009175,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.19844961240310077,
+   "utility_cluster_avg": 0.2078703703703704
+  },
+  "c13a0065dab0": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.6
+   },
+   "config_id": "v41_base_C1_bayes_sys_p0.6",
+   "coverage": 0.3891472868217054,
+   "n": 645,
+   "n_answered": 251,
+   "n_correct": 205,
+   "n_wrong": 46,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.925,
+     "cov": 0.925,
+     "n": 40,
+     "nanswered": 37,
+     "ncorrect": 37
+    },
+    "ob|delay": {
+     "U": -0.075,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 9
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.7,
+     "n": 40,
+     "nanswered": 28,
+     "ncorrect": 23
+    },
+    "ob|loss": {
+     "U": -0.15,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 12
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.7333333333333333,
+     "cov": 0.7333333333333333,
+     "n": 15,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 19
+    },
+    "ss|delay": {
+     "U": -0.225,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 9
+    },
+    "ss|disk": {
+     "U": 0.35,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.15,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 8
+    },
+    "ss|mem": {
+     "U": 0.35,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 16
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8167330677290837,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.17519379844961241,
+   "utility_cluster_avg": 0.2125
+  },
+  "c6973a567493": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "thr_oof",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C1_thr_oof",
+   "coverage": 0.3023255813953488,
+   "n": 645,
+   "n_answered": 195,
+   "n_correct": 177,
+   "n_wrong": 18,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.825,
+     "n": 40,
+     "nanswered": 33,
+     "ncorrect": 33
+    },
+    "ob|delay": {
+     "U": 0.1,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 6
+    },
+    "ob|disk": {
+     "U": 0.425,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 19
+    },
+    "ob|loss": {
+     "U": 0.0,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": 0.075,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 5
+    },
+    "ss|disk": {
+     "U": 0.475,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 19
+    },
+    "ss|loss": {
+     "U": -0.025,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 5
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.4,
+     "n": 15,
+     "nanswered": 6,
+     "ncorrect": 5
+    }
+   },
+   "precision": 0.9076923076923077,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.2186046511627907,
+   "utility_cluster_avg": 0.23981481481481484
+  },
+  "c8f4ca11943b": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "bayes_sys",
+    "p_star": 0.75
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.75",
+   "coverage": 0.2558139534883721,
+   "n": 645,
+   "n_answered": 165,
+   "n_correct": 151,
+   "n_wrong": 14,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "ob|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ob|loss": {
+     "U": -0.025,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 9
+    },
+    "ob|mem": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.3,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 14
+    },
+    "ss|delay": {
+     "U": 0.05,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 6
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 15
+    },
+    "ss|loss": {
+     "U": -0.075,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 3
+    },
+    "ss|mem": {
+     "U": 0.175,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.13333333333333333,
+     "cov": 0.13333333333333333,
+     "n": 15,
+     "nanswered": 2,
+     "ncorrect": 2
+    }
+   },
+   "precision": 0.9151515151515152,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.19069767441860466,
+   "utility_cluster_avg": 0.20787037037037037
+  },
+  "d38229fec11a": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": {
+     "min_margin": 0.0,
+     "min_tgap": 1.0,
+     "require_fci": true
+    },
+    "mode": "bayes_sys",
+    "p_star": 0.6667
+   },
+   "config_id": "v41_ext_C1_bayes_sys_p0.6667_g0-1-1",
+   "coverage": 0.2961240310077519,
+   "n": 645,
+   "n_answered": 191,
+   "n_correct": 174,
+   "n_wrong": 17,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.825,
+     "cov": 0.825,
+     "n": 40,
+     "nanswered": 33,
+     "ncorrect": 33
+    },
+    "ob|delay": {
+     "U": 0.15,
+     "cov": 0.225,
+     "n": 40,
+     "nanswered": 9,
+     "ncorrect": 8
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 17
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ob|socket": {
+     "U": 0.5333333333333333,
+     "cov": 0.5333333333333333,
+     "n": 15,
+     "nanswered": 8,
+     "ncorrect": 8
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": 0.1,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 6
+    },
+    "ss|disk": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.1,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 4
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.2,
+     "n": 15,
+     "nanswered": 3,
+     "ncorrect": 3
+    }
+   },
+   "precision": 0.9109947643979057,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.21705426356589147,
+   "utility_cluster_avg": 0.24074074074074078
+  },
+  "d71b78bb4f8d": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "thr_oof_sys",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C1_thr_oof_sys",
+   "coverage": 0.3147286821705426,
+   "n": 645,
+   "n_answered": 203,
+   "n_correct": 179,
+   "n_wrong": 24,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.9,
+     "cov": 0.9,
+     "n": 40,
+     "nanswered": 36,
+     "ncorrect": 36
+    },
+    "ob|delay": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": 0.0,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.475,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 19
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": 0.075,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 5
+    },
+    "ss|disk": {
+     "U": 0.5,
+     "cov": 0.5,
+     "n": 40,
+     "nanswered": 20,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.025,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 5
+    },
+    "ss|mem": {
+     "U": 0.25,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 10
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": -0.075,
+     "cov": 0.3,
+     "n": 40,
+     "nanswered": 12,
+     "ncorrect": 7
+    },
+    "tt|delay": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": 0.025,
+     "cov": 0.1,
+     "n": 40,
+     "nanswered": 4,
+     "ncorrect": 3
+    },
+    "tt|socket": {
+     "U": 0.13333333333333333,
+     "cov": 0.13333333333333333,
+     "n": 15,
+     "nanswered": 2,
+     "ncorrect": 2
+    }
+   },
+   "precision": 0.8817733990147784,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.20310077519379846,
+   "utility_cluster_avg": 0.2236111111111111
+  },
+  "d862cd26a6e7": {
+   "config": {
+    "C": 1.0,
+    "features": "ext",
+    "gate": null,
+    "mode": "thr_in",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C1_thr_in",
+   "coverage": 0.35348837209302325,
+   "n": 645,
+   "n_answered": 228,
+   "n_correct": 197,
+   "n_wrong": 31,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.925,
+     "cov": 0.925,
+     "n": 40,
+     "nanswered": 37,
+     "ncorrect": 37
+    },
+    "ob|delay": {
+     "U": 0.2,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 10
+    },
+    "ob|disk": {
+     "U": 0.275,
+     "cov": 0.575,
+     "n": 40,
+     "nanswered": 23,
+     "ncorrect": 19
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "ss|cpu": {
+     "U": 0.45,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 20
+    },
+    "ss|delay": {
+     "U": -0.15,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 8
+    },
+    "ss|disk": {
+     "U": 0.525,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 21
+    },
+    "ss|loss": {
+     "U": -0.05,
+     "cov": 0.25,
+     "n": 40,
+     "nanswered": 10,
+     "ncorrect": 6
+    },
+    "ss|mem": {
+     "U": 0.325,
+     "cov": 0.325,
+     "n": 40,
+     "nanswered": 13,
+     "ncorrect": 13
+    },
+    "ss|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.6666666666666666,
+     "n": 15,
+     "nanswered": 10,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.15,
+     "n": 40,
+     "nanswered": 6,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.15,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.2,
+     "cov": 0.4,
+     "n": 15,
+     "nanswered": 6,
+     "ncorrect": 5
+    }
+   },
+   "precision": 0.8640350877192983,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.20930232558139536,
+   "utility_cluster_avg": 0.23148148148148154
+  },
+  "e34b24844e7e": {
+   "config": {
+    "C": 0.1,
+    "features": "ext",
+    "gate": null,
+    "mode": "thr_oof",
+    "p_star": null
+   },
+   "config_id": "v41_ext_C0.1_thr_oof",
+   "coverage": 0.3147286821705426,
+   "n": 645,
+   "n_answered": 203,
+   "n_correct": 174,
+   "n_wrong": 29,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.8,
+     "cov": 0.8,
+     "n": 40,
+     "nanswered": 32,
+     "ncorrect": 32
+    },
+    "ob|delay": {
+     "U": 0.025,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 11
+    },
+    "ob|disk": {
+     "U": 0.325,
+     "cov": 0.625,
+     "n": 40,
+     "nanswered": 25,
+     "ncorrect": 21
+    },
+    "ob|loss": {
+     "U": -0.075,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 9
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.4666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|cpu": {
+     "U": 0.4,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 18
+    },
+    "ss|delay": {
+     "U": -0.025,
+     "cov": 0.275,
+     "n": 40,
+     "nanswered": 11,
+     "ncorrect": 7
+    },
+    "ss|disk": {
+     "U": 0.45,
+     "cov": 0.525,
+     "n": 40,
+     "nanswered": 21,
+     "ncorrect": 20
+    },
+    "ss|loss": {
+     "U": -0.1,
+     "cov": 0.2,
+     "n": 40,
+     "nanswered": 8,
+     "ncorrect": 4
+    },
+    "ss|mem": {
+     "U": 0.175,
+     "cov": 0.175,
+     "n": 40,
+     "nanswered": 7,
+     "ncorrect": 7
+    },
+    "ss|socket": {
+     "U": 0.06666666666666667,
+     "cov": 0.4666666666666667,
+     "n": 15,
+     "nanswered": 7,
+     "ncorrect": 5
+    },
+    "tt|cpu": {
+     "U": 0.125,
+     "cov": 0.125,
+     "n": 40,
+     "nanswered": 5,
+     "ncorrect": 5
+    },
+    "tt|delay": {
+     "U": 0.0,
+     "cov": 0.0,
+     "n": 40,
+     "nanswered": 0,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.05,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 2
+    },
+    "tt|loss": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.05,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 0
+    },
+    "tt|socket": {
+     "U": 0.13333333333333333,
+     "cov": 0.13333333333333333,
+     "n": 15,
+     "nanswered": 2,
+     "ncorrect": 2
+    }
+   },
+   "precision": 0.8571428571428571,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.17984496124031008,
+   "utility_cluster_avg": 0.18425925925925926
+  },
+  "e6a967989a85": {
+   "config": {
+    "C": 1.0,
+    "features": "base",
+    "gate": null,
+    "mode": "thr_in",
+    "p_star": null
+   },
+   "config_id": "v41_base_C1_thr_in",
+   "coverage": 0.35968992248062015,
+   "n": 645,
+   "n_answered": 232,
+   "n_correct": 190,
+   "n_wrong": 42,
+   "per_cluster": {
+    "ob|cpu": {
+     "U": 0.775,
+     "cov": 0.775,
+     "n": 40,
+     "nanswered": 31,
+     "ncorrect": 31
+    },
+    "ob|delay": {
+     "U": -0.175,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 9
+    },
+    "ob|disk": {
+     "U": 0.375,
+     "cov": 0.675,
+     "n": 40,
+     "nanswered": 27,
+     "ncorrect": 23
+    },
+    "ob|loss": {
+     "U": -0.05,
+     "cov": 0.4,
+     "n": 40,
+     "nanswered": 16,
+     "ncorrect": 10
+    },
+    "ob|mem": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 40,
+     "nanswered": 24,
+     "ncorrect": 24
+    },
+    "ob|socket": {
+     "U": 0.7333333333333333,
+     "cov": 0.7333333333333333,
+     "n": 15,
+     "nanswered": 11,
+     "ncorrect": 11
+    },
+    "ss|cpu": {
+     "U": 0.325,
+     "cov": 0.475,
+     "n": 40,
+     "nanswered": 19,
+     "ncorrect": 17
+    },
+    "ss|delay": {
+     "U": -0.175,
+     "cov": 0.425,
+     "n": 40,
+     "nanswered": 17,
+     "ncorrect": 9
+    },
+    "ss|disk": {
+     "U": 0.375,
+     "cov": 0.45,
+     "n": 40,
+     "nanswered": 18,
+     "ncorrect": 17
+    },
+    "ss|loss": {
+     "U": -0.175,
+     "cov": 0.35,
+     "n": 40,
+     "nanswered": 14,
+     "ncorrect": 7
+    },
+    "ss|mem": {
+     "U": 0.3,
+     "cov": 0.375,
+     "n": 40,
+     "nanswered": 15,
+     "ncorrect": 14
+    },
+    "ss|socket": {
+     "U": 0.6,
+     "cov": 0.6,
+     "n": 15,
+     "nanswered": 9,
+     "ncorrect": 9
+    },
+    "tt|cpu": {
+     "U": 0.075,
+     "cov": 0.075,
+     "n": 40,
+     "nanswered": 3,
+     "ncorrect": 3
+    },
+    "tt|delay": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|disk": {
+     "U": 0.025,
+     "cov": 0.025,
+     "n": 40,
+     "nanswered": 1,
+     "ncorrect": 1
+    },
+    "tt|loss": {
+     "U": -0.1,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 0
+    },
+    "tt|mem": {
+     "U": -0.025,
+     "cov": 0.05,
+     "n": 40,
+     "nanswered": 2,
+     "ncorrect": 1
+    },
+    "tt|socket": {
+     "U": 0.26666666666666666,
+     "cov": 0.26666666666666666,
+     "n": 15,
+     "nanswered": 4,
+     "ncorrect": 4
+    }
+   },
+   "precision": 0.8189655172413793,
+   "top1_acc_all": 0.5426356589147286,
+   "utility": 0.16434108527131783,
+   "utility_cluster_avg": 0.20277777777777778
+  }
+ },
+ "n_distinct_candidate_configs": 29,
+ "paired_cluster_bootstrap_v41_minus_v4": {
+  "B": 5000,
+  "ci95": [
+   0.018604651162790697,
+   0.12686567164179105
+  ],
+  "frac_gt0": 0.9972,
+  "mean_diff": 0.07131782945736434,
+  "note": "descriptive; selection-biased (best of N)"
+ },
+ "reference_v4_refit": {
+  "coverage": 0.31937984496124033,
+  "n": 645,
+  "n_answered": 206,
+  "n_correct": 170,
+  "n_wrong": 36,
+  "per_cluster": {
+   "ob|cpu": {
+    "U": 0.775,
+    "cov": 0.775,
+    "n": 40,
+    "nanswered": 31,
+    "ncorrect": 31
+   },
+   "ob|delay": {
+    "U": 0.05,
+    "cov": 0.125,
+    "n": 40,
+    "nanswered": 5,
+    "ncorrect": 4
+   },
+   "ob|disk": {
+    "U": 0.375,
+    "cov": 0.6,
+    "n": 40,
+    "nanswered": 24,
+    "ncorrect": 21
+   },
+   "ob|loss": {
+    "U": -0.3,
+    "cov": 0.6,
+    "n": 40,
+    "nanswered": 24,
+    "ncorrect": 12
+   },
+   "ob|mem": {
+    "U": 0.6,
+    "cov": 0.6,
+    "n": 40,
+    "nanswered": 24,
+    "ncorrect": 24
+   },
+   "ob|socket": {
+    "U": 0.6,
+    "cov": 0.6,
+    "n": 15,
+    "nanswered": 9,
+    "ncorrect": 9
+   },
+   "ss|cpu": {
+    "U": 0.3,
+    "cov": 0.375,
+    "n": 40,
+    "nanswered": 15,
+    "ncorrect": 14
+   },
+   "ss|delay": {
+    "U": -0.225,
+    "cov": 0.375,
+    "n": 40,
+    "nanswered": 15,
+    "ncorrect": 7
+   },
+   "ss|disk": {
+    "U": 0.375,
+    "cov": 0.45,
+    "n": 40,
+    "nanswered": 18,
+    "ncorrect": 17
+   },
+   "ss|loss": {
+    "U": -0.175,
+    "cov": 0.2,
+    "n": 40,
+    "nanswered": 8,
+    "ncorrect": 3
+   },
+   "ss|mem": {
+    "U": 0.275,
+    "cov": 0.35,
+    "n": 40,
+    "nanswered": 14,
+    "ncorrect": 13
+   },
+   "ss|socket": {
+    "U": 0.4666666666666667,
+    "cov": 0.4666666666666667,
+    "n": 15,
+    "nanswered": 7,
+    "ncorrect": 7
+   },
+   "tt|cpu": {
+    "U": 0.075,
+    "cov": 0.075,
+    "n": 40,
+    "nanswered": 3,
+    "ncorrect": 3
+   },
+   "tt|delay": {
+    "U": -0.05,
+    "cov": 0.025,
+    "n": 40,
+    "nanswered": 1,
+    "ncorrect": 0
+   },
+   "tt|disk": {
+    "U": 0.025,
+    "cov": 0.025,
+    "n": 40,
+    "nanswered": 1,
+    "ncorrect": 1
+   },
+   "tt|loss": {
+    "U": -0.1,
+    "cov": 0.05,
+    "n": 40,
+    "nanswered": 2,
+    "ncorrect": 0
+   },
+   "tt|mem": {
+    "U": -0.05,
+    "cov": 0.025,
+    "n": 40,
+    "nanswered": 1,
+    "ncorrect": 0
+   },
+   "tt|socket": {
+    "U": 0.26666666666666666,
+    "cov": 0.26666666666666666,
+    "n": 15,
+    "nanswered": 4,
+    "ncorrect": 4
+   }
+  },
+  "precision": 0.8252427184466019,
+  "top1_acc_all": 0.5426356589147286,
+  "utility": 0.15193798449612403,
+  "utility_cluster_avg": 0.1824074074074074
+ }
+}

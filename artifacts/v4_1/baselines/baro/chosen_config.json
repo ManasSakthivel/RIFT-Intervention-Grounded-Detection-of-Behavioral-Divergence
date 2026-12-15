@@ -1,0 +1,28 @@
+{
+ "config_hash": "c5f92bd2f904",
+ "cv": {
+  "cv_ac1_all": 0.48623853211009177,
+  "cv_coverage": 0.5779816513761468,
+  "cv_precision": 0.8412698412698413,
+  "cv_utility": 0.30275229357798167,
+  "n_clusters": 18
+ },
+ "feature_note": "v4 features",
+ "grid_size": 40,
+ "label": "baro",
+ "method": "baro",
+ "n_cases_of_645": 109,
+ "n_configs_tried": 40,
+ "params": {
+  "rows": 100,
+  "scaler": "robust",
+  "stat": "p95"
+ },
+ "raw_arm_dev": {
+  "ac1": 0.5779816513761468,
+  "n_cases": 109,
+  "n_errors": 0,
+  "utility": -0.26605504587155965
+ },
+ "rule": "max LOCO-CV (clusters = system x fault_type) mean utility lambda=2 kappa=0.05 of the calibrated arm over pooled dev data (RE1+RE2, 645 cases); tie: raw AC@1, then default"
+}

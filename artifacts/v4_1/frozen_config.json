@@ -1,0 +1,26 @@
+{
+ "config": {
+  "C": 1.0,
+  "features": "ext",
+  "gate": {
+   "min_margin": 0.03,
+   "min_tgap": 0.0,
+   "require_fci": false
+  },
+  "mode": "bayes_sys",
+  "p_star": 0.6667
+ },
+ "config_hash": "3ebe106bbf17",
+ "config_id": "v41_ext_C1_bayes_sys_p0.6667_g0.03-0-0",
+ "selection": {
+  "criterion": "max pooled mean dev utility (lambda=2, kappa=0.05, n_do=0) under leave-one-cluster-out CV, clusters=system x fault_type, RE1+RE2 pooled (645 cases, 15 clusters); first max wins",
+  "cv_coverage": 0.3023255813953488,
+  "cv_precision": 0.9128205128205128,
+  "cv_utility": 0.22325581395348837,
+  "dev_not_confirmatory": true,
+  "n_distinct_candidate_configs": 29,
+  "v4_reference_cv_utility": 0.15193798449612403
+ },
+ "v4_config": "artifacts/v4/frozen_config.json",
+ "version": "v4.1"
+}
