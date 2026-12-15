@@ -1,0 +1,39 @@
+{
+ "abstain_score": 0.10687429240899377,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f1_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 9,
+ "predicted_root": null,
+ "ranked": [
+  "ts-price-service",
+  "ts-admin-travel-service",
+  "ts-seat-service",
+  "ts-basic-service",
+  "ts-travel-plan-service",
+  "ts-auth-mongo",
+  "ts-food-service",
+  "ts-route-plan-service"
+ ],
+ "runtime_s": 380.351,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

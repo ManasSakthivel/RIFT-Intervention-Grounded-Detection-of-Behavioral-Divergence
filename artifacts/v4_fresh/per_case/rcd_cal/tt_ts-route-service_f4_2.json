@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.12476103337732997,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f4_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 19,
+ "predicted_root": null,
+ "ranked": [
+  "ts-auth-service",
+  "ts-price-service",
+  "ts-notification-service",
+  "ts-inside-payment-service",
+  "ts-consign-service",
+  "ts-route-mongo",
+  "ts-ui-dashboard",
+  "ts-food-service",
+  "ts-payment-service",
+  "ts-notification-mongo"
+ ],
+ "runtime_s": 1085.061,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0,
+  -9.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

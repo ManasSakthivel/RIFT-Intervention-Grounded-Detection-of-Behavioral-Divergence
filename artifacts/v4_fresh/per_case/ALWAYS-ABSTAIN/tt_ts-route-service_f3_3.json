@@ -1,0 +1,18 @@
+{
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f3_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "ALWAYS-ABSTAIN",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.0,
+ "score": null,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

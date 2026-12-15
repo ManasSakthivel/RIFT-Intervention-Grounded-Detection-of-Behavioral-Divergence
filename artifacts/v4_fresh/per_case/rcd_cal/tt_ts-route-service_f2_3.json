@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.12476103337732997,
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f2_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 14,
+ "predicted_root": null,
+ "ranked": [
+  "ts-news-service",
+  "ts-route-service",
+  "ts-admin-basic-info-service",
+  "ts-admin-user-service",
+  "ts-contacts-mongo",
+  "ts-user-mongo",
+  "ts-notification-mongo",
+  "ts-assurance-mongo",
+  "ts-ticketinfo-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 758.965,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -9.0,
+  -11.0,
+  -12.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

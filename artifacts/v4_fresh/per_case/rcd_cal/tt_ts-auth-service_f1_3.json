@@ -1,0 +1,31 @@
+{
+ "abstain_score": 0.06688200143755543,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f1_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 5,
+ "predicted_root": null,
+ "ranked": [
+  "ts-order-service",
+  "ts-travel-service",
+  "ts-security-service",
+  "ts-food-mysql"
+ ],
+ "runtime_s": 356.209,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

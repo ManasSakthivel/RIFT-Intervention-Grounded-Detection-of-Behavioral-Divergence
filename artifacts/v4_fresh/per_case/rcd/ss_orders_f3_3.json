@@ -1,0 +1,39 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_f3_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 11,
+ "predicted_root": "shipping",
+ "ranked": [
+  "shipping",
+  "orders",
+  "payment",
+  "front-end",
+  "user-db",
+  "session-db",
+  "user",
+  "carts-db"
+ ],
+ "runtime_s": 135.64,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -6.0,
+  -7.0,
+  -9.0,
+  -10.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

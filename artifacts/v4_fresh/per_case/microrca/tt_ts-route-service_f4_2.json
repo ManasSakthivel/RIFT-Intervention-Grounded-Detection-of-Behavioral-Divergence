@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_f4_2",
+ "config_id": "1f871018043d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f4",
+ "method": "microrca",
+ "n_do": 0,
+ "n_indicators": 35,
+ "predicted_root": "ts-route-service",
+ "ranked": [
+  "ts-route-service",
+  "ts-food-service",
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-travel2-service",
+  "ts-seat-service",
+  "ts-order-other-service",
+  "ts-preserve-other-service",
+  "ts-order-service",
+  "ts-admin-basic-info-service"
+ ],
+ "runtime_s": 0.738,
+ "scores": [
+  0.08307352995342017,
+  0.08030349433920736,
+  0.06880365195308089,
+  0.0589974698513106,
+  0.029437467964348762,
+  0.023946310642875075,
+  0.020486167855997377,
+  0.014919401048100725,
+  0.009919954384840154,
+  0.009276018630591921
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

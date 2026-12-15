@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_adservice_f4_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 69,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "adservice",
+  "frontend",
+  "currencyservice",
+  "recommendationservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.452,
+ "score": 0.48117183510610384,
+ "suite": "RE3",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false,
+ "v41_reason": "ANSWER",
+ "v41_threshold": 0.6667,
+ "v4_answered": false,
+ "v4_score": 0.48117183510610384
+}

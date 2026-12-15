@@ -1,0 +1,37 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_cartservice_f1_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 12,
+ "predicted_root": "recommendationservice",
+ "ranked": [
+  "recommendationservice",
+  "currencyservice",
+  "frontend",
+  "shippingservice",
+  "checkoutservice",
+  "redis",
+  "adservice"
+ ],
+ "runtime_s": 75.841,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

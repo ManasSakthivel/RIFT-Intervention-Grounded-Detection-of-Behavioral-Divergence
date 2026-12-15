@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f4_1",
+ "config_id": "c5f92bd2f904",
+ "correct": true,
+ "error": null,
+ "fault_type": "f4",
+ "method": "baro",
+ "n_do": 0,
+ "n_indicators": 219,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-assurance-service",
+  "ts-food-map-mongo",
+  "ts-travel-service",
+  "ts-ticket-office-mongo",
+  "ts-travel-mongo",
+  "ts-payment-mongo",
+  "ts-order-mongo",
+  "ts-train-service",
+  "ts-preserve-service"
+ ],
+ "runtime_s": 0.588,
+ "scores": [
+  22720.75000001669,
+  74.99999999992656,
+  64.99999999993408,
+  61.7922112745173,
+  37.00000000009368,
+  32.999999999965304,
+  31.999999999968775,
+  28.999999999972246,
+  25.499999999975714,
+  17.65697044398312
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

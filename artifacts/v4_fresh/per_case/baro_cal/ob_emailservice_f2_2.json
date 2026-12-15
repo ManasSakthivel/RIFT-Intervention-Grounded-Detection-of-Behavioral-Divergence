@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.8612295910998364,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_f2_2",
+ "config_id": "c5f92bd2f904",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "baro_cal",
+ "n_do": 0,
+ "n_indicators": 44,
+ "predicted_root": "checkoutservice",
+ "ranked": [
+  "checkoutservice",
+  "adservice",
+  "emailservice",
+  "productcatalogservice",
+  "currencyservice",
+  "frontend",
+  "shippingservice",
+  "cartservice",
+  "paymentservice",
+  "recommendationservice"
+ ],
+ "runtime_s": 0.19,
+ "scores": [
+  10.79999999999999,
+  5.9999999999930616,
+  5.922815999999997,
+  5.499505418462108,
+  4.477863287632695,
+  3.3864839251079397,
+  3.2959442819762956,
+  2.0222222222222057,
+  1.665,
+  1.6387854614048598
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": true
+}

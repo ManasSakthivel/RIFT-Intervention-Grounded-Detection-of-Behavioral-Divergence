@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f4_2",
+ "config_id": "c5f92bd2f904",
+ "correct": true,
+ "error": null,
+ "fault_type": "f4",
+ "method": "baro",
+ "n_do": 0,
+ "n_indicators": 217,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-train-service",
+  "ts-payment-service",
+  "ts-inside-payment-service",
+  "ts-order-service",
+  "ts-order-mongo",
+  "ts-travel-service",
+  "ts-food-mongo",
+  "ts-route-service",
+  "ts-consign-price-mongo"
+ ],
+ "runtime_s": 0.77,
+ "scores": [
+  3822.8636363634296,
+  167.39242979243014,
+  122.12767153066552,
+  90.50000000022378,
+  84.06237881706579,
+  82.00000000006071,
+  78.29166666666585,
+  38.99999999996184,
+  38.99999999996184,
+  32.99999999996877
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

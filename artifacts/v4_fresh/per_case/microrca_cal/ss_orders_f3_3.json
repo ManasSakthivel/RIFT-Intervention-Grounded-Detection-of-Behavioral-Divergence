@@ -1,0 +1,21 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_f3_3",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": "PowerIterationFailedConvergence: (PowerIterationFailedConvergence(...), 'power iteration failed to converge within 500 iterations')",
+ "fault_type": "f3",
+ "method": "microrca_cal",
+ "n_do": 0,
+ "n_indicators": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 0.121,
+ "scores": [],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

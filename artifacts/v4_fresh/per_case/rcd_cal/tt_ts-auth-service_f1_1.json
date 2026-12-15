@@ -1,0 +1,35 @@
+{
+ "abstain_score": 0.08768690145918268,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f1_1",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 6,
+ "predicted_root": null,
+ "ranked": [
+  "ts-route-mongo",
+  "ts-admin-travel-service",
+  "ts-travel-service",
+  "ts-preserve-other-service",
+  "ts-contacts-service",
+  "ts-food-map-mongo"
+ ],
+ "runtime_s": 356.852,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

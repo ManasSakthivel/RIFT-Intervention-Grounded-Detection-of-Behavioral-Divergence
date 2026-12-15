@@ -1,0 +1,21 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_emailservice_f5_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": "IndexError: single positional indexer is out-of-bounds",
+ "fault_type": "f5",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 0.006,
+ "scores": [],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": false
+}

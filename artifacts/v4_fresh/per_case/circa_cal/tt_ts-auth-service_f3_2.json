@@ -1,0 +1,17 @@
+{
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f3_2",
+ "correct": false,
+ "crash": true,
+ "error": "NOT_COMPLETED_TIME_LIMIT",
+ "fault_type": "f3",
+ "method": "circa_cal",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": null,
+ "score": null,
+ "system": "tt",
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

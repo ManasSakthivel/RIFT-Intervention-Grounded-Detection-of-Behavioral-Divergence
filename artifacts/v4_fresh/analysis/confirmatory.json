@@ -1,0 +1,80 @@
+{
+ "P1": {
+  "abstain_reference": "ALWAYS-ABSTAIN per-case records",
+  "answered": {
+   "v4": 24
+  },
+  "effect": 0.16666666666666666,
+  "effect_ci": [
+   0.0,
+   0.3222311827956988
+  ],
+  "effect_name": "U_v4 - U_abstain (lambda=2, kappa=0.05)",
+  "evaluable": true,
+  "flags": [],
+  "hypothesis": "U(v4) > U(ALWAYS-ABSTAIN) at lambda=2",
+  "id": "P1",
+  "n": 90,
+  "n_clusters": 13,
+  "p_holm_one_sided": 0.059994000599940006,
+  "p_one_sided": 0.029997000299970003,
+  "verdict": "FAILED / not supported"
+ },
+ "P2": {
+  "abstain_reference": "ALWAYS-ABSTAIN per-case records",
+  "answered": {
+   "v4_1": 39
+  },
+  "effect": 0.23333333333333334,
+  "effect_ci": [
+   -0.011366901776384532,
+   0.4878048780487805
+  ],
+  "effect_name": "U_v4_1 - U_abstain (lambda=2, kappa=0.05)",
+  "evaluable": true,
+  "flags": [],
+  "hypothesis": "U(v4_1) > U(ALWAYS-ABSTAIN) at lambda=2",
+  "id": "P2",
+  "n": 90,
+  "n_clusters": 13,
+  "p_holm_one_sided": 0.059994000599940006,
+  "p_one_sided": 0.0341965803419658,
+  "verdict": "FAILED / not supported"
+ },
+ "P3": {
+  "answered": {
+   "v4": 24,
+   "v4_1": 39
+  },
+  "effect": 0.16666666666666666,
+  "effect_ci": [
+   0.0963855421686747,
+   0.24675324675324675
+  ],
+  "effect_name": "coverage_v4_1 - coverage_v4",
+  "evaluable": true,
+  "flags": [],
+  "hypothesis": "coverage(v4_1) > coverage(v4), paired by case",
+  "id": "P3",
+  "n": 90,
+  "n_clusters": 13,
+  "p_holm_one_sided": 0.00029997000299970003,
+  "p_one_sided": 9.999000099990002e-05,
+  "verdict": "SUPPORTED"
+ },
+ "_meta": {
+  "B": 10000,
+  "adjustment": "Holm over the three (non-evaluable tests enter with p=1)",
+  "alpha_one_sided": 0.025,
+  "family": [
+   "P1",
+   "P2",
+   "P3"
+  ],
+  "kappa": 0.05,
+  "lambda": 2.0,
+  "one_sided": true,
+  "p_definition": "(1 + #{bootstrap diff <= 0}) / (B + 1)",
+  "seed": 7
+ }
+}

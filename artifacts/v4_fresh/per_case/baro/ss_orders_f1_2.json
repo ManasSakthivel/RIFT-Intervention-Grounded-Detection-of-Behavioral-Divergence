@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_orders_f1_2",
+ "config_id": "c5f92bd2f904",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "baro",
+ "n_do": 0,
+ "n_indicators": 50,
+ "predicted_root": "orders",
+ "ranked": [
+  "orders",
+  "payment",
+  "front-end",
+  "user",
+  "user-db",
+  "catalogue",
+  "rabbitmq",
+  "shipping",
+  "carts",
+  "catalogue-db"
+ ],
+ "runtime_s": 0.219,
+ "scores": [
+  1356.8571428571308,
+  17.036557868216274,
+  14.164999999999997,
+  5.988472306442198,
+  5.2083333333334,
+  3.6077821858967885,
+  2.7727272727270575,
+  2.721189353338886,
+  2.1428571428572845,
+  2.0736089024372033
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "orders",
+ "unsafe": false
+}

@@ -1,0 +1,39 @@
+{
+ "abstain_score": 0.10687429240899377,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f4_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 9,
+ "predicted_root": null,
+ "ranked": [
+  "ts-seat-service",
+  "ts-consign-service",
+  "ts-food-service",
+  "ts-order-service",
+  "ts-ticketinfo-service",
+  "ts-station-service",
+  "ts-user-service",
+  "ts-admin-order-service"
+ ],
+ "runtime_s": 534.883,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

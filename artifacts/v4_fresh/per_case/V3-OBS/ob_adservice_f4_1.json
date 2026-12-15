@@ -1,0 +1,21 @@
+{
+ "abstain_reason": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_f4_1",
+ "correct": true,
+ "error": null,
+ "fault_type": "f4",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice"
+ ],
+ "runtime_s": 0.2875,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

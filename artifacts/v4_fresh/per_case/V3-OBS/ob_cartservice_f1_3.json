@@ -1,0 +1,21 @@
+{
+ "abstain_reason": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_f1_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "cartservice",
+ "ranking": [
+  "cartservice"
+ ],
+ "runtime_s": 0.2847,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

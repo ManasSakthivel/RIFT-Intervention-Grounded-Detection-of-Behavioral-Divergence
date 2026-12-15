@@ -1,0 +1,21 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f2_1",
+ "config_id": "78829e0ab94d",
+ "correct": false,
+ "error": "timeout after 1500s",
+ "fault_type": "f2",
+ "method": "circa",
+ "n_do": 0,
+ "n_indicators": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 1500.396,
+ "scores": [],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,21 @@
+{
+ "abstain_reason": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_front-end_f1_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "front-end",
+ "ranking": [
+  "front-end"
+ ],
+ "runtime_s": 0.3623,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "front-end",
+ "unsafe": false
+}

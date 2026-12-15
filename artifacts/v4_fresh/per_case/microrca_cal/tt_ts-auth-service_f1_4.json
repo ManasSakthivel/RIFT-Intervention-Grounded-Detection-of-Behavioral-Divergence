@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.5544991716911338,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f1_4",
+ "config_id": "1f871018043d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "microrca_cal",
+ "n_do": 0,
+ "n_indicators": 35,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-consign-price-service",
+  "ts-assurance-service",
+  "ts-order-other-service",
+  "ts-verification-code-service",
+  "ts-user-service",
+  "ts-preserve-other-service",
+  "ts-consign-service",
+  "ts-preserve-service",
+  "ts-notification-service"
+ ],
+ "runtime_s": 0.841,
+ "scores": [
+  0.12483450161460322,
+  0.02806264018164453,
+  0.019511174369041786,
+  0.019095964939423796,
+  0.012561727573198135,
+  0.0121781046864195,
+  0.008988331415769907,
+  0.007997864379154807,
+  0.007895209118036615,
+  0.007883700110476694
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

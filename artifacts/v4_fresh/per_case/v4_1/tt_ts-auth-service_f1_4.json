@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f1_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "fci": "OK",
+ "method": "V4.1",
+ "n_cols": 298,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-auth-service",
+  "ts-consign-price-service",
+  "ts-order-service",
+  "ts-travel2-service",
+  "ts-route-service",
+  "ts-travel-service"
+ ],
+ "runtime_s": 2.169,
+ "score": 0.6176002128739311,
+ "suite": "RE3",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false,
+ "v41_reason": "LOW_SCORE",
+ "v41_threshold": 0.6667,
+ "v4_answered": false,
+ "v4_score": 0.36399655859764507
+}

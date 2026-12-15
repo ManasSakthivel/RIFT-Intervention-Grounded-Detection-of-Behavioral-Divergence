@@ -1,0 +1,21 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f4_3",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": "PowerIterationFailedConvergence: (PowerIterationFailedConvergence(...), 'power iteration failed to converge within 500 iterations')",
+ "fault_type": "f4",
+ "method": "microrca",
+ "n_do": 0,
+ "n_indicators": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 0.134,
+ "scores": [],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

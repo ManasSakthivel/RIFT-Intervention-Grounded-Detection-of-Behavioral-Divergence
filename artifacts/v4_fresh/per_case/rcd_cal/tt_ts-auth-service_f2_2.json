@@ -1,0 +1,29 @@
+{
+ "abstain_score": 0.05571521625562716,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f2_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": null,
+ "ranked": [
+  "ts-contacts-service",
+  "ts-food-service",
+  "ts-order-service"
+ ],
+ "runtime_s": 270.309,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

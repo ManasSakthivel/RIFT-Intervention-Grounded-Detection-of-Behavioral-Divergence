@@ -1,0 +1,35 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_f3_5",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 7,
+ "predicted_root": "ts-news-service",
+ "ranked": [
+  "ts-news-service",
+  "ts-preserve-other-service",
+  "ts-inside-payment-mongo",
+  "ts-station-service",
+  "ts-assurance-service",
+  "ts-inside-payment-service"
+ ],
+ "runtime_s": 516.414,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

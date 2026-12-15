@@ -1,0 +1,39 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_f3_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 10,
+ "predicted_root": "rabbitmq",
+ "ranked": [
+  "rabbitmq",
+  "carts-db",
+  "user",
+  "payment",
+  "user-db",
+  "catalogue",
+  "orders-db",
+  "queue-master"
+ ],
+ "runtime_s": 68.14,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -4.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

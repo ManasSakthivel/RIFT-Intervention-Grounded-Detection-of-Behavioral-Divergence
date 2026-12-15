@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.7168993936310383,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-route-service_f1_1",
+ "config_id": "c5f92bd2f904",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "baro_cal",
+ "n_do": 0,
+ "n_indicators": 218,
+ "predicted_root": "ts-route-service",
+ "ranked": [
+  "ts-route-service",
+  "ts-station-service",
+  "ts-order-other-mongo",
+  "ts-travel2-mongo",
+  "ts-travel2-service",
+  "ts-travel-mongo",
+  "ts-price-mongo",
+  "ts-contacts-mongo",
+  "ts-food-mongo",
+  "ts-food-map-mongo"
+ ],
+ "runtime_s": 0.703,
+ "scores": [
+  13346.250000009803,
+  170.64036354850228,
+  84.00000000020816,
+  76.99999999992367,
+  43.666666666667865,
+  38.99999999996184,
+  37.00000000009368,
+  36.99999999996184,
+  33.000000000079794,
+  32.000000000079794
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

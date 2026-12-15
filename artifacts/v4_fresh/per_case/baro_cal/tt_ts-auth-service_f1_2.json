@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.7202804800649619,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f1_2",
+ "config_id": "c5f92bd2f904",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "baro_cal",
+ "n_do": 0,
+ "n_indicators": 216,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-assurance-service",
+  "ts-avatar-service",
+  "ts-security-service",
+  "ts-user-service",
+  "ts-preserve-service",
+  "ts-ticket-office-mongo",
+  "ts-station-mongo",
+  "ts-preserve-other-service",
+  "ts-admin-travel-service"
+ ],
+ "runtime_s": 0.691,
+ "scores": [
+  1232.8805970148417,
+  102.36363636366269,
+  62.99999999993755,
+  60.333333333273195,
+  58.786691781052085,
+  33.62300764432442,
+  18.50000000001301,
+  16.88888888889797,
+  15.999999999986123,
+  15.405405405407361
+ ],
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

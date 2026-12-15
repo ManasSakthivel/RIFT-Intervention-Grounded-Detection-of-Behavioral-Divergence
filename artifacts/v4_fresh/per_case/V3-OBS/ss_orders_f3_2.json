@@ -1,0 +1,19 @@
+{
+ "abstain_reason": "NOT_IDENTIFIABLE",
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_f3_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.3564,
+ "score": null,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

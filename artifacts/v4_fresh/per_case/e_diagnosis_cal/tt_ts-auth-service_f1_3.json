@@ -1,0 +1,29 @@
+{
+ "abstain_score": 0.021128641050590192,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f1_3",
+ "config_id": "9cad74fed21e",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "e_diagnosis_cal",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": null,
+ "ranked": [
+  "ts-cancel-service",
+  "ts-route-service",
+  "ts-news-service"
+ ],
+ "runtime_s": 12.194,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,31 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_f3_1",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 5,
+ "predicted_root": "catalogue",
+ "ranked": [
+  "catalogue",
+  "user-db",
+  "catalogue-db",
+  "shipping"
+ ],
+ "runtime_s": 36.928,
+ "scores": [
+  -0.0,
+  -1.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

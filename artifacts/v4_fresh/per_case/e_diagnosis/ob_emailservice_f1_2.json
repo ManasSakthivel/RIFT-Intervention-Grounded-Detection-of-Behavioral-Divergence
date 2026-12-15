@@ -1,0 +1,29 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_f1_2",
+ "config_id": "9cad74fed21e",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "redis",
+  "adservice"
+ ],
+ "runtime_s": 2.333,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

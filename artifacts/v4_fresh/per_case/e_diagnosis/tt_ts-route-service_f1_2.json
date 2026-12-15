@@ -1,0 +1,29 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_f1_2",
+ "config_id": "9cad74fed21e",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": "ts-auth-service",
+ "ranked": [
+  "ts-auth-service",
+  "ts-order-service",
+  "ts-price-service"
+ ],
+ "runtime_s": 14.25,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

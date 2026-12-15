@@ -1,0 +1,21 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_front-end_f2_2",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "microrca_cal",
+ "n_do": 0,
+ "n_indicators": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 0.011,
+ "scores": [],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "front-end",
+ "unsafe": false
+}

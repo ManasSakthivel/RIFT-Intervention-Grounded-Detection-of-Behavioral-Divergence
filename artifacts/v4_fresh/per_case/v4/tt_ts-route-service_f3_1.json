@@ -1,0 +1,32 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f3_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 315,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-route-plan-service",
+  "ts-route-service",
+  "ts-config-service",
+  "ts-travel2-service",
+  "ts-train-service"
+ ],
+ "runtime_s": 1.669,
+ "score": 0.5246636688091086,
+ "suite": "RE3",
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false,
+ "v41_reason": "LOW_SCORE",
+ "v41_threshold": 0.6667,
+ "v4_answered": false,
+ "v4_score": 0.5246636688091086
+}

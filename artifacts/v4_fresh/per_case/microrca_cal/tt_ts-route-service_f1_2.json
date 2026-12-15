@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.25543980680681516,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f1_2",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "microrca_cal",
+ "n_do": 0,
+ "n_indicators": 35,
+ "predicted_root": null,
+ "ranked": [
+  "ts-contacts-service",
+  "ts-user-service",
+  "ts-travel2-service",
+  "ts-route-service",
+  "ts-travel-service",
+  "ts-admin-travel-service",
+  "ts-order-other-service",
+  "ts-seat-service",
+  "ts-preserve-other-service",
+  "ts-config-service"
+ ],
+ "runtime_s": 0.934,
+ "scores": [
+  0.05970167917491509,
+  0.024800016757413144,
+  0.020983454897442702,
+  0.02009573976938294,
+  0.016783403686987244,
+  0.016059773789266273,
+  0.013331120406856824,
+  0.013220080914773839,
+  0.012270340117759794,
+  0.012070927600465832
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.6217419396772031,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_cartservice_f1_3",
+ "config_id": "78829e0ab94d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "circa_cal",
+ "n_do": 0,
+ "n_indicators": 48,
+ "predicted_root": "cartservice",
+ "ranked": [
+  "cartservice",
+  "shippingservice",
+  "recommendationservice",
+  "adservice",
+  "frontend",
+  "productcatalogservice",
+  "checkoutservice",
+  "frontend-external",
+  "paymentservice",
+  "currencyservice"
+ ],
+ "runtime_s": 38.134,
+ "scores": [
+  2759.198381607085,
+  50.28714532559337,
+  22.78465719094632,
+  8.241730216931261,
+  7.686928420208914,
+  4.242179160593624,
+  3.366364875224033,
+  2.559006878577214,
+  2.2542757702427774,
+  1.4534019982914623
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "cartservice",
+ "unsafe": false
+}

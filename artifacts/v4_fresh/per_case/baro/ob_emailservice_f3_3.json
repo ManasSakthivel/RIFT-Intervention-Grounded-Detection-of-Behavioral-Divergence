@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_f3_3",
+ "config_id": "c5f92bd2f904",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "baro",
+ "n_do": 0,
+ "n_indicators": 41,
+ "predicted_root": "frontend",
+ "ranked": [
+  "frontend",
+  "emailservice",
+  "cartservice",
+  "adservice",
+  "checkoutservice",
+  "currencyservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.16,
+ "scores": [
+  98.56929367976892,
+  51.72971459168386,
+  17.999999999982652,
+  7.444425670260905,
+  4.409090909090926,
+  3.0280687470135677,
+  2.1717495713963064,
+  2.1177570093457954,
+  1.719808894017795,
+  1.67
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": true
+}

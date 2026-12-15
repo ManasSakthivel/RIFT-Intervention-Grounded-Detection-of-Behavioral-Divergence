@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_f3_3",
+ "correct": true,
+ "error": null,
+ "fault_type": "f3",
+ "fci": "OK",
+ "method": "V4.1",
+ "n_cols": 68,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "emailservice",
+ "ranking": [
+  "emailservice",
+  "frontend",
+  "adservice",
+  "recommendationservice",
+  "shippingservice",
+  "paymentservice"
+ ],
+ "runtime_s": 0.32,
+ "score": 0.976434974002395,
+ "suite": "RE3",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false,
+ "v41_reason": "ANSWER",
+ "v41_threshold": 0.6667,
+ "v4_answered": true,
+ "v4_score": 0.7338635520941862
+}

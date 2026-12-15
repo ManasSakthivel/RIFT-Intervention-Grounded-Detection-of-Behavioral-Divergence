@@ -1,0 +1,29 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_front-end_f1_3",
+ "config_id": "9cad74fed21e",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": "user-db",
+ "ranked": [
+  "user-db",
+  "carts-db",
+  "session-db"
+ ],
+ "runtime_s": 2.718,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "front-end",
+ "unsafe": true
+}

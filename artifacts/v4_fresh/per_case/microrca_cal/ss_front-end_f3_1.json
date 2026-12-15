@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.23876656122491582,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_front-end_f3_1",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "microrca_cal",
+ "n_do": 0,
+ "n_indicators": 14,
+ "predicted_root": null,
+ "ranked": [
+  "front-end",
+  "orders",
+  "user",
+  "catalogue",
+  "carts",
+  "catalogue-db",
+  "payment",
+  "session-db",
+  "user-db",
+  "shipping"
+ ],
+ "runtime_s": 0.431,
+ "scores": [
+  0.19381021080460575,
+  0.1525925126738545,
+  0.12992324634115845,
+  0.12829518209021076,
+  0.0789809638583901,
+  0.03616463518691749,
+  0.030665031415443404,
+  0.029446328364453555,
+  0.026588295190665513,
+  0.025886805953468203
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "front-end",
+ "unsafe": false
+}

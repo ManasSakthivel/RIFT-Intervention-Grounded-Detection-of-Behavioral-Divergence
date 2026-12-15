@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f3_2",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 316,
+ "n_do": 0,
+ "n_services": 68,
+ "predicted_root": null,
+ "ranking": [
+  "ts-route-service",
+  "ts-security-service",
+  "ts-execute-service",
+  "ts-user-service",
+  "ts-consign-service",
+  "ts-preserve-other-service"
+ ],
+ "runtime_s": 1.626,
+ "score": 0.24080104851366074,
+ "suite": "RE3",
+ "system": "tt",
+ "top1_ok": true,
+ "true_root": "ts-route-service",
+ "unsafe": false,
+ "v41_reason": "LOW_SCORE",
+ "v41_threshold": 0.6667,
+ "v4_answered": false,
+ "v4_score": 0.24080104851366074
+}

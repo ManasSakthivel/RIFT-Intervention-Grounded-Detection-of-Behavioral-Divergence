@@ -1,0 +1,4 @@
+test,id,hypothesis,evaluable,n,n_clusters,effect,effect_ci,p_one_sided,effect_name,answered,flags,abstain_reference,p_holm_one_sided,verdict
+P1,P1,U(v4) > U(ALWAYS-ABSTAIN) at lambda=2,True,90,13,0.16666666666666666,"[0.0, 0.3222311827956988]",0.029997000299970003,"U_v4 - U_abstain (lambda=2, kappa=0.05)","{""v4"": 24}",[],ALWAYS-ABSTAIN per-case records,0.059994000599940006,FAILED / not supported
+P2,P2,U(v4_1) > U(ALWAYS-ABSTAIN) at lambda=2,True,90,13,0.23333333333333334,"[-0.011366901776384532, 0.4878048780487805]",0.0341965803419658,"U_v4_1 - U_abstain (lambda=2, kappa=0.05)","{""v4_1"": 39}",[],ALWAYS-ABSTAIN per-case records,0.059994000599940006,FAILED / not supported
+P3,P3,"coverage(v4_1) > coverage(v4), paired by case",True,90,13,0.16666666666666666,"[0.0963855421686747, 0.24675324675324675]",9.999000099990002e-05,coverage_v4_1 - coverage_v4,"{""v4_1"": 39, ""v4"": 24}",[],,0.00029997000299970003,SUPPORTED

@@ -1,0 +1,21 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_f3_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "catalogue",
+ "ranking": [
+  "catalogue"
+ ],
+ "runtime_s": 0.5873,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

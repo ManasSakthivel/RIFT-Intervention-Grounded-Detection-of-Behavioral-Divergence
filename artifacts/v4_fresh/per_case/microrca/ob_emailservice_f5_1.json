@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_emailservice_f5_1",
+ "config_id": "1f871018043d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f5",
+ "method": "microrca",
+ "n_do": 0,
+ "n_indicators": 11,
+ "predicted_root": "emailservice",
+ "ranked": [
+  "emailservice",
+  "checkoutservice",
+  "frontend",
+  "currencyservice",
+  "productcatalogservice",
+  "cartservice",
+  "recommendationservice",
+  "shippingservice",
+  "redis-cart",
+  "paymentservice"
+ ],
+ "runtime_s": 0.176,
+ "scores": [
+  0.33241117533658865,
+  0.2749608559641905,
+  0.020031260422361006,
+  0.01798666624624526,
+  0.015932464513872306,
+  0.013886781512315339,
+  0.008949239685064959,
+  0.00796894271610656,
+  0.0069872433517068665,
+  0.006424966624153832
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false
+}

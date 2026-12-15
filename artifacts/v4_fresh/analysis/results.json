@@ -1,0 +1,168 @@
+{
+ "B": 10000,
+ "alpha_one_sided": 0.025,
+ "ci_unreliable": false,
+ "integrity": {
+  "case_set": {
+   "ALWAYS-ABSTAIN": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "V3-OBS": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "baro": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "baro_cal": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "circa": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "circa_cal": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "e_diagnosis": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "e_diagnosis_cal": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "microrca": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "microrca_cal": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "rcd": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "rcd_cal": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "v4": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   },
+   "v4_1": {
+    "missing_vs_reference": 0,
+    "n": 90,
+    "not_in_reference": 0
+   }
+  },
+  "unsafe_field_vs_wrong_mismatch": {
+   "ALWAYS-ABSTAIN": 0,
+   "V3-OBS": 0,
+   "baro": 0,
+   "baro_cal": 0,
+   "circa": 0,
+   "circa_cal": 0,
+   "e_diagnosis": 0,
+   "e_diagnosis_cal": 0,
+   "microrca": 0,
+   "microrca_cal": 0,
+   "rcd": 0,
+   "rcd_cal": 0,
+   "v4": 0,
+   "v4_1": 0
+  },
+  "v4_1_vs_v4": {
+   "common_cases": 90,
+   "v4_1_records_with_v4_answered": 90,
+   "v4_answered_mismatch": 0,
+   "v4_score_mismatch": 0
+  }
+ },
+ "kappa": 0.05,
+ "labels": [
+  "v4",
+  "v4_1",
+  "V3-OBS",
+  "ALWAYS-ABSTAIN",
+  "baro",
+  "baro_cal",
+  "microrca",
+  "microrca_cal",
+  "e_diagnosis",
+  "e_diagnosis_cal",
+  "rcd",
+  "rcd_cal",
+  "circa",
+  "circa_cal"
+ ],
+ "lambda": 2.0,
+ "lambda_grid": [
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  1.75,
+  2.0,
+  2.25,
+  2.5,
+  2.75,
+  3.0,
+  3.25,
+  3.5,
+  3.75,
+  4.0,
+  4.25,
+  4.5,
+  4.75,
+  5.0
+ ],
+ "min_answered_for_interpretation": 10,
+ "min_clusters_for_cis": 6,
+ "n_clusters": 13,
+ "n_reference_cases": 90,
+ "reference_label": "v4",
+ "seed": 7,
+ "selective": {
+  "matched_coverage": {
+   "v4": 0.26666666666666666,
+   "v4_1": 0.43333333333333335
+  },
+  "notes": {
+   "e_diagnosis (raw top-1 score)": "no usable score (fewer than 2 distinct values): single operating point only",
+   "rcd (raw top-1 score)": "no usable score (fewer than 2 distinct values): single operating point only"
+  },
+  "scored_methods": [
+   "v4",
+   "v4_1",
+   "baro (cal. score)",
+   "baro (raw top-1 score)",
+   "microrca (cal. score)",
+   "microrca (raw top-1 score)",
+   "e_diagnosis (cal. score)",
+   "rcd (cal. score)",
+   "circa (cal. score)",
+   "circa (raw top-1 score)"
+  ]
+ }
+}

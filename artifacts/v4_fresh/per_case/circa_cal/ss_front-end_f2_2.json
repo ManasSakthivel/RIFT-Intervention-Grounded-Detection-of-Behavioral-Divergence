@@ -1,0 +1,43 @@
+{
+ "abstain_score": 0.796722199661706,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_front-end_f2_2",
+ "config_id": "78829e0ab94d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f2",
+ "method": "circa_cal",
+ "n_do": 0,
+ "n_indicators": 54,
+ "predicted_root": "front-end",
+ "ranked": [
+  "front-end",
+  "catalogue",
+  "carts",
+  "user",
+  "payment",
+  "shipping",
+  "user-db",
+  "carts-db",
+  "rabbitmq",
+  "orders-db"
+ ],
+ "runtime_s": 31.334,
+ "scores": [
+  661.9922090392901,
+  374.25549471189606,
+  144.53877396313771,
+  90.93461252293386,
+  41.47317257667047,
+  19.89436671795499,
+  12.740949467861556,
+  6.6004849932012855,
+  6.3487435616452395,
+  5.547135758407873
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "front-end",
+ "unsafe": false
+}

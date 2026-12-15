@@ -1,0 +1,21 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_emailservice_f3_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "recommendationservice",
+ "ranking": [
+  "recommendationservice"
+ ],
+ "runtime_s": 0.5409,
+ "score": 1.0,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "emailservice",
+ "unsafe": true
+}

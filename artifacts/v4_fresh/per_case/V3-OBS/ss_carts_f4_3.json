@@ -1,0 +1,19 @@
+{
+ "abstain_reason": "NOT_IDENTIFIABLE",
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_carts_f4_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.5198,
+ "score": null,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": false
+}

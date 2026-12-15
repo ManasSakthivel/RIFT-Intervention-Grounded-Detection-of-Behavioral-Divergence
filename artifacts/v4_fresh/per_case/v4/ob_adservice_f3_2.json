@@ -1,0 +1,31 @@
+{
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_f3_2",
+ "correct": true,
+ "error": null,
+ "fault_type": "f3",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 100,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": "adservice",
+ "ranking": [
+  "adservice",
+  "frontend",
+  "paymentservice",
+  "emailservice"
+ ],
+ "runtime_s": 0.426,
+ "score": 0.7915835512689194,
+ "suite": "RE3",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false,
+ "v41_reason": "ANSWER",
+ "v41_threshold": 0.6667,
+ "v4_answered": true,
+ "v4_score": 0.7915835512689194
+}

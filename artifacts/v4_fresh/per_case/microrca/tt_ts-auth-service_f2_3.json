@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f2_3",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "microrca",
+ "n_do": 0,
+ "n_indicators": 35,
+ "predicted_root": "ts-admin-order-service",
+ "ranked": [
+  "ts-admin-order-service",
+  "ts-travel2-service",
+  "ts-order-other-service",
+  "ts-cancel-service",
+  "ts-order-service",
+  "ts-route-service",
+  "ts-route-plan-service",
+  "ts-rebook-service",
+  "ts-travel-service",
+  "ts-auth-service"
+ ],
+ "runtime_s": 1.613,
+ "scores": [
+  0.10395518347481687,
+  0.0392525798292027,
+  0.03593612228962473,
+  0.03588602639612361,
+  0.031608782265055806,
+  0.029723138786489633,
+  0.027568767444004813,
+  0.023201543279039304,
+  0.022474025168152147,
+  0.020754064650356042
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

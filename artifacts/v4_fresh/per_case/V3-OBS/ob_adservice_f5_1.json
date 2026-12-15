@@ -1,0 +1,19 @@
+{
+ "abstain_reason": "NOT_IDENTIFIABLE",
+ "ac3": false,
+ "answered": false,
+ "case_id": "ob_adservice_f5_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "f5",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.3054,
+ "score": null,
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "adservice",
+ "unsafe": false
+}

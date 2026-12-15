@@ -1,0 +1,21 @@
+{
+ "abstain_reason": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_carts_f4_4",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": "orders",
+ "ranking": [
+  "orders"
+ ],
+ "runtime_s": 0.7658,
+ "score": 1.0,
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "carts",
+ "unsafe": true
+}

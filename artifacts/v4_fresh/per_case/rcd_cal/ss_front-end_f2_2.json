@@ -1,0 +1,37 @@
+{
+ "abstain_score": 0.30313803243868365,
+ "ac3": true,
+ "answered": false,
+ "case_id": "ss_front-end_f2_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 9,
+ "predicted_root": null,
+ "ranked": [
+  "carts-db",
+  "orders",
+  "front-end",
+  "payment",
+  "catalogue-db",
+  "user",
+  "carts"
+ ],
+ "runtime_s": 178.192,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -5.0,
+  -6.0,
+  -7.0,
+  -8.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "front-end",
+ "unsafe": false
+}

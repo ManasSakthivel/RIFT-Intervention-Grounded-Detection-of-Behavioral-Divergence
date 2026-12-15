@@ -1,0 +1,33 @@
+{
+ "ac3": true,
+ "answered": false,
+ "case_id": "ob_emailservice_f4_1",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "fci": "OK",
+ "method": "V4",
+ "n_cols": 68,
+ "n_do": 0,
+ "n_services": 12,
+ "predicted_root": null,
+ "ranking": [
+  "emailservice",
+  "cartservice",
+  "checkoutservice",
+  "frontend",
+  "productcatalogservice",
+  "adservice"
+ ],
+ "runtime_s": 0.402,
+ "score": 0.5721253323676233,
+ "suite": "RE3",
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "emailservice",
+ "unsafe": false,
+ "v41_reason": "STAGE1_GATE",
+ "v41_threshold": 0.6667,
+ "v4_answered": false,
+ "v4_score": 0.5721253323676233
+}

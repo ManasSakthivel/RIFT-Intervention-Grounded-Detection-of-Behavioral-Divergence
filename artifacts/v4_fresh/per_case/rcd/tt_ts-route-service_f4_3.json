@@ -1,0 +1,21 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f4_3",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": "timeout after 1500s",
+ "fault_type": "f4",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 0,
+ "predicted_root": null,
+ "ranked": [],
+ "runtime_s": 1500.18,
+ "scores": [],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

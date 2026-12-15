@@ -1,0 +1,37 @@
+{
+ "abstain_score": 0.0974595238829042,
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-route-service_f3_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 7,
+ "predicted_root": null,
+ "ranked": [
+  "ts-basic-service",
+  "ts-route-mongo",
+  "ts-consign-mongo",
+  "ts-preserve-service",
+  "ts-ticket-office-service",
+  "ts-user-mongo",
+  "ts-price-mongo"
+ ],
+ "runtime_s": 671.909,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0,
+  -5.0,
+  -6.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

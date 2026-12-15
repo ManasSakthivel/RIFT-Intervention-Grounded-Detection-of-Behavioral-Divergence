@@ -1,0 +1,31 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_f1_1",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 5,
+ "predicted_root": "shipping",
+ "ranked": [
+  "shipping",
+  "rabbitmq",
+  "user",
+  "payment"
+ ],
+ "runtime_s": 41.131,
+ "scores": [
+  -0.0,
+  -2.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

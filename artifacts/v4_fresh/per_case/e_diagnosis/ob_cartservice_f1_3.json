@@ -1,0 +1,29 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ob_cartservice_f1_3",
+ "config_id": "9cad74fed21e",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": "adservice",
+ "ranked": [
+  "adservice",
+  "redis",
+  "frontend"
+ ],
+ "runtime_s": 2.335,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "ob",
+ "top1_ok": false,
+ "true_root": "cartservice",
+ "unsafe": true
+}

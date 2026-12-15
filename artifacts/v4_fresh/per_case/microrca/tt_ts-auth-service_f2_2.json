@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f2_2",
+ "config_id": "1f871018043d",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "microrca",
+ "n_do": 0,
+ "n_indicators": 35,
+ "predicted_root": "ts-consign-service",
+ "ranked": [
+  "ts-consign-service",
+  "ts-consign-price-service",
+  "ts-route-service",
+  "ts-preserve-service",
+  "ts-order-service",
+  "ts-auth-service",
+  "ts-admin-travel-service",
+  "ts-basic-service",
+  "ts-user-service",
+  "ts-station-service"
+ ],
+ "runtime_s": 0.776,
+ "scores": [
+  0.13108255255865792,
+  0.030866832447434083,
+  0.01846088356158619,
+  0.017010763168937935,
+  0.01667516717670872,
+  0.014082803858433942,
+  0.011677347714398257,
+  0.011597736750184079,
+  0.01117869744764879,
+  0.0110962783157631
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

@@ -1,0 +1,19 @@
+{
+ "abstain_reason": "GRAPH_DISCOVERY_FAILURE:SubgraphTooLargeError",
+ "ac3": false,
+ "answered": false,
+ "case_id": "tt_ts-auth-service_f2_3",
+ "correct": false,
+ "error": null,
+ "fault_type": "f2",
+ "method": "V3-OBS",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": 0.1329,
+ "score": null,
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": false
+}

@@ -1,0 +1,27 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "ss_orders_f1_2",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f1",
+ "method": "rcd",
+ "n_do": 0,
+ "n_indicators": 2,
+ "predicted_root": "rabbitmq",
+ "ranked": [
+  "rabbitmq",
+  "payment"
+ ],
+ "runtime_s": 46.134,
+ "scores": [
+  -0.0,
+  -1.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": true
+}

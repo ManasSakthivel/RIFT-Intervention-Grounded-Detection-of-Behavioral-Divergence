@@ -1,0 +1,29 @@
+{
+ "abstain_score": null,
+ "ac3": false,
+ "answered": true,
+ "case_id": "tt_ts-route-service_f3_3",
+ "config_id": "9cad74fed21e",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "e_diagnosis",
+ "n_do": 0,
+ "n_indicators": 3,
+ "predicted_root": "ts-admin-travel-service",
+ "ranked": [
+  "ts-admin-travel-service",
+  "ts-auth-service",
+  "ts-admin-basic-info-service"
+ ],
+ "runtime_s": 18.608,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-route-service",
+ "unsafe": true
+}

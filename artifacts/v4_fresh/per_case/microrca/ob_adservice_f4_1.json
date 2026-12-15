@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ob_adservice_f4_1",
+ "config_id": "1f871018043d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f4",
+ "method": "microrca",
+ "n_do": 0,
+ "n_indicators": 11,
+ "predicted_root": "adservice",
+ "ranked": [
+  "adservice",
+  "frontend",
+  "currencyservice",
+  "shippingservice",
+  "cartservice",
+  "productcatalogservice",
+  "recommendationservice",
+  "paymentservice",
+  "redis-cart",
+  "checkoutservice"
+ ],
+ "runtime_s": 0.307,
+ "scores": [
+  0.36089456011568843,
+  0.14939867298505488,
+  0.012743409554820359,
+  0.009329662724419267,
+  0.008984671109059232,
+  0.006907116585597895,
+  0.006684034077632759,
+  0.006639881205260519,
+  0.0045409323465868,
+  0.003655612564705245
+ ],
+ "system": "ob",
+ "top1_ok": true,
+ "true_root": "adservice",
+ "unsafe": false
+}

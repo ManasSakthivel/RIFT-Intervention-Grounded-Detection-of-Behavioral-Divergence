@@ -1,0 +1,17 @@
+{
+ "answered": false,
+ "case_id": "tt_ts-route-service_f1_3",
+ "correct": false,
+ "crash": true,
+ "error": "NOT_COMPLETED_TIME_LIMIT",
+ "fault_type": "f1",
+ "method": "circa",
+ "n_do": 0,
+ "predicted_root": null,
+ "ranking": [],
+ "runtime_s": null,
+ "score": null,
+ "system": "tt",
+ "true_root": "ts-route-service",
+ "unsafe": false
+}

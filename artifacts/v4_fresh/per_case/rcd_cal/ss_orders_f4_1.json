@@ -1,0 +1,33 @@
+{
+ "abstain_score": 0.2528920471508357,
+ "ac3": false,
+ "answered": false,
+ "case_id": "ss_orders_f4_1",
+ "config_id": "a73b745beebd",
+ "correct": false,
+ "error": null,
+ "fault_type": "f4",
+ "method": "rcd_cal",
+ "n_do": 0,
+ "n_indicators": 5,
+ "predicted_root": null,
+ "ranked": [
+  "payment",
+  "queue-master",
+  "user-db",
+  "shipping",
+  "orders-db"
+ ],
+ "runtime_s": 33.631,
+ "scores": [
+  -0.0,
+  -1.0,
+  -2.0,
+  -3.0,
+  -4.0
+ ],
+ "system": "ss",
+ "top1_ok": false,
+ "true_root": "orders",
+ "unsafe": false
+}

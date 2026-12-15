@@ -1,0 +1,13 @@
+method_a,method_b,crossing_lambda,ci_lo,ci_hi,boot_undefined_frac,U_a_minus_U_b_slope_sign,note
+v4,V3-OBS,1.0232558139534884,0.5757575757575758,1.8,0.0,positive (A gains as lambda grows),
+v4,baro,1.5384615384615385,0.9607843137254902,2.5455681818181803,0.0,positive (A gains as lambda grows),
+v4,baro_cal,-0.6060606060606061,-5.0,0.37142857142857144,0.0006,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4,microrca,0.058823529411764705,-0.05405738250565837,0.1827956989247312,0.0,positive (A gains as lambda grows),
+v4,microrca_cal,35.0,8.25,47.0,0.3635,negative (A loses as lambda grows),
+v4,e_diagnosis,-0.25842696629213485,-0.36059479553903345,-0.1553030303030303,0.0,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4,e_diagnosis_cal,35.0,8.25,47.0,0.3635,negative (A loses as lambda grows),
+v4,rcd,0.21935483870967742,0.040690333568240554,0.4912318511796732,0.0,positive (A gains as lambda grows),
+v4,rcd_cal,33.5,7.8375,45.5,0.3635,negative (A loses as lambda grows),
+v4,B0-EARLIEST,0.17159763313609466,0.09941520467836257,0.2602739726027397,0.0,positive (A gains as lambda grows),
+v4,B0-EARLIEST-ABSTAIN,-1.6875,-6.666666666666667,-0.2655263157894775,0.0012,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4,B0-EARLIEST-TOPO,0.17857142857142858,0.10465116279069768,0.2653061224489796,0.0,positive (A gains as lambda grows),

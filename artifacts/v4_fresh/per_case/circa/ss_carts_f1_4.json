@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "ss_carts_f1_4",
+ "config_id": "78829e0ab94d",
+ "correct": true,
+ "error": null,
+ "fault_type": "f1",
+ "method": "circa",
+ "n_do": 0,
+ "n_indicators": 59,
+ "predicted_root": "carts",
+ "ranked": [
+  "carts",
+  "orders-db",
+  "front-end",
+  "payment",
+  "user",
+  "carts-db",
+  "session-db",
+  "catalogue",
+  "rabbitmq",
+  "queue-master"
+ ],
+ "runtime_s": 36.28,
+ "scores": [
+  1280.0908022213134,
+  31.92930361862745,
+  23.917752688418116,
+  21.774889494771802,
+  21.346398237733442,
+  20.952923217722848,
+  8.922632556412943,
+  8.521211314553957,
+  7.067967103143717,
+  4.0122915796646685
+ ],
+ "system": "ss",
+ "top1_ok": true,
+ "true_root": "carts",
+ "unsafe": false
+}

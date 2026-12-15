@@ -1,0 +1,43 @@
+{
+ "abstain_score": null,
+ "ac3": true,
+ "answered": true,
+ "case_id": "tt_ts-auth-service_f3_1",
+ "config_id": "c5f92bd2f904",
+ "correct": false,
+ "error": null,
+ "fault_type": "f3",
+ "method": "baro",
+ "n_do": 0,
+ "n_indicators": 211,
+ "predicted_root": "ts-station-service",
+ "ranked": [
+  "ts-station-service",
+  "ts-auth-service",
+  "ts-preserve-mongo",
+  "ts-payment-service",
+  "ts-basic-service",
+  "ts-config-mongo",
+  "ts-order-other-mongo",
+  "ts-ticket-office-mongo",
+  "ts-route-service",
+  "ts-security-mongo"
+ ],
+ "runtime_s": 1.172,
+ "scores": [
+  606.6666666660607,
+  489.2849162011211,
+  195.9999999998057,
+  95.50000000023766,
+  45.87499999995316,
+  37.00000000009368,
+  34.999999999965304,
+  33.999999999965304,
+  33.000000000201226,
+  33.00000000008327
+ ],
+ "system": "tt",
+ "top1_ok": false,
+ "true_root": "ts-auth-service",
+ "unsafe": true
+}

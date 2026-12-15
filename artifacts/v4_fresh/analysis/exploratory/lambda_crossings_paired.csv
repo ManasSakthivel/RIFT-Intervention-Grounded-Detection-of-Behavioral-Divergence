@@ -1,0 +1,25 @@
+method_a,method_b,crossing_lambda,ci_lo,ci_hi,boot_undefined_frac,U_a_minus_U_b_slope_sign,note
+v4,v4_1,4.0,1.1666666666666667,17.0,0.0355,positive (A gains as lambda grows),
+v4,V3-OBS,0.5,-0.5714285714285714,2.3333333333333335,0.0072,positive (A gains as lambda grows),
+v4,baro,3.4,1.5,11.5,0.0006,positive (A gains as lambda grows),
+v4,baro_cal,3.4,1.5,11.5,0.0006,positive (A gains as lambda grows),
+v4,microrca,0.37777777777777777,0.0847457627118644,1.103493647912885,0.0,positive (A gains as lambda grows),
+v4,microrca_cal,-1.0,-6.0,6.0,0.1507,negative (A loses as lambda grows),crossing outside lambda >= 0
+v4,e_diagnosis,-0.23255813953488372,-0.34615384615384615,-0.12244897959183673,0.0,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4,e_diagnosis_cal,7.0,1.875,27.0,0.1083,negative (A loses as lambda grows),
+v4,rcd,0.03508771929824561,-0.13157894736842105,0.3939393939393939,0.0,positive (A gains as lambda grows),
+v4,rcd_cal,-6.5,-15.0,13.0,0.0906,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4,circa,2.1818181818181817,1.1333333333333333,7.5,0.0076,positive (A gains as lambda grows),
+v4,circa_cal,1.6363636363636365,0.6088768115942029,5.25,0.0076,positive (A gains as lambda grows),
+v4_1,v4,4.0,1.1666666666666667,17.0,0.0355,negative (A loses as lambda grows),
+v4_1,V3-OBS,-0.45454545454545453,-4.75,2.3366666666666185,0.0161,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4_1,baro,3.25,0.36045454545454547,20.333333333333332,0.0074,positive (A gains as lambda grows),
+v4_1,baro_cal,3.25,0.36045454545454547,20.333333333333332,0.0074,positive (A gains as lambda grows),
+v4_1,microrca,0.11904761904761904,-0.14634146341463414,0.6071428571428571,0.0,positive (A gains as lambda grows),
+v4_1,microrca_cal,2.75,-10.0,14.0,0.0703,negative (A loses as lambda grows),
+v4_1,e_diagnosis,-0.3855421686746988,-0.5813953488372093,-0.20791757747203296,0.0,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4_1,e_diagnosis_cal,5.5,1.9,32.0,0.0089,negative (A loses as lambda grows),
+v4_1,rcd,-0.18518518518518517,-0.35001623376623375,0.04,0.0,positive (A gains as lambda grows),crossing outside lambda >= 0
+v4_1,rcd_cal,25.0,-29.0,28.0,0.0746,negative (A loses as lambda grows),
+v4_1,circa,1.5,-3.0,7.5,0.022,positive (A gains as lambda grows),
+v4_1,circa_cal,0.75,-3.0,5.0,0.022,positive (A gains as lambda grows),

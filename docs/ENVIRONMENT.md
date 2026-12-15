@@ -340,3 +340,7 @@ The complete `pip freeze` is stored in `artifacts/v4/environment.json`.
 ## Note: running from the source tree (v4-fresh branch)
 
 `pip install -e .` fails because the build backend declared in `pyproject.toml` (`setuptools.backends.legacy`) cannot be imported. The pyproject was deliberately not changed (it is part of the frozen tree). Install the canonical lock (`reproducibility/requirements-canonical-py39.lock.txt`) and run everything from the repository root with `export PYTHONPATH=$PWD`.
+
+### Environment of the v4-fresh validation run (hardware / OS / libraries only)
+
+x86_64 Linux VM, 16 vCPU, 62 GB RAM, RHEL 9.6. Python 3.9.25 (canonical lock, `reproducibility/requirements-canonical-py39.lock.txt`, causal-learn 0.1.4.8) for v4, v4.1, V3-OBS and the analysis; Python 3.11 (uv-managed) with RCAEval 1.12.3 (commit 3c3e25f) for BARO, E-Diagnosis, RCD, CIRCA, MicroRCA. RCD uses its own patched causal-learn overlay as in the earlier baseline runs. No containers were used.
