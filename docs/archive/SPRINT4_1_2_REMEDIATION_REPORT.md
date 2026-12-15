@@ -57,7 +57,7 @@
 ### 6. Fix F-06: Precise Resource Budget Accounting (`docs/SPRINT4_1_ISOLATION_AND_DEPLOYMENT_PLAN.md`)
 - **Recalculation:** Exact mathematical sum across all 14 containers:
   $$\text{Total Memory} = 256 + (8 \times 128) + 256 + 128 + 256 + 128\text{ (OTel)} + 512\text{ (Prom)} = 2560\text{ MiB} = 2.50\text{ GiB}$$
-- Preserves $>2.1\text{ GiB}$ of the host's $4.6\text{ GiB}$ available RAM for background `bobz-understand` processes.
+- Preserves $>2.1\text{ GiB}$ of the host's $4.6\text{ GiB}$ available RAM for background `other-workload` processes.
 
 ---
 

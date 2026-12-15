@@ -21,7 +21,7 @@ In Sprint 4.1.9.1, the two blockers identified during Sprint 4.1.9 ([`docs/SPRIN
 4. **RIFT PromQL Query Alignment:** Updated [`src/rift/pipeline/e2e_runner.py`](../../src/rift/pipeline/e2e_runner.py:98) `PrometheusClient._METRIC_QUERIES` to query `rift_duration_milliseconds_bucket` and `rift_calls_total` using regex matching across `span_name` with millisecond-to-second conversion and a $2\text{m}$ rate lookback window.
 5. **Full Unit Test Verification:** Added regression test suite [`tests/unit/test_telemetry_remediation_419.py`](../../tests/unit/test_telemetry_remediation_419.py). Total test suite passes: **654 / 654 passed** ($100\%$).
 6. **Fault-Free Baseline Observation:** Collected a 300-second baseline across all 10 microservices, achieving $100\%$ window completeness ($31/31$ windows per service) with genuine, non-zero latency distributions and $0.00\%$ error rates.
-7. **Host Safety & Coexistence:** Zero fault injections or `tc netem` interventions performed. Host memory headroom: $4.0\text{ GiB}$ available RAM. Existing IBM workloads (`bobz-understand`, user `aakash` OrientDB/SQLServer) verified completely undisturbed.
+7. **Host Safety & Coexistence:** Zero fault injections or `tc netem` interventions performed. Host memory headroom: $4.0\text{ GiB}$ available RAM. Existing IBM workloads (`other-workload`, user `another-user` OrientDB/SQLServer) verified completely undisturbed.
 
 **Final Verdict:** **SPRINT COMPLETE — TELEMETRY AND BASELINE VALIDATED**
 
@@ -110,7 +110,7 @@ emailservice              | 31/31   |       0.0118 s   |       0.16   |   0.0000
 - **Host Memory Headroom:** $4.0\text{ GiB}$ available RAM (safety threshold $\ge 2.0\text{ GiB}$ satisfied).
 - **Host Load Average:** $1.00, 0.74, 0.57$ (safety threshold $\le 4.0$ satisfied).
 - **Disk Free Space:** $182\text{ GiB}$ (safety threshold $\ge 20\text{ GiB}$ satisfied).
-- **Existing Workloads:** User `aakash` processes (SQL Server, OrientDB, Supervisord) and `bobz-understand` container verified completely undisturbed and operational.
+- **Existing Workloads:** User `another-user` processes (SQL Server, OrientDB, Supervisord) and `other-workload` container verified completely undisturbed and operational.
 - **Network Isolation:** Private bridge network `rift-net` (`<ip omitted>/24`) and loopback port bindings (`127.0.0.1:18080/19090/18888/14317`) intact.
 
 ---

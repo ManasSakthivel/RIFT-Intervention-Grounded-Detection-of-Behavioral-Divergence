@@ -58,7 +58,7 @@ This runbook establishes an auditable, fail-closed execution protocol for the ev
 │ 9. Disjoint Network Subnet             │ rift-net Bridge      │ VERIFIED LOCALLY          │ <ip omitted>/24 verified disjoint from host routes    │
 │ 10. Live Linux Kernel tc Execution     │ Linux Kernel         │ NOT VERIFIED (STAGED)     │ Requires Stage 4 authorized live execution           │
 │ 11. Live Online Boutique Telemetry     │ OTel -> Prometheus   │ NOT VERIFIED (STAGED)     │ Requires Stage 3 authorized live collection          │
-│ 12. Host Background Workload Isolation │ bobz-understand      │ VERIFIED LOCALLY          │ Zero port/subnet collision with ports 1433/2424/etc. │
+│ 12. Host Background Workload Isolation │ other-workload      │ VERIFIED LOCALLY          │ Zero port/subnet collision with ports 1433/2424/etc. │
 └────────────────────────────────────────┴──────────────────────┴───────────────────────────┴──────────────────────────────────────────────────────┘
 ```
 
@@ -172,7 +172,7 @@ To confirm telemetry validity in Stage 3:
 │ STAGE 1 — READ-ONLY REMOTE VM PREFLIGHT                                                 │
 │   • Entry: Stakeholder approval for read-only SSH inspection.                           │
 │   • Action: Re-verify free RAM, free ports (18080, 19090), and absence of NetNS leaks.  │
-│   • Exit Criterion: Host resources verified healthy; bobz-understand untouched.         │
+│   • Exit Criterion: Host resources verified healthy; other-workload untouched.         │
 └────────────────────────────────────────┬────────────────────────────────────────────────┘
                                          ▼
 ┌─────────────────────────────────────────────────────────────────────────────────────────┐

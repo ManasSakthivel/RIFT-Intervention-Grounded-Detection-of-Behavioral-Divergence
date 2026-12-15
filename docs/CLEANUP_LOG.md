@@ -267,3 +267,59 @@ Protected files containing such phrases (not edited; 13 files, historical or neg
 
 Protected docs may also contain links to documents that were moved to `docs/archive/`; those links could not be rewritten (about 47 broken links across protected markdown files, some already broken before the move, for example links with line-number suffixes).
 
+
+## Second identifier pass
+
+Scope: whole tree except `.git`. Identifier categories scanned: internal host names, machine-identifying internal IPs, names of other users or workloads on the shared experiment machine, other-tenant network names. Loopback, example ranges (10.0.0.x, 192.168.1.x) and container subnets (172.30.x, 10.89.x) were left alone. Placeholders used: `experiment-vm`, `internal-host`, `other-workload`, `another-user`.
+
+* Files edited: 22 (3 metadata files under `artifacts/phase4/`, 18 docs, `scripts/stage4_intervention_analysis.py`). None is covered by a hash, freeze, manifest or ledger record (path, basename and sha256 were checked).
+* Files skipped (hash or ledger protected), by path only. Identifier category: host name, other-workload and other-user names:
+  * `artifacts/stage4_intervention_results.json`
+* `docs/SPRINT4_2_4_CRITICAL_REPAIR_REPORT.md` is excluded by rule and was not edited.
+* Secret scan (private key, password, token, api_key, AWS key patterns): no private keys, no AWS keys, no literal credentials in the tree. Remaining matches are scanner patterns (`.github/workflows/test.yml`, `Makefile`, `docs/SECURITY_AUDIT.md`, `src/rift/provenance/logger.py`) and four protocol-label strings in `scripts/`.
+
+## Link fixes (second pass)
+
+* Fixed: 7 links in `docs/SPRINT4_1_1_INDEPENDENT_PLAN_AUDIT.md` and `docs/SPRINT4_1_9_TELEMETRY_AND_BASELINE_VALIDATION_REPORT.md` (invalid `path:line` targets rewritten to `path#Lline`).
+* Unfixable because the document is hash-protected (path:line only):
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:5`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:13`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:14`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:15`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:16`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:17`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:18`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:28`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:29`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:30`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:31`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:32`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:33`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:34`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:42`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:43`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:44`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:45`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:46`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:47`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:48`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:56`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:57`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:58`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:59`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:60`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:61`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:62`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:63`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:64`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:65`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:66`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:74`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:75`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:76`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:77`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:78`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:79`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:80`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:81`
+  * `docs/FINAL_MANUSCRIPT_EVIDENCE_MAP.md:82`

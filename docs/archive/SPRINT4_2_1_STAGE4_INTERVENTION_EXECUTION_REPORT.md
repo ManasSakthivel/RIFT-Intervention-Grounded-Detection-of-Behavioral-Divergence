@@ -17,7 +17,7 @@
 In strict compliance with the **Sprint 4.2.1 Authorized Mandate**, the **RIFT Staged Live-Validation Readiness Runbook** ([`docs/SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md`](SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md)), and the **Final Rollback Safety Certification** ([`docs/SPRINT4_2_0_1_FINAL_ROLLBACK_SAFETY_REPORT.md`](SPRINT4_2_0_1_FINAL_ROLLBACK_SAFETY_REPORT.md)), the **single authorized, bounded live network intervention** was executed against `rift-cartservice` inside its isolated Linux container network namespace on the remote IBM QA VM (`<ip omitted>`).
 
 ### Key Validation Outcomes:
-1. **Target Isolation & Zero Host Interference:** Pre-flight and post-flight verification confirmed that the container network namespace inode (`5586971`) was strictly isolated from the host network namespace inode (`5583182`). Existing IBM workloads (`bobz-understand` and user `aakash` processes) experienced zero network degradation or service interruption.
+1. **Target Isolation & Zero Host Interference:** Pre-flight and post-flight verification confirmed that the container network namespace inode (`5586971`) was strictly isolated from the host network namespace inode (`5583182`). Existing IBM workloads (`other-workload` and user `another-user` processes) experienced zero network degradation or service interruption.
 2. **Intervention Execution:** A normal distribution network latency perturbation of $50\text{ms} \pm 5\text{ms}$ was injected onto interface `eth0` inside `rift-cartservice` for an active duration of $30.0\text{s}$ under the protection of a detached $45\text{s}$ deadline watchdog.
 3. **Telemetry Divergence & Amplification:** Live Prometheus scraping at `127.0.0.1:19090` captured immediate behavioral divergence on `cartservice` (p99 latency shifted from baseline $6.25\text{ms}$ to $236.15\text{ms}$, representing a $+229.9\text{ms}$ shift with $Z = 143.06$).
 4. **Upstream Caller Degradation:** Upstream callers `frontend` and `checkoutservice` exhibited synchronous downstream caller degradation during the active intervention window (p99 latency shifted from $230.62\text{ms} \rightarrow 446.25\text{ms}$ on `frontend`, and $128.30\text{ms} \rightarrow 245.87\text{ms}$ on `checkoutservice`), while unlinked services (`productcatalogservice`, `currencyservice`, `paymentservice`, `shippingservice`, `emailservice`, `recommendationservice`, `adservice`) remained completely unaffected ($Z < 2.1$).
@@ -104,7 +104,7 @@ $$\text{Top-1 Attribution} = \text{cartservice} \quad (\text{Ground Truth} = \te
 
 Post-experiment inspection confirmed:
 1. **Host Network Inode:** Unmodified at `5583182`.
-2. **IBM Host Workloads:** `bobz-understand` container and user `aakash` processes remained active with zero packet drops or latency regressions.
+2. **IBM Host Workloads:** `other-workload` container and user `another-user` processes remained active with zero packet drops or latency regressions.
 3. **Qdisc State:** `nsenter -t 1109138 -n tc qdisc show dev eth0` returned `qdisc noqueue 0: root refcnt 2`.
 
 ---

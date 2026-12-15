@@ -23,9 +23,9 @@ A read-only audit of the target Linux QA VM (`<ip omitted>`) confirmed the follo
 │ System Memory                │ 15 GiB Total / 10 GiB Used / 4.6 GiB Available             │
 │ System Storage               │ 247 GiB Total (/dev/mapper/rhel-root) / 185 GiB Free (26%) │
 │ Container Runtime            │ Podman (/usr/bin/podman) — operational                      │
-│ Active Host Workloads        │ supervisord managing Java, OrientDB, SQL Server (aakash)   │
+│ Active Host Workloads        │ supervisord managing Java, OrientDB, SQL Server (another-user)   │
 │ Active Listening Ports       │ TCP 22 (ssh), 1433/1434 (sql), 2424/4001/8081/9443/9444     │
-│ Existing Podman Networks     │ bobz (<ip omitted>/24), wca4z (<ip omitted>/24), podman (<ip omitted>/16) │
+│ Existing Podman Networks     │ other-workload (<ip omitted>/24), other-workload (<ip omitted>/24), podman (<ip omitted>/16) │
 │ External Registries          │ gcr.io (HTTP 302), quay.io (HTTP 200) — Reachable           │
 │ Traffic Control Binary       │ /usr/sbin/tc (iproute2-6.11.0, libbpf 1.5.0)               │
 │ Kernel Traffic Scheduler     │ /lib/modules/.../kernel/net/sched/sch_netem.ko.xz (Present) │
@@ -38,7 +38,7 @@ A read-only audit of the target Linux QA VM (`<ip omitted>`) confirmed the follo
 
 ## 2. Proposed Architecture and Data Flow
 
-To ensure strict zero-interference isolation with the running `bobz-understand` applications on `<ip omitted>`, RIFT will operate within an isolated, private Podman bridge network (`rift-net`).
+To ensure strict zero-interference isolation with the running `other-workload` applications on `<ip omitted>`, RIFT will operate within an isolated, private Podman bridge network (`rift-net`).
 
 ```
                                   [ Linux QA VM: <ip omitted> ]
@@ -128,7 +128,7 @@ ss -tulpn | grep -E ':(18080|19090|18888|14317)\b' || echo "PORTS_FREE"
 1. **Memory Budgeting:**
    - Host Available Memory: `4.6 GiB`
    - Total Configured Limit: `2560 MiB (2.50 GiB)` across 14 containers (enforced via Podman `--memory` flags)
-   - Safety Headroom: `> 2.1 GiB` remaining unallocated for system and existing `bobz-understand` processes.
+   - Safety Headroom: `> 2.1 GiB` remaining unallocated for system and existing `other-workload` processes.
 
 2. **CPU Budgeting:**
    - Per-container CPU quota: `--cpus 0.5` (max 4.0 aggregate cores out of host multi-core capacity).
@@ -230,7 +230,7 @@ rm -rf /tmp/rift-prom /tmp/rift-prom-data
 ```
 
 ### Known Environmental Limitations
-1. **Shared Host Workloads:** CPU and disk I/O are shared with background `bobz-understand` processes; small variance in baseline latency ($5\text{--}10\text{ms}$) may occur.
+1. **Shared Host Workloads:** CPU and disk I/O are shared with background `other-workload` processes; small variance in baseline latency ($5\text{--}10\text{ms}$) may occur.
 2. **Synthetic Perturbation Semantics:** RIFT's causal graph represents inter-service communication edges; netem interventions on bridge veth pairs perturb the communication channel, exactly matching RIFT's interventional SCM model.
 
 ---
@@ -247,7 +247,7 @@ rm -rf /tmp/rift-prom /tmp/rift-prom-data
 │ 4. Host Resource Capacity            │ PASS     │ 4.6 GiB available RAM, 185 GiB free disk space.        │
 │ 5. External Registry Access          │ PASS     │ gcr.io and quay.io reachable over HTTPS.               │
 │ 6. Workload Isolation Plan           │ PASS     │ Dedicated rift-net (<ip omitted>/24), ports 18080/19090.│
-│ 7. Existing Workload Preservation    │ PASS     │ Zero overlap with bobz-understand ports/containers.    │
+│ 7. Existing Workload Preservation    │ PASS     │ Zero overlap with other-workload ports/containers.    │
 │ 8. Target Workload Deployment        │ BLOCKED  │ Online Boutique not yet deployed (Plan ready).         │
 │ 9. Monitoring Daemon Deployment      │ BLOCKED  │ Prometheus not yet deployed (Config ready).            │
 └──────────────────────────────────────┴──────────┴────────────────────────────────────────────────────────┘

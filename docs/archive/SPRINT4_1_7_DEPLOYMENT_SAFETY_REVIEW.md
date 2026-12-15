@@ -74,14 +74,14 @@ Inspecting [`deploy/podman-compose.yaml`](../../deploy/podman-compose.yaml:1) co
 ## 4. Network Exposure & Isolation Analysis
 
 1. **Private Subnet:** Dedicated bridge network `rift-net` (`<ip omitted>/24`, gateway `<ip omitted>`).
-2. **Subnet Conflict Audit:** Disjoint from existing Podman networks (`bobz` <ip omitted>/24, `wca4z` <ip omitted>/24, `podman` <ip omitted>/16) and host routes (`10.11.x.x`–`10.19.x.x`, `<ip omitted>/23`).
+2. **Subnet Conflict Audit:** Disjoint from existing Podman networks (`other-workload` <ip omitted>/24, `other-workload` <ip omitted>/24, `podman` <ip omitted>/16) and host routes (`10.11.x.x`–`10.19.x.x`, `<ip omitted>/23`).
 3. **Loopback Port Binding:** All 4 exposed host ports bind strictly to `127.0.0.1:`:
    - `127.0.0.1:18080:8080` (Frontend Web UI)
    - `127.0.0.1:19090:9090` (Prometheus Web & API)
    - `127.0.0.1:18888:8888` (OTel Collector Health)
    - `127.0.0.1:14317:4317` (OTel Collector gRPC receiver)
 4. **Zero Public Interface Binding:** No ports bind to `0.0.0.0` or public interface `eth1` (`<ip omitted>`).
-5. **Zero Interference with Host Workloads:** No overlap with active `bobz-understand` ports (`1433`, `1434`, `1431`, `2424`, `4001`, `8081`, `9443`, `9444`).
+5. **Zero Interference with Host Workloads:** No overlap with active `other-workload` ports (`1433`, `1434`, `1431`, `2424`, `4001`, `8081`, `9443`, `9444`).
 
 ---
 
@@ -118,7 +118,7 @@ Inspecting [`deploy/podman-compose.yaml`](../../deploy/podman-compose.yaml:1) co
 │ Total Memory Cap             │ 2560 MiB (2.50 GiB)         │ Abort if host free RAM drops below 1.5 GiB             │
 │ CPU Limit (Aggregate)        │ 4.5 Cores (burst cap)       │ Abort if host load average exceeds 8.0                 │
 │ Ephemeral Disk Space         │ < 2.0 GiB                   │ Abort if host free disk drops below 20.0 GiB           │
-│ Background Host Headroom     │ > 2.1 GiB preserved         │ Abort if bobz-understand ports report connection error │
+│ Background Host Headroom     │ > 2.1 GiB preserved         │ Abort if other-workload ports report connection error │
 └──────────────────────────────┴─────────────────────────────┴────────────────────────────────────────────────────────┘
 ```
 
@@ -134,7 +134,7 @@ podman compose -f deploy/podman-compose.yaml down -v
 # 2. Verify complete teardown (Must return 0 listeners)
 ss -tulpn | grep -E ':(18080|19090|18888|14317)\b'
 ```
-*Isolation Guarantee:* Teardown leaves all non-RIFT containers (`bobz-understand`) and networks (`bobz`, `wca4z`, `podman`) completely untouched.
+*Isolation Guarantee:* Teardown leaves all non-RIFT containers (`other-workload`) and networks (`other-workload`, `other-workload`, `podman`) completely untouched.
 
 ---
 

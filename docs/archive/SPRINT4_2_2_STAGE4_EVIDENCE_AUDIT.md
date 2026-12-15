@@ -21,7 +21,7 @@ An independent, strictly read-only forensic audit was performed on the data, scr
 
 ### Audit Findings Summary:
 1. **Physical Execution Authenticated:** The live network intervention was genuinely executed on host `<ip omitted>` inside container network namespace `5586971` (`rift-cartservice`), completely isolated from host NetNS `5583182`.
-2. **Safety & Rollback Verified:** Deterministic handle-scoped rollback restored interface `eth0` to `qdisc noqueue 0: root refcnt 2`. Existing IBM workloads (`bobz-understand`, user `aakash` processes) remained undisturbed.
+2. **Safety & Rollback Verified:** Deterministic handle-scoped rollback restored interface `eth0` to `qdisc noqueue 0: root refcnt 2`. Existing IBM workloads (`other-workload`, user `another-user` processes) remained undisturbed.
 3. **Statistical Reproducibility:** All mathematical values (means, standard deviations, $Z$-scores, absolute shifts) published in Table 4 of the execution report reproduce exactly from [`artifacts/stage4_intervention_results.json`](../../artifacts/stage4_intervention_results.json).
 4. **Protocol Durations Qualified:** To respect the 270-second execution timeout ceiling, the active orchestrator polling was set to 90 seconds baseline and 90 seconds post-recovery (compared to the 120-second runbook specification), though the Prometheus range query captured 140 seconds of baseline and 220 seconds of recovery data.
 5. **Divergence Rule Qualified:** The classification rule is strictly **directional and dual-thresholded** ($Z \ge +3.0$ AND $\Delta\mu \ge +15.0\text{ ms}$). This explains why `shippingservice` ($Z = -12.70$, negative shift) and `checkoutservice` ($Z = +1.95$, high baseline variance) were classified as `diverged = false`.
@@ -45,7 +45,7 @@ An independent, strictly read-only forensic audit was performed on the data, scr
 | **Baseline Duration** | $120\text{ seconds}$ required | $90\text{s}$ active poll / $140\text{s}$ PromQL | `stage4_intervention_orchestrator.py` | **NON-COMPLIANT** *(Adjusted for 270s CLI ceiling)* |
 | **Recovery Duration** | $120\text{ seconds}$ required | $90\text{s}$ active poll / $220\text{s}$ PromQL | `stage4_intervention_analysis.py` | **NON-COMPLIANT** *(Adjusted for 270s CLI ceiling)* |
 | **Rollback Restoration** | Default `qdisc noqueue` | `qdisc noqueue 0: root refcnt 2` | `nsenter` qdisc query | **COMPLIANT** |
-| **Host Workload Impact** | Zero interference | `bobz-understand` & `aakash` healthy | Host process audit | **COMPLIANT** |
+| **Host Workload Impact** | Zero interference | `other-workload` & `another-user` healthy | Host process audit | **COMPLIANT** |
 
 ---
 
@@ -145,7 +145,7 @@ graph TD
 - **Pre-Intervention Inode Check:** Confirmed host inode `5583182` and container inode `5586971` were strictly disjoint.
 - **Watchdog Execution:** Subprocess `1115050` armed with 45s detached timer; disarmed upon primary rollback completion.
 - **Rollback Verification:** Handle-scoped removal (`filter del`, `qdisc del parent 1:1`, `qdisc del root handle 1:`) returned interface `eth0` to `qdisc noqueue 0: root refcnt 2`. Recovery latency dropped to $4.98\text{ms}$.
-- **Workload Coexistence:** Host processes (`bobz-understand`, user `aakash` database services) experienced zero degradation.
+- **Workload Coexistence:** Host processes (`other-workload`, user `another-user` database services) experienced zero degradation.
 
 ---
 

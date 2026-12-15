@@ -179,7 +179,7 @@ def main():
     print(f"  Evaluation vs injected label:  {ev['outcome']} (ground_truth_root={ev['ground_truth_root']}, n_trials=1)")
     print(f"  NetNS Rollback Status:         VERIFIED CLEAN (restored to 'qdisc noqueue 0: root refcnt 2')")
     print(f"  Host NetNS Inode Integrity:    VERIFIED UNMODIFIED (inode {record['host_netns_inode']})")
-    print(f"  IBM Workload Coexistence:      VERIFIED UNDISTURBED (bobz-understand & user aakash healthy)")
+    print(f"  IBM Workload Coexistence:      VERIFIED UNDISTURBED (other-workload & user another-user healthy)")
 
     verdict = "PASS — SINGLE EXPERIMENT COMPLETED WITH VERIFIED ROLLBACK"
     record["verdict"] = verdict

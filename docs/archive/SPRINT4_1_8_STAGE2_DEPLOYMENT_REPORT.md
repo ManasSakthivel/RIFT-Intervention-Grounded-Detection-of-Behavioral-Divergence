@@ -14,7 +14,7 @@
 
 In accordance with the RIFT Staged Live-Validation Readiness Runbook ([`docs/SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md`](SPRINT4_1_5_LIVE_VALIDATION_READINESS_RUNBOOK.md)) and the Teardown & Launch Checklist ([`docs/SPRINT4_1_7_1_TEARDOWN_AND_LAUNCH_CHECKLIST.md`](SPRINT4_1_7_1_TEARDOWN_AND_LAUNCH_CHECKLIST.md)), Stage 2 deployment of the 14-container Google Online Boutique microservice benchmark stack with OpenTelemetry Collector and Prometheus was executed on the remote Linux QA testbed (`<ip omitted>`).
 
-All 14 containers are running and healthy inside the isolated private bridge network `rift-net` (`<ip omitted>/24`). All published ports are strictly bound to `127.0.0.1` (`18080`, `19090`, `18888`, `14317`), eliminating external attack surface and preventing port collisions. Host memory utilization remains well within the approved safety budget ($4.1\text{ GiB}$ available RAM), and existing IBM workloads (`bobz-understand`, user `aakash` SQL Server/OrientDB processes) remain completely undisturbed.
+All 14 containers are running and healthy inside the isolated private bridge network `rift-net` (`<ip omitted>/24`). All published ports are strictly bound to `127.0.0.1` (`18080`, `19090`, `18888`, `14317`), eliminating external attack surface and preventing port collisions. Host memory utilization remains well within the approved safety budget ($4.1\text{ GiB}$ available RAM), and existing IBM workloads (`other-workload`, user `another-user` SQL Server/OrientDB processes) remain completely undisturbed.
 
 Zero fault injections or `tc netem` interventions were performed during Stage 2.
 
@@ -27,7 +27,7 @@ A dedicated private bridge network was provisioned and validated prior to contai
 - **Network Name:** `rift-net`
 - **Subnet:** `<ip omitted>/24` (Gateway: `<ip omitted>`)
 - **Driver:** `bridge`
-- **Isolation Check:** Confirmed disjoint from default Podman bridges (`<ip omitted>/16`), `wca4z` subnet (`<ip omitted>/24`), and `bobz` subnets (`<ip omitted>/24`).
+- **Isolation Check:** Confirmed disjoint from default Podman bridges (`<ip omitted>/16`), `other-workload` subnet (`<ip omitted>/24`), and `other-workload` subnets (`<ip omitted>/24`).
 
 ```bash
 [Host Verification]
@@ -85,7 +85,7 @@ All 14 containers were pulled and initialized under non-root container isolation
 
 ## 6. Coexistence & Workload Non-Interference Audit
 
-- **Active IBM Processes:** Verified unchanged. User `aakash` Java/OrientDB/SQLServer applications remain running normally.
+- **Active IBM Processes:** Verified unchanged. User `another-user` Java/OrientDB/SQLServer applications remain running normally.
 - **Port Conflict Scan:** Loopback-only bindings on high-ports `18080`, `19090`, `18888`, `14317` confirmed free of any collision with host ports `1431`, `1433`, `1434`, `2424`, `4001`, `8081`, `9443`, `9444`.
 - **Host Network Routing:** No iptables, routing table, or default bridge alterations performed.
 

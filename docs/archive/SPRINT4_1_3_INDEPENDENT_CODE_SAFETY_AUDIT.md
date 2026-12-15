@@ -127,7 +127,7 @@ An independent audit of the implementation changes, safety boundaries, deploymen
   * Reconciled total including `rift-otel-collector` ($128\text{ MiB}$):
     $$\text{Total Memory Cap} = 1024\text{ (8 services)} + 768\text{ (frontend/ad/loadgen)} + 256\text{ (redis/otel)} + 512\text{ (prom)} = 2560\text{ MiB} = 2.50\text{ GiB}$$
   * Documented in [`docs/SPRINT4_1_ISOLATION_AND_DEPLOYMENT_PLAN.md:100-135`](SPRINT4_1_ISOLATION_AND_DEPLOYMENT_PLAN.md:100) and [`deploy/podman-compose.yaml`](../../deploy/podman-compose.yaml:1).
-  * Host headroom: Preserves $>2.1\text{ GiB}$ of available RAM on the host for `bobz-understand`.
+  * Host headroom: Preserves $>2.1\text{ GiB}$ of available RAM on the host for `other-workload`.
 * **Verdict:** **VERIFIED LOCALLY**
 
 ---

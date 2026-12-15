@@ -13,7 +13,7 @@
 
 A non-destructive, read-only preflight inspection of the remote Linux QA testbed VM at `<ip omitted>` was conducted to determine its readiness for live RIFT telemetry scraping and traffic-control network interventions.
 
-The inspection verified that the host is a dedicated RHEL 9.6 x86_64 environment with full root privileges (`CAP_NET_ADMIN`), active `sch_netem` kernel module support, and the `tc` traffic-control utility installed. However, the target benchmark microservice suite (Google Online Boutique) and live monitoring daemons (Prometheus / OpenTelemetry Collector) are not currently deployed or active. Existing user workloads (`bobz-understand` AD / OrientDB services) are running on the host and must remain preserved.
+The inspection verified that the host is a dedicated RHEL 9.6 x86_64 environment with full root privileges (`CAP_NET_ADMIN`), active `sch_netem` kernel module support, and the `tc` traffic-control utility installed. However, the target benchmark microservice suite (Google Online Boutique) and live monitoring daemons (Prometheus / OpenTelemetry Collector) are not currently deployed or active. Existing user workloads (`other-workload` AD / OrientDB services) are running on the host and must remain preserved.
 
 ---
 
@@ -34,9 +34,9 @@ The inspection verified that the host is a dedicated RHEL 9.6 x86_64 environment
   - `podman`: Installed and operational (`/usr/bin/podman`).
 - **Container Inventory:**
   - Root Podman running containers: `0` active.
-  - Stopped container: `2e4729383ca5` (`ibm.com/bobz-understand:3.1.0`), exited 6 days ago.
+  - Stopped container: `2e4729383ca5` (`ibm.com/other-workload:3.1.0`), exited 6 days ago.
 - **Active Workloads on Host:**
-  - Supervisord managing Java/OrientDB/SQLServer applications for user `aakash` (ports `1433`, `2424`, `4001`, `8081`, `9443`, `9444`).
+  - Supervisord managing Java/OrientDB/SQLServer applications for user `another-user` (ports `1433`, `2424`, `4001`, `8081`, `9443`, `9444`).
 - **Online Boutique Status:** **NOT PRESENT**. No Online Boutique containers or images are loaded.
 - **Verdict:** **CONDITIONAL PASS** (Podman runtime is functional, but target benchmark workload requires containerized deployment).
 
@@ -69,7 +69,7 @@ The inspection verified that the host is a dedicated RHEL 9.6 x86_64 environment
 | **Python** | `/usr/bin/python3` | Yes | Python 3.9.25 (RHEL default) |
 | **Online Boutique**| Microservice stack | No | Not deployed on target host |
 | **Prometheus** | `localhost:9090` | No | Inactive / not running |
-| **Existing Workload**| `bobz-understand` | Yes | Must be protected from port & resource collision |
+| **Existing Workload**| `other-workload` | Yes | Must be protected from port & resource collision |
 
 ---
 
@@ -87,4 +87,4 @@ The inspection verified that the host is a dedicated RHEL 9.6 x86_64 environment
 The Linux QA testbed host at `<ip omitted>` has all requisite operating system, kernel, and privilege capabilities (`tc netem`, `podman`, `CAP_NET_ADMIN`) to support live RIFT validation. However, before live fault injection and metrics collection can begin, the testbed requires:
 1. Deployment of the 10 Online Boutique microservice containers using `podman` on isolated non-conflicting network namespaces/ports.
 2. Deployment of a lightweight Prometheus instance scraping container gRPC/HTTP metrics.
-3. Verification that non-RIFT services on the host (`bobz-understand`, ports 1433/2424/4001/8081/9443/9444) remain undisturbed.
+3. Verification that non-RIFT services on the host (`other-workload`, ports 1433/2424/4001/8081/9443/9444) remain undisturbed.

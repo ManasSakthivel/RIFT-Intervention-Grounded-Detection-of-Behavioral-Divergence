@@ -336,3 +336,7 @@ The complete `pip freeze` is stored in `artifacts/v4/environment.json`.
 | Network | one user-defined podman network |
 
 `deploy/` also contains older or alternative compose files that reference other tags (for example `v0.9.0` application images, Prometheus 2.51/2.52, Jaeger 1.57, collector 0.100.0); the list above is what the v4 live runs started, per the ledger. The testbed (containers, network, images) was removed before the close-out and no longer exists on the machine (see `docs/OPEN_FLAWS.md`).
+
+## Note: running from the source tree (v4-fresh branch)
+
+`pip install -e .` fails because the build backend declared in `pyproject.toml` (`setuptools.backends.legacy`) cannot be imported. The pyproject was deliberately not changed (it is part of the frozen tree). Install the canonical lock (`reproducibility/requirements-canonical-py39.lock.txt`) and run everything from the repository root with `export PYTHONPATH=$PWD`.

@@ -107,7 +107,7 @@ tc qdisc show
 ┌──────────────────────────────┬─────────────────────────────────────────────────────────────┬──────────────────────────────────────────────────────┐
 │ Host Workload Component      │ Current Status on QA VM                                     │ RIFT Isolation & Protection Guarantee                │
 ├──────────────────────────────┼─────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────┤
-│ Supervisord / Java AD Server │ Active (User aakash, ports 4001, 8081, 9443, 9444)          │ RIFT binds zero ports in this range; ports untouched │
+│ Supervisord / Java AD Server │ Active (User another-user, ports 4001, 8081, 9443, 9444)          │ RIFT binds zero ports in this range; ports untouched │
 │ OrientDB Community Server    │ Active (Port 2424)                                          │ RIFT uses isolated in-memory redis; port untouched  │
 │ SQL Server (sqlservr)        │ Active (Ports 1431, 1433, 1434)                             │ Zero SQL dependencies; ports untouched               │
 │ Host Network Interfaces      │ eth0 (10.11.x.x), eth1 (<ip omitted>)                        │ RIFT executes exclusively on bridge rift-net         │
@@ -126,7 +126,7 @@ tc qdisc show
 ├────────────────────────────────────────┼──────────────────────┼──────────┼────────────────────────────────────────────────────────┤
 │ 1. Host Identity Confirmed             │ SSH / known_hosts    │ PASS     │ the experiment machine (<ip omitted>)        │
 │ 2. OS & Kernel Meet Requirements       │ RHEL 9.6 / Linux 5.14│ PASS     │ sch_netem in-tree module present; iproute2-6.11.0      │
-│ 3. Existing Workload Mapped            │ ss / ps audit        │ PASS     │ bobz-understand mapped; zero collision with RIFT       │
+│ 3. Existing Workload Mapped            │ ss / ps audit        │ PASS     │ other-workload mapped; zero collision with RIFT       │
 │ 4. Network Subnet Disjoint             │ ip route / podman net│ PASS     │ rift-net (<ip omitted>/24) completely disjoint          │
 │ 5. Port Bindings Verified Free         │ ss -tulpn            │ PASS     │ Ports 18080, 19090, 18888, 14317 verified free         │
 │ 6. Conservative Memory Headroom        │ free -h budget       │ PASS     │ 2.50 GiB RIFT cap leaves > 2.1 GiB host headroom       │

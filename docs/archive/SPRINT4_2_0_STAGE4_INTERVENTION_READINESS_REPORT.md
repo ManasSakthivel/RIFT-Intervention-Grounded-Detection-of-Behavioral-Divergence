@@ -130,7 +130,7 @@ This specification is proposed for explicit stakeholder authorization review:
 | **4. Root-Cause Attribution** | RIFT causal attribution engine ranks `cartservice` as Top-1 root cause ($P(\text{cartservice} = \text{root}) \ge 0.85$). | RIFT identifiability and attribution engine output. |
 | **5. Rollback Verification** | `tc qdisc show dev eth0` returns to `qdisc noqueue` with 0 residual rules. | Post-rollback `nsenter` query. |
 | **6. System Recovery** | `cartservice` p99 latency returns to baseline range ($\le \mu_0 + 2\sigma_0$) within $30\text{s}$ of rollback. | Prometheus time-series analysis over recovery window. |
-| **7. Host & Workload Safety** | Host available RAM $\ge 2.0\text{ GiB}$; user `aakash` and `bobz-understand` processes remain $100\%$ healthy. | Continuous host `ps aux` and `free -h` monitoring. |
+| **7. Host & Workload Safety** | Host available RAM $\ge 2.0\text{ GiB}$; user `another-user` and `other-workload` processes remain $100\%$ healthy. | Continuous host `ps aux` and `free -h` monitoring. |
 
 ---
 
@@ -159,7 +159,7 @@ Before Stage 4 execution can proceed, explicit authorization is requested for th
   Maximum Duration:     30.0 seconds
   Automated Rollback:   Dual (In-band tc del + Out-of-band detached watchdog)
   Safety Envelopes:     Strict NetNS isolation, 0 host network impact
-  Coexisting Workloads: bobz-understand and user 'aakash' preserved untouched
+  Coexisting Workloads: other-workload and user 'another-user' preserved untouched
 ===============================================================================
 ```
 

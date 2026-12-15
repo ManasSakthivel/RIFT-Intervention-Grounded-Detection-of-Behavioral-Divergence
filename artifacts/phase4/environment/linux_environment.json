@@ -1,6 +1,6 @@
 {
   "captured_at": "2026-08-17T17:17:13Z",
-  "host": "manas1.fyre.ibm.com",
+  "host": "experiment-vm",
   "os": {
     "name": "Red Hat Enterprise Linux",
     "version": "9.6 (Plow)",
@@ -12,7 +12,7 @@
     "cpe_name": "cpe:/o:redhat:enterprise_linux:9::baseos"
   },
   "kernel": {
-    "full": "Linux manas1.fyre.ibm.com 5.14.0-570.62.1.el9_6.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Nov 3 10:38:50 EST 2025 x86_64 x86_64 x86_64 GNU/Linux",
+    "full": "Linux experiment-vm 5.14.0-570.62.1.el9_6.x86_64 #1 SMP PREEMPT_DYNAMIC Mon Nov 3 10:38:50 EST 2025 x86_64 x86_64 x86_64 GNU/Linux",
     "version": "5.14.0-570.62.1.el9_6.x86_64",
     "type": "SMP PREEMPT_DYNAMIC"
   },

@@ -61,7 +61,7 @@ Related but **different** specs that a reviewer may confuse with the live testbe
 | Produces `rift_duration_milliseconds_bucket` | yes | **no** — RIFT's live PromQL would return nothing |
 | `configs/live.yaml` matches? | no (ports `9090`/`16686`, Docker, kubectl, namespace `rift-eval-default` all describe this stack) | yes |
 
-`configs/live.yaml` therefore describes a stack that was **not** the one used for the only live trial. The Phase 4 report ([`PHASE_4_LINUX_EXECUTION_REPORT.md`](../PHASE_4_LINUX_EXECUTION_REPORT.md)) also ran on a different VM (`manas1.internal cloud`, kernel `5.14.0-570`), and its netem tests (NET-1…7) were on loopback `lo` with `ping`, not on Boutique.
+`configs/live.yaml` therefore describes a stack that was **not** the one used for the only live trial. The Phase 4 report ([`PHASE_4_LINUX_EXECUTION_REPORT.md`](../PHASE_4_LINUX_EXECUTION_REPORT.md)) also ran on a different VM (`experiment-vm.internal cloud`, kernel `5.14.0-570`), and its netem tests (NET-1…7) were on loopback `lo` with `ping`, not on Boutique.
 
 ---
 

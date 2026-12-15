@@ -16,7 +16,7 @@ An independent forensic audit of the proposed workload isolation and live deploy
 
 ### Executive Verdict: **CONDITIONAL PASS — DEPLOYMENT NOT AUTHORIZED UNTIL REMEDIATION**
 
-While the plan correctly identifies host resource headroom ($4.6\text{ GiB}$ free RAM, $185\text{ GiB}$ free disk), verifies disjoint network subnets (`<ip omitted>/24`), and avoids port conflicts with active `bobz-understand` services (ports 18080 and 19090 are verified free), **critical technical gaps in network namespace resolution, traffic-control safety fallbacks, telemetry scrape architecture, and watchdog process independence must be remediated before live execution can be safely authorized.**
+While the plan correctly identifies host resource headroom ($4.6\text{ GiB}$ free RAM, $185\text{ GiB}$ free disk), verifies disjoint network subnets (`<ip omitted>/24`), and avoids port conflicts with active `other-workload` services (ports 18080 and 19090 are verified free), **critical technical gaps in network namespace resolution, traffic-control safety fallbacks, telemetry scrape architecture, and watchdog process independence must be remediated before live execution can be safely authorized.**
 
 ---
 
@@ -42,7 +42,7 @@ While the plan correctly identifies host resource headroom ($4.6\text{ GiB}$ fre
 ### Audit 1 — Network Isolation
 - **Subnet Collision Verification:**
   - Remote host routing table (`ip route`) inspection confirmed active subnets: `<ip omitted>/23` (`eth1`), `<ip omitted>/16`–`<ip omitted>/16` (`eth0`), and `<ip omitted>/16` (`eth0`).
-  - Existing Podman networks: `bobz` (`<ip omitted>/24`), `wca4z` (`<ip omitted>/24`), `podman` (`<ip omitted>/16`).
+  - Existing Podman networks: `other-workload` (`<ip omitted>/24`), `other-workload` (`<ip omitted>/24`), `podman` (`<ip omitted>/16`).
   - Proposed `rift-net` subnet (`<ip omitted>/24`) is **verified completely disjoint** from all host and container routes.
 - **Port Exposure:**
   - Published ports bind strictly to loopback (`127.0.0.1:18080`, `127.0.0.1:19090`).
@@ -53,12 +53,12 @@ While the plan correctly identifies host resource headroom ($4.6\text{ GiB}$ fre
 
 ### Audit 2 — Traffic-Control (`tc netem`) Safety
 - **Namespace Resolution Defect (F-01):**
-  - In [`src/rift/intervention/backends/linux_tc_netem.py:96`](../src/rift/intervention/backends/linux_tc_netem.py:96), commands are prefixed with `ip netns exec {self.sandbox_namespace}`.
+  - In [`src/rift/intervention/backends/linux_tc_netem.py:96`](../src/rift/intervention/backends/linux_tc_netem.py#L96), commands are prefixed with `ip netns exec {self.sandbox_namespace}`.
   - Podman does not maintain named network namespaces in `/var/run/netns` by default. Executing `ip netns exec rift-eval-default` will fail with `Cannot open network namespace: No such file or directory` unless container PID netns descriptors (`/proc/<pid>/ns/net`) are explicitly symlinked.
 - **Host Interface Fallback Hazard (F-02):**
-  - In [`configs/live.yaml:64`](../configs/live.yaml:64), `interface: "eth0"` is configured. If namespace execution is bypassed or omitted, `tc qdisc add dev eth0 root ...` will execute on the host's primary corporate network interface, replacing the default `fq_codel` scheduler and disrupting internal `10.11.x.x` traffic.
+  - In [`configs/live.yaml:64`](../configs/live.yaml#L64), `interface: "eth0"` is configured. If namespace execution is bypassed or omitted, `tc qdisc add dev eth0 root ...` will execute on the host's primary corporate network interface, replacing the default `fq_codel` scheduler and disrupting internal `10.11.x.x` traffic.
 - **Watchdog Independence Defect (F-04):**
-  - Rollback is executed synchronously in Python ([`src/rift/intervention/backends/linux_tc_netem.py:176-200`](../src/rift/intervention/backends/linux_tc_netem.py:176)). If the Python process is abruptly terminated (OOM killer, SIGKILL) or the SSH session drops, the `netem` qdiscs remain in the Linux kernel indefinitely.
+  - Rollback is executed synchronously in Python ([`src/rift/intervention/backends/linux_tc_netem.py:176-200`](../src/rift/intervention/backends/linux_tc_netem.py#L176)). If the Python process is abruptly terminated (OOM killer, SIGKILL) or the SSH session drops, the `netem` qdiscs remain in the Linux kernel indefinitely.
 - **Verdict:** **FAIL** (Blockers F-01, F-02, and F-04 must be resolved).
 
 ---
@@ -68,7 +68,7 @@ While the plan correctly identifies host resource headroom ($4.6\text{ GiB}$ fre
   $$\text{Budget} = 256\text{ (frontend)} + 8 \times 128\text{ (microservices)} + 256\text{ (adservice)} + 128\text{ (redis)} + 256\text{ (loadgen)} + 512\text{ (prom)} = 2432\text{ MiB} = 2.375\text{ GiB}$$
 - **Host Headroom Assessment:**
   - Total RAM: $15\text{ GiB}$, Used: $10\text{ GiB}$, Available: $4.6\text{ GiB}$.
-  - Post-allocation headroom: $>2.2\text{ GiB}$ free RAM remaining for background `bobz-understand` processes.
+  - Post-allocation headroom: $>2.2\text{ GiB}$ free RAM remaining for background `other-workload` processes.
   - Disk storage: $185\text{ GiB}$ free ($26\%$ used of $247\text{ GiB}$). Ephemeral container storage requires $<2\text{ GiB}$.
 - **Verdict:** **PASS**
 
@@ -89,7 +89,7 @@ While the plan correctly identifies host resource headroom ($4.6\text{ GiB}$ fre
   - Standard Google Online Boutique images (`gcr.io/google-samples/microservices-demo/*:v0.8.1`) run gRPC servers on these ports without built-in Prometheus HTTP metric exporters.
   - Direct HTTP scraping will yield HTTP parse errors and 100% missing metric vectors.
 - **Telemetry Requirement for Normalizer:**
-  - [`src/rift/telemetry/normalizer.py:32-34`](../src/rift/telemetry/normalizer.py:32) strictly mandates non-imputed `lat_p99`, `lat_p50`, `err_rate`, `rps`, `cpu_pct`, `mem_pct`.
+  - [`src/rift/telemetry/normalizer.py:32-34`](../src/rift/telemetry/normalizer.py#L32) strictly mandates non-imputed `lat_p99`, `lat_p50`, `err_rate`, `rps`, `cpu_pct`, `mem_pct`.
   - An OpenTelemetry Collector with `otlp` receiver and `prometheus` exporter / `spanmetrics` connector is required to translate microservice gRPC spans into scrapeable Prometheus time-series metrics.
 - **Verdict:** **FAIL** (Blocker F-03 must be resolved).
 

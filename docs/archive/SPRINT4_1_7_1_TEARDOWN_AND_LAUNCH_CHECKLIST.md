@@ -51,8 +51,8 @@ Inspecting [`deploy/podman-compose.yaml`](../../deploy/podman-compose.yaml:1) co
 ┌──────────────────────────────┬─────────────────────────────┬────────────────────────────────────────────────────────┐
 │ Resource Type                │ Explicit RIFT Ownership     │ Protection of Non-RIFT / IBM Resources                 │
 ├──────────────────────────────┼─────────────────────────────┼────────────────────────────────────────────────────────┤
-│ Container Names              │ rift-* (14 containers)      │ bobz-understand and non-RIFT containers are untouched  │
-│ Bridge Network               │ rift-net (<ip omitted>/24)   │ bobz (<ip omitted>/24), wca4z, podman bridges untouched   │
+│ Container Names              │ rift-* (14 containers)      │ other-workload and non-RIFT containers are untouched  │
+│ Bridge Network               │ rift-net (<ip omitted>/24)   │ other-workload (<ip omitted>/24), other-workload, podman bridges untouched   │
 │ Host Published Ports         │ 18080, 19090, 18888, 14317  │ IBM ports (1433, 2424, 4001, 8081, 9443, 9444) untouched│
 │ Temporary Files              │ /tmp/rift-prom/ (if staged) │ /var, /opt, /root system directories untouched         │
 └──────────────────────────────┴──────────────────────────────────────────────────────────────────────────────────────┘
@@ -142,7 +142,7 @@ The operator must immediately abort deployment and execute the teardown runbook 
 2. Available host memory drops below $1.5\text{ GiB}$.
 3. Host root disk free space drops below $20\text{ GiB}$.
 4. Any running container attempts to mount `/`, `/proc`, `/sys`, or host runtime sockets.
-5. Any degradation occurs in background `bobz-understand` processes.
+5. Any degradation occurs in background `other-workload` processes.
 6. Stakeholder authorization is withdrawn.
 
 ---

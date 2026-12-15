@@ -98,7 +98,7 @@ A final, narrowly scoped safety-gate review was conducted across the RIFT codeba
 * **Resource Calculation:**
   $$\text{Memory Cap} = (8 \times 128\text{ MiB}) + 3 \times 256\text{ MiB (frontend, ad, loadgen)} + 128\text{ MiB (redis)} + 128\text{ MiB (otel)} + 512\text{ MiB (prom)} = 2560\text{ MiB} = 2.50\text{ GiB}$$
   - Host RAM: $15\text{ GiB}$ total, $10\text{ GiB}$ used, $4.6\text{ GiB}$ free.
-  - Headroom: $>2.1\text{ GiB}$ free RAM preserved on host for existing `bobz-understand` workloads.
+  - Headroom: $>2.1\text{ GiB}$ free RAM preserved on host for existing `other-workload` workloads.
   - Storage: Container layers require $<2\text{ GiB}$ out of $185\text{ GiB}$ available disk space.
 * **Repository & Working Tree Integrity:**
   - All unit/integration tests pass (**649/649 passed**).
